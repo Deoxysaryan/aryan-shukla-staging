@@ -6,17 +6,22 @@
 <title>Aryan Shukla | Trainer, Mentor, System Integrator, Founder of M2M</title>
 <meta name="description" content="Aryan Shukla trains founders and students in digital marketing, mentors freshers, and sets up how a growing business markets and sells. Through M2M, he delivers the work too.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A1A1A'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23F07A24'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--o:#F07A24;--o2:#FA6B16;--o3:#FD8842;--k:#1A1A1A;--t:#FFF6EE;--t2:#FFF1E5;--l:#F6D9C2;--g:#5A5A5A;--do:#C2560C;--r:22px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif;color:var(--k);background:#fff;font-weight:500;line-height:1.5;overflow-x:hidden;padding-bottom:84px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px;-webkit-tap-highlight-color:rgba(240,122,36,.16)}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif;color:var(--k);background:#fff;font-weight:500;line-height:1.5;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+::selection{background:#FFE1C8;color:var(--k)}
+.nw{white-space:nowrap}
 .w{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
 .o{color:var(--o)}
 .prog{position:fixed;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--o3),var(--o2));z-index:60}
@@ -24,9 +29,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.s{border-color:#F1E4D9}
 .nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-weight:800;font-size:19px;letter-spacing:-.3px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.3px;display:inline-flex;align-items:center;min-height:44px}
 .logo span{color:var(--o)}
 .nl{display:none;gap:26px;font-size:15px;font-weight:700;color:#3a3a3a}
+.nl a{display:inline-flex;align-items:center;min-height:44px}
 .nl a:hover{color:var(--o)}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:14px 24px;border-radius:999px;font-weight:800;font-size:17px;line-height:1.15;transition:transform .2s,box-shadow .2s,background .2s;text-align:center}
@@ -44,6 +50,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 h1{font-size:clamp(38px,9.6vw,68px);line-height:1.04;letter-spacing:-1.6px;font-weight:800}
 h2{font-size:clamp(30px,7.4vw,48px);line-height:1.1;letter-spacing:-1px;font-weight:800;margin-bottom:14px}
 h3{font-size:21px;line-height:1.2;font-weight:800}
+h1,h2,h3,.fh{text-wrap:balance}
+p{text-wrap:pretty}
 p.lead{font-size:18.5px;line-height:1.55;color:#333}
 section{padding:68px 0;position:relative}
 .soft{background:var(--t)}
@@ -89,8 +97,8 @@ section{padding:68px 0;position:relative}
 .ic{flex:0 0 52px;width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--o3),var(--o2));color:#fff;display:flex;align-items:center;justify-content:center}
 .ic svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ic.t{background:var(--t2);color:var(--o)}
-.path b{display:block;font-size:17.5px;font-weight:800;line-height:1.2}
-.path span{display:block;font-size:14.5px;color:var(--g);font-weight:600;line-height:1.35;margin-top:3px}
+.path b{display:block;font-size:17.5px;font-weight:800;line-height:1.2;color:var(--k)}
+.path span span{display:block;font-size:14.5px;color:var(--g);font-weight:600;line-height:1.35;margin-top:3px}
 .path i{margin-left:auto;font-style:normal;color:var(--o);font-weight:800;font-size:22px;transition:transform .25s}
 .path:hover i{transform:translateX(5px)}
 /* problem */
@@ -130,6 +138,7 @@ section{padding:68px 0;position:relative}
 .kp .hot b{color:var(--o3)}
 .kp span{display:block;font-size:14px;font-weight:700;line-height:1.3;margin-top:6px;color:#3a3a3a}
 .kp .hot span{color:#fff}
+.kp b span.nw,.res b span.nw{display:inline;font-size:inherit;font-weight:inherit;color:inherit;margin:0;line-height:inherit}
 .dl{display:grid;gap:9px;margin:16px 0 4px}
 .dl div{display:flex;gap:11px;align-items:center;font-size:16px;font-weight:700}
 .dl svg{flex:0 0 24px;width:24px;height:24px;stroke:var(--o);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -150,9 +159,10 @@ section{padding:68px 0;position:relative}
 .tq p{font-size:17.5px;line-height:1.5;color:var(--k);font-weight:600}
 .tq .who{margin-top:auto;padding-top:16px;font-size:15px;font-weight:800}
 .tq .who span{display:block;font-weight:600;color:var(--g);font-size:14px}
-.dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
-.dots button{width:9px;height:9px;border-radius:50%;background:var(--l);transition:width .3s,background .3s}
-.dots button.on{width:26px;border-radius:6px;background:var(--o)}
+.dots{display:flex;justify-content:center}
+.dots button{position:relative;width:44px;height:44px}
+.dots button:before{content:'';position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:5px;background:var(--l);transition:width .3s,margin .3s,background .3s}
+.dots button.on:before{width:26px;margin-left:-13px;background:var(--o)}
 .site{background:#fff;border-radius:20px;overflow:hidden;border:1.5px solid var(--l);display:block;transition:transform .3s,box-shadow .3s}
 .site:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(26,26,26,.12)}
 .site .im{aspect-ratio:16/10;overflow:hidden}
@@ -210,8 +220,8 @@ section{padding:68px 0;position:relative}
 .opt button{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:2px solid var(--l);border-radius:18px;padding:13px 14px;transition:border-color .2s,background .2s,transform .2s;min-height:68px}
 .opt button:hover,.opt button:focus-visible{border-color:var(--o);background:var(--t);outline:0}
 .opt button:active{transform:scale(.98)}
-.opt b{display:block;font-size:16.5px;font-weight:800;line-height:1.2}
-.opt span{display:block;font-size:13.5px;color:var(--g);font-weight:600;line-height:1.3;margin-top:2px}
+.opt b{display:block;font-size:16.5px;font-weight:800;line-height:1.2;color:var(--k)}
+.opt span span{display:block;font-size:13.5px;color:var(--g);font-weight:600;line-height:1.3;margin-top:2px}
 .opt .ic{flex:0 0 46px;width:46px;height:46px;border-radius:13px}
 .opt .ic svg{width:24px;height:24px}
 .nd{display:flex;flex-wrap:wrap;gap:8px}
@@ -219,9 +229,10 @@ section{padding:68px 0;position:relative}
 .nd button.on{background:var(--k);border-color:var(--k);color:#fff}
 .fl{display:block;font-size:14px;font-weight:800;margin:12px 0 5px}
 .fl small{font-weight:600;color:var(--g)}
-.fi{width:100%;min-height:54px;border:2px solid var(--l);border-radius:15px;padding:13px 15px;font:inherit;font-size:17px;font-weight:600;color:var(--k);background:#fff;transition:border-color .2s,box-shadow .2s}
+.fi{width:100%;min-height:54px;border:2px solid var(--l);border-radius:15px;padding:13px 15px;font:inherit;font-size:17px;font-weight:600;color:var(--k);background:#fff;transition:border-color .2s,box-shadow .2s;caret-color:var(--o)}
 .fi:focus{outline:0;border-color:var(--o);box-shadow:0 0 0 4px rgba(240,122,36,.16)}
 .fi.bad{border-color:#D23B2A}
+.fi:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #fff inset;-webkit-text-fill-color:var(--k)}
 .er{display:none;font-size:13.5px;font-weight:700;color:#D23B2A;margin-top:5px}
 .er.on{display:block}
 .fa{display:flex;gap:10px;margin-top:16px;align-items:center}
@@ -239,15 +250,15 @@ section{padding:68px 0;position:relative}
 @keyframes fd{from{opacity:0}to{opacity:1}}
 .mo .bx{width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;animation:up .4s cubic-bezier(.2,.8,.2,1);position:relative}
 @keyframes up{from{transform:translateY(60px)}to{transform:none}}
-.mo .fm{border-radius:28px 28px 0 0;padding-top:44px;box-shadow:none}
-.mo .x{position:absolute;right:14px;top:12px;width:40px;height:40px;border-radius:50%;background:var(--t2);font-size:20px;font-weight:800;z-index:2;display:flex;align-items:center;justify-content:center}
+.mo .fm{border-radius:28px 28px 0 0;padding-top:68px;box-shadow:none}
+.mo .x{position:absolute;right:12px;top:10px;width:44px;height:44px;border-radius:50%;background:var(--t2);font-size:20px;font-weight:800;z-index:2;display:flex;align-items:center;justify-content:center}
 /* talk */
 .talk .w{display:grid;gap:26px}
 .cl{display:grid;gap:10px;margin-top:20px}
 .cl a{display:flex;align-items:center;gap:13px;font-size:17px;font-weight:700;padding:13px 16px;border:1.5px solid #3a3a3a;border-radius:16px;transition:border-color .2s,background .2s;word-break:break-word}
 .cl a:hover{border-color:var(--o3);background:#242424}
 .cl svg{flex:0 0 22px;width:22px;height:22px;stroke:var(--o3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-footer{background:var(--k);color:#bdbdbd;padding:0 0 26px;font-size:14px;font-weight:600}
+footer{background:var(--k);color:#bdbdbd;padding:0 0 calc(110px + env(safe-area-inset-bottom));font-size:14px;font-weight:600}
 footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 /* sticky bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #F1E4D9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
@@ -265,11 +276,12 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
  section{padding:96px 0}
 }
 @media(min-width:960px){
- body{padding-bottom:0}.bar{display:none}.nl{display:flex}
+ footer{padding-bottom:26px}.bar{display:none}.nl{display:flex}
  .hero .w{grid-template-columns:1.08fr .92fr;align-items:center;gap:56px}
  .hero{padding:60px 0 84px}
  .vid{grid-template-columns:.8fr 1.2fr}.vid .tx{order:2}
  .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+ .two .kp{grid-template-columns:1fr 1fr}
  .talk .w{grid-template-columns:1fr 1fr;align-items:start;gap:56px}
  .scr>*{flex-basis:31%}.sc-w{margin-left:0;margin-right:0}.scr{padding-left:0;padding-right:0}
  .cards{grid-template-columns:repeat(4,1fr)}
@@ -303,7 +315,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
    <div class="mic rv" style="--d:.3s">Three quick taps. No long forms. I reply personally.</div>
   </div>
   <div class="hv rv sc" style="--d:.2s">
-   <div class="ph"><img src="img/aryan.jpg" alt="Aryan Shukla speaking at a session" width="760" height="504"></div>
+   <div class="ph"><img src="img/aryan.jpg" alt="Aryan Shukla speaking at a session" width="760" height="504" fetchpriority="high"></div>
    <div class="chipf c1"><b>673</b>leads in six weeks<br>for a live client</div>
    <div class="chipf c2"><b>100+</b>professionals<br>trained</div>
   </div>
@@ -336,7 +348,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
   <h2 class="rv">The business gets built. <span class="o">Then selling stalls.</span></h2>
   <div class="pf">
    <div class="pfi rv"><span class="ic t"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.200" fill="currentColor"/></svg></span><div><h3>No clear positioning</h3><p>The founder can explain what they sell, not why a customer should choose it.</p><span class="fx">I fix positioning and go-to-market first</span></div></div>
-   <div class="pfi rv" style="--d:.06s"><span class="ic t"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M10 8c4 0 4 6 0 6h-1l5 4"/></svg></span><div><h3>Money spent in the wrong order</h3><p>Ads and agencies come before the funnel.</p><span class="fx">I build the funnel for the current phase</span></div></div>
+   <div class="pfi rv" style="--d:.06s"><span class="ic t"><svg viewBox="0 0 24 24"><path d="M3.5 5h17l-6.5 7.5V18l-4 2v-7.5z"/></svg></span><div><h3>Money spent in the wrong order</h3><p>Ads and agencies come before the funnel.</p><span class="fx">I build the funnel for the current phase</span></div></div>
    <div class="pfi rv" style="--d:.12s"><span class="ic t"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="3.500"/><path d="M4.500 20c.6-4.200 3.600-6.500 7.500-6.500s6.900 2.300 7.500 6.500"/></svg></span><div><h3>The founder is the whole team</h3><p>Marketing and sales run on one person.</p><span class="fx">I add leverage, then M2M delivers</span></div></div>
    <div class="pfi rv" style="--d:.18s"><span class="ic t"><svg viewBox="0 0 24 24"><path d="M12 21v-8M12 13L6 7M12 13l6-6M6 7V3M6 7H2.500M18 7V3M18 7h3.500"/></svg></span><div><h3>Hires and agencies pull apart</h3><p>Nobody works to one plan.</p><span class="fx">I hire, audit and align them</span></div></div>
   </div>
@@ -365,7 +377,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
    <p class="lead rv">A short intro, in my own words. It tells you who you will be working with.</p>
    <div class="cta rv" style="margin-top:22px"><a class="btn bo" href="https://www.instagram.com/aryaannnn__/reel/DQ_1XC_kXIZ/" target="_blank" rel="noopener">Play on Instagram</a></div>
   </div>
-  <a class="vf rv sc" href="https://www.instagram.com/aryaannnn__/reel/DQ_1XC_kXIZ/" target="_blank" rel="noopener" aria-label="Play Aryan's intro video on Instagram"><img src="img/intro.jpg" alt="Hii, I am Aryan: intro video cover" width="394" height="797"><span class="pl"><svg viewBox="0 0 24 24"><path d="M6 3.500v17l14-8.500z" fill="#fff"/></svg></span></a>
+  <a class="vf rv sc" href="https://www.instagram.com/aryaannnn__/reel/DQ_1XC_kXIZ/" target="_blank" rel="noopener" aria-label="Play Aryan's intro video on Instagram"><img loading="lazy" decoding="async" src="img/intro.jpg" alt="Hii, I am Aryan: intro video cover" width="394" height="797"><span class="pl"><svg viewBox="0 0 24 24"><path d="M6 3.500v17l14-8.500z" fill="#fff"/></svg></span></a>
  </div>
 </section>
 
@@ -383,10 +395,10 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
    </div>
   </div>
   <div>
-   <a class="brow rv sc" href="https://nngarg.com/" target="_blank" rel="noopener"><div class="tb"><i></i><i></i><i></i><span>nngarg.com</span></div><img src="img/nng.jpg" alt="The Transformation with NNG website" width="1100" height="527"></a>
+   <a class="brow rv sc" href="https://nngarg.com/" target="_blank" rel="noopener"><div class="tb"><i></i><i></i><i></i><span>nngarg.com</span></div><img loading="lazy" decoding="async" src="img/nng.jpg" alt="The Transformation with NNG website" width="1100" height="527"></a>
    <div class="kp">
     <div class="hot rv"><b data-n="673">0</b><span>Meta leads in six weeks</span></div>
-    <div class="rv" style="--d:.06s"><b>Rs 119 to 69</b><span>cost per lead, Oct to Nov</span></div>
+    <div class="rv" style="--d:.06s"><b><span class="nw">Rs 119</span> <span class="nw">to 69</span></b><span>cost per lead, Oct to Nov</span></div>
     <a class="rv" style="--d:.12s" href="https://www.instagram.com/manifestwithnng/" target="_blank" rel="noopener"><b data-n="6.9" data-f="1" data-s="M">0</b><span>Instagram views, last 90 days</span></a>
     <a class="rv" style="--d:.18s" href="https://www.youtube.com/@transformationwithnng" target="_blank" rel="noopener"><b data-n="30.6" data-f="1" data-s="K">0</b><span>YouTube subscribers</span></a>
    </div>
@@ -400,13 +412,13 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
   <span class="tag rv">Results at M2M</span>
   <h2 class="rv">Numbers I can <span class="o">stand behind</span></h2>
   <div class="grid">
-   <div class="res rv"><b>Rs 445 to 141</b><strong>Mamabefit</strong><span>Cost per lead, postpartum fitness coaching</span></div>
+   <div class="res rv"><b><span class="nw">Rs 445</span> <span class="nw">to 141</span></b><strong>Mamabefit</strong><span>Cost per lead, postpartum fitness coaching</span></div>
    <div class="res rv" style="--d:.05s"><b data-n="85.9" data-f="1" data-s="M">0</b><strong>Sakshi Malik</strong><span>Views in 12.5 months, Olympic medallist</span></div>
-   <div class="res rv" style="--d:.1s"><b>Rs 392 to 60</b><strong>Rido Sports</strong><span>Meta cost per enquiry, May to Aug</span></div>
-   <div class="res rv" style="--d:.15s"><b>$96 to $34</b><strong>Destination Pick</strong><span>Cost per enquiry, destination weddings</span></div>
+   <div class="res rv" style="--d:.1s"><b><span class="nw">Rs 392</span> <span class="nw">to 60</span></b><strong>Rido Sports</strong><span>Meta cost per enquiry, May to Aug 2026</span></div>
+   <div class="res rv" style="--d:.15s"><b><span class="nw">$96</span> <span class="nw">to $34</span></b><strong>Destination Pick</strong><span>Cost per enquiry, destination weddings</span></div>
    <div class="res rv"><b data-n="81">0</b><strong>Creator collabs</strong><span>Zero talent fees, food and catering brands</span></div>
-   <div class="res rv" style="--d:.05s"><b>0 to 27.2%</b><strong>Satyawart Kadian</strong><span>Engagement rate, CWG gold medallist</span></div>
-   <div class="res rv" style="--d:.1s"><b>Rs 1,417 to 380</b><strong>VTU Trimmers</strong><span>Best cost per purchase, D2C grooming</span></div>
+   <div class="res rv" style="--d:.05s"><b><span class="nw">0</span> <span class="nw">to 27.2%</span></b><strong>Satyawart Kadian</strong><span>Engagement rate, CWG gold medallist</span></div>
+   <div class="res rv" style="--d:.1s"><b><span class="nw">Rs 1,417</span> <span class="nw">to 380</span></b><strong>VTU Trimmers</strong><span>Best cost per purchase, D2C grooming</span></div>
    <div class="res rv" style="--d:.15s"><b>Rs 58</b><strong>Jannat Capsule</strong><span>Best cost per purchase, a two-year low</span></div>
   </div>
   <div class="src rv">Sakshi Malik's total includes a 42.3M-view collaboration post on which she is one of five co-authors. Without it the window still holds 43.6M views.</div>
@@ -430,22 +442,22 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
   <h2 class="rv">30+ websites live. <span class="o">Swipe through a few.</span></h2>
   <div class="sc-w rv">
    <div class="scr" tabindex="0" aria-label="Websites built">
-    <a class="site" href="https://nngarg.com/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="img/nng.jpg" alt="Transformation with NNG website"></div><div class="tx"><b>Transformation with NNG</b><span>New website, built mobile first</span><em>nngarg.com</em></div></a>
-    <a class="site" href="https://www.destinationpick.com/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="img/dp.jpg" alt="Destination Pick website"></div><div class="tx"><b>Destination Pick</b><span>New build, live six weeks after the sitemap</span><em>destinationpick.com</em></div></a>
-    <a class="site" href="https://ridosports.com/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="img/rido.jpg" alt="Rido Sports website"></div><div class="tx"><b>Rido Sports</b><span>Revamp, plus a lead page at 13.6% form completion</span><em>ridosports.com</em></div></a>
-    <div class="site"><div class="im"><img loading="lazy" src="img/auralis_site.jpg" alt="Auralis storefront"></div><div class="tx"><b>Auralis</b><span>Jewellery store across six countries with live gold rates</span></div></div>
-    <a class="site" href="https://read.aditidefence.in/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="img/aditi.jpg" alt="ADITI Defence reading platform"></div><div class="tx"><b>ADITI Defence</b><span>Reading platform with subscriptions</span><em>read.aditidefence.in</em></div></a>
-    <a class="site" href="https://theeveryman.fit/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="img/everyman.jpg" alt="The Everyman website"></div><div class="tx"><b>The Everyman</b><span>Lead page built for paid traffic</span><em>theeveryman.fit</em></div></a>
-    <a class="site" href="https://bengalisweets1937.com/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="img/bsh.jpg" alt="Bengali Sweet House website"></div><div class="tx"><b>Bengali Sweet House</b><span>First website in ninety years</span><em>bengalisweets1937.com</em></div></a>
-    <a class="site" href="https://vtuofficial.com/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="img/vtu.jpg" alt="VTU store"></div><div class="tx"><b>VTU</b><span>D2C store built from zero</span><em>vtuofficial.com</em></div></a>
+    <a class="site" href="https://nngarg.com/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" decoding="async" width="1100" height="527" src="img/nng.jpg" alt="Transformation with NNG website"></div><div class="tx"><b>Transformation with NNG</b><span>New website, built mobile first</span><em>nngarg.com</em></div></a>
+    <a class="site" href="https://www.destinationpick.com/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" decoding="async" width="760" height="475" src="img/dp.jpg" alt="Destination Pick website"></div><div class="tx"><b>Destination Pick</b><span>New build, live six weeks after the sitemap</span><em>destinationpick.com</em></div></a>
+    <a class="site" href="https://ridosports.com/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" decoding="async" width="760" height="475" src="img/rido.jpg" alt="Rido Sports website"></div><div class="tx"><b>Rido Sports</b><span>Revamp, plus a lead page at 13.6% form completion</span><em>ridosports.com</em></div></a>
+    <div class="site"><div class="im"><img loading="lazy" decoding="async" width="760" height="475" src="img/auralis_site.jpg" alt="Auralis storefront"></div><div class="tx"><b>Auralis</b><span>Jewellery store across six countries with live gold rates</span></div></div>
+    <a class="site" href="https://read.aditidefence.in/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" decoding="async" width="760" height="475" src="img/aditi.jpg" alt="ADITI Defence reading platform"></div><div class="tx"><b>ADITI Defence</b><span>Reading platform with subscriptions</span><em>read.aditidefence.in</em></div></a>
+    <a class="site" href="https://theeveryman.fit/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" decoding="async" width="760" height="475" src="img/everyman.jpg" alt="The Everyman website"></div><div class="tx"><b>The Everyman</b><span>Lead page built for paid traffic</span><em>theeveryman.fit</em></div></a>
+    <a class="site" href="https://bengalisweets1937.com/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" decoding="async" width="760" height="475" src="img/bsh.jpg" alt="Bengali Sweet House website"></div><div class="tx"><b>Bengali Sweet House</b><span>First website in ninety years</span><em>bengalisweets1937.com</em></div></a>
+    <a class="site" href="https://vtuofficial.com/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" decoding="async" width="760" height="475" src="img/vtu.jpg" alt="VTU store"></div><div class="tx"><b>VTU</b><span>D2C store built from zero</span><em>vtuofficial.com</em></div></a>
    </div>
   </div>
   <div class="kk rv">Brand identities, built from zero</div>
   <div class="brands">
-   <div class="brd rv" style="background:#081734"><img loading="lazy" src="img/auralis_logo.jpg" alt="Auralis logo" style="object-fit:contain;padding:0 0 26px"><span>Auralis<small>Lab-grown fine jewellery</small></span></div>
-   <div class="brd rv" style="--d:.06s"><img loading="lazy" src="img/dp_box.jpg" alt="Destination Pick packaging"><span>Destination Pick<small>Destination weddings</small></span></div>
-   <div class="brd rv" style="--d:.12s"><img loading="lazy" src="img/deuce_bottle.jpg" alt="Vsasj Deuce bottle"><span>Vsasj<small>Premium blended Scotch</small></span></div>
-   <div class="brd rv" style="--d:.18s"><img loading="lazy" src="img/manjaadi.jpg" alt="Manjaadi storefront" style="object-position:left"><span>Manjaadi<small>Fine jewellery</small></span></div>
+   <div class="brd rv" style="background:#081734"><img loading="lazy" decoding="async" width="613" height="494" src="img/auralis_logo.jpg" alt="Auralis logo" style="object-fit:contain;padding:0 0 26px"><span>Auralis<small>Lab-grown fine jewellery</small></span></div>
+   <div class="brd rv" style="--d:.06s"><img loading="lazy" decoding="async" width="760" height="427" src="img/dp_box.jpg" alt="Destination Pick packaging"><span>Destination Pick<small>Destination weddings</small></span></div>
+   <div class="brd rv" style="--d:.12s"><img loading="lazy" decoding="async" width="760" height="427" src="img/deuce_bottle.jpg" alt="Vsasj Deuce bottle"><span>Vsasj<small>Premium blended Scotch</small></span></div>
+   <div class="brd rv" style="--d:.18s"><img loading="lazy" decoding="async" width="760" height="446" src="img/manjaadi.jpg" alt="Manjaadi storefront" style="object-position:left"><span>Manjaadi<small>Fine jewellery</small></span></div>
   </div>
  </div>
 </section>
@@ -457,7 +469,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
   <div class="jr" id="jr">
    <div class="ln"><i></i></div>
    <div class="stg rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 9c0-3 2-5 6-5 0 3-2 5-6 5z"/></svg></span><div class="n">Stage 1</div><h3>Idea to first customers</h3><div class="wv">Cohort training + 1:1 consultation</div><p>Positioning, go-to-market and the first funnel, before any spend.</p></div>
-   <div class="stg rv"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M10 8c4 0 4 6 0 6h-1l5 4"/></svg></span><div class="n">Stage 2</div><h3>First revenue</h3><div class="wv">1:1 consultation + M2M services</div><p>Website, search and first paid campaigns, sized to the budget.</p></div>
+   <div class="stg rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4.5v-13L7 10zM17.5 9a3.5 3.5 0 010 6"/></svg></span><div class="n">Stage 2</div><h3>First revenue</h3><div class="wv">1:1 consultation + M2M services</div><p>Website, search and first paid campaigns, sized to the budget.</p></div>
    <div class="stg rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 20V10M10 20V4M15 20v-8M20 20v-13M3 20h18"/></svg></span><div class="n">Stage 3</div><h3>Growth</h3><div class="wv">System integrator + M2M services</div><p>Teams, backend and agencies set up to scale.</p></div>
   </div>
   <div class="cta rv" style="margin-top:8px"><button class="btn bo" data-open="founder">Find my stage <span aria-hidden="true">&rarr;</span></button></div>
@@ -527,24 +539,24 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
  <div class="fs on" data-s="1">
   <div class="fq">Step 1 of 3</div><div class="fh">What brings you here?</div>
   <div class="opt">
-   <button type="button" data-who="founder"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 15c4-2 7-6 7-12-6 0-10 3-12 7M9 13l2 2M7 14c-2 .5-3 2-3 5 3 0 4.500-1 5-3"/></svg></span><span><b>I run a startup or business</b><span>Leads, website, team or agencies</span></span></button>
-   <button type="button" data-who="institution"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.500"/><path d="M12 16v4M8 20h8M7 9h6M7 12h9"/></svg></span><span><b>University or incubator</b><span>Training or mentoring for a cohort</span></span></button>
-   <button type="button" data-who="fresher"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="3.500"/><path d="M4.500 20c.6-4.200 3.600-6.500 7.500-6.500s6.900 2.300 7.500 6.500"/></svg></span><span><b>I am a student or fresher</b><span>Career, sales skills, first job</span></span></button>
+   <button type="button" data-who="founder"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 15c4-2 7-6 7-12-6 0-10 3-12 7M9 13l2 2M7 14c-2 .5-3 2-3 5 3 0 4.500-1 5-3"/></svg></span><span><b>I run a startup or business</b><span>Positioning, leads, website, team or agencies</span></span></button>
+   <button type="button" data-who="institution"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.500"/><path d="M12 16v4M8 20h8M7 9h6M7 12h9"/></svg></span><span><b>University or incubator</b><span>Training and mentoring for founders or students</span></span></button>
+   <button type="button" data-who="fresher"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="3.500"/><path d="M4.500 20c.6-4.200 3.600-6.500 7.500-6.500s6.900 2.300 7.500 6.500"/></svg></span><span><b>I am a student or fresher</b><span>Career direction, sales skills, first job stress</span></span></button>
   </div>
  </div>
  <div class="fs" data-s="2">
   <div class="fq">Step 2 of 3</div><div class="fh" data-q2>What do you need help with?</div>
   <div class="nd" data-needs></div>
-  <div class="er" data-e2>Pick at least one.</div>
+  <div class="er" data-e2 role="alert">Pick at least one.</div>
   <div class="fa"><button type="button" class="bkb" data-back aria-label="Back">&larr;</button><button type="button" class="btn bo" data-next>Continue</button></div>
  </div>
  <div class="fs" data-s="3">
   <div class="fq">Step 3 of 3</div><div class="fh">Where should I reply?</div>
-  <label class="fl">Your name</label><input class="fi" name="name" autocomplete="name" placeholder="Full name">
-  <div class="er" data-en>Please enter your name.</div>
-  <label class="fl">WhatsApp number</label><input class="fi" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 digit mobile number">
-  <div class="er" data-ep>Please enter a valid mobile number.</div>
-  <label class="fl"><span data-ol>Company or startup</span> <small>(optional)</small></label><input class="fi" name="org" autocomplete="organization">
+  <label class="fl" data-for="name">Your name</label><input class="fi" name="name" autocomplete="name" placeholder="Full name">
+  <div class="er" data-en role="alert">Please enter your name.</div>
+  <label class="fl" data-for="phone">WhatsApp number</label><input class="fi" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 digit mobile number">
+  <div class="er" data-ep role="alert">Please enter a valid mobile number.</div>
+  <label class="fl" data-for="org"><span data-ol>Company or startup</span> <small>(optional)</small></label><input class="fi" name="org" autocomplete="organization">
   <div class="fa"><button type="button" class="bkb" data-back aria-label="Back">&larr;</button><button type="submit" class="btn wa">Continue on WhatsApp</button></div>
   <div class="fn">WhatsApp opens with your details ready to send. Prefer email? <a data-mail href="mailto:aryan@deoxys.tech">Send it by email</a></div>
  </div>
@@ -595,7 +607,10 @@ var NEEDS={founder:['Positioning and go-to-market','Ads that bring leads','Websi
 var Q2={founder:'What do you need help with?',institution:'What are you planning?',fresher:'Where do you want guidance?'};
 var OL={founder:'Company or startup',institution:'Institution',fresher:'College or company'};
 var WHO={founder:'I run a startup or business',institution:'I am from a university or incubator',fresher:'I am a student or fresher'};
-function mk(host){var f=$('#formT').content.firstElementChild.cloneNode(true);host.appendChild(f);var S={who:null,needs:[]},url='';
+var uid=0;
+function mk(host){var f=$('#formT').content.firstElementChild.cloneNode(true);host.appendChild(f);var S={who:null,needs:[]},url='',k=++uid;
+ ['name','phone','org'].forEach(function(n){f[n].id='f'+k+'-'+n;$('label[data-for="'+n+'"]',f).htmlFor=f[n].id});
+ $('[data-en]',f).id='f'+k+'-en';$('[data-ep]',f).id='f'+k+'-ep';f.name.setAttribute('aria-describedby','f'+k+'-en');f.phone.setAttribute('aria-describedby','f'+k+'-ep');
  function go(n){$$('.fs',f).forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')==n)});$('.fp i',f).style.width=(Math.min(n,3)/3*100)+'%';if(n==3)setTimeout(function(){try{f.name.focus({preventScroll:true})}catch(e){}},350)}
  function setWho(w,pre){S.who=w;S.needs=pre?[pre]:[];$('[data-q2]',f).textContent=Q2[w];$('[data-ol]',f).textContent=OL[w];var box=$('[data-needs]',f);box.innerHTML='';
   NEEDS[w].forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',S.needs.indexOf(n)>-1);if(S.needs.indexOf(n)>-1)b.className='on';
@@ -604,16 +619,21 @@ function mk(host){var f=$('#formT').content.firstElementChild.cloneNode(true);ho
  $$('[data-back]',f).forEach(function(b){b.onclick=function(){var c=+$('.fs.on',f).getAttribute('data-s');go(c-1)}});
  $('[data-next]',f).onclick=function(){if(!S.needs.length){$('[data-e2]',f).classList.add('on');return}go(3)};
  function msg(){var l=['Hi Aryan, '+WHO[S.who]+'.','I need help with: '+S.needs.join(', ')+'.','Name: '+f.name.value.trim(),'Phone: '+f.phone.value.trim()];if(f.org.value.trim())l.push(OL[S.who]+': '+f.org.value.trim());return l.join('\n')}
- f.addEventListener('submit',function(e){e.preventDefault();var ok=true,nm=f.name.value.trim(),ph=f.phone.value.replace(/[^\d]/g,'');
-  var bn=nm.length<2;f.name.classList.toggle('bad',bn);$('[data-en]',f).classList.toggle('on',bn);if(bn)ok=false;
-  var bp=ph.length<10||ph.length>13;f.phone.classList.toggle('bad',bp);$('[data-ep]',f).classList.toggle('on',bp);if(bp)ok=false;
-  if(!ok)return;var m=msg();url=wa(m);var ml='mailto:aryan@deoxys.tech?subject='+encodeURIComponent('Enquiry from '+nm)+'&body='+encodeURIComponent(m);
+ function check(){var ok=true,nm=f.name.value.trim(),ph=f.phone.value.replace(/[^\d]/g,'');
+  var bn=nm.length<2;f.name.classList.toggle('bad',bn);f.name.setAttribute('aria-invalid',bn);$('[data-en]',f).classList.toggle('on',bn);if(bn)ok=false;
+  var bp=ph.length<10||ph.length>13;f.phone.classList.toggle('bad',bp);f.phone.setAttribute('aria-invalid',bp);$('[data-ep]',f).classList.toggle('on',bp);if(bp)ok=false;
+  if(!ok)(bn?f.name:f.phone).focus();return ok}
+ function mail(m){return 'mailto:aryan@deoxys.tech?subject='+encodeURIComponent('Enquiry from '+f.name.value.trim())+'&body='+encodeURIComponent(m)}
+ $('.fs[data-s="3"] [data-mail]',f).addEventListener('click',function(e){if(!check()){e.preventDefault();return}this.href=mail(msg())});
+ f.addEventListener('submit',function(e){e.preventDefault();
+  if(!check())return;var m=msg();url=wa(m);var ml=mail(m);
   $$('[data-mail]',f).forEach(function(a){a.href=ml});var ag=$('[data-again]',f);ag.href=url;ag.target='_blank';ag.rel='noopener';
   var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();go(4)});
  return {start:function(w,n){if(w&&NEEDS[w])setWho(w,n);else{S.who=null;go(1)}}}}
 var inl=mk($('#inlineForm')),mod=mk($('#modalForm')),mo=$('#mo'),last=null;
-function open(w,n){last=document.activeElement;mod.start(w,n);mo.classList.add('on');document.body.style.overflow='hidden';bar.classList.remove('on');$('#mox').focus()}
-function close(){mo.classList.remove('on');document.body.style.overflow='';if(last)try{last.focus()}catch(e){}onS()}
+var behind=[$('#nav'),$('#top'),$('footer'),bar];
+function open(w,n){last=document.activeElement;mod.start(w,n);mo.classList.add('on');document.body.style.overflow='hidden';bar.classList.remove('on');behind.forEach(function(el){el.inert=true});$('#mox').focus()}
+function close(){mo.classList.remove('on');document.body.style.overflow='';behind.forEach(function(el){el.inert=false});if(last)try{last.focus()}catch(e){}onS()}
 $$('[data-open]').forEach(function(b){b.addEventListener('click',function(){open(b.getAttribute('data-open'),b.getAttribute('data-need'))})});
 $('#mox').onclick=close;mo.addEventListener('click',function(e){if(e.target===mo)close()});addEventListener('keydown',function(e){if(e.key==='Escape'&&mo.classList.contains('on'))close()});
 })();
