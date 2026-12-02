@@ -557,7 +557,9 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 .audit-voices figure{min-width:0;margin:0;padding-top:16px;border-top:1px solid var(--hr)}
 .audit-voices blockquote{margin:0 0 10px;font-size:16px;line-height:1.55}
 .audit-voices figcaption{color:var(--g);font-size:14px}
-@media(min-width:700px){.audit-voices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:700px){.audit-voices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.audit-questions{padding-left:1.25em;margin:16px 0;line-height:1.55}
+.audit-questions li+li{margin-top:5px}
 .stg .pv{margin:10px 8px 0}
 .fnote{font-size:14.5px;font-weight:700;color:#3a3a3a;line-height:1.45;margin-top:14px}
 .steps li{align-items:flex-start}
@@ -659,8 +661,14 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
    <div>
     <span class="tag rv">For founders</span>
     <h2 class="hl">Know what to fix <span class="o">before you spend more on marketing.</span></h2>
-    <p class="lead">I review your offer, website, ads, and sales follow-up together. Then I show you what to keep, what to fix first, and who should own the work.</p>
-    <p class="lead">I can lead the plan with your existing team. M2M can step in where you need help doing the work.</p>
+    <p class="lead">You&rsquo;re spending on marketing, but you can&rsquo;t tell what&rsquo;s bringing in customers or what to fix first. I look at your offer, website, ads, and sales follow-up together.</p>
+    <ol class="audit-questions">
+     <li>Where is the money going?</li>
+     <li>What is it producing?</li>
+     <li>Who owns the next fix?</li>
+    </ol>
+    <p class="lead">I show you what to keep, what to fix first, and who should own the work. I start with the team and agencies you already have. I can lead the plan, and M2M can step in where you need execution.</p>
+    <button class="btn bo" data-open="founder">Discuss a marketing audit</button>
    </div>
    <div class="cd" id="cd" aria-hidden="true">
     <svg class="ill" viewBox="0 0 520 190"><path class="mu" d="M4 180H516"/><path class="up" pathLength="1" d="M14 176C112 174 152 64 262 54"/><path class="ac stl" pathLength="1" d="M262 54C330 48 420 52 506 52"/><circle class="f kd" cx="262" cy="54" r="5.5"/></svg>
@@ -671,13 +679,18 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
   <div class="audit-voices">
    <figure>
     <blockquote>&ldquo;Their audit translated our marketing spend into clear ROI metrics and gave us a roadmap for growth.&rdquo;</blockquote>
-    <figcaption><strong>Sumir Chadha, Steam PRO</strong> &middot; On the DEOXYS audit</figcaption>
+    <figcaption><strong>Sumir Chadha, Steam PRO</strong></figcaption>
+   </figure>
+   <figure>
+    <blockquote>&ldquo;The Deoxys audit helped us translate our vision into clear goals and KPIs.&rdquo;</blockquote>
+    <figcaption><strong>Sheetal Chopra, tbs.studio</strong></figcaption>
    </figure>
    <figure>
     <blockquote>&ldquo;Their audit aligned the brand and our team seamlessly, making collaboration productive and future-focused.&rdquo;</blockquote>
-    <figcaption><strong>Shubham, Founder of Colladome</strong> &middot; On the DEOXYS audit for tbs.studio</figcaption>
+    <figcaption><strong>Shubham, Founder of Colladome</strong></figcaption>
    </figure>
   </div>
+  <p class="mic">Feedback on Aryan Shukla&rsquo;s audit work at DEOXYS.</p>
   <div class="pf">
    <div class="pfi rv"><span class="art" aria-hidden="true"><svg class="ill" viewBox="0 0 84 84"><circle class="mu" cx="42" cy="42" r="33"/><circle cx="42" cy="42" r="22"/><circle class="ac" cx="42" cy="42" r="11"/><g class="sd"><circle class="f" cx="42" cy="42" r="2.8" style="--x:-30px;--y:-26px;--i:0"/><circle class="f" cx="39" cy="40" r="2.4" style="--x:31px;--y:-31px;--i:1"/><circle class="f" cx="45.5" cy="40.5" r="2.4" style="--x:27px;--y:30px;--i:2"/><circle class="f" cx="40" cy="45.5" r="2.4" style="--x:-29px;--y:24px;--i:3"/><circle class="f" cx="44.5" cy="45" r="2.4" style="--x:-4px;--y:34px;--i:4"/></g></svg></span><div><h3>No clear positioning</h3><p>You can explain what you sell, but customers can’t tell why they should choose you.</p><span class="fx"><span>I fix positioning and <span class="nw">go-to-market</span> (GTM) before any spend</span></span><span class="pv"><b>Destination Pick</b> sold travel when couples wanted relief from juggling vendors. I rebuilt the brand around that. Cost per enquiry: $96 to $34.</span></div></div>
    <div class="pfi rv" style="--d:.06s"><span class="art" aria-hidden="true"><svg class="ill" viewBox="0 0 84 84"><path d="M12 30H72L52 54V74H32V54Z"/><rect class="fb f3" x="34" y="48.5" width="16" height="6.5" rx="2"/><rect class="fb f2" x="28" y="40" width="28" height="6.5" rx="2"/><rect class="fb f1" x="22" y="31.5" width="40" height="6.5" rx="2"/></svg></span><div><h3>Money spent in the wrong order</h3><p>You pay for ads and agencies before there is a funnel to catch the leads.</p><span class="fx"><span>I build the funnel for your stage first</span></span><span class="pv"><b>Rido Sports</b> ran two businesses on one page. I split them, each with its own page and ads. Google Ads conversion rate: 6.1% to 13.6%.</span></div></div>
