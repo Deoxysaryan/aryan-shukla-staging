@@ -603,6 +603,58 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
  .hw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
  .hw .dl{margin:0}
 }
+@media(max-width:699px){
+ :root{--mobile-gutter:18px}
+ .w{padding-inline:var(--mobile-gutter)}
+ section{padding-block:48px}
+ .hero{padding-block:24px 42px}
+ .featured-reel{padding-block:26px 42px}
+ h1{font-size:36px;line-height:1.12}
+ h2{font-size:29px;line-height:1.16;letter-spacing:0}
+ h3{letter-spacing:0}
+ .hero p.lead{margin:14px 0 18px}
+ .hero .cta{gap:8px}
+ .hero .hv{width:100%}
+ .hero .chipf{padding:8px 10px;font-size:13px}
+ .hero .c1{left:8px;bottom:8px}
+ .hero .c2{right:8px;top:8px}
+ .spec{margin-top:24px}
+ .paths,.grid{margin-top:18px}
+ .path{grid-template-columns:64px minmax(0,1fr) 28px;gap:10px;padding:10px}
+ .path .art{width:64px;height:62px}
+ .path .art svg{width:58px}
+ .path i{width:28px;height:28px}
+ .ptx b{font-size:16px}
+ .ptx span,.fmt span,.steps span{line-height:1.5}
+ .pfi{grid-template-columns:52px minmax(0,1fr);gap:10px;padding:12px}
+ .pfi .art{width:52px;height:52px}
+ .pfi .art svg{max-width:100%;max-height:100%}
+ .res,.kp>*{min-width:0}
+ .res{padding:14px 12px}
+ .res b{font-size:22px;letter-spacing:0}
+ .res b .nw,.kp b .nw{white-space:normal}
+ .audience-film{margin:14px auto 20px}
+ .film-transcript{font-size:15px}
+ .sc-w{margin-inline:calc(-1 * var(--mobile-gutter))}
+ .scr{padding-inline:var(--mobile-gutter)}
+ .tq{padding:20px 16px}
+ .tq p{font-size:17px}
+ .talk .w{gap:22px}
+ .fm{padding-inline:14px}
+ .opt button{gap:9px;padding:10px}
+ .opt .ic{flex-basis:36px;width:36px;height:36px}
+ .opt b{font-size:16px}
+ .opt span span{line-height:1.4}
+ .fa .btn{min-width:0;white-space:normal;text-wrap:balance}
+ .cl a{overflow-wrap:anywhere}
+}
+@media(max-width:359px){
+ :root{--mobile-gutter:14px}
+ h1{font-size:32px}
+ h2{font-size:27px}
+ .res b{font-size:20px}
+ .nav .btn{padding-inline:10px}
+}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .js .rv{opacity:1!important;transform:none!important}
