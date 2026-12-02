@@ -319,6 +319,9 @@ section{padding:68px 0;position:relative}
 .audience-film figcaption{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;margin-top:8px;font-size:14px;font-weight:700}
 .audience-film figcaption span{color:var(--g)}
 .film-transcript{font-size:14px;line-height:1.5;color:var(--g);margin:6px 0 0}
+.journey{margin:18px 0}
+.journey summary{cursor:pointer;min-height:44px;padding:11px 0;color:var(--dt);font-weight:800}
+.journey .audience-film{margin:8px auto 16px}
 .brd>span{display:block;padding:11px 6px 0;font-weight:800;font-size:15px;line-height:1.2}
 .brd small{display:block;font-weight:600;font-size:13px;color:var(--g);margin-top:3px}
 /* stages */
@@ -693,7 +696,9 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
     <span class="cl2">Then selling stalls</span>
    </div>
   </div>
+  <details class="journey"><summary>Watch the founder journey · 17 sec</summary>
   <figure class="audience-film"><video controls playsinline preload="none" poster="media/founder-journey.jpg" src="media/founder-journey.mp4" aria-label="From scattered marketing to one plan"></video><figcaption>From scattered marketing to one plan <span>17 sec</span></figcaption><p class="film-transcript">Aryan audits the offer, website and ads together, then identifies the next fix, its owner and the metric to track.</p></figure>
+  </details>
   <a class="btn bl" href="#audit-feedback">Read audit testimonials</a>
   <div class="pf">
    <div class="pfi rv"><span class="art" aria-hidden="true"><svg class="ill" viewBox="0 0 84 84"><circle class="mu" cx="42" cy="42" r="33"/><circle cx="42" cy="42" r="22"/><circle class="ac" cx="42" cy="42" r="11"/><g class="sd"><circle class="f" cx="42" cy="42" r="2.8" style="--x:-30px;--y:-26px;--i:0"/><circle class="f" cx="39" cy="40" r="2.4" style="--x:31px;--y:-31px;--i:1"/><circle class="f" cx="45.5" cy="40.5" r="2.4" style="--x:27px;--y:30px;--i:2"/><circle class="f" cx="40" cy="45.5" r="2.4" style="--x:-29px;--y:24px;--i:3"/><circle class="f" cx="44.5" cy="45" r="2.4" style="--x:-4px;--y:34px;--i:4"/></g></svg></span><div><h3>No clear positioning</h3><p>You can explain what you sell, but customers can’t tell why they should choose you.</p><span class="fx"><span>I fix positioning and <span class="nw">go-to-market</span> (GTM) before any spend</span></span><span class="pv"><b>Destination Pick</b> sold travel when couples wanted relief from juggling vendors. I rebuilt the brand around that. Cost per enquiry: $96 to $34.</span></div></div>
@@ -720,7 +725,6 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
    <p><span class="o">Consultation or execution.</span> I lead the consultation. M2M handles implementation when you need it. Start with the stage that fits your business.</p>
    <div class="svc"><b>M2M delivers</b><span>SEO, AI search (AEO) and Google Business Profile</span><span>Meta, Google and LinkedIn ads</span><span>Websites and apps</span><span>Social media and personal branding</span><span>Logo and brand identity</span></div>
   </div>
-  <div class="cta rv" style="margin-top:22px"><button class="btn bo" data-open="founder">Find my stage</button></div>
  </div>
 </section>
 
@@ -729,7 +733,9 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
   <div class="pt">
    <span class="tag rv">For universities and incubators</span>
    <h2 class="hl">I teach marketing <span class="o">on your founders&rsquo; own startups.</span></h2>
+   <details class="journey"><summary>Watch the campus journey · 17 sec</summary>
    <figure class="audience-film"><video controls playsinline preload="none" poster="media/campus-journey.jpg" src="media/campus-journey.mp4" aria-label="Two paths: startup training and career mentoring"></video><figcaption>Two paths: startup training and career mentoring <span>17 sec</span></figcaption><p class="film-transcript">Founders work on positioning and the funnel for their startup. Students and freshers work on sales skills and their next career step.</p></figure>
+   </details>
    <ul class="fmt rv">
     <li><b>Cohort training for founders</b><span>What organic and paid marketing each do, when to use which, and how a solo founder gets more done.</span></li>
     <li><b>1:1 consultation for your startups</b><span>One founder, one startup, one sitting, for questions a group session cannot answer. We review positioning, the funnel, their website, ads and social media. They leave with a clear next step, not a reading list.</span></li>
@@ -831,7 +837,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
     <figcaption><strong>Sheetal Chopra, tbs.studio</strong></figcaption>
    </figure>
    <figure>
-    <blockquote>&ldquo;Their audit aligned the brand and our team seamlessly, making collaboration productive and future-focused.&rdquo;</blockquote>
+    <blockquote>&ldquo;Their audit aligned the brand and our team&hellip;&rdquo;</blockquote>
     <figcaption><strong>Shubham, Founder of Colladome</strong></figcaption>
    </figure>
   </div>
@@ -1024,6 +1030,7 @@ function reveal(t){if(t._w)lines(t);t.classList.add('in');$$('[data-n]',t).forEa
 
 /* one observer: reveals, counters, loops that run only on screen, and videos that play at 30% visible */
 var vids=$$('video.lz');
+$$('.journey').forEach(function(d){d.addEventListener('toggle',function(){if(!d.open)$('video',d).pause()})});
 function vp(v,on){if(RM||v._u)return;if(on){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused)v.pause()}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var t=e.target,on=e.isIntersecting;
  if(t._lv)t.classList.toggle('lv',on);
