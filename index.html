@@ -314,6 +314,11 @@ section{padding:68px 0;position:relative}
 .featured-reel{padding:32px 0 44px}
 .featured-reel .reel{margin-top:14px}
 .featured-reel h2{margin:0;font-size:26px;line-height:1.2}
+.audience-film{max-width:800px;margin:22px auto 32px}
+.audience-film video{display:block;width:100%;aspect-ratio:8/5;object-fit:contain;background:#fff6ee;border-radius:8px}
+.audience-film figcaption{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;margin-top:8px;font-size:14px;font-weight:700}
+.audience-film figcaption span{color:var(--g)}
+.film-transcript{font-size:14px;line-height:1.5;color:var(--g);margin:6px 0 0}
 .brd>span{display:block;padding:11px 6px 0;font-weight:800;font-size:15px;line-height:1.2}
 .brd small{display:block;font-weight:600;font-size:13px;color:var(--g);margin-top:3px}
 /* stages */
@@ -662,8 +667,8 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 
 <section class="featured-reel" aria-labelledby="reel-title">
  <div class="w">
-  <h2 id="reel-title">Websites and brand identities</h2>
-  <div class="reel"><video class="lz" muted playsinline loop preload="none" src="media/work-reel.mp4" poster="media/work-reel.jpg" data-poster="media/work-reel.jpg" aria-label="Showreel of websites and brand identities Aryan has delivered: Transformation with NNG, Destination Pick, Rido Sports, Auralis, ADITI Defence, The Everyman, Bengali Sweet House, VTU, Vsasj and Manjaadi. It ends on 30+ websites live."></video><button class="vpb" type="button" aria-label="Play video"><svg viewBox="0 0 24 24"><path class="ip" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="iy" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button></div>
+  <h2 id="reel-title">Who Aryan works with</h2>
+  <figure class="audience-film"><video controls playsinline preload="none" poster="media/role-map.jpg" src="media/role-map.mp4" aria-label="Aryan’s role map"></video><figcaption>Aryan’s role map <span>17 sec</span></figcaption><p class="film-transcript">Aryan helps businesses fix sales bottlenecks, trains startup cohorts, and mentors freshers in sales.</p></figure>
  </div>
 </section>
 
@@ -688,6 +693,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
     <span class="cl2">Then selling stalls</span>
    </div>
   </div>
+  <figure class="audience-film"><video controls playsinline preload="none" poster="media/founder-journey.jpg" src="media/founder-journey.mp4" aria-label="From scattered marketing to one plan"></video><figcaption>From scattered marketing to one plan <span>17 sec</span></figcaption><p class="film-transcript">Aryan audits the offer, website and ads together, then identifies the next fix, its owner and the metric to track.</p></figure>
   <a class="btn bl" href="#audit-feedback">Read audit testimonials</a>
   <div class="pf">
    <div class="pfi rv"><span class="art" aria-hidden="true"><svg class="ill" viewBox="0 0 84 84"><circle class="mu" cx="42" cy="42" r="33"/><circle cx="42" cy="42" r="22"/><circle class="ac" cx="42" cy="42" r="11"/><g class="sd"><circle class="f" cx="42" cy="42" r="2.8" style="--x:-30px;--y:-26px;--i:0"/><circle class="f" cx="39" cy="40" r="2.4" style="--x:31px;--y:-31px;--i:1"/><circle class="f" cx="45.5" cy="40.5" r="2.4" style="--x:27px;--y:30px;--i:2"/><circle class="f" cx="40" cy="45.5" r="2.4" style="--x:-29px;--y:24px;--i:3"/><circle class="f" cx="44.5" cy="45" r="2.4" style="--x:-4px;--y:34px;--i:4"/></g></svg></span><div><h3>No clear positioning</h3><p>You can explain what you sell, but customers can’t tell why they should choose you.</p><span class="fx"><span>I fix positioning and <span class="nw">go-to-market</span> (GTM) before any spend</span></span><span class="pv"><b>Destination Pick</b> sold travel when couples wanted relief from juggling vendors. I rebuilt the brand around that. Cost per enquiry: $96 to $34.</span></div></div>
@@ -723,7 +729,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
   <div class="pt">
    <span class="tag rv">For universities and incubators</span>
    <h2 class="hl">I teach marketing <span class="o">on your founders&rsquo; own startups.</span></h2>
-   <p class="lead rv">Group sessions with no textbook cases: each founder works out their own positioning, go-to-market and the funnel for their stage.</p>
+   <figure class="audience-film"><video controls playsinline preload="none" poster="media/campus-journey.jpg" src="media/campus-journey.mp4" aria-label="Two paths: startup training and career mentoring"></video><figcaption>Two paths: startup training and career mentoring <span>17 sec</span></figcaption><p class="film-transcript">Founders work on positioning and the funnel for their startup. Students and freshers work on sales skills and their next career step.</p></figure>
    <ul class="fmt rv">
     <li><b>Cohort training for founders</b><span>What organic and paid marketing each do, when to use which, and how a solo founder gets more done.</span></li>
     <li><b>1:1 consultation for your startups</b><span>One founder, one startup, one sitting, for questions a group session cannot answer. We review positioning, the funnel, their website, ads and social media. They leave with a clear next step, not a reading list.</span></li>
@@ -857,6 +863,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 <section id="work">
  <div class="w">
   <h2 class="hl">30+ websites launched. <span class="o">Selected projects.</span></h2>
+  <div class="reel"><video class="lz" muted playsinline loop preload="none" src="media/work-reel.mp4" poster="media/work-reel.jpg" data-poster="media/work-reel.jpg" aria-label="Showreel of websites and brand identities Aryan has delivered: Transformation with NNG, Destination Pick, Rido Sports, Auralis, ADITI Defence, The Everyman, Bengali Sweet House, VTU, Vsasj and Manjaadi. It ends on 30+ websites live."></video><button class="vpb" type="button" aria-label="Play video"><svg viewBox="0 0 24 24"><path class="ip" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="iy" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button></div>
   <div class="sc-w rv">
    <div class="scr" tabindex="0" aria-label="Websites built">
     <a class="site" href="https://www.destinationpick.com/" target="_blank" rel="noopener"><div class="bfr"><i><b></b></i><div class="im"><img loading="lazy" decoding="async" width="760" height="475" src="img/dp.jpg" alt="Destination Pick website"></div></div><div class="tx"><b>Destination Pick</b><span>New build, live six weeks after the sitemap</span><em>destinationpick.com</em></div></a>
