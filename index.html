@@ -310,6 +310,8 @@ section{padding:68px 0;position:relative}
 .brd:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px rgba(26,26,26,.28)}
 .bi{border-radius:15px;overflow:hidden;aspect-ratio:5/4;background:#fff}
 .bi img{display:block;width:100%;height:100%;object-fit:contain;object-position:center!important}
+.bi-logo{display:grid;place-items:center;background:#081734}
+.bi-logo img{width:88%;height:auto;clip-path:inset(0 0 5%);transform:translateY(-5%)}
 .reel video{object-fit:contain}
 .featured-reel{padding:32px 0 44px}
 .featured-reel .reel{margin-top:14px}
@@ -343,6 +345,10 @@ section{padding:68px 0;position:relative}
 .mq{overflow:hidden;margin:22px -20px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mq .tr{display:flex;gap:10px;width:max-content;animation:mq 46s linear infinite paused}
 .mq.lv .tr{animation-play-state:running}
+#record .mq{mask-image:none;-webkit-mask-image:none;margin-inline:0}
+#record .mq .tr{width:auto;flex-wrap:wrap;animation:none}
+#record .mq span{white-space:normal}
+#record .mq span[aria-hidden="true"]{display:none}
 .mq.rvs .tr{animation-direction:reverse;animation-duration:54s}
 .mq span{white-space:nowrap;font-size:15px;font-weight:700;border:1.5px solid var(--k);border-radius:999px;padding:9px 16px;background:#fff}
 .mq.f span{background:var(--k);color:#fff}
@@ -390,7 +396,7 @@ section{padding:68px 0;position:relative}
 .mo{position:fixed;inset:0;z-index:90;background:rgba(26,26,26,.62);display:none;align-items:flex-end;justify-content:center;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .mo.on{display:flex;animation:fd .25s ease}
 @keyframes fd{from{opacity:0}to{opacity:1}}
-.mo .bx{width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;animation:up .4s cubic-bezier(.2,.8,.2,1);position:relative}
+.mo .bx{width:100%;max-width:520px;max-height:92vh;max-height:92dvh;overscroll-behavior:contain;overflow:auto;border-radius:28px 28px 0 0;animation:up .4s cubic-bezier(.2,.8,.2,1);position:relative}
 @keyframes up{from{transform:translateY(60px)}to{transform:none}}
 .mo .fm{border-radius:28px 28px 0 0;padding-top:68px;box-shadow:none}
 .mo .x{position:absolute;right:12px;top:10px;width:44px;height:44px;border-radius:50%;background:var(--t2);font-size:20px;font-weight:800;z-index:2;display:flex;align-items:center;justify-content:center}
@@ -419,7 +425,6 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 .bar:not(.on){visibility:hidden;pointer-events:none}
 .bar{flex-wrap:wrap;gap:6px 10px}
 .bar .btn{flex:1 1 0;min-width:0;min-height:48px;font-size:15px;padding:8px}
-.bar-note{flex:0 0 100%;margin:0;text-align:center;font-size:13px;line-height:1.35;color:#444}
 @media(max-width:699px){
  .hero .hg{gap:24px}
  .hero p.lead,.lead{font-size:16px;line-height:1.55}
@@ -624,7 +629,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
    <span class="hero-name">Aryan Shukla</span>
    <div class="roles rv"><span>Trainer</span><span>Mentor</span><span>System Integrator</span><span>Founder, M2M</span></div>
    <h1 class="hl" style="--d:.1s">Marketing for founders. <span class="o">Training for teams and freshers.</span></h1>
-   <p class="lead rv rise" style="--d:.3s">I build websites and campaigns with founders, train university and incubator cohorts, and mentor freshers in sales and career decisions.</p>
+   <p class="lead rv rise" style="--d:.3s">I help founders fix what stalls sales, train startup cohorts, and mentor students and freshers in sales and career decisions.</p>
    <div class="cta rv rise" style="--d:.38s">
     <button class="btn bo" data-open>Tell me what you need</button>
     <a class="btn bl" data-wa="Hi Aryan, I came across your page and would like to talk.">
@@ -642,7 +647,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
     <div class="ob r" style="--w:87.33%;--k:.6718;--a:11deg;--p:215deg;--t:76s;--s:7px"><i><i><b></b></i></i></div>
    </div>
    <div class="ph"><div class="pi"><img src="img/aryan.jpg" alt="Aryan Shukla speaking at a session" width="760" height="504" fetchpriority="high"></div></div>
-   <div class="chipf c1"><b>673</b>leads in six weeks<br>for a live client</div>
+   <div class="chipf c1"><b>673</b>Meta leads in six weeks<br>for NNG</div>
    <div class="chipf c2"><b>100+</b>professionals<br>trained</div>
   </div>
  </div>
@@ -659,7 +664,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
  <div class="w">
   <span class="tag rv">Start here</span>
   <h2 class="hl">What brings <span class="o">you here?</span></h2>
-  <p class="lead rv">Choose the option that fits: business growth, cohort training, or career mentoring.</p>
+
   <div class="paths">
    <a class="path rv" href="#founders"><span class="art" aria-hidden="true"><svg class="ill" viewBox="0 0 104 88"><path class="mu" d="M4 82H100"/><path class="d" pathLength="1" d="M12 82V47H60V82"/><path class="d" pathLength="1" style="--dd:.12s" d="M8 47L14 36H58L64 47"/><path class="d" pathLength="1" style="--dd:.24s" d="M8 47a4.667 4.667 0 0 0 9.333 0a4.667 4.667 0 0 0 9.333 0a4.667 4.667 0 0 0 9.333 0a4.667 4.667 0 0 0 9.333 0a4.667 4.667 0 0 0 9.333 0a4.667 4.667 0 0 0 9.333 0"/><path class="d" pathLength="1" style="--dd:.36s" d="M18 58H30V69H18Z"/><path class="d" pathLength="1" style="--dd:.36s" d="M42 82V60H54V82"/><g class="sl"><path class="ac d" pathLength="1" style="--dd:.75s" d="M48 80H66C71 80 73 74 75 68L80 55L85 60L96 18"/><circle class="f pk" cx="96" cy="18" r="3.4"/></g></svg></span><span class="ptx"><b>I run a startup or business</b><span>Positioning, leads, website, team or agencies</span></span><i aria-hidden="true">&darr;</i></a>
    <a class="path rv" style="--d:.08s" href="#institutions"><span class="art" aria-hidden="true"><svg class="ill" viewBox="0 0 104 88"><path class="mu" d="M4 82H100"/><path class="d" pathLength="1" d="M15 82L18 52H32L35 82"/><path class="d" pathLength="1" style="--dd:.12s" d="M12 52H38L34 44H16Z"/><path class="d" pathLength="1" style="--dd:.24s" d="M30 44C30 38 32 35 36 33"/><circle class="f pk" style="--pd:.9s" cx="37.5" cy="32.5" r="2.4"/><path class="ac d" pathLength="1" style="--dd:.85s" d="M43 29Q46.5 33 43 37"/><path class="ac d" pathLength="1" style="--dd:.95s" d="M47.5 25.5Q53 33 47.5 40.5"/><path class="d" pathLength="1" style="--dd:.3s" d="M50 82H62V74H74V66H86V58H98V82"/><path class="d st" pathLength="1" style="--dd:.45s" d="M52 76H59V68M55.5 76V82"/><path class="d st" pathLength="1" style="--dd:.52s;--sd:.08s" d="M64 68H71V60M67.5 68V74"/><path class="d st" pathLength="1" style="--dd:.59s;--sd:.16s" d="M76 60H83V52M79.5 60V66"/><path class="d st" pathLength="1" style="--dd:.66s;--sd:.24s" d="M88 52H95V44M91.5 52V58"/></svg></span><span class="ptx"><b>University or incubator</b><span>Training and mentoring for founders or students</span></span><i aria-hidden="true">&darr;</i></a>
@@ -707,8 +712,8 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
    <div class="pfi rv" style="--d:.18s"><span class="art" aria-hidden="true"><svg class="ill" viewBox="0 0 84 84"><g class="ar" style="--r:-38deg;--i:0"><path d="M20 24H62M55 17.5L62 24L55 30.5"/></g><g class="ar" style="--r:180deg;--i:1"><path d="M20 42H62M55 35.5L62 42L55 48.5"/></g><g class="ar" style="--r:38deg;--i:2"><path d="M20 60H62M55 53.5L62 60L55 66.5"/></g></svg></span><div><h3>Hires and agencies pull apart</h3><p>Every hire and agency works to its own plan.</p><span class="fx"><span>As your system integrator, I hire, audit and align them to one plan</span></span><span class="pv"><a href="#nng"><b>See how I brought NNG’s vendors onto one plan.</b></a></span></div></div>
   </div>
   <div class="byst">
-   <h3 class="hl">Founders get advice by channel. <span class="o">I work by stage.</span></h3>
-   <p class="rv">An SEO plan here, an ads plan there. I start from your stage and put the work in order.</p>
+   <h3 class="hl">What to fix <span class="o">at each business stage.</span></h3>
+
   </div>
   <div class="jr" id="jr">
    <div class="ln"><i></i></div>
@@ -722,7 +727,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
     <div class="ob" style="--w:93.33%;--k:.2643;--a:-6deg;--p:150deg;--t:70s;--s:7px"><i><i><b></b></i></i></div>
     <div class="ob r" style="--w:71.33%;--k:.243;--a:5deg;--p:300deg;--t:56s;--s:8px"><i><i><b></b></i></i></div>
    </div>
-   <p><span class="o">Consultation or execution.</span> I lead the consultation. M2M handles implementation when you need it. Start with the stage that fits your business.</p>
+   <p><span class="o">Consultation or execution.</span> I lead the consultation. M2M can handle implementation.</p>
    <div class="svc"><b>M2M delivers</b><span>SEO, AI search (AEO) and Google Business Profile</span><span>Meta, Google and LinkedIn ads</span><span>Websites and apps</span><span>Social media and personal branding</span><span>Logo and brand identity</span></div>
   </div>
  </div>
@@ -737,8 +742,8 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
    <figure class="audience-film"><video controls playsinline preload="none" poster="media/campus-journey.jpg" src="media/campus-journey.mp4" aria-label="Two paths: startup training and career mentoring"></video><figcaption>Two paths: startup training and career mentoring <span>17 sec</span></figcaption><p class="film-transcript">Founders work on positioning and the funnel for their startup. Students and freshers work on sales skills and their next career step.</p></figure>
    </details>
    <ul class="fmt rv">
-    <li><b>Cohort training for founders</b><span>What organic and paid marketing each do, when to use which, and how a solo founder gets more done.</span></li>
-    <li><b>1:1 consultation for your startups</b><span>One founder, one startup, one sitting, for questions a group session cannot answer. We review positioning, the funnel, their website, ads and social media. They leave with a clear next step, not a reading list.</span></li>
+    <li><b>Cohort training for founders</b><span>Choose what to do first: clarify the offer, improve the website, or test a campaign.</span></li>
+    <li><b>1:1 consultation for your startups</b><span>One founder, one startup, one sitting. We review their marketing and agree on the next step.</span></li>
     <li><b>Training for students and first hires</b><span>Digital marketing, sales and career mentoring.</span></li>
     <li><b>A guest session</b><span>A single talk for your founders or students.</span></li>
    </ul>
@@ -748,7 +753,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
    <div class="art" aria-hidden="true"><svg class="ill" viewBox="0 0 240 120"><path class="d" pathLength="1" d="M66 12H174A6 6 0 0 1 180 18V84A6 6 0 0 1 174 90H66A6 6 0 0 1 60 84V18A6 6 0 0 1 66 12Z"/><path class="d" pathLength="1" style="--dd:.25s" d="M120 90V106M102 112L120 106L138 112"/><rect class="fbar" x="84" y="26" width="72" height="10" rx="5" style="--i:0;opacity:.45"/><rect class="fbar" x="96" y="43" width="48" height="10" rx="5" style="--i:1;opacity:.72"/><rect class="fbar" x="108" y="60" width="24" height="10" rx="5" style="--i:2"/></svg></div>
    <div class="kk">Where I have taught</div>
    <div class="chips"><span>IIT Roorkee, Greater Noida: founder coaching</span><span>SDTA Gurugram: digital marketing cohorts</span><span>Microsoft Copilot enablement events: 3 cities</span><span>JIMS Rohini: BBA cohorts</span><span>Cognizant: Google Ads onboarding</span></div>
-   <div class="ps"><div><b data-n="100" data-s="+">100+</b><span>professionals trained</span></div><div><b>About 20</b><span>accounts run at M2M</span></div></div>
+   <div class="ps"><div><b data-n="100" data-s="+">100+</b><span>professionals trained</span></div></div>
   </div>
   <div class="pn">
    <div class="kk rv">How we start</div>
@@ -763,11 +768,10 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
   <div class="pt">
    <span class="tag rv">For students and freshers</span>
    <h2 class="hl">Sales and career mentoring <span class="o">for students and freshers.</span></h2>
-   <p class="lead rv">Choose your next role, learn sales and digital marketing fundamentals, or talk through first-job pressure.</p>
    <ul class="fmt rv">
-    <li><b>Sales skills</b><span>How to sell, even if you are not in sales.</span></li>
-    <li><b>Career direction</b><span>How to choose the next role.</span></li>
-    <li><b>First-job stress</b><span>How to handle the pressure of a new corporate life.</span></li>
+    <li><b>Sales skills</b><span>Explain the value of an idea or offer, even outside a sales role.</span></li>
+    <li><b>Career direction</b><span>Compare roles based on your skills and what you want to learn.</span></li>
+    <li><b>First-job stress</b><span>Talk through what is making your first job difficult.</span></li>
     <li><b>Digital marketing</b><span>Learn when to use organic content and when to pay for ads.</span></li>
    </ul>
   </div>
@@ -776,7 +780,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
    <p class="pq">I have taught BBA cohorts at JIMS Rohini, and I hire sales and marketing teams for the businesses I work with.</p>
   </div>
   <div class="pn">
-   <div class="cta rv"><button class="btn bo" data-open="fresher">Get guidance</button></div>
+   <div class="cta rv"><button class="btn bo" data-open="fresher">Ask about mentoring</button></div>
   </div>
  </div>
 </section>
@@ -786,12 +790,12 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
   <div class="nt">
    <span class="tag rv">Featured case study</span>
    <h2 class="hl">One marketing plan for <span class="o">Transformation with NNG.</span></h2>
-   <p class="lead rv"><b>Transformation with NNG, Noida</b>, Dr. Narayani Garg&rsquo;s consultation practice, is my current engagement. I work inside the business as its Brand Manager. Editing, ads and the website sat with separate vendors. Now every vendor works to one plan.</p>
+   <p class="lead rv"><b>Transformation with NNG, Noida</b>, Dr. Narayani Garg&rsquo;s consultation practice, had separate vendors for editing, ads, and its website. As Brand Manager, I brought those teams onto one plan.</p>
    <div class="dl rv">
     <div><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>New website live, built mobile first</div>
     <div><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Sales and social teams hired</div>
     <div><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Meta ads directed, lead generation live since 20 Oct</div>
-    <div><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Instagram, YouTube, PR, podcasts, brand collabs</div>
+    <div><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Coordinated social content, PR, podcasts, and brand collaborations</div>
    </div>
   </div>
   <div class="nf rv sc">
@@ -802,7 +806,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
    <div class="hot rv"><b data-n="673">673</b><span>Meta leads in six weeks</span></div>
    <div class="rv" style="--d:.06s"><b><span class="nw">Rs 119</span> <span class="nw">to 69</span></b><span>cost per lead, Oct to Nov</span></div>
    <div class="rv" style="--d:.12s"><b data-n="599">599</b><span>chats started from ads</span></div>
-   <a class="rv" style="--d:.18s" href="https://www.instagram.com/manifestwithnng/" target="_blank" rel="noopener"><b data-n="6.9" data-f="1" data-s="M">6.9M</b><span>Instagram views, last 90 days</span></a>
+   <a class="rv" style="--d:.18s" href="https://www.instagram.com/manifestwithnng/" target="_blank" rel="noopener"><b data-n="6.9" data-f="1" data-s="M">6.9M</b><span>Instagram views, 90 days to 30 Nov 2026</span></a>
   </div>
   <div class="src rv">Sources: Meta Ads Manager, reporting through 30 Nov 2026 (lead generation began 20 Oct); Instagram Insights, 90 days ending 30 Nov 2026.</div>
  </div>
@@ -868,12 +872,12 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 
 <section id="work">
  <div class="w">
-  <h2 class="hl">30+ websites launched. <span class="o">Selected projects.</span></h2>
+  <h2 class="hl">Selected <span class="o">websites and brand identities.</span></h2>
   <div class="reel"><video class="lz" muted playsinline loop preload="none" src="media/work-reel.mp4" poster="media/work-reel.jpg" data-poster="media/work-reel.jpg" aria-label="Showreel of websites and brand identities Aryan has delivered: Transformation with NNG, Destination Pick, Rido Sports, Auralis, ADITI Defence, The Everyman, Bengali Sweet House, VTU, Vsasj and Manjaadi. It ends on 30+ websites live."></video><button class="vpb" type="button" aria-label="Play video"><svg viewBox="0 0 24 24"><path class="ip" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="iy" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button></div>
   <div class="sc-w rv">
    <div class="scr" tabindex="0" aria-label="Websites built">
     <a class="site" href="https://www.destinationpick.com/" target="_blank" rel="noopener"><div class="bfr"><i><b></b></i><div class="im"><img loading="lazy" decoding="async" width="760" height="475" src="img/dp.jpg" alt="Destination Pick website"></div></div><div class="tx"><b>Destination Pick</b><span>New build, live six weeks after the sitemap</span><em>destinationpick.com</em></div></a>
-    <a class="site" href="https://ridosports.com/" target="_blank" rel="noopener"><div class="bfr"><i><b></b></i><div class="im"><img loading="lazy" decoding="async" width="760" height="475" src="img/rido.jpg" alt="Rido Sports website"></div></div><div class="tx"><b>Rido Sports</b><span>Revamp, plus a lead page</span><em>ridosports.com</em></div></a>
+    <a class="site" href="https://ridosports.com/" target="_blank" rel="noopener"><div class="bfr"><i><b></b></i><div class="im"><img loading="lazy" decoding="async" width="760" height="475" src="img/rido.jpg" alt="Rido Sports website"></div></div><div class="tx"><b>Rido Sports</b><span>Redesigned site and enquiry page</span><em>ridosports.com</em></div></a>
     <div class="site"><div class="bfr"><i><b></b></i><div class="im"><img loading="lazy" decoding="async" width="760" height="475" src="img/auralis_site.jpg" alt="Auralis storefront"></div></div><div class="tx"><b>Auralis</b><span>Jewellery store across six countries with live gold rates</span></div></div>
     <a class="site" href="https://read.aditidefence.in/" target="_blank" rel="noopener"><div class="bfr"><i><b></b></i><div class="im"><img loading="lazy" decoding="async" width="760" height="475" src="img/aditi.jpg" alt="ADITI Defence reading platform"></div></div><div class="tx"><b>ADITI Defence</b><span>Reading platform with subscriptions</span><em>read.aditidefence.in</em></div></a>
     <a class="site" href="https://theeveryman.fit/" target="_blank" rel="noopener"><div class="bfr"><i><b></b></i><div class="im"><img loading="lazy" decoding="async" width="760" height="475" src="img/everyman.jpg" alt="The Everyman website"></div></div><div class="tx"><b>The Everyman</b><span>Lead page built for paid traffic</span><em>theeveryman.fit</em></div></a>
@@ -882,9 +886,9 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
     <a class="site" href="https://nngarg.com/" target="_blank" rel="noopener"><div class="bfr"><i><b></b></i><div class="im"><img loading="lazy" decoding="async" width="1100" height="428" src="img/nng.jpg" alt="Transformation with NNG website"></div></div><div class="tx"><b>Transformation with NNG</b><span>New website, built mobile first</span><em>nngarg.com</em></div></a>
    </div>
   </div>
-  <div class="kk rv">Brand identities, built from zero</div>
+  <div class="kk rv">Brand identity work</div>
   <div class="brands">
-   <div class="brd rv"><div class="bi"><img loading="lazy" decoding="async" width="613" height="494" src="img/auralis_logo.jpg" alt="Auralis logo"></div><span>Auralis<small>Lab-grown fine jewellery</small></span></div>
+   <div class="brd rv"><div class="bi bi-logo"><img loading="lazy" decoding="async" width="613" height="494" src="img/auralis_logo.jpg" alt="Auralis logo"></div><span>Auralis<small>Lab-grown fine jewellery</small></span></div>
    <div class="brd rv" style="--d:.06s"><div class="bi"><img loading="lazy" decoding="async" width="760" height="427" src="img/dp_box.jpg" alt="Destination Pick packaging"></div><span>Destination Pick<small>Destination weddings</small></span></div>
    <div class="brd rv" style="--d:.12s"><div class="bi"><img loading="lazy" decoding="async" width="760" height="427" src="img/deuce_bottle.jpg" alt="Vsasj Deuce bottle" style="object-position:72% 50%"></div><span>Vsasj<small>Premium blended Scotch</small></span></div>
    <div class="brd rv" style="--d:.18s"><div class="bi"><img loading="lazy" decoding="async" width="760" height="446" src="img/manjaadi.jpg" alt="Manjaadi storefront" style="object-position:left"></div><span>Manjaadi<small>Fine jewellery</small></span></div>
@@ -895,8 +899,8 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 <section class="dark" id="intro">
  <div class="w vid">
   <div class="tx">
-      <h2 class="hl">Watch the intro <span class="o">before we talk.</span></h2>
-   <p class="lead rv">I explain how I work with founders, universities, and freshers.</p>
+      <h2 class="hl">Meet Aryan <span class="o">in his own words.</span></h2>
+
    <div class="cta rv" style="margin-top:22px"><a class="btn bo" href="https://www.instagram.com/aryaannnn__/reel/DQ_1XC_kXIZ/" target="_blank" rel="noopener">Play on Instagram</a></div>
   </div>
   <div class="vfw">
@@ -919,11 +923,11 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
   <div class="ob r" style="--w:64%;--k:.3125;--a:6deg;--p:40deg;--t:58s;--s:6px"><i><i><b></b></i></i></div>
  </div>
  <div class="w">
-  <h2 class="hl">I have worked across 18 sectors, <span class="o">product and service.</span></h2>
-  <div class="mq rv loop"><div class="tr" data-dup><span>Fitness and wellness coaching</span><span>Health and Ayurveda D2C</span><span>Food, beverage and catering</span><span>Grooming and consumer D2C</span><span>Sports and athletes</span><span>Real estate</span><span>Jewellery and luxury</span><span>Weddings, travel and hospitality</span><span>Media and publishing</span></div></div>
-  <div class="mq rvs rv loop" style="margin-top:10px"><div class="tr" data-dup><span>Spiritual coaching</span><span>SaaS and AI products</span><span>Enterprise tech and energy</span><span>Managed offices and coworking</span><span>Packaging and manufacturing</span><span>Interiors and home services</span><span>Smart glass and building materials</span><span>NGO and social impact</span><span>FMCG and agri</span></div></div>
+  <h2 class="hl">Experience across <span class="o">18 sectors.</span></h2>
+  <div class="mq rv loop"><div class="tr"><span>Fitness and wellness coaching</span><span>Health and Ayurveda D2C</span><span>Food, beverage and catering</span><span>Grooming and consumer D2C</span><span>Sports and athletes</span><span>Real estate</span><span>Jewellery and luxury</span><span>Weddings, travel and hospitality</span><span>Media and publishing</span></div></div>
+  <div class="mq rvs rv loop" style="margin-top:10px"><div class="tr"><span>Spiritual coaching</span><span>SaaS and AI products</span><span>Enterprise tech and energy</span><span>Managed offices and coworking</span><span>Packaging and manufacturing</span><span>Interiors and home services</span><span>Smart glass and building materials</span><span>NGO and social impact</span><span>FMCG and agri</span></div></div>
   <div class="kk rv">Enterprise accounts I led as an agency team lead</div>
-  <div class="mq f rv loop"><div class="tr" data-dup><span>Microsoft India</span><span>Lenovo APAC</span><span>Shell India</span><span>HMEL</span><span>Planetcast</span><span>McGraw Hill</span><span>Coloplast</span><span>WNS</span><span>NLB Services</span></div></div>
+  <div class="mq f rv loop"><div class="tr"><span>Microsoft India</span><span>Lenovo APAC</span><span>Shell India</span><span>HMEL</span><span>Planetcast</span><span>McGraw Hill</span><span>Coloplast</span><span>WNS</span><span>NLB Services</span></div></div>
  </div>
 </section>
 
@@ -932,7 +936,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
   <div class="ttx">
    <span class="tag rv">Start with one conversation</span>
    <h2 class="hl">Tell me what you need. <span class="o">I will reply personally.</span></h2>
-   <p class="lead rv">Tell me who you are and what you need. Review your message in WhatsApp before sending. I share pricing after we agree on the scope.</p>
+   <p class="lead rv">Review your enquiry in WhatsApp before sending. I share pricing after we agree on the scope.</p>
   </div>
   <div class="fwr">
    <div class="blob orb orb-t loop" aria-hidden="true">
@@ -959,7 +963,7 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 <footer><div class="w"><span>Aryan Shukla | Trainer, Mentor, System Integrator, Founder of M2M</span><span>Delhi NCR, India</span></div></footer>
 
 <div class="bar" id="bar">
- <p class="bar-note">Review your message before sending</p>
+
  <a class="btn wa" data-wa="Hi Aryan, I came across your page and would like to talk.">WhatsApp</a>
  <button class="btn bo" data-open>Start enquiry</button>
 </div>
@@ -1063,7 +1067,6 @@ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);onS
 if('ResizeObserver' in window)new ResizeObserver(req).observe($('#top'));
 
 /* marquee duplicate */
-$$('[data-dup]').forEach(function(t){t.innerHTML+=t.innerHTML});
 
 /* testimonial dots */
 var tq=$('#tqs'),td=$('#tqd'),cards=$$('.tq',tq);
