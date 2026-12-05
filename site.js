@@ -17,12 +17,13 @@ function wa(t){
  return 'https://wa.me/'+WA+'?text='+encodeURIComponent(clean.replace(/ {2,}/g,' ').replace(/ +$/gm,''));
 }
 $$('[data-wa]').forEach(function(a){a.href=wa(a.getAttribute('data-wa'));a.target='_blank';a.rel='noopener'});
-$$('.overview-player').forEach(function(player){
- var video=$('video',player),play=$('.overview-play',player);
+$$('.overview-player, .film, .reel').forEach(function(player){
+ var video=$('video',player),play=$('.overview-play,.vpb',player);
+ if(!video||!play)return;
  video.controls=false;play.hidden=false;
  play.addEventListener('click',function(){
   video.controls=true;play.hidden=true;
-  video.play().catch(function(){video.focus()});
+  video.play().catch(function(){});
   video.focus({preventScroll:true});
  });
 });
@@ -85,7 +86,7 @@ function initHomeProof(){
 initHomeProof();
 
 /* Keep copy and metrics readable while illustrations reveal on scroll. */
-var vids=$$('video.lz');
+var vids=$$('video');
 $$('.journey').forEach(function(d){d.addEventListener('toggle',function(){if(!d.open)$('video',d).pause()})});
 var io=new IntersectionObserver(function(entries){
  entries.forEach(function(e){
@@ -96,21 +97,10 @@ var io=new IntersectionObserver(function(entries){
 },{threshold:[0,.12]});
 $$('.rv').forEach(function(el){if(RM)el.classList.add('in');else io.observe(el)});
 vids.forEach(function(v){io.observe(v)});
-$$('.vpb').forEach(function(b){
- var v=b.parentNode.querySelector('video');
- function ui(){var on=!v.paused;b.classList.toggle('pz',!on);b.setAttribute('aria-label',on?'Pause video':'Play video')}
- v.addEventListener('play',ui);v.addEventListener('pause',ui);ui();
- b.addEventListener('click',function(){
-  if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}
-  else v.pause();
- });
-});
-
-/* Scroll progress, mobile actions, diagram motion, and video posters. */
+/* Scroll progress, mobile actions, and diagram motion. */
 var prog=$('#prog'),nav=$('#nav'),bar=$('#bar'),jr=$('#jr'),talk=$('#talk')||$('#page-enquiry'),footer=$('footer'),mo=$('#mo'),cd=$('#cd'),cdu=$('#cd .up'),cds=$('#cd .stl'),tk=false;
 function cl(x){return x<0?0:x>1?1:x}
-function onS(){var y=scrollY,H=innerHeight,h=D.documentElement.scrollHeight-H,tr=talk?talk.getBoundingClientRect():null,jb=jr?jr.getBoundingClientRect():null,cb=cd?cd.getBoundingClientRect():null,vt=vids.map(function(v){return v._p?0:v.getBoundingClientRect().top});
- vids.forEach(function(v,i){if(!v._p&&vt[i]<H*2.5){v._p=1;v.poster=v.getAttribute('data-poster')}});
+function onS(){var y=scrollY,H=innerHeight,h=D.documentElement.scrollHeight-H,tr=talk?talk.getBoundingClientRect():null,jb=jr?jr.getBoundingClientRect():null,cb=cd?cd.getBoundingClientRect():null;
  prog.style.transform='scaleX('+(h>0?Math.min(1,y/h):0).toFixed(4)+')';
  nav.classList.toggle('s',y>8);
  bar.classList.toggle('on',innerWidth<700&&y>520&&(!tr||tr.top>H)&&footer.getBoundingClientRect().top>H&&!mo.classList.contains('on'));
@@ -121,14 +111,17 @@ function req(){if(!tk){tk=true;requestAnimationFrame(onS)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);onS();
 if('ResizeObserver' in window)new ResizeObserver(req).observe($('#top'));
 
-/* marquee duplicate */
-
 /* testimonial dots */
 var tq=$('#tqs'),td=$('#tqd'),cards=tq&&td?$$('.tq',tq):[];
 cards.forEach(function(c,i){var b=D.createElement('button');b.setAttribute('aria-label','Testimonial '+(i+1));b.onclick=function(){c.scrollIntoView({behavior:RM?'auto':'smooth',inline:'center',block:'nearest'})};td.appendChild(b)});
-function dots(){var m=tq.scrollLeft+tq.clientWidth/2,bi=0,bd=1e9;cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(d<bd){bd=d;bi=i}});$$('button',td).forEach(function(b,i){b.classList.toggle('on',i===bi)})}
+function dots(){var r=tq.getBoundingClientRect(),m=r.left+r.width/2,bi=0,bd=Infinity;cards.forEach(function(c,i){var cr=c.getBoundingClientRect(),d=Math.abs(cr.left+cr.width/2-m);if(d<bd){bd=d;bi=i}});$$('button',td).forEach(function(b,i){b.classList.toggle('on',i===bi);if(i===bi)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
 if(tq&&td){tq.addEventListener('scroll',dots,{passive:true});dots();}
-$$('.scr').forEach(function(s){s.addEventListener('keydown',function(e){if(e.key==='ArrowRight')s.scrollBy({left:s.clientWidth*.8,behavior:'smooth'});if(e.key==='ArrowLeft')s.scrollBy({left:-s.clientWidth*.8,behavior:'smooth'})})});
+$$('.scr').forEach(function(s){s.addEventListener('keydown',function(e){
+ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+ if(s.scrollWidth<=s.clientWidth)return;
+ e.preventDefault();
+ s.scrollBy({left:s.clientWidth*.8*(e.key==='ArrowRight'?1:-1),behavior:RM?'instant':'smooth'});
+})});
 
 /* The same enquiry form and choices serve inline and modal entry points. */
 var ENQUIRY={
@@ -149,20 +142,24 @@ var FORM_MARKUP=`
 <form class="fm enquiry-form">
  <div class="enquiry-fields">
   <label class="enquiry-audience"><span>Which best describes you?</span><select name="audience" required><option value="">Choose your audience</option><option value="founder">Founder or business</option><option value="institution">University or incubator</option><option value="fresher">Student or fresher</option></select></label>
-  <label data-context-field hidden><span><span data-context-label>Stage</span> <small>(optional)</small></span><select name="context" disabled></select></label>
   <label class="enquiry-wide"><span data-problem-label>What do you need help with?</span><select name="problem" required disabled></select></label>
-  <label class="enquiry-wide" data-offer-field hidden><span><span data-offer-label>Service</span> <small>(optional)</small></span><select name="offer" disabled></select></label>
-  <label><span>Your name</span><input name="visitor" autocomplete="name" maxlength="90" required></label>
-  <label><span><span data-org-label>Organisation</span> <small>(optional)</small></span><input name="org" autocomplete="organization" maxlength="100"></label>
-  <label class="enquiry-wide"><span>Anything else Aryan should know? <small>(optional)</small></span><textarea name="notes" rows="3" maxlength="320"></textarea></label>
+  <label class="enquiry-wide"><span>Your name</span><input name="visitor" autocomplete="name" maxlength="90" required></label>
  </div>
- <p class="enquiry-note">Review your message in WhatsApp or email before you send it.</p>
+ <details class="enquiry-more"><summary>Add details <small>(optional)</small></summary>
+  <div class="enquiry-fields">
+   <label class="enquiry-wide" data-offer-field hidden><span data-offer-label>Service</span><select name="offer" disabled></select></label>
+   <label data-context-field hidden><span data-context-label>Stage</span><select name="context" disabled></select></label>
+   <label><span data-org-label>Organisation</span><input name="org" autocomplete="organization" maxlength="100"></label>
+   <label class="enquiry-wide"><span>Anything else Aryan should know?</span><textarea name="notes" rows="3" maxlength="320"></textarea></label>
+  </div>
+ </details>
+ <p class="enquiry-note">Opens a draft. Nothing is sent until you send it.</p>
  <div class="enquiry-actions">
-  <button class="btn wa" type="submit" value="whatsapp">Open WhatsApp draft</button>
-  <button class="btn bl" type="submit" value="email">Open email draft</button>
+  <button class="btn wa" type="submit" value="whatsapp">WhatsApp draft</button>
+  <button class="btn bl" type="submit" value="email">Email draft</button>
  </div>
+ <p class="enquiry-status" role="status"></p>
  <div class="enquiry-followup" hidden>
-  <p role="status"></p>
   <a data-enquiry-wa target="_blank" rel="noopener">Open WhatsApp again</a>
   <a data-enquiry-email>Open email again</a>
  </div>
@@ -170,7 +167,8 @@ var FORM_MARKUP=`
 function mk(host){
  var template=D.createElement('template');template.innerHTML=FORM_MARKUP.trim();
  var f=template.content.firstElementChild;host.appendChild(f);
- var x=f.elements,follow=$('.enquiry-followup',f);
+ var x=f.elements,follow=$('.enquiry-followup',f),status=$('[role="status"]',f),more=$('.enquiry-more',f);
+ function clearDraft(){follow.hidden=true;status.textContent=''}
  function options(select,placeholder,values){
   select.replaceChildren(new Option(placeholder,''));
   values.forEach(function(value){select.add(new Option(value,value))});
@@ -190,12 +188,12 @@ function mk(host){
   if(group&&pre){
    if(group.problems.includes(pre))x.problem.value=pre;
    if(group.offers.includes(pre))x.offer.value=pre;
-   if(pre==='Not sure yet, I need a plan'&&w==='founder')x.offer.value='Marketing audit';
+   if(x.offer.value)more.open=true;
   }
-  follow.hidden=true;
+  clearDraft();
  }
  x.audience.addEventListener('change',function(){setAudience(x.audience.value)});
- f.addEventListener('input',function(){follow.hidden=true;x.visitor.setCustomValidity('')});
+ f.addEventListener('input',function(){clearDraft();x.visitor.setCustomValidity('')});
  f.addEventListener('submit',function(e){
   e.preventDefault();
   var group=ENQUIRY[x.audience.value],name=x.visitor.value.trim();
@@ -211,25 +209,28 @@ function mk(host){
   waLink.href=wa(body);
   email.href='mailto:marketing@scalewitharyan.com?subject='+encodeURIComponent('Enquiry from '+name)+'&body='+encodeURIComponent(body);
   var byEmail=e.submitter&&e.submitter.value==='email';
-  $('[role="status"]',follow).textContent='Your '+(byEmail?'email':'WhatsApp')+' draft is ready. Review it and send when you’re ready.';
+  status.textContent='Your '+(byEmail?'email':'WhatsApp')+' draft is ready.';
   follow.hidden=false;
   (byEmail?email:waLink).click();
  });
  setAudience(host.dataset.audience||'');
- return {start:function(w,pre){f.reset();x.visitor.setCustomValidity('');setAudience(w,pre)}};
+ return {start:function(w,pre){f.reset();more.open=false;x.visitor.setCustomValidity('');setAudience(w,pre)}};
 }
 var mod=mk($('#modalForm')),inlineHost=$('#inlineForm'),last=null;
 if(inlineHost)mk(inlineHost);
 var behind=[$('#nav'),$('#top'),$('footer'),bar,$('.skip-link')].filter(Boolean);
 function open(w,n){last=D.activeElement;mod.start(w||(inlineHost&&inlineHost.dataset.audience)||'',n);mo.classList.add('on');D.body.style.overflow='hidden';bar.classList.remove('on');behind.forEach(function(el){el.inert=true});$('#mox').focus()}
 function close(){mo.classList.remove('on');D.body.style.overflow='';behind.forEach(function(el){el.inert=false});onS();if(last)last.focus({preventScroll:true})}
-$$('[data-open]').forEach(function(b){b.addEventListener('click',function(){open(b.getAttribute('data-open'),b.getAttribute('data-need'))})});
+$$('[data-open]').forEach(function(b){
+ b.setAttribute('aria-haspopup','dialog');
+ b.addEventListener('click',function(e){e.preventDefault();open(b.getAttribute('data-open'),b.getAttribute('data-need'))});
+});
 $('#mox').onclick=close;mo.addEventListener('click',function(e){if(e.target===mo)close()});
 addEventListener('keydown',function(e){
  if(!mo.classList.contains('on'))return;
  if(e.key==='Escape'){close();return}
  if(e.key!=='Tab')return;
- var focusable=$$('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled)',mo).filter(function(el){return el.getClientRects().length});
+ var focusable=$$('button:not(:disabled),a[href],summary,input:not(:disabled),select:not(:disabled),textarea:not(:disabled)',mo).filter(function(el){return el.getClientRects().length});
  var first=focusable[0],end=focusable[focusable.length-1],active=D.activeElement;
  if(e.shiftKey&&active===first){e.preventDefault();end.focus()}
  else if(!e.shiftKey&&active===end){e.preventDefault();first.focus()}
