@@ -673,6 +673,9 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 .service-grid .service-icon{display:block;margin-bottom:10px}
 .home-quotes{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px 28px}
 .home-quotes figure{border-top:2px solid var(--o);padding-top:14px}
+.home-quotes img{width:100%;aspect-ratio:16/10;height:auto;object-fit:contain;background:var(--t);border-radius:8px;margin-bottom:12px}
+.home-quotes .proof-result{margin:5px 0 10px;line-height:1.4}
+.proof-result strong{color:var(--dt);font-size:21px}
 .home-quotes blockquote{font-size:18px;line-height:1.55}
 .home-quotes figcaption{font-size:15px;color:var(--g);margin-top:10px}
 .service-film{margin-inline:0}
