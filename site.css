@@ -665,6 +665,14 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 .contact-actions{margin-top:20px}
 .page-intro+section{padding-top:36px}
 .home-services,.home-proof,.home-contact{padding-block:40px}
+.home-overview{padding-block:36px 40px}
+.overview-grid{display:grid;gap:16px 26px;align-items:start}
+.overview-grid .audience-film,.overview-grid .paths{margin:0}
+.overview-grid .path{display:grid;grid-template-columns:58px minmax(0,1fr) 28px;align-items:center;gap:10px;padding:10px;border:1px solid var(--hr);border-radius:8px}
+.overview-grid .path .art{width:58px;height:54px;border-radius:8px}
+.overview-grid .path .art svg{width:52px;height:auto}
+.overview-grid .path i{width:28px;height:28px}
+@media(min-width:850px){.overview-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
 .service-shortcuts,.home-quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
 .service-shortcuts a{display:flex;align-items:center;gap:10px;min-height:58px;padding:12px 0;border-bottom:1px solid var(--hr);font-weight:800}
 .service-shortcuts a:hover{color:var(--dt)}
