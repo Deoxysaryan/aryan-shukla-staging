@@ -77,15 +77,17 @@ def frame(scene, t, clock):
         label, heading, sub, rows = {
             1: ("FOR FOUNDERS", ("Fix what", "stalls sales."), "Know what to fix first.", ("Offer", "Website", "Ads & follow-up")),
             2: ("FOR INSTITUTIONS", ("Train startup", "cohorts."), "Work on real businesses.", ("Positioning", "Go-to-market", "First experiments")),
-            3: ("FOR STUDENTS & FRESHERS", ("Build sales", "skills."), "Choose your next career step.", ("Explore roles", "Practice the pitch", "Pick a next step")),
+            3: ("FOR STUDENTS & FRESHERS", ("Build skills", "for work."), "Marketing, sales, and projects.", ()),
         }[scene]
         text(d, (x0, 211+lift), label, 26, ORANGE)
         text(d, (x0, 270+lift), heading[0], 68)
         text(d, (x0, 350+lift), heading[1], 68)
         text(d, (x0, 468+lift), sub, 31, SOFT, bold=False)
+        if scene == 3:
+            text(d, (x0, 513+lift), "Communication and soft skills.", 31, SOFT, bold=False)
 
         d.rounded_rectangle((629, 151, 1133, 602), 24, fill="#201914", outline=(255,255,255,46), width=2)
-        text(d, (665, 191), ("AUDIT", "COHORT PLAN", "MENTORING")[scene-1], 24, ORANGE)
+        text(d, (665, 191), ("AUDIT", "COHORT PLAN", "STUDENT TRAINING")[scene-1], 24, ORANGE)
         if scene == 1:
             for i, row in enumerate(rows):
                 progress = ease((t-.32-i*.48)/.5)
@@ -116,7 +118,7 @@ def frame(scene, t, clock):
                 text(d,(881,526),"The founder's own startup",29,SOFT,"mm",False)
         else:
             pins=[(691,516),(832,449),(977,358)]
-            for i, ((x,y), label) in enumerate(zip(pins,("Roles","Sales","Next step"))):
+            for i, ((x,y), label) in enumerate(zip(pins,("Sales","Projects","Teamwork"))):
                 p=ease((t-.22-i*.53)/.55)
                 if p<=0:
                     continue

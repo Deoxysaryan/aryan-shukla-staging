@@ -86,15 +86,15 @@ def frame(kind, t):
             foot = ""
     elif kind in ("service-plan", "mentoring-plan"):
         service = kind == "service-plan"
-        title = "FROM AUDIT TO ACTION" if service else "YOUR NEXT CAREER STEP"
+        title = "FROM AUDIT TO ACTION" if service else "SKILLS FOR WORK"
         beats = [
             ("Review", "Offer, site and ads"),
             ("Prioritize", "Fix, owner, metric"),
             ("Deliver", "Your team or M2M"),
         ] if service else [
-            ("Compare roles", "What fits your skills?"),
-            ("Practice sales", "Explain why an idea matters"),
-            ("Pick a next step", "A role or skill to work on"),
+            ("Marketing + sales", "Reach and persuade buyers"),
+            ("Project management", "Plan, track and deliver work"),
+            ("Soft skills + communication", "Work and communicate clearly"),
         ]
         steps = [((400, 134+i*112), heading, detail) for i, (heading, detail) in enumerate(beats)]
         for i, (point, heading, detail) in enumerate(steps):
@@ -105,13 +105,13 @@ def frame(kind, t):
                 p = ease((t-i*3)/.45)
                 node(d, x, y+(1-p)*12, heading, detail, 460)
                 label(d, (128, y), "0"+str(i+1), 30, ORANGE)
-        foot = "Track enquiries and sales after the fix." if service else "Sales and career mentoring with Aryan"
+        foot = "Track enquiries and sales after the fix." if service else "Training for students and freshers"
     else:
         title = "TRAIN ON REAL WORK"
         node(d, 400, 142, "Aryan", "Trainer and mentor")
         for i, (x, audience, problem, solution, result) in enumerate([
             (212, "Incubator founders", "Which offer will sell?", "Positioning + funnel", "A plan for the startup"),
-            (588, "Students and freshers", "What do I do next?", "Sales + career skills", "A next step at work"),
+            (588, "Students and freshers", "What skills do I need?", "Practical training", "Marketing, sales, projects"),
         ]):
             edge(d, (400, 181), (x, 243), ease((t-1.3-i*.9)/1.5), t)
             if t >= 2.5+i*.9:
@@ -119,7 +119,7 @@ def frame(kind, t):
             edge(d, (x, 284), (x, 365), ease((t-6-i*.6)/1.3), t)
             if t >= 7+i*.6:
                 node(d, x, 365, solution, result, 335)
-        foot = "Cohort training and career mentoring"
+        foot = "Startup cohorts and student training"
     label(d, (400, 54), title, 36)
     if foot:
         label(d, (400, 462), foot, 26, ORANGE)

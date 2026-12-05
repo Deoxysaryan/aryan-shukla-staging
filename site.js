@@ -133,8 +133,8 @@ $$('.scr').forEach(function(s){s.addEventListener('keydown',function(e){if(e.key
 /* form */
 var NEEDS={founder:['Positioning and go-to-market','Ads that bring leads','Website or app','SEO and AI visibility','Social media and personal brand','Hiring and managing teams or agencies','Not sure yet, I need a plan'],
  institution:['Cohort training for founders','Digital marketing training for students','1:1 consultation for our startups','A guest session','Something else'],
- fresher:['Career direction','Sales skills','Handling first job stress','Learning digital marketing']};
-var Q2={founder:'What do you need help with?',institution:'What are you planning?',fresher:'Where do you want guidance?'};
+ fresher:['Marketing','Sales','Project management','Soft skills','Communication']};
+var Q2={founder:'What do you need help with?',institution:'What are you planning?',fresher:'What would you like to learn?'};
 var OL={founder:'Company or startup',institution:'Institution',fresher:'College or company'};
 var WHO={founder:'I run a startup or business',institution:'I am from a university or incubator',fresher:'I am a student or fresher'};
 var STAGES=['Idea to first customers','First revenue','Growth'];
