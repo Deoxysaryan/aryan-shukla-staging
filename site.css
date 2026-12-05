@@ -665,6 +665,31 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 .contact-actions{margin-top:20px}
 .page-intro+section{padding-top:36px}
 .home-services,.home-proof,.home-contact{padding-block:40px}
+.hero-name span{color:var(--g);font-weight:600}
+.hero-audience{font-size:14px;font-weight:800;color:var(--dt);margin-bottom:8px}
+.hero h1{font-size:56px;line-height:1.08;letter-spacing:0;text-wrap:balance}
+.hero .cta .bo{background:#a94308}
+.hero .cta .bo:hover{background:#873506}
+.hero-credibility{border-left:3px solid var(--o);padding-left:12px;margin-bottom:16px;font-size:15px}
+.hero-credibility p{font-weight:700}
+.hero-credibility a,.hero-other{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:var(--dt)}
+.hero-credibility a{display:inline-block;align-content:center;padding-block:6px}
+.hero-other{font-size:14px;line-height:1.4;text-decoration-thickness:1px}
+#rido-proof{scroll-margin-top:10px}
+@media(max-width:699px){
+ .hero h1{font-size:34px}
+ .hero-name{margin-bottom:6px}
+ .hero p.lead{margin:10px 0 12px}
+ .hero .cta{flex-direction:row;flex-wrap:wrap}
+ .hero .cta .btn{width:auto;flex:1 1 auto;min-height:46px;padding:10px 12px;font-size:15px}
+ .hero .cta .btn svg{width:16px;height:16px}
+ .hero .hg{gap:12px}
+ .hero .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .hero .spec>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 0}
+ .hero .spec b{font-size:30px;letter-spacing:0}
+ .hero .spec span{font-size:14px;line-height:1.35}
+}
+@media(max-width:359px){.hero h1{font-size:30px}}
 .home-overview{padding-block:36px 40px}
 .overview-grid{display:grid;gap:16px 26px;align-items:start}
 .overview-grid .audience-film,.overview-grid .paths{margin:0}
