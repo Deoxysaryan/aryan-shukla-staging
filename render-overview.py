@@ -316,7 +316,7 @@ def score(path):
         wav.writeframes(np.int16(np.clip(music,-1,1)*32767).tobytes())
 
 
-def render(out):
+def render(out, stem="scale-overview", frame=video_frame, poster_at=.95):
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="scale-overview-") as tmp:
         audio = Path(tmp)/"score.wav"
@@ -327,17 +327,17 @@ def render(out):
             "-c:v","libx264","-crf","19","-preset","fast","-pix_fmt","yuv420p",
             "-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709",
             "-af","loudnorm=I=-16:TP=-1.5:LRA=7","-c:a","aac","-b:a","128k","-ar","48000",
-            "-movflags","+faststart","-shortest",str(out/"scale-overview.mp4"),
+            "-movflags","+faststart","-shortest",str(out/f"{stem}.mp4"),
         ], stdin=subprocess.PIPE)
         try:
             with mux.stdin:
                 for n in range(FPS*LENGTH):
-                    mux.stdin.write(video_frame(n/FPS).tobytes())
+                    mux.stdin.write(frame(n/FPS).tobytes())
         finally:
             mux.wait()
         if mux.returncode:
             raise RuntimeError("FFmpeg failed to render the overview")
-    video_frame(.95).save(out/"scale-overview.jpg", quality=88, optimize=True)
+    frame(poster_at).save(out/f"{stem}.jpg", quality=88, optimize=True)
 
 
 if __name__ == "__main__":
