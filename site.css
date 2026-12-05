@@ -676,6 +676,10 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 .service-shortcuts,.home-quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
 .service-shortcuts a{display:flex;align-items:center;gap:10px;min-height:58px;padding:12px 0;border-bottom:1px solid var(--hr);font-weight:800}
 .service-shortcuts a:hover{color:var(--dt)}
+.home-services .service-shortcuts{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:8px 24px;margin-top:12px}
+.home-services .service-shortcuts a{align-items:flex-start;min-height:84px}
+.service-shortcuts strong,.service-shortcuts small{display:block}
+.service-shortcuts small{margin-top:4px;color:var(--g);font-size:15px;font-weight:600;line-height:1.45}
 .service-icon{width:28px;height:28px;flex:none;color:var(--dt);transition:transform .2s ease}
 .service-shortcuts a:hover .service-icon{transform:translateY(-2px)}
 .service-grid .service-icon{display:block;margin-bottom:10px}
