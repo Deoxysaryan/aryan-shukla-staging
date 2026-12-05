@@ -293,6 +293,12 @@ section{padding:68px 0;position:relative}
 .featured-reel h2{margin:0;font-size:26px;line-height:1.2}
 .audience-film{max-width:800px;margin:22px auto 32px}
 .audience-film video{display:block;width:100%;aspect-ratio:8/5;object-fit:contain;background:#fff6ee;border-radius:8px}
+.overview-player{position:relative;background:#18120f;border-radius:8px;overflow:hidden}
+.overview-player video{background:#18120f}
+.overview-play{position:absolute;bottom:10px;right:10px;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid rgba(255,255,255,.55);border-radius:8px;background:#191513;color:#fff;font-size:14px;font-weight:800}
+.overview-play[hidden]{display:none}
+.overview-play:hover{background:#a94308}
+.overview-play svg{width:17px;height:17px;fill:currentColor}
 .audience-film figcaption{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;margin-top:8px;font-size:14px;font-weight:700}
 .audience-film figcaption span{color:var(--g)}
 .film-transcript{font-size:14px;line-height:1.5;color:var(--g);margin:6px 0 0}

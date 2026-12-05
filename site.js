@@ -17,6 +17,15 @@ function wa(t){
  return 'https://wa.me/'+WA+'?text='+encodeURIComponent(clean.replace(/ {2,}/g,' ').replace(/ +$/gm,''));
 }
 $$('[data-wa]').forEach(function(a){a.href=wa(a.getAttribute('data-wa'));a.target='_blank';a.rel='noopener'});
+$$('.overview-player').forEach(function(player){
+ var video=$('video',player),play=$('.overview-play',player);
+ video.controls=false;play.hidden=false;
+ play.addEventListener('click',function(){
+  video.controls=true;play.hidden=true;
+  video.play().catch(function(){video.focus()});
+  video.focus({preventScroll:true});
+ });
+});
 
 function initHomeProof(){
  var track=$('#home-quotes'),controls=$('.proof-controls');
