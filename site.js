@@ -107,7 +107,7 @@ $$('.vpb').forEach(function(b){
 });
 
 /* Scroll progress, mobile actions, diagram motion, and video posters. */
-var prog=$('#prog'),nav=$('#nav'),bar=$('#bar'),jr=$('#jr'),talk=$('#talk')||$('.home-contact'),footer=$('footer'),mo=$('#mo'),cd=$('#cd'),cdu=$('#cd .up'),cds=$('#cd .stl'),tk=false;
+var prog=$('#prog'),nav=$('#nav'),bar=$('#bar'),jr=$('#jr'),talk=$('#talk')||$('#page-enquiry'),footer=$('footer'),mo=$('#mo'),cd=$('#cd'),cdu=$('#cd .up'),cds=$('#cd .stl'),tk=false;
 function cl(x){return x<0?0:x>1?1:x}
 function onS(){var y=scrollY,H=innerHeight,h=D.documentElement.scrollHeight-H,tr=talk?talk.getBoundingClientRect():null,jb=jr?jr.getBoundingClientRect():null,cb=cd?cd.getBoundingClientRect():null,vt=vids.map(function(v){return v._p?0:v.getBoundingClientRect().top});
  vids.forEach(function(v,i){if(!v._p&&vt[i]<H*2.5){v._p=1;v.poster=v.getAttribute('data-poster')}});
@@ -130,40 +130,98 @@ function dots(){var m=tq.scrollLeft+tq.clientWidth/2,bi=0,bd=1e9;cards.forEach(f
 if(tq&&td){tq.addEventListener('scroll',dots,{passive:true});dots();}
 $$('.scr').forEach(function(s){s.addEventListener('keydown',function(e){if(e.key==='ArrowRight')s.scrollBy({left:s.clientWidth*.8,behavior:'smooth'});if(e.key==='ArrowLeft')s.scrollBy({left:-s.clientWidth*.8,behavior:'smooth'})})});
 
-/* form */
-var NEEDS={founder:['Positioning and go-to-market','Ads that bring leads','Website or app','SEO and AI visibility','Social media and personal brand','Hiring and managing teams or agencies','Not sure yet, I need a plan'],
- institution:['Cohort training for founders','Digital marketing training for students','1:1 consultation for our startups','A guest session','Something else'],
- fresher:['Marketing','Sales','Project management','Soft skills','Communication']};
-var Q2={founder:'What do you need help with?',institution:'What are you planning?',fresher:'What would you like to learn?'};
-var OL={founder:'Company or startup',institution:'Institution',fresher:'College or company'};
-var WHO={founder:'I run a startup or business',institution:'I am from a university or incubator',fresher:'I am a student or fresher'};
-var STAGES=['Idea to first customers','First revenue','Growth'];
-var uid=0;
-function mk(host){var f=$('#formT').content.firstElementChild.cloneNode(true);host.appendChild(f);var S={who:null,needs:[],stage:''},url='',k=++uid;
- ['name','phone','org'].forEach(function(n){f[n].id='f'+k+'-'+n;$('label[data-for="'+n+'"]',f).htmlFor=f[n].id});
- $('[data-en]',f).id='f'+k+'-en';$('[data-ep]',f).id='f'+k+'-ep';f.name.setAttribute('aria-describedby','f'+k+'-en');f.phone.setAttribute('aria-describedby','f'+k+'-ep');
- function go(n){$$('.fs',f).forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')==n)});$('.fp i',f).style.width=(Math.min(n,3)/3*100)+'%';if(n==3)setTimeout(function(){try{f.name.focus({preventScroll:true})}catch(e){}},350)}
- function setWho(w,pre){S.who=w;S.needs=pre?[pre]:[];$('[data-q2]',f).textContent=Q2[w];$('[data-ol]',f).textContent=OL[w];var box=$('[data-needs]',f);box.innerHTML='';
-  NEEDS[w].forEach(function(n){var b=D.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',S.needs.indexOf(n)>-1);if(S.needs.indexOf(n)>-1)b.className='on';
-   b.onclick=function(){var i=S.needs.indexOf(n);if(i>-1)S.needs.splice(i,1);else S.needs.push(n);b.classList.toggle('on');b.setAttribute('aria-pressed',i<0);$('[data-e2]',f).classList.remove('on')};box.appendChild(b)});var sb=$('[data-stages]',f);S.stage='';sb.innerHTML='';$('[data-stage]',f).hidden=w!=='founder';if(w==='founder')STAGES.forEach(function(n){var b=D.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=function(){S.stage=S.stage===n?'':n;$$('button',sb).forEach(function(x){var on=x.textContent===S.stage;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})};sb.appendChild(b)});go(2)}
- $$('[data-who]',f).forEach(function(b){b.onclick=function(){setWho(b.getAttribute('data-who'))}});
- $$('[data-back]',f).forEach(function(b){b.onclick=function(){var c=+$('.fs.on',f).getAttribute('data-s');go(c-1)}});
- $('[data-next]',f).onclick=function(){if(!S.needs.length){$('[data-e2]',f).classList.add('on');return}go(3)};
- function msg(){var l=['Hi Aryan, '+WHO[S.who]+'.'].concat(S.stage?['Stage: '+S.stage+'.']:[],['I need help with: '+S.needs.join(', ')+'.','Name: '+f.name.value.trim(),'Phone: '+f.phone.value.trim()]);if(f.org.value.trim())l.push(OL[S.who]+': '+f.org.value.trim());return l.join('\n')}
- function check(){var ok=true,nm=f.name.value.trim(),ph=f.phone.value.replace(/[^\d]/g,'');
-  var bn=nm.length<2;f.name.classList.toggle('bad',bn);f.name.setAttribute('aria-invalid',bn);$('[data-en]',f).classList.toggle('on',bn);if(bn)ok=false;
-  var bp=ph.length<10||ph.length>13;f.phone.classList.toggle('bad',bp);f.phone.setAttribute('aria-invalid',bp);$('[data-ep]',f).classList.toggle('on',bp);if(bp)ok=false;
-  if(!ok)(bn?f.name:f.phone).focus();return ok}
- function mail(m){return 'mailto:marketing@scalewitharyan.com?subject='+encodeURIComponent('Enquiry from '+f.name.value.trim())+'&body='+encodeURIComponent(m)}
- $('.fs[data-s="3"] [data-mail]',f).addEventListener('click',function(e){if(!check()){e.preventDefault();return}this.href=mail(msg())});
- f.addEventListener('submit',function(e){e.preventDefault();
-  if(!check())return;var m=msg();url=wa(m);var ml=mail(m);
-  $$('[data-mail]',f).forEach(function(a){a.href=ml});var ag=$('[data-again]',f);ag.href=url;ag.target='_blank';ag.rel='noopener';
-  var a=D.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';D.body.appendChild(a);a.click();a.remove();go(4)});
- return {start:function(w,n){if(w&&NEEDS[w])setWho(w,n);else{S.who=null;go(1)}}}}
-var inl=$('#inlineForm')?mk($('#inlineForm')):null,mod=mk($('#modalForm')),last=null;
-var behind=[$('#nav'),$('#top'),$('footer'),bar];
-function open(w,n){last=D.activeElement;mod.start(w,n);mo.classList.add('on');D.body.style.overflow='hidden';bar.classList.remove('on');behind.forEach(function(el){el.inert=true});$('#mox').focus()}
+/* The same enquiry form and choices serve inline and modal entry points. */
+var ENQUIRY={
+ founder:{label:'Founder or business owner',question:'What is holding the business back?',
+  problems:['Our offer is hard to explain','Too few relevant enquiries','Enquiries don’t turn into sales','Ads are costing too much','Low search visibility','Our website or app needs work','Content misses our audience','Our brand identity is unclear','Teams aren’t aligned','Not sure yet, I need a plan'],
+  offers:['Marketing audit','Positioning and GTM','Brand management','SEO and AI search','Paid ads','Website or app','Social and personal branding','Logo and brand identity'],
+  context:'Business stage',stages:['Idea to first customers','First revenue','Growth','Established business'],org:'Company or startup',offerLabel:'Service'},
+ institution:{label:'University or incubator',question:'What are you planning?',
+  problems:['Founders need to test offers','Startups need feedback','Students need skills for work','We need a speaker or workshop','We need a training plan'],
+  offers:['Cohort training for founders','1:1 startup consultations','Skills training for students','Guest session or workshop'],
+  context:'Audience for the session',stages:['Startup founders','Students or freshers','Founders and students','Faculty or programme team'],org:'Institution',offerLabel:'Training format'},
+ fresher:{label:'Student or fresher',question:'What would you like help with?',
+  problems:['Finding buyers for an offer','Pitching and following up','Planning and managing projects','Teamwork and handling feedback','Communicating clearly at work','Building a mix of skills'],
+  offers:['Marketing','Sales','Project management','Soft skills','Communication','Combined skills training'],
+  context:'Current stage',stages:['In college or university','Recently graduated','In my first role','Preparing for an internship'],org:'College or company',offerLabel:'Training area'}
+};
+var FORM_MARKUP=`
+<form class="fm enquiry-form">
+ <div class="enquiry-fields">
+  <label class="enquiry-audience"><span>Which best describes you?</span><select name="audience" required><option value="">Choose your audience</option><option value="founder">Founder or business</option><option value="institution">University or incubator</option><option value="fresher">Student or fresher</option></select></label>
+  <label data-context-field hidden><span><span data-context-label>Stage</span> <small>(optional)</small></span><select name="context" disabled></select></label>
+  <label class="enquiry-wide"><span data-problem-label>What do you need help with?</span><select name="problem" required disabled></select></label>
+  <label class="enquiry-wide" data-offer-field hidden><span><span data-offer-label>Service</span> <small>(optional)</small></span><select name="offer" disabled></select></label>
+  <label><span>Your name</span><input name="visitor" autocomplete="name" maxlength="90" required></label>
+  <label><span><span data-org-label>Organisation</span> <small>(optional)</small></span><input name="org" autocomplete="organization" maxlength="100"></label>
+  <label class="enquiry-wide"><span>Anything else Aryan should know? <small>(optional)</small></span><textarea name="notes" rows="3" maxlength="320"></textarea></label>
+ </div>
+ <p class="enquiry-note">Review your message in WhatsApp or email before you send it.</p>
+ <div class="enquiry-actions">
+  <button class="btn wa" type="submit" value="whatsapp">Open WhatsApp draft</button>
+  <button class="btn bl" type="submit" value="email">Open email draft</button>
+ </div>
+ <div class="enquiry-followup" hidden>
+  <p role="status"></p>
+  <a data-enquiry-wa target="_blank" rel="noopener">Open WhatsApp again</a>
+  <a data-enquiry-email>Open email again</a>
+ </div>
+</form>`;
+function mk(host){
+ var template=D.createElement('template');template.innerHTML=FORM_MARKUP.trim();
+ var f=template.content.firstElementChild;host.appendChild(f);
+ var x=f.elements,follow=$('.enquiry-followup',f);
+ function options(select,placeholder,values){
+  select.replaceChildren(new Option(placeholder,''));
+  values.forEach(function(value){select.add(new Option(value,value))});
+ }
+ function setAudience(w,pre){
+  var group=ENQUIRY[w];
+  x.audience.value=group?w:'';
+  options(x.problem,group?'Choose what fits':'Choose your audience first',group?group.problems.concat(['Not sure / something else']):[]);
+  options(x.offer,'Not sure / no preference',group?group.offers:[]);
+  options(x.context,'Select if relevant',group?group.stages:[]);
+  x.problem.disabled=x.offer.disabled=x.context.disabled=!group;
+  $('[data-offer-field]',f).hidden=$('[data-context-field]',f).hidden=!group;
+  $('[data-problem-label]',f).textContent=group?group.question:'What do you need help with?';
+  $('[data-context-label]',f).textContent=group?group.context:'Stage';
+  $('[data-org-label]',f).textContent=group?group.org:'Organisation';
+  $('[data-offer-label]',f).textContent=group?group.offerLabel:'Service';
+  if(group&&pre){
+   if(group.problems.includes(pre))x.problem.value=pre;
+   if(group.offers.includes(pre))x.offer.value=pre;
+   if(pre==='Not sure yet, I need a plan'&&w==='founder')x.offer.value='Marketing audit';
+  }
+  follow.hidden=true;
+ }
+ x.audience.addEventListener('change',function(){setAudience(x.audience.value)});
+ f.addEventListener('input',function(){follow.hidden=true;x.visitor.setCustomValidity('')});
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var group=ENQUIRY[x.audience.value],name=x.visitor.value.trim();
+  if(!name){x.visitor.setCustomValidity('Please enter your name.');f.reportValidity();return}
+  if(!group||!f.reportValidity())return;
+  var msg=['Hi Aryan,','Audience: '+group.label,'I need help with: '+x.problem.value,'Name: '+name];
+  if(x.offer.value)msg.push('Interested in: '+x.offer.value);
+  if(x.context.value)msg.push(group.context+': '+x.context.value);
+  if(x.org.value.trim())msg.push(group.org+': '+x.org.value.trim());
+  if(x.notes.value.trim())msg.push('Details: '+x.notes.value.trim());
+  var body=msg.join('\n');
+  var waLink=$('[data-enquiry-wa]',follow),email=$('[data-enquiry-email]',follow);
+  waLink.href=wa(body);
+  email.href='mailto:marketing@scalewitharyan.com?subject='+encodeURIComponent('Enquiry from '+name)+'&body='+encodeURIComponent(body);
+  var byEmail=e.submitter&&e.submitter.value==='email';
+  $('[role="status"]',follow).textContent='Your '+(byEmail?'email':'WhatsApp')+' draft is ready. Review it and send when you’re ready.';
+  follow.hidden=false;
+  (byEmail?email:waLink).click();
+ });
+ setAudience(host.dataset.audience||'');
+ return {start:function(w,pre){f.reset();x.visitor.setCustomValidity('');setAudience(w,pre)}};
+}
+var mod=mk($('#modalForm')),inlineHost=$('#inlineForm'),last=null;
+if(inlineHost)mk(inlineHost);
+var behind=[$('#nav'),$('#top'),$('footer'),bar,$('.skip-link')].filter(Boolean);
+function open(w,n){last=D.activeElement;mod.start(w||(inlineHost&&inlineHost.dataset.audience)||'',n);mo.classList.add('on');D.body.style.overflow='hidden';bar.classList.remove('on');behind.forEach(function(el){el.inert=true});$('#mox').focus()}
 function close(){mo.classList.remove('on');D.body.style.overflow='';behind.forEach(function(el){el.inert=false});onS();if(last)last.focus({preventScroll:true})}
 $$('[data-open]').forEach(function(b){b.addEventListener('click',function(){open(b.getAttribute('data-open'),b.getAttribute('data-need'))})});
 $('#mox').onclick=close;mo.addEventListener('click',function(e){if(e.target===mo)close()});
@@ -171,7 +229,7 @@ addEventListener('keydown',function(e){
  if(!mo.classList.contains('on'))return;
  if(e.key==='Escape'){close();return}
  if(e.key!=='Tab')return;
- var focusable=$$('button:not(:disabled),a[href],input:not(:disabled)',mo).filter(function(el){return el.getClientRects().length});
+ var focusable=$$('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled)',mo).filter(function(el){return el.getClientRects().length});
  var first=focusable[0],end=focusable[focusable.length-1],active=D.activeElement;
  if(e.shiftKey&&active===first){e.preventDefault();end.focus()}
  else if(!e.shiftKey&&active===end){e.preventDefault();first.focus()}

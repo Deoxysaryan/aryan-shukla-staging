@@ -801,9 +801,32 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 .hero .chipf{box-shadow:0 4px 16px rgba(0,0,0,.14)}
 .bar{box-shadow:none}
 footer{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+.enquiry-layout{display:grid;align-items:start;gap:22px 42px}
+.enquiry-layout>div{min-width:0}
+.enquiry-direct{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;text-decoration:underline;text-underline-offset:3px;color:var(--dt)}
+.contact-enquiry>h2{font-size:22px;margin-bottom:12px}
+.enquiry-form{box-shadow:none;border:1px solid var(--hr);padding:20px}
+.enquiry-fields{display:grid;gap:12px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.enquiry-fields label{display:grid;gap:5px;min-width:0;font-size:14px;font-weight:800;align-content:start}
+.enquiry-fields label[hidden],.enquiry-followup[hidden]{display:none}
+.enquiry-fields small{color:var(--g);font-size:13px;font-weight:500}
+.enquiry-fields input,.enquiry-fields select,.enquiry-fields textarea{display:block;min-height:46px;width:100%;min-width:0;padding:9px 10px;border:1px solid #9a9995;border-radius:var(--radius);background:white;color:var(--k);font:inherit;font-size:16px;font-weight:500}
+.enquiry-fields select:disabled{color:var(--g);border-color:var(--l);background:var(--t)}
+.enquiry-fields textarea{resize:vertical}
+.enquiry-wide{grid-column:1/-1}
+.enquiry-fields:has([data-context-field][hidden]) .enquiry-audience{grid-column:1/-1}
+.enquiry-note{margin:14px 0 10px;color:var(--g);font-size:14px;line-height:1.5}
+.enquiry-actions{display:flex;flex-wrap:wrap;gap:8px}
+.enquiry-actions .btn{flex:1 1 155px;font-size:15px}
+.enquiry-followup{margin-top:12px;padding-top:10px;border-top:1px solid var(--hr);font-size:14px}
+.enquiry-followup a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:var(--dt);text-decoration:underline}
+@media(min-width:960px){.enquiry-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
 @media(max-width:699px){
- .fm .fn a{display:inline-flex;align-items:center;min-height:44px}
+ .enquiry-fields{grid-template-columns:minmax(0,1fr)}
+ .enquiry-form{padding:16px}
+ .mo .enquiry-form{padding-top:66px}
 }
 @media(min-width:700px){
  .mo .bx,.mo .fm{border-radius:var(--radius)}
+ .mo .enquiry-form{padding-top:62px}
 }
