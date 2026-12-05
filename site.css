@@ -708,6 +708,32 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 .service-icon{width:28px;height:28px;flex:none;color:var(--dt);transition:transform .2s ease}
 .service-shortcuts a:hover .service-icon{transform:translateY(-2px)}
 .service-grid .service-icon{display:block;margin-bottom:10px}
+.service-opening{display:grid;gap:20px 38px;align-items:center}
+.service-intro h1{font-size:52px;letter-spacing:0}
+.service-kicker{margin-bottom:8px;color:var(--dt);font-size:15px;font-weight:800}
+.service-intro .lead{margin-top:10px}
+.service-roles{margin-top:10px;max-width:600px;line-height:1.5}
+.service-actions{margin-top:18px}
+.service-actions .bo{background:#a94308}
+.service-actions .bo:hover{background:#873506}
+.service-audit-proof{border-left:3px solid var(--o);padding:4px 0 4px 14px;line-height:1.55}
+.service-audit-proof figcaption{margin-top:8px;color:var(--g);font-size:14px}
+.service-delivery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.service-delivery article{display:flex;flex-direction:column}
+.service-evidence{margin-top:14px;padding:10px 12px;background:var(--t);border-radius:8px;font-size:15px}
+.service-evidence p{margin:0}
+.service-evidence a{display:inline-flex;align-items:center;min-height:44px;color:var(--dt);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.service-evidence>img,.service-evidence .service-logo{width:100%;max-width:340px;aspect-ratio:16/10;object-fit:contain;border-radius:8px;margin-bottom:8px}
+@media(min-width:960px){.service-opening{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+@media(max-width:699px){
+ .service-intro{padding-block:22px 28px}
+ .service-intro h1{font-size:34px;line-height:1.08}
+ .service-intro .lead,.service-roles{font-size:16px;line-height:1.45}
+ .service-actions{gap:8px;margin-top:14px}
+ .service-actions .btn{min-height:46px;font-size:15px;padding:10px 12px}
+ .service-audit-proof{font-size:15px}
+ .service-delivery{grid-template-columns:minmax(0,1fr);gap:12px}
+}
 .home-quotes{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px 28px}
 .home-quotes figure{border-top:2px solid var(--o);padding-top:14px}
 .home-quotes img{width:100%;aspect-ratio:16/10;height:auto;object-fit:contain;background:var(--t);border-radius:8px;margin-bottom:12px}
