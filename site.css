@@ -652,6 +652,23 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 .case-result strong{color:var(--dt)}
 .site-next{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-bottom:18px}
 .contact-actions{margin-top:20px}
+.page-intro+section{padding-top:36px}
+.home-services,.home-proof,.home-contact{padding-block:40px}
+.service-shortcuts,.home-quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.service-shortcuts a{display:flex;align-items:center;gap:10px;min-height:58px;padding:12px 0;border-bottom:1px solid var(--hr);font-weight:800}
+.service-shortcuts a:hover{color:var(--dt)}
+.service-icon{width:28px;height:28px;flex:none;color:var(--dt);transition:transform .2s ease}
+.service-shortcuts a:hover .service-icon{transform:translateY(-2px)}
+.service-grid .service-icon{display:block;margin-bottom:10px}
+.home-quotes{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px 28px}
+.home-quotes figure{border-top:2px solid var(--o);padding-top:14px}
+.home-quotes blockquote{font-size:18px;line-height:1.55}
+.home-quotes figcaption{font-size:15px;color:var(--g);margin-top:10px}
+.service-film{margin-inline:0}
+.student-film .audience-film{margin-inline:0}
+.work-voices-heading{margin-top:40px}
+#services article{scroll-margin-top:12px}
+.home-contact .btn{margin-top:10px}
 @media(max-width:699px){
  html{scroll-padding-top:116px}
  .site-nav .w{gap:0}
@@ -660,4 +677,9 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
  .logo{min-height:42px}
  .page-intro{padding-block:34px}
  .site-next .btn{width:100%}
+}
+@media(max-width:359px){
+ html{scroll-padding-top:138px}
+ .site-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+ .site-links a{justify-content:center}
 }

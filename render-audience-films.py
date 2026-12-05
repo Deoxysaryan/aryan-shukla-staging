@@ -84,6 +84,28 @@ def frame(kind, t):
             label(d, (400, 442), '"gave us a roadmap for growth."', 26, "white")
             label(d, (400, 474), "Sumir Chadha, Steam PRO", 24, "#ffad77")
             foot = ""
+    elif kind in ("service-plan", "mentoring-plan"):
+        service = kind == "service-plan"
+        title = "FROM AUDIT TO ACTION" if service else "YOUR NEXT CAREER STEP"
+        beats = [
+            ("Review", "Offer, site and ads"),
+            ("Prioritize", "Fix, owner, metric"),
+            ("Deliver", "Your team or M2M"),
+        ] if service else [
+            ("Compare roles", "What fits your skills?"),
+            ("Practice sales", "Explain why an idea matters"),
+            ("Pick a next step", "A role or skill to work on"),
+        ]
+        steps = [((400, 134+i*112), heading, detail) for i, (heading, detail) in enumerate(beats)]
+        for i, (point, heading, detail) in enumerate(steps):
+            if i:
+                edge(d, steps[i-1][0], point, ease((t-i*3+1)/1.2), t)
+        for i, ((x, y), heading, detail) in enumerate(steps):
+            if t >= i*3:
+                p = ease((t-i*3)/.45)
+                node(d, x, y+(1-p)*12, heading, detail, 460)
+                label(d, (128, y), "0"+str(i+1), 30, ORANGE)
+        foot = "Track enquiries and sales after the fix." if service else "Sales and career mentoring with Aryan"
     else:
         title = "TRAIN ON REAL WORK"
         node(d, 400, 142, "Aryan", "Trainer and mentor")
