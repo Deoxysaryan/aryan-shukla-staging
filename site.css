@@ -394,6 +394,17 @@ section{padding:68px 0;position:relative}
 .orb-t{left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%)}
 footer{background:var(--k);color:#bdbdbd;padding:0 0 calc(110px + env(safe-area-inset-bottom));font-size:14px;font-weight:600}
 footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+.home-footer .footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:28px}
+.home-footer h2{font-size:19px;letter-spacing:0;line-height:1.25;color:#fff;margin:0 0 8px}
+.home-footer a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.home-footer a:hover{text-decoration:underline;text-underline-offset:4px;color:#fff}
+.footer-place{display:block}
+.footer-contact>a{display:flex;width:fit-content;max-width:100%}
+.footer-social{display:flex;flex-wrap:wrap;gap:4px 16px}
+.footer-sitemap ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+@media(max-width:699px){
+ .home-footer .footer-grid{grid-template-columns:1fr;gap:18px}
+}
 /* sticky bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-top:1px solid rgba(26,26,26,.08);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .bar.on{transform:none}
