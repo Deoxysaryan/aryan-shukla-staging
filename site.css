@@ -754,9 +754,8 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 .home-quotes{display:grid;grid-auto-flow:column;grid-auto-columns:100%;grid-template-columns:none;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:auto;overscroll-behavior-inline:contain}
 .home-quotes figure{min-width:0;scroll-snap-align:start;border-top:2px solid var(--o);padding-top:14px}
 .home-quotes img{width:100%;aspect-ratio:16/10;height:auto;object-fit:contain;background:var(--t);border-radius:8px;margin-bottom:12px}
-.proof-chart{display:grid;align-content:center;gap:18px;aspect-ratio:16/10;margin-bottom:12px;padding:18px;border-radius:8px;background:var(--t);font-weight:800}
-.proof-chart i{display:block;height:9px;margin-top:5px;border-radius:8px;background:var(--dt)}
-.proof-chart .proof-bar-before{width:39.4%;background:#655750}
+.home-quotes .proof-quote-only{align-self:start;padding-block:20px 12px}
+.home-quotes .proof-quote-only blockquote{font-size:22px;line-height:1.4;margin-top:14px}
 @media(min-width:700px){.home-quotes{grid-auto-columns:calc((100% - 16px)/2)}}
 .home-quotes .proof-result{margin:5px 0 10px;line-height:1.4}
 .proof-result strong{color:var(--dt);font-size:21px}
