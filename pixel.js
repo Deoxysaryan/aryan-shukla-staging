@@ -106,7 +106,7 @@
  const panel=document.createElement('dialog');
  panel.id='pixel-chat';
  panel.setAttribute('aria-labelledby','pixel-name');
- panel.innerHTML=`<header><img src="img/pixel/avatar.png" alt="" width="44" height="44"><div><b id="pixel-name">Ask Aryan</b><small>Automated guide</small></div><button data-sound aria-pressed="false">Voice off</button><button data-close aria-label="Close chat">×</button></header>
+ panel.innerHTML=`<header><img src="img/pixel/avatar.png" alt="" width="44" height="44"><div><b id="pixel-name">Ask Aryan</b><small>Automated guide</small></div><button data-sound aria-pressed="false">Play intro</button><button data-close aria-label="Close chat">×</button></header>
  <div class="pixel-feed"><div role="log" aria-live="polite"></div><div class="pixel-options"></div></div>
  <form><input required aria-label="Ask about Aryan" maxlength="240" placeholder="Ask about Aryan’s work"><button>Ask</button></form>
  <small><span>AI voice prompts</span> · <a href="https://wa.me/918860557250" target="_blank" rel="noopener">WhatsApp Aryan</a></small>`;
@@ -124,10 +124,10 @@
  const find=s=>panel.querySelector(s), log=find('[role=log]'), options=find('.pixel-options'), feed=find('.pixel-feed'), sound=find('[data-sound]');
  let enabled=false,ctx,clip='start';
  const player=new Audio();
- function stop(){cancelAudio();player.pause();player.currentTime=0}
+ function stop(){player.pause();player.currentTime=0}
  function read(){
   stop();
-  if(!enabled||!clip||live&&session)return;
+  if(!enabled||!clip)return;
   player.src='img/pixel/'+clip+'.mp3';
   player.play().catch(()=>{if(panel.open&&enabled)sound.textContent='Retry audio'});
  }
@@ -141,9 +141,10 @@
   tone.connect(gain).connect(ctx.destination);
   tone.start();tone.stop(ctx.currentTime+.13);
  }
+ player.onended=()=>{if(live){enabled=false;sound.textContent='Play intro';sound.setAttribute('aria-pressed','false')}};
  sound.onclick=()=>{
   enabled=!enabled;
-  sound.textContent=enabled?'Voice on':'Voice off';
+  sound.textContent=enabled?'Stop intro':'Play intro';
   sound.setAttribute('aria-pressed',String(enabled));
   ping();read();
  };
@@ -163,44 +164,21 @@
    options.append(b);
   }
  }
- // Enable only on staging after the private inference endpoint is verified.
- const endpoint='';
- let session='',request,scheduled=0;
- const sources=new Set();
- function cancelAudio(){
-  for(const node of sources)node.stop();
-  sources.clear();
-  scheduled=0;
- }
- function playChunk(data,rate){
-  if(!enabled||!panel.open||!ctx)return;
-  const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
-  const samples=new Int16Array(bytes.buffer);
-  if(!samples.length)return;
-  const buffer=ctx.createBuffer(1,samples.length,rate);
-  buffer.copyToChannel(Float32Array.from(samples,x=>x/32768),0);
-  const node=ctx.createBufferSource();
-  node.buffer=buffer;
-  node.connect(ctx.destination);
-  sources.add(node);
-  node.onended=()=>sources.delete(node);
-  scheduled=Math.max(ctx.currentTime+.05,scheduled);
-  node.start(scheduled);
-  scheduled+=buffer.duration;
- }
+ const endpoint='https://ask-aryan-staging.swa-release-ckljst.workers.dev/ask';
+ let request;
  async function conversation(question){
   busy=true;
-  stop();
+  stop();player.onended();
   options.replaceChildren();
   line(question,true);
   const bubble=line('Thinking…');
   feed.scrollTop=feed.scrollHeight;
   request=new AbortController();
-  const timeout=setTimeout(()=>request.abort(),90000);
+  const timeout=setTimeout(()=>request.abort(),18000);
   let received=false,done=false;
   try{
    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({question,session,voice:enabled}),signal:request.signal,credentials:'omit'});
+    body:JSON.stringify({question,history:turns.slice(-4)}),signal:request.signal,credentials:'omit'});
    if(!response.ok)throw Error('Unavailable');
    const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
    let partial='';
@@ -212,19 +190,17 @@
     for(const row of lines){
      const packet=JSON.parse(row);
      if(packet.text){
-      session=packet.session;
+      turns.push({question,answer:packet.text});if(turns.length>4)turns.shift();
       received=true;
       bubble.textContent=packet.text;
       feed.scrollTop=feed.scrollHeight;
      }
-     if(packet.audio)playChunk(packet.audio,packet.rate);
      if(packet.done)done=true;
     }
    }
    if(!received||!done)throw Error('Interrupted');
   }catch{
    if(!received)bubble.textContent='I couldn’t connect. Please try again or message Aryan on WhatsApp.';
-   else if(enabled&&panel.open)line('Voice interrupted. The text reply is above.');
   }finally{
    clearTimeout(timeout);
    request=null;
@@ -232,7 +208,7 @@
   }
  }
  const live=endpoint.startsWith('https://')&&location.hostname==='deoxysaryan.github.io';
- if(live)find('small span').textContent='AI replies and cloned voice';
+ if(live)find('small span').textContent='Chat via Cloudflare AI';
  const turns=[];
  let pending='', subject=topics[0], busy=false;
  async function compose(q,source){
@@ -313,7 +289,7 @@
  line("What would you like to work on?");choices(topics);
  launch.onclick=()=>{panel.showModal();ping();read()};
  find('[data-close]').onclick=()=>panel.close();
- panel.onclose=()=>{request?.abort();stop()};
+ panel.onclose=()=>{request?.abort();stop();player.onended()};
  panel.onclick=e=>{if(e.target===panel && !panel.matches(':hover'))panel.close()};
  if('IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>{

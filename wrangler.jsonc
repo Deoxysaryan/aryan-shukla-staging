@@ -1,0 +1,19 @@
+{
+  "name": "ask-aryan-staging",
+  "main": "backend/ask.mjs",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "ai": {
+    "binding": "AI"
+  },
+  "ratelimits": [
+    {
+      "name": "LIMIT",
+      "namespace_id": "4123",
+      "simple": {
+        "limit": 12,
+        "period": 60
+      }
+    }
+  ]
+}
