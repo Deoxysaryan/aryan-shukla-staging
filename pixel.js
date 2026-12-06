@@ -459,13 +459,17 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopScene()});
  launch.addEventListener('click',stopScene);
 
+ const guide=document.createElement('a');
+ guide.style.cssText='position:absolute;right:calc(6% + 84px);top:2px;height:44px;display:flex;align-items:center;z-index:2;font:700 14px system-ui;text-decoration:underline;text-underline-offset:3px;color:inherit';
  function react(){
+  if(!reduced.matches){scene(walker.parentElement,pose);return}
   stopScene();
   move(still,step);
+  guide.style.visibility="hidden";
   if(step%5===3&&!reduced.matches)animate(still,'none|translateX(-85px)|none',850);
   note.textContent=['Hey!','Huh?','Again?','Catch me!','Busy here!'][step++%5];
   clearTimeout(pause);
-  pause=setTimeout(()=>note.textContent='',1500);
+  pause=setTimeout(()=>{note.textContent='';guide.style.visibility=''},1500);
  }
  walker.onclick=react;
  function visit(section,next){
@@ -476,7 +480,25 @@
   if(lastMove||scrollY<25||section.matches(".page-enquiry,.page-intro,.hero")||section.querySelector("form"))return;
   lastMove=Date.now();
   section.append(walker);
-  scene(section,next);
+  prop.hidden=true;
+  still.src='img/pixel/'+next+'.png';
+  walker.setAttribute('aria-label','Play Aryan’s animation');
+  const routes={
+   index:['home-quotes','Hear from clients'],institutions:['growth-numbers','See a workshop'],
+   students:['training-areas','Explore skills'],services:['services','Compare services'],
+   work:['nng','See the NNG case'],contact:['contact-enquiry','Prepare an enquiry'],
+   'ai-enablement':['reels','Watch AI examples'],about:['record','See my experience']
+  };
+  const [id,title]=routes[pageKey]||[];
+  const target=document.getElementById(id);
+  const ahead=target&&target.getBoundingClientRect().top>innerHeight;
+  guide.href='#'+(ahead||pageKey==='contact'?id:'page-enquiry');
+  guide.textContent=ahead||pageKey==='contact'?title:({
+   students:'Ask about training',institutions:'Plan a workshop',founders:'Discuss an audit',
+   'ai-enablement':'Plan AI training',audiences:'Ask where to start',index:'Discuss an audit'
+  }[pageKey]||'Discuss your project');
+  section.append(guide);
+  if(!reduced.matches)move(still,0);
  }
  document.addEventListener('play',stopScene,true);
  let settled;
