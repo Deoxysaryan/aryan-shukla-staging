@@ -1,4 +1,5 @@
 (() => {
+  if (location.hostname !== 'scalewitharyan.com') return;
   const id = document.currentScript.dataset.ga;
   const key = 'swa-analytics';
   const choice = document.querySelector('#analytics-choice');

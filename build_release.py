@@ -24,7 +24,8 @@ if root in out.parents:
     raise SystemExit('Use a new directory outside the staging repository')
 out.mkdir()
 urls = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-measurement = os.getenv('GA4_MEASUREMENT_ID', '')
+default_id = 'G-G5MG85MECB' if origin.hostname == 'scalewitharyan.com' else ''
+measurement = os.getenv('GA4_MEASUREMENT_ID', default_id)
 if measurement and not re.fullmatch(r'G-[A-Z0-9]{10}', measurement):
     raise SystemExit('Invalid GA4 measurement ID')
 def analytics(html):
