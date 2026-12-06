@@ -303,8 +303,13 @@ function mk(host){
   select.replaceChildren(new Option(placeholder,''));
   values.forEach(function(value){select.add(new Option(value,value))});
  }
+ function showOffer(){
+  $('summary',more).firstChild.textContent=x.offer.value?x.offer.value+' · Edit details ':'Add details ';
+ }
+ x.offer.addEventListener('change',showOffer);
  function setAudience(w,pre){
   var group=ENQUIRY[w];
+  more.open=false;
   f.querySelectorAll('[name=audience]').forEach(input=>input.checked=!!group&&input.value===w);
   var needs=$('.needs',f);
   needs.hidden=!group;
@@ -312,7 +317,7 @@ function mk(host){
   if(group)group.problems.concat(['Not sure / something else']).forEach(function(value){
    var choice=D.createElement('label'),input=D.createElement('input'),caption=D.createElement('span');
    input.type='radio';input.name='problem';input.required=true;input.value=value;
-   caption.textContent=value;
+   caption.textContent=value==='Communicating clearly at work'?'Clear workplace messages':value;
    choice.append(input,caption);needs.append(choice);
   });
   options(x.offer,'Not sure / no preference',group?group.offers:[]);
@@ -326,8 +331,8 @@ function mk(host){
   if(group&&pre){
    if(group.problems.includes(pre))x.problem.value=pre;
    if(group.offers.includes(pre))x.offer.value=pre;
-   if(x.offer.value)more.open=true;
   }
+  showOffer();
   clearDraft();
  }
  f.querySelectorAll('[name=audience]').forEach(function(input){

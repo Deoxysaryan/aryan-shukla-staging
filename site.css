@@ -1184,3 +1184,42 @@ main .contact-enquiry .enquiry-form{padding:22px}
 main .page-intro h1,main h1.hl{line-height:1.17}
 #intro .vf img,.ai-offer video:not(.started){filter:grayscale(1)}
 .service-delivery details.phone-detail summary{cursor:pointer;color:var(--dt);font-weight:700;padding:12px 0}
+.pt .lead+p,.service-intro .lead+p{margin-top:12px}
+.audience-film figcaption,.home-overview figure figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.audience-film figcaption span,.home-overview figcaption span{white-space:nowrap}
+.ai-offer .ai-proof-link{display:inline-flex;align-items:center;margin-top:6px}
+.fm .role-choice label input[type=radio]{flex:none}
+.fm .role-choice:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:8px}
+.fm fieldset.needs:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+.fm fieldset.needs label{padding:8px;line-height:1.28}
+.fm fieldset.needs label span{font-weight:600;overflow-wrap:normal}
+.fm .enquiry-fields{row-gap:18px}
+.fm .enquiry-more summary{line-height:1.5}
+#founders .pf+.btn{margin-top:20px}
+.service-delivery article>.enquiry-direct{margin-top:auto;align-self:start}
+.project-list article>a{margin-top:auto;display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:379px){.fm fieldset.needs:not([hidden]){grid-template-columns:1fr}}
+@media(max-width:700px){
+ .home-services .site-next{display:grid;gap:10px}
+ .home-services .site-next a{width:100%}
+ .portfolio-track .site{flex:0 0 90%;width:90%}
+}
+@media(min-width:900px){
+ .per>.audience-film{grid-row:1}
+ #institutions .per>.pc,#freshers .per>.pc{grid-area:2/2;display:block;align-self:center;padding:20px 24px}
+ #freshers .pc .record-caption{margin:18px 0 10px}
+ #institutions .per>.pn{grid-column:1/-1}
+ #institutions .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+ #institutions .steps li{margin:0}
+ #institutions .steps:before{display:none}
+ .study-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .study-options a{padding:12px}
+ .study-options b{line-height:1.28;margin-bottom:8px}
+ #founders .strip.rv{flex-direction:row;align-items:center;justify-content:space-between;gap:20px}
+ #founders .strip .btn{margin:0}
+ .portfolio-track.scr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;overflow:visible}
+ .portfolio-track.scr .site{min-width:0;width:100%;overflow-wrap:anywhere}
+ .case-grid.project-list{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .project-list article{grid-column:span 2}
+ .project-list article:nth-last-child(-n+2){grid-column:span 3}
+}
