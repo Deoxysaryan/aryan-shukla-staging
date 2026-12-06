@@ -1,6 +1,6 @@
 @font-face{font-family:'PJS Fallback';src:local('Arial'),local('ArialMT');font-weight:100 649;size-adjust:105.5%;ascent-override:98.6%;descent-override:20.9%;line-gap-override:0%}
 @font-face{font-family:'PJS Fallback';src:local('Arial Bold'),local('Arial-BoldMT');font-weight:650 900;size-adjust:100.4%;ascent-override:103.6%;descent-override:21.9%;line-gap-override:0%}
-:root{--o:#F07A24;--o2:#FA6B16;--o3:#FD8842;--oh:#A53E0B;--k:#191919;--t:#F6F6F5;--t2:#FAEEE6;--l:#DEDCD9;--g:#535452;--do:#A53E0B;--dt:#A53E0B;--hr:rgba(26,26,26,.15);--e:cubic-bezier(.2,.7,.2,1);--radius:8px}
+:root{--o:#F07A24;--display-orange:#E25A00;--o2:#FA6B16;--o3:#FD8842;--oh:#B94300;--k:#191919;--t:#F6F6F5;--t2:#FAEEE6;--l:#DEDCD9;--g:#535452;--do:#B94300;--dt:#B94300;--hr:rgba(26,26,26,.15);--e:cubic-bezier(.2,.7,.2,1);--radius:8px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px;-webkit-tap-highlight-color:rgba(240,122,36,.16)}
 body{font-family:'Plus Jakarta Sans','PJS Fallback',system-ui,-apple-system,Segoe UI,sans-serif;color:var(--k);background:#fff;font-weight:500;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -13,6 +13,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .nw{white-space:nowrap}
 .w{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
 .o{color:var(--oh)}
+h1 .o,h2 .o{color:var(--display-orange)}
 .dark .o{color:var(--o)}
 .prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--o);z-index:60;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 /* nav */
@@ -26,8 +27,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .nl a:hover{color:var(--oh)}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 19px;border-radius:var(--radius);font-weight:800;font-size:16px;line-height:1.2;transition:background .2s,color .2s,border-color .2s;text-align:center}
-.bo{background:var(--dt);color:#fff}
-.bo:hover{background:#82310a}
+.bo{background:#FF8024;color:var(--k)}
+.bo:hover{background:#FF9646}
 .bk{background:var(--k);color:#fff}
 .bk:hover{transform:translateY(-2px)}
 .bl{border:1px solid #999894;color:var(--k);background:#fff}
@@ -567,11 +568,11 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 .steps strong{color:var(--k);font-weight:800}
 .hw{border-top:1px solid var(--hr);padding:24px 0 0;margin-top:48px}
 .roles span{background:transparent;border:1px solid var(--hr);color:#963900}
-.hero .o{color:#a94308}
+.hero .o{color:var(--display-orange)}
 .hero .blob{display:none}
 .hero .ph{border-radius:8px;box-shadow:none}
 .hero .chipf{animation:none;border-radius:8px;background:#fff}
-.hero .chipf b{color:#a94308;letter-spacing:0}
+.hero .chipf b{color:var(--display-orange);letter-spacing:0}
 .hero .hl{letter-spacing:0}
 .hero-name{display:block;margin:0 0 12px;font-size:16px;font-weight:800;color:var(--k)}
 .hw h2{margin-bottom:0}
@@ -663,8 +664,6 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 .hero-name span{color:var(--g);font-weight:600}
 .hero-audience{font-size:14px;font-weight:800;color:var(--dt);margin-bottom:8px}
 .hero h1{font-size:56px;line-height:1.08;letter-spacing:0;text-wrap:balance}
-.hero .cta .bo{background:#a94308}
-.hero .cta .bo:hover{background:#873506}
 .hero-credibility{border-left:3px solid var(--o);padding-left:12px;margin-bottom:16px;font-size:15px}
 .hero-credibility p{font-weight:700}
 .hero-credibility a,.hero-other{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:var(--dt)}
@@ -711,8 +710,6 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 .service-intro .lead{margin-top:10px}
 .service-roles{margin-top:10px;max-width:600px;line-height:1.5}
 .service-actions{margin-top:18px}
-.service-actions .bo{background:#a94308}
-.service-actions .bo:hover{background:#873506}
 .service-audit-proof{border-left:3px solid var(--o);padding:4px 0 4px 14px;line-height:1.55}
 .service-audit-proof figcaption{margin-top:8px;color:var(--g);font-size:14px}
 .service-delivery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
@@ -756,8 +753,6 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 #services article{scroll-margin-top:12px}
 .home-contact .lead{max-width:650px}
 .home-contact .cta{margin-top:16px}
-.home-contact .bo{background:#a94308}
-.home-contact .bo:hover{background:#873506}
 @media(max-width:699px){
  html{scroll-padding-top:116px}
  .site-nav .w{gap:0}
