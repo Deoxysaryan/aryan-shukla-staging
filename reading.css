@@ -185,3 +185,177 @@
  .home-footer :is(.footer-contact,.footer-sitemap) a{font-size:15px;font-weight:500}
  main .audit-feedback{margin-top:20px}
 }
+
+/* Keep adjacent FAQ and enquiry sections visually connected. */
+main section.search-faq:not(.debut){padding-block:40px}
+main section:has(+ .search-faq):not(.debut){padding-bottom:36px}
+main .search-faq + section.page-enquiry{padding-top:36px}
+
+.page-about .journey li:last-child::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  height: 6px;
+  background: #ccc;
+  width: 1px;
+}
+@media (max-width: 800px) {
+  .page-about main .section-jumps { grid-template-columns: 1fr; }
+  .page-ai-enablement main .ai-hero { padding-top: 12px; }
+  .page-audiences main .paths .path {
+    grid-template-columns: 50px minmax(0,1fr) 28px;
+    gap: 10px;
+  }
+  .page-audiences .paths .path .art { width: 50px; height: 50px; }
+  .page-audiences .paths .path .art svg { max-width: 100%; }
+}
+@media (min-width: 761px) {
+  .page-ai-enablement .ai-examples article {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    justify-items: start;
+  }
+  .page-ai-enablement .ai-examples details { width: 100%; }
+}
+.page-ai-enablement .reel-library { min-width: 0; }
+.page-ai-enablement .reel-library .ai-library-title { margin-top: 0; font-size: 22px; }
+
+/* The source logo ends midway through a decorative flourish. */
+.auralis-case main img[src="img/auralis_logo.jpg"] {
+  aspect-ratio: 613 / 446;
+  height: auto;
+  object-fit: cover;
+  object-position: center 55%;
+}
+@media (min-width:801px) {
+  .identity-story main .story-method .story-columns {
+    grid-template-columns: minmax(0,2fr) minmax(0,3fr);
+  }
+  .identity-story main .story-method li+li {
+    margin-top:16px;
+    padding-top:16px;
+  }
+  .identity-story main .story-method li+li:before {top:16px}
+}
+@media (max-width:800px) {
+  .identity-story main .story-method li {padding-block:0}
+  .identity-story main .story-method li:before {top:2px}
+  .identity-story main .story-method li+li {margin-top:16px;padding-top:18px}
+  .identity-story main .story-method li+li:before {top:20px}
+  .contact-page main .ttx .lead {margin-bottom:8px}
+  .contact-page main .contact-enquiry {margin-top:10px}
+}
+@media (max-width:520px) {
+  .destination-case main img.site-shot {
+    aspect-ratio: 4 / 5;
+    height:auto;
+    object-fit:cover;
+    object-position:97% center;
+  }
+}
+
+.page-students #training-areas { margin-top: 20px; }
+.page-institutions .per .pc .chips span { background: transparent; }
+
+@media (min-width: 900px) {
+  .page-students .study-options b { text-wrap: balance; min-height: 2.56em; }
+  .page-students .study-options { grid-template-columns: 1fr 1fr 1.18fr; }
+}
+
+@media (min-width: 960px) {
+  .page-founders .prh .btn + .enquiry-direct { margin-inline-start: 16px; }
+  .page-founders #jr .sn { left: calc(50% - 8px); }
+  .page-founders #jr .ln { inset-inline: calc((100% - 32px) / 6); }
+  .page-institutions .per .training-copy .fmt > li { padding-block: 32px; }
+  .page-institutions .per .session-photo { max-width: 340px; margin-inline: auto; }
+}
+
+@media (width < 960px) {
+  /* Connect consecutive markers regardless of card height. */
+  .page-founders #jr .ln { display: none; }
+  .page-founders #jr .stg:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 24px;
+    height: calc(100% + 14px);
+    width: 2px;
+    background: var(--m2m-orange);
+  }
+}
+
+@media (min-width: 960px) {
+  .rido-study .story-method .story-columns {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+@media (max-width: 640px) {
+  body.rido-study main section.rido-enquiries { padding-bottom: 20px; }
+  body.rido-study main section.rido-enquiries + section { padding-top: 20px; }
+  .everyman-study .study-open figcaption a {
+    display: block;
+    width: fit-content;
+    margin-top: 6px;
+  }
+  .everyman-study .study-open img.site-shot {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: left center;
+  }
+}
+
+.layout-work #work :is(.reel,.film-controls) {
+  max-width: 720px;
+  margin-inline: auto;
+}
+.layout-work #work .brands .brd .bi {
+  height: auto;
+  aspect-ratio: 16/9;
+}
+.layout-work #work .brands .bi img,
+.layout-work #auralis-project figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width:801px) {
+  .layout-index #home-quotes .client-mark {
+    height: 48px;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .layout-index #home-quotes .proof-result { min-height: 2lh; }
+  .layout-services #services .enquiry-direct {
+    display: inline-flex;
+    margin: 0 0 0 16px;
+  }
+  .layout-services #services article:has(.enquiry-direct) details:not([open]) {
+    display: inline-block;
+  }
+}
+@media (max-width:800px) {
+  .layout-index #home-proof,
+  .layout-services #start-with-audit { padding-bottom: 32px; }
+  .layout-index #who,
+  .layout-services #audit-film { padding-top: 32px; }
+  .layout-index #nng-review figcaption strong { display: block; }
+  .layout-services #services .site-next .btn { width: 100%; }
+  .layout-work #work .sc-w,
+  .layout-work #work .portfolio-track.scr {
+    margin-inline: 0;
+    padding-inline: 0;
+    width: 100%;
+  }
+  .layout-work #work .portfolio-track.scr {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-auto-flow: row;
+    gap: 16px;
+  }
+  .layout-work #work .portfolio-track .site { width: 100%; min-width: 0; }
+}
