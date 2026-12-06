@@ -51,7 +51,7 @@ def frame(t):
     if 2.65<=t<8.15:
         # Three misregistered pieces resolve into the delivered website.
         q=ov.smooth((t-5.55)/.8)
-        strip=site.resize((648,252),Image.Resampling.LANCZOS).crop((0,63,648,202))
+        strip=site.resize((648,252),Image.Resampling.LANCZOS).crop((0,37,648,176))
         for j,s in enumerate(("Editing","Web","Ads")):
             x=36+j*216+round((j-1)*19*(1-q))
             y=619+round((j%2)*22*(1-q))
@@ -66,23 +66,24 @@ def frame(t):
                     im.paste(cover.crop((0,0,width,58)),(x,y+40))
     elif 8.15<=t<12.5:
         # Reveal the actual linked controls, not a reconstruction of the page.
-        p=ov.smooth((t-9.4)/1.2)
-        box=tuple(a+(b-a)*p for a,b in zip((0,0,1100,428),(47,274,489,428)))
-        target=round(680*(box[3]-box[1])/(box[2]-box[0]))
-        shot=site.resize((680,target),Image.Resampling.LANCZOS,box)
-        # A rising mask exposes the site without displacing Aryan at centre.
-        h=round(min(182,target)*ov.ease((t-8.15)/.42))
-        if h:
-            im.paste(shot.crop((0,target-h,680,target)),(20,795-h))
+        if t<9.85:
+            width=round(516+60*ov.ease((t-8.15)/.46))
+            shot=site.resize((width,round(width*428/1100)),Image.Resampling.LANCZOS)
+            im.paste(shot,((720-width)//2,627))
+        else:
+            txt(672,"Two ways to reach NNG",44)
+            width=round(540+140*ov.ease((t-9.85)/.4))
+            shot=site.resize((width,round(width*56/407)),Image.Resampling.LANCZOS,(61,372,468,428))
+            im.paste(shot,((720-width)//2,718))
     elif t>=12.5:
-        if t<14:
-            txt(680,"Ad account evidence,",48)
-            txt(746,"not website bookings.",48)
+        if t<15.6:
+            txt(680,"Aryan also set up hiring",45)
+            txt(746,"for sales and social roles.",44)
         else:
             txt(651,"673 lead events",55,acid)
             txt(708,"20 Oct to 30 Nov 2026",38)
-            if t>=15.7:
-                txt(773,"Includes 54 for sales/social hiring",38)
+            txt(769,"54 of 673 were recruitment leads",38)
+            txt(821,"Not a count of bookings.",35)
     return im
 
 
