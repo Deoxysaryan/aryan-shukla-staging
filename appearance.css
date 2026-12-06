@@ -68,7 +68,8 @@ html[data-theme=dark] main .accounts{border-color:#444}
 html[data-theme=dark] main .accounts img{padding:7px 9px;box-sizing:border-box;object-fit:contain!important;border-radius:5px;height:52px!important;background:#fafafa}
 html[data-theme=dark] main .accounts img.mark-2,
 html[data-theme=dark] main img.client-mark:is(.mark-2,.mark-6,[src$="mamabefit.png"]){background:#151515;border:1px solid #555;padding:0;object-fit:contain}
-html[data-theme=dark] main .accounts img.mark-0{background:#333;padding:0}
+main .accounts img.client-mark.mark-0{filter:none}
+html[data-theme=dark] main .accounts img.mark-0{background:transparent;padding:0}
 @media(max-width:500px){
  html[data-theme=dark] main .accounts img{padding:5px;height:44px!important}
  html[data-theme=dark] main .accounts img:is(.mark-2,.mark-0){padding:0}
