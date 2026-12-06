@@ -1,3 +1,10 @@
+main .debut .speaker{object-position:62% 12%;filter:contrast(1.04) saturate(.92)}
+@media(min-width:801px){
+ main .debut .speaker{width:min(58%,900px);mask-image:linear-gradient(90deg,transparent 7%,#000 37%)}
+}
+@media(max-width:800px){
+ main .debut .speaker{height:clamp(152px,47vw,360px);object-position:55% 18%}
+}
 .site-nav .logo img{width:124px;height:auto}
 .audit-link,#pixel-chat form button{background:#171717;color:white;padding:11px 14px;font-size:14px;font-weight:750;border-radius:7px;white-space:nowrap}
 .audit-link:hover,#pixel-chat form button:hover{background:#a83900}
