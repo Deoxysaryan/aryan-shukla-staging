@@ -78,3 +78,88 @@
  main .debut h1{font-size:30px}
  main .film-controls{column-gap:2px}
 }
+
+/* Breathing space on phones: lighter text weights, wider margins, more air between blocks */
+@media(max-width:800px){
+ body{--mobile-gutter:clamp(22px,6.4%,32px);font-weight:400}
+ main{letter-spacing:.005em}
+ /* Weights: headings stay strong, everything people read becomes regular */
+ main :is(h1,h2),main :is(h1,h2) .o{font-weight:700;letter-spacing:-.4px}
+ main h3,main .ptx b,main li>b,main li>strong,main .story-title,main .proof-line,main dl dt{font-weight:700}
+ main :is(p,li,dd,figcaption,td){font-weight:400}
+ main .fx{font-weight:500;line-height:1.55;font-size:15.5px}
+ main .fx span{font-weight:500}
+ main .ptx span{font-weight:400;line-height:1.5;margin-top:6px}
+ main .dl>div,main .rv span,main .tx span,main li>span,main .fnote{font-weight:400}
+ main .src{font-weight:400;line-height:1.6}
+ main blockquote,main .pq{font-weight:600;line-height:1.48}
+ main .chips span{font-weight:500}
+ main .audience-film figcaption,main figcaption a,main .ai-proof-link{font-weight:600}
+ main .strip p{font-weight:500;line-height:1.55}
+ main :is(.tag,.scope,.hero-audience){font-weight:700}
+ main .stg .wv{font-weight:700}
+ main .search-faq summary,main details.phone-detail>summary,main details.ai-collection>summary{font-weight:600}
+ main .btn,main a.btn,main button.btn,main .ai-action,main .back-work,main nav.w>a{font-weight:700}
+ main .enquiry-form label>span,main .role-choice label span{font-weight:500}
+ main .numbers div{font-weight:500}
+ /* Space: wider sections, clearer gaps between a label, its heading and its text */
+ main section:not(.debut){padding-block:64px}
+ main section:is(.page-intro,.study-open,.hero:not(.debut)){padding-block:44px 52px}
+ main :is(.tag,.scope,.eyebrow)+:is(h1,h2){margin-top:14px}
+ main :is(h1,h2)+p{margin-top:18px}
+ main h3+p,main h3+.proof-line,main .proof-line+p{margin-top:10px}
+ main p+p{margin-top:14px}
+ main .lead{line-height:1.65}
+ main article p,main .study p,main .fmt span{line-height:1.68}
+ main :is(.study-options,.pf,.buyer-options,.service-shortcuts){gap:20px}
+ main .path{padding:16px 16px 16px 14px;gap:16px}
+ main .path+.path{margin-top:4px}
+ main .fx{margin-top:16px;padding-top:16px}
+ main .cta{row-gap:14px}
+ main .numbers{row-gap:22px}
+ main .project-list{row-gap:36px}
+ main .project-list article+article{padding-top:36px}
+ main .service-delivery article{padding-block:32px}
+ main .search-faq summary{padding-block:22px;line-height:1.5}
+ /* Footer reads lighter */
+ .home-footer :is(li>a,.footer-contact>a,.footer-social>a,.footer-place){font-weight:400}
+ .home-footer li+li{margin-top:2px}
+ /* Ask Aryan chat */
+ #pixel-chat .pixel-feed p{font-weight:400;line-height:1.62}
+ #pixel-chat .pixel-options button{font-weight:600}
+}
+@media(max-width:800px){
+ main .study :is(.scope,.story-title,.back-work),main .project-nav a{font-weight:700}
+ main .study .scope{margin-bottom:6px}
+ main .study .story-title{line-height:1.3;margin-top:12px}
+ main .training-copy .fmt li b{font-weight:700}
+ main .project-list article .proof-line{font-weight:700;margin:10px 0 12px}
+ main .project-list article h3+p{margin-top:10px}
+ main .service-delivery article h3+p{margin-top:12px}
+ main .service-delivery details.phone-detail summary,main .phone-detail summary{font-weight:600}
+ main .tag{margin-bottom:16px}
+ main .outcome blockquote,main figure>blockquote{font-weight:600}
+ .home-footer :is(.footer-contact,.footer-sitemap)>h2{font-weight:700}
+ .home-footer p{font-weight:400}
+}
+@media(max-width:800px){
+ main .service-kicker{margin-bottom:14px}
+ main .ai-index{margin-bottom:10px}
+ main .strip p{margin-bottom:16px}
+ main .training-copy .fmt+p,main .training-copy p.fnote{margin-top:22px}
+ main .home-quotes figure blockquote{font-weight:600}
+}
+@media(max-width:800px){
+ main #institutions .pc .chips span{background:transparent;padding:14px 0;font-weight:500}
+ main .steps{gap:16px}
+ main .debut h1{line-height:1.12}
+ main .debut .hero-audience{margin-bottom:22px}
+}
+@media(max-width:800px){
+ main .story-method li:before,main .story-method li+li:before{top:24px}
+}
+@media(max-width:800px){
+ main .enquiry-form label.enquiry-wide>span,main .enquiry-form legend{font-weight:600}
+ main :is(div,ul,a,form)+h2{margin-top:40px}
+}
+@media(max-width:800px){main .contact-enquiry{margin-top:44px}}
