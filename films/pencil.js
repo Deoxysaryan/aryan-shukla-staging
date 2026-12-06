@@ -386,7 +386,7 @@ if(key==='service-case'){
  s.penLine(76,611,405,.36,.73)
 }
 if(key==='nng-film'){
- let s=spread(0,'Aryan Shukla  /  NNG brand manager','I brought three vendors under one plan.')
+ let s=spread(0,'Aryan Shukla  /  NNG system integrator','I brought three vendors under one plan.')
  s.headingLine('Who leads the launch?')
  ;['Editing','Ads','Website'].forEach((v,j)=>{
   const y=364+j*190

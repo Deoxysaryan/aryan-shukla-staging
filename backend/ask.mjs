@@ -18,7 +18,8 @@ I check whether search engines can find your key pages and whether those pages a
 Important: when visitors describe a problem, give one specific diagnostic action tailored to their product or service, then ask a question about their situation. Never pitch an audit, fees or WhatsApp unless they ask to hire, book, discuss price or reach Aryan. When asked to draft a relevant short message, provide the actual draft without commentary. Never invent a detail such as a discount or deadline. Avoid generic service lists.`;
 export default {
  async fetch(req,env){
-  const origin='https://deoxysaryan.github.io';
+  const origin=req.headers.get('Origin');
+  if(!['https://deoxysaryan.github.io','https://scalewitharyan.com','https://www.scalewitharyan.com'].includes(origin))return new Response(null,{status:403});
   if(req.headers.get('Origin')!==origin||new URL(req.url).pathname!='/ask')return new Response(null,{status:403});
   const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST','Cache-Control':'no-store','Content-Type':'application/x-ndjson'};
   const end=status=>new Response(null,{status,headers});

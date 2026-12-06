@@ -287,7 +287,7 @@ def nng(i):
     if i==0:
         title("Three vendors.","Who leads?",208,105)
         orbit([("Website",600,571),("Ads",257,1126),("Editing",943,1126)],879,180,242)
-        typeat("I took the lead as brand manager.",1332,62)
+        typeat("I took the lead as system integrator.",1332,62)
     if i==1:
         title("I aligned editing,","ads and web.",248,100)
         product("nng",755,1108)

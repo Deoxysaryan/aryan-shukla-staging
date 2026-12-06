@@ -22,7 +22,11 @@ if root in out.parents:
     raise SystemExit('Use a new directory outside the staging repository')
 out.mkdir()
 urls = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-pages = sorted(root.glob('*.html'))
+pages = sorted(p for p in root.glob('*.html') if p.stem not in {'privacy','404'})
+for extra in ['privacy.html','404.html']:
+    (out / extra).write_text((root / extra).read_text().replace('href="','href="/'))
+if not preview:
+    shutil.copy2(root / '.htaccess', out)
 assert len(pages) == 15
 for page in pages:
     url = base if page.name == 'index.html' else base + page.name
@@ -38,7 +42,7 @@ for page in pages:
     ET.SubElement(ET.SubElement(urls, 'url'), 'loc').text = url
 for name in ['img','media']:
     shutil.copytree(root / name, out / name)
-for name in ['site.css','cases.css','ai-lab.css','site.js','ai-reels.js']:
+for name in ['site.css','cases.css','ai-lab.css','site.js','ai-reels.js','pixel.css','pixel.js','reading.css']:
     shutil.copy2(root / name, out / name)
 ET.ElementTree(urls).write(out / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 (out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n')

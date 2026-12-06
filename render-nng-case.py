@@ -34,7 +34,7 @@ def frame(t):
         d.line((a,211+shift,a+194,211+shift),fill=(ice,acid,"#80c8bd")[j],width=4)
     if t<2.65:
         txt(74,"Aryan Shukla",65)
-        txt(150,"Brand Manager at NNG",43,acid)
+        txt(150,"System integrator at NNG",43,acid)
         txt(701,"I led marketing across three teams.",36)
     elif t<5.55:
         txt(77,"Three vendors.",52)

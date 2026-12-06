@@ -106,7 +106,7 @@
  const panel=document.createElement('dialog');
  panel.id='pixel-chat';
  panel.setAttribute('aria-labelledby','pixel-name');
- panel.innerHTML=`<header><img src="img/pixel/avatar.png" alt="" width="44" height="44"><div><b id="pixel-name">Ask Aryan</b><small>Automated guide</small></div><button data-sound aria-pressed="false">Play intro</button><button data-close aria-label="Close chat">×</button></header>
+ panel.innerHTML=`<header><img src="img/pixel/avatar.webp" alt="" width="44" height="44"><div><b id="pixel-name">Ask Aryan</b><small>Automated guide</small></div><button data-sound aria-pressed="false">AI intro</button><button data-close aria-label="Close chat">×</button></header>
  <div class="pixel-feed"><div role="log" aria-live="polite"></div><div class="pixel-options"></div></div>
  <form><input required aria-label="Ask about Aryan" maxlength="240" placeholder="Ask about Aryan’s work"><button>Ask</button></form>
  <small><span>AI voice prompts</span> · <a href="https://wa.me/918860557250" target="_blank" rel="noopener">WhatsApp Aryan</a></small>`;
@@ -131,10 +131,10 @@
   player.src='img/pixel/'+clip+'.mp3';
   player.play().catch(()=>{if(panel.open&&enabled)sound.textContent='Retry audio'});
  }
- player.onended=()=>{enabled=false;sound.textContent='Play intro';sound.setAttribute('aria-pressed','false')};
+ player.onended=()=>{enabled=false;sound.textContent='AI intro';sound.setAttribute('aria-pressed','false')};
  sound.onclick=()=>{
   enabled=!enabled;
-  sound.textContent=enabled?'Stop intro':'Play intro';
+  sound.textContent=enabled?'Stop intro':'AI intro';
   sound.setAttribute('aria-pressed',String(enabled));
   read();
  };
@@ -193,11 +193,12 @@
    if(!received)bubble.textContent='I couldn’t connect. Please try again or message Aryan on WhatsApp.';
   }finally{
    clearTimeout(timeout);
+   if(received)bubble.insertAdjacentHTML('beforeend','<br><a href="work.html">See client work</a> · <a href="contact.html">Contact Aryan</a>');
    request=null;
    busy=false;
   }
  }
- const live=endpoint.startsWith('https://')&&location.hostname==='deoxysaryan.github.io';
+ const live=endpoint.startsWith('https://')&&['deoxysaryan.github.io','scalewitharyan.com','www.scalewitharyan.com'].includes(location.hostname);
  if(live)find('small span').textContent='Chat via Cloudflare AI';
  const turns=[];
  let pending='', subject=topics[0], busy=false;
@@ -279,25 +280,8 @@
  line("What would you like to work on?");choices(topics);
  const sprite=launch.querySelector('img'), face=find('header img');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const greeting=document.createElement('div');
- const logo=document.querySelector('#nav .logo');
- if(logo&&!reduced.matches&&!location.hash&&scrollY<10){
-  const internal=document.referrer.startsWith(location.origin+location.pathname.slice(0,location.pathname.lastIndexOf('/')+1));
-  const rect=logo.getBoundingClientRect();
-  greeting.setAttribute('aria-hidden','true');
-  greeting.style.cssText='position:fixed;pointer-events:none;z-index:9999;display:flex;align-items:center;gap:6px;left:'+Math.max(4,rect.left-10)+'px;top:'+(document.querySelector('#nav').getBoundingClientRect().bottom+4)+'px';
-  greeting.innerHTML='<img width="54" height="54" alt="" src="img/pixel/contact.png" style="object-fit:contain;transform-origin:bottom center;filter:drop-shadow(0 1px 2px #fff)">';
-  const wave=greeting.firstChild;
-  if(!internal)greeting.insertAdjacentHTML('beforeend','<strong style="background:#111;color:white;border-radius:12px 12px 12px 2px;padding:9px 13px;font-size:14px">Welcome to Scale with Aryan!</strong>');
-  document.body.append(greeting);
-  const duration=internal?950:2600;
-  greeting.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none',offset:.15},{opacity:1,offset:.8},{opacity:0}],{duration,fill:'forwards'});
-  wave.animate([0,-9,7,-6,0].map(angle=>({transform:'rotate('+angle+'deg)'})),{duration:730,iterations:internal?1:2});
-  const dismiss=()=>greeting.remove();
-  window.addEventListener('scroll',dismiss,{once:true,passive:true});
-  window.addEventListener('pointerdown',dismiss,{once:true});
-  setTimeout(dismiss,duration);
- }
+ if(!reduced.matches && location.pathname.endsWith('/') && !location.hash)
+  sprite.animate([0,-9,7,-6,0].map(angle=>({transform:'rotate('+angle+'deg)'})),{duration:730});
  const moves=[
   ['none','rotate(-10deg)','rotate(8deg)','rotate(-5deg)','none'],
   ['none','scale(1.08,.88)','translateY(-5px) scale(.95,1.07)','none'],
@@ -311,7 +295,6 @@
  }
  launch.onclick=()=>{
   panel.showModal();
-  greeting.remove();
  };
  const walker=document.createElement('button');
  walker.id='aryan-walk';
@@ -352,7 +335,7 @@
   el.animate(frames.split('|').map(transform=>({transform})),{duration,iterations,easing:'ease-in-out'});
  }
  const head=new Image();
- head.src='img/pixel/contact.png';
+ head.src='img/pixel/contact.webp';
  prop.width=320;prop.height=176;
  prop.style.cssText='position:absolute;right:0;top:0;width:80px;height:44px;pointer-events:none;filter:drop-shadow(0 0 1px #fff9)';
  let frame;
