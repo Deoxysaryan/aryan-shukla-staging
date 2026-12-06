@@ -25,6 +25,7 @@ assert len(pages) == 15
 for page in pages:
     url = base if page.name == 'index.html' else base + page.name
     html = page.read_text().replace(staging, base)
+    html = html.replace('href="index.html"', 'href="/"').replace('href="index.html#', 'href="/#')
     html = html.replace('<meta name="robots" content="noindex">',
                         f'<link rel="canonical" href="{url}">\n<meta name="robots" content="index,follow,max-image-preview:large">')
     assert 'noindex' not in html and html.count('rel="canonical"') == 1
