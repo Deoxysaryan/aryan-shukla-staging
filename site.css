@@ -1175,6 +1175,21 @@ main .contact-enquiry .enquiry-form{padding:22px}
 .cost-bars i{display:block;height:13px;background:#222;margin:6px 0 12px;border-radius:3px}
 .cost-bars i:last-child{background:var(--m2m-orange)}
 .portfolio-results .grid{margin-top:18px}
+.session-photo{margin:0 0 20px}
+.session-photo img{display:block;width:100%;height:auto;border-radius:8px}
+.session-photo figcaption{margin-top:9px;font-size:15px;color:#505050;line-height:1.45}
+#freshers .session-photo{max-width:320px;margin-inline:auto}
+.accounts div:has(.client-mark){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,440px);gap:8px 14px}
+.accounts div:has(.client-mark) small{grid-column:1/-1}
+.accounts a:has(img){justify-content:center;min-width:0}
+.accounts img.client-mark,.site .tx img.client-mark,img.client-mark{display:block;object-fit:contain;width:112px;max-width:100%;height:48px;border:0;border-radius:4px;box-sizing:border-box}
+.accounts img.client-mark{width:100%}
+img.client-mark:is(.mark-2,.mark-6){background:#151515}
+body img.client-mark.mark-2,.site .tx img.client-mark.mark-2,.accounts img.client-mark.mark-2{object-fit:cover;height:auto;aspect-ratio:3/1}
+img.client-mark.mark-6{padding:6px}
+.site .tx img.client-mark,.audit-voices img.client-mark,.home-proof img.client-mark{margin:0 0 12px}
+.site .tx img.client-mark:not(.mark-2,.mark-6),.home-proof img.client-mark:not(.mark-2),.audit-voices img.client-mark{object-position:left center}
+@media(max-width:700px){.accounts div:has(.client-mark){gap:8px}}
 .portfolio-results .res,#results .res{container-type:inline-size;min-width:0;gap:6px}
 .portfolio-results .res b,#results .res b{font-size:clamp(18px,14cqi,30px);line-height:1.23;letter-spacing:0;text-wrap:balance}
 #results .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
