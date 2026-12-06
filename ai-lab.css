@@ -16,7 +16,6 @@
 #editing-comparison{scroll-margin-top:90px}
 @media(min-width:761px){.ai-hero .ai-stage{grid-template-columns:minmax(0,1fr) minmax(300px,42%)}}
 .ai-id{display:flex;align-items:center;gap:10px;color:#191919}
-.ai-id:before{content:"";width:26px;height:3px;background:#b53d00}
 .ai h1{font-size:64px;line-height:1.04;margin:21px 0;color:inherit;letter-spacing:0}
 .ai h1 span{color:#b53d00}
 .ai-intro{font-size:19px;line-height:1.55;max-width:43ch;color:#191919}

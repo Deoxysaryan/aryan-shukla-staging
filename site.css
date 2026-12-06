@@ -1038,7 +1038,6 @@ main .debut{position:relative;padding:0;background:white;isolation:isolate}
 .debut .intro-copy{padding-block:70px}
 .intro-copy>div{width:48%}
 .signature{font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px}
-.signature:before,.kicker:before{content:"";display:inline-block;width:30px;height:3px;background:#ff7716}
 .debut .hero-audience{margin:8px 0 18px}
 .debut h1{font-size:54px;line-height:1.07;text-wrap:initial}
 .debut .lead{font-size:19px;line-height:1.5}
