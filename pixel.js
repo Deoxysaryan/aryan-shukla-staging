@@ -192,8 +192,8 @@
      if(packet.text){
       turns.push({question,answer:packet.text});if(turns.length>4)turns.shift();
       received=true;
-      bubble.textContent=packet.text;
-      feed.scrollTop=feed.scrollHeight;
+      bubble.textContent=packet.text.replace(/\s*\(Note:\s*I(?:'|’)ve kept[\s\S]*$/i,'').replace(/^Here(?:'|’)s a draft[^:\n]*:\s*/i,'');
+      feed.scrollTop+=bubble.getBoundingClientRect().top-feed.getBoundingClientRect().top-12;
      }
      if(packet.done)done=true;
     }
