@@ -58,7 +58,7 @@ for page in pages:
     ET.SubElement(ET.SubElement(urls, 'url'), 'loc').text = url
 for name in ['img','media']:
     shutil.copytree(root / name, out / name)
-for name in ['site.css','cases.css','ai-lab.css','site.js','ai-reels.js','pixel.css','pixel.js','reading.css']:
+for name in ['appearance.js','appearance.css','site.css','cases.css','ai-lab.css','site.js','ai-reels.js','pixel.css','pixel.js','reading.css']:
     shutil.copy2(root / name, out / name)
 ET.ElementTree(urls).write(out / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 (out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n')
