@@ -359,3 +359,30 @@ main .search-faq + section.page-enquiry{padding-top:36px}
   }
   .layout-work #work .portfolio-track .site { width: 100%; min-width: 0; }
 }
+#nav .audit-link { display:inline-flex; align-items:center; min-height:44px; color:white; background:#181818; font-size:14px }
+#nav .nav-toggle { color:#181818; background:white; font-size:14px }
+.mo .fm { padding:68px clamp(16px,4%,28px) calc(24px + env(safe-area-inset-bottom)) }
+.back-work, main a[href="rido-sports.html"], main a[href="work.html#project-stories"] { display:inline-flex; align-items:center; min-height:44px }
+@media(max-width:849px) {
+  #nav .w { min-height:56px; gap:0; justify-content:space-between }
+  @media (scripting:enabled) {
+    #nav:not(.has-menu) .site-links { display:none }
+    #nav:not(.has-menu) .w::after { content:""; width:92px }
+  }
+}
+@media(max-width:420px) {
+  #nav .w { width:calc(100% - 16px); padding-inline:0 }
+  #nav .logo, #nav .logo img { width:88px; height:auto }
+  #nav .audit-link { font-size:13px; padding:0 5px }
+  #nav .nav-toggle, #nav:not(.has-menu) .w::after { width:52px; padding:0; justify-content:center }
+  #nav .nav-toggle::before { display:none }
+}
+.home-footer .legal-links{display:flex;flex-wrap:wrap;gap:0 20px}
+.home-footer .legal-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+#nav #pixel-launch span{font-size:12px;line-height:14px}
+@media(max-width:360px){
+ #nav #pixel-launch{width:60px}
+ #nav .logo,#nav .logo img{width:72px}
+ #nav .audit-link{max-width:108px;text-align:center;line-height:1.15}
+ #nav .nav-toggle{width:44px}
+}

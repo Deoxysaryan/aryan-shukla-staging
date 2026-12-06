@@ -29,15 +29,18 @@ measurement = os.getenv('GA4_MEASUREMENT_ID', default_id)
 if measurement and not re.fullmatch(r'G-[A-Z0-9]{10}', measurement):
     raise SystemExit('Invalid GA4 measurement ID')
 def analytics(html):
-    if not measurement or preview:
-        return html
-    return html.replace('</html>', f'<script src="/metrics.js" data-ga="{measurement}" defer></script></html>')
-if measurement and not preview:
-    shutil.copy2(root / 'metrics.js', out)
-pages = sorted(p for p in root.glob('*.html') if p.stem not in {'privacy','404'})
-for extra in ['privacy.html','404.html']:
-    content = (root / extra).read_text().replace('href="','href="/')
-    (out / extra).write_text(analytics(content) if extra == 'privacy.html' else content)
+    html = re.sub(r"""<script\b[^>]*\bsrc=["'](?:\./|/)?metrics\.js(?:\?[^"']*)?["'][^>]*>\s*</script>""", '', html, flags=re.I)
+    ga = f' data-ga="{measurement}"' if measurement and default_id and not preview else ''
+    marker = '</body>' if '</body>' in html else '</html>'
+    return html.replace(marker, f'<script src="/metrics.js"{ga} defer></script>{marker}', 1)
+
+shutil.copy2(root / 'metrics.js', out)
+extras = {'privacy.html', '404.html', 'terms.html'}
+pages = sorted(p for p in root.glob('*.html') if p.name not in extras)
+for extra in extras:
+    content = (root / extra).read_text().replace(staging, base)
+    content = re.sub(r'(href|src)="(?:\./)?(?=[\w.-]+(?:\.html|\.css|\.js|/))', r'\1="/', content)
+    (out / extra).write_text(analytics(content))
 if not preview:
     shutil.copy2(root / '.htaccess', out)
 assert len(pages) == 15

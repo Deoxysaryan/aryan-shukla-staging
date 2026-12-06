@@ -68,9 +68,9 @@
  ],
  [
   "Can you build my website?",
-  "Yes. I start with what the buyer needs to decide. M2M can build the website or landing page and connect it to your enquiry process.",
+  "I founded Market2Marketing (M2M). My team designs and builds websites, landing pages, online stores and apps. Across our work, we’ve built 10+ apps.",
   "the-everyman",
-  "everyman|website|landing|web|app"
+  "everyman|websites?|landing|web|apps?"
  ],
  [
   "How do you approach branding?",
@@ -156,7 +156,27 @@
  }
  const endpoint='https://ask-aryan-staging.swa-release-ckljst.workers.dev/ask';
  let request;
- async function conversation(question){
+ const needs={1:'Marketing audit',3:'System integrator',4:'Paid ads',6:'One-to-one mentoring',7:'Decode Your Business with Data',8:'AI enablement training',9:'One-to-one founder consultation',11:'Website or app',12:'Logo and brand identity',13:'Social and personal branding',14:'SEO and AI search'};
+ const proof={1:'Rido: diagnosing poor enquiries',3:'NNG: coordinating campaigns',4:'Rido: filtering irrelevant leads',5:'NNG: lead breakdown',11:'Everyman: coaching website',12:'Destination Pick: repositioning',13:'Mamabefit: Instagram saves'};
+ const shown=new Set();
+ let current;
+ function chatProof(bubble,i){
+  if(i!==2&&i!==10&&i!==undefined)current=i;
+  const wa=find('small a'), need=needs[current];
+  wa.search=need?'?text='+encodeURIComponent('Hi Aryan, I’d like to discuss: '+need):'';
+  wa.referrerPolicy='no-referrer';
+  if(!proof[i])return;
+  const href=answers[({1:4,3:5})[i]??i][2].replace(/^([^#]+)/,'$1.html');
+  if(shown.has(href))return;
+  shown.add(href);
+  const link=document.createElement('a');
+  link.href=href;
+  link.textContent=proof[i];
+  bubble.append(document.createElement('br'),link);
+ }
+ const guarantee=q=>/\b(guarante\w*|promis\w*|assured)\b/i.test(q);
+ const disclaimer='I don’t guarantee leads, sales or returns. We can agree on targets and track progress.';
+ async function conversation(question,i){
   busy=true;
   stop();player.onended();
   options.replaceChildren();
@@ -190,10 +210,10 @@
    }
    if(!received||!done)throw Error('Interrupted');
   }catch{
-   if(!received)bubble.textContent='I couldn’t connect. Please try again or message Aryan on WhatsApp.';
+   if(!received)bubble.textContent=guarantee(question)?disclaimer:answers[i]?.[1]||'I couldn’t connect. Please try again.';
   }finally{
    clearTimeout(timeout);
-   if(received)bubble.insertAdjacentHTML('beforeend','<br><a href="work.html">See client work</a> · <a href="contact.html">Contact Aryan</a>');
+   chatProof(bubble,i);
    request=null;
    busy=false;
   }
@@ -211,7 +231,7 @@
   }finally{session.destroy()}
  }
  async function reply(q,i){
-  if(live&&!busy)return conversation(q);
+  if(live&&!busy)return conversation(q,i);
   if(busy)return;
   stop();busy=true;
   line(q,true);
@@ -247,20 +267,12 @@
    body=generated||match[1];
   }
   if(!match)body='I’m not sure about that. I can help with marketing, mentoring or training. For anything specific, you can send your question directly to Aryan.';
-  if(!ask&&match&&i!==10){ask='Would you like to discuss this on WhatsApp?';next='contact'}
+  if(guarantee(q)){body=disclaimer;ask=next=voice=''}
   if(match&&i!==2&&i!==10)subject=i;
   pending=next;
   bubble.textContent=body;
   if(ask)line(ask);
-  const link=document.createElement('a');
-  if(!match||i===10){
-   link.href='https://wa.me/918860557250?text='+encodeURIComponent('Hi Aryan, '+(match?turns.at(-1)?.question||q:q));
-   link.target='_blank';link.rel='noopener';link.textContent='Open WhatsApp draft';
-  }else{
-   link.href=match[2].replace(/^([^#]+)/,'$1.html');
-   link.textContent='View '+match[2].split('#')[0].replaceAll('-',' ');
-  }
-  bubble.append(link);
+  chatProof(bubble,i);
   turns.push({question:q,answer:body+' '+ask});
   feed.scrollTop=bubble.offsetTop-feed.offsetTop-10;
   busy=false;clip=voice;
