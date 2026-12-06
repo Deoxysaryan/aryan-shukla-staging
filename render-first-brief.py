@@ -1,6 +1,5 @@
-"""A junior support rep revises a late-order email on a continuous case ticket."""
+"""A junior sales rep turns a stalled draft into a useful buyer reply."""
 import importlib.util
-import math
 import sys
 from pathlib import Path
 
@@ -12,80 +11,69 @@ sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("overview", ROOT / "render-overview.py")
 o = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(o)
-o.LENGTH, o.BEATS = 15, (0, 2.65, 5.95, 9.9)
-ink, paper, red, blue = "#192d32", "#fff4d6", "#b63827", "#195872"
-pitch = 530
-rows = (
-    ("ARYAN / FIRST ASSIGNMENT", ("Order 184 is late.", "Email the buyer.")),
-    ("MIRA / CHECK WITH DISPATCH", ("When will", "it arrive?")),
-    ("MIRA / EMAIL DRAFT", ("Sorry we're late.", "We'll be in touch.")),
-    ("MIRA / FINAL EMAIL TO BUYER", ("Sorry for the delay.", "Your order arrives Friday.", "I'll email tracking by 3 pm today.")),
+o.LENGTH, o.BEATS = 19, (0, 3.8, 6.8, 10.6)
+
+ink, teal, red, cream = "#182c32", "#17675c", "#963623", "#fff9e9"
+noise = np.random.default_rng(14).normal(0, 1.4, (750, 1200, 1))
+desk = Image.fromarray(np.uint8(np.clip(np.array([26, 65, 64]) + noise, 0, 255)))
+scenes = (
+    ("INBOX", "DEV / BUYER", ("Can you train our", "sales team?"), "Aryan: Mira, take this enquiry."),
+    ("DRAFT", "MIRA / JUNIOR SALES REP", ("Hi Dev,", "just checking in."), "Draft not sent"),
+    ("REVIEW", "ARYAN / COACH", ("Ask which calls", "they struggle with."), "Give Dev a next step, too."),
+    ("REPLY", "MIRA TO DEV / RE: TEAM TRAINING",
+     ("Hi Dev, for sales training,", "which needs work: first calls", "or follow-ups? Reply by noon.",
+      "I’ll send a matching agenda", "by 3 pm today. Mira"), None),
 )
 
 
-def grain(size, base, seed):
-    noise = np.random.default_rng(seed).normal(0, 1, (size[1], size[0], 1))
-    return Image.fromarray(np.uint8(np.clip(np.array(base) + noise, 0, 255)))
-
-
-bench = grain((1200, 750), (31, 70, 67), 34)
-sheet = grain((1072, pitch * 4), (255, 245, 218), 12)
-s = ImageDraw.Draw(sheet)
-for i, (tag, lines) in enumerate(rows):
-    y = pitch * i
-    s.rectangle((50, y+38, 63, y+77), fill=red)
-    s.text((83, y+57), tag, font=o.font(36,"Bold"), fill=blue, anchor="lm")
+def letter(index):
+    tab, label, lines, foot = scenes[index]
+    im = Image.new("RGB", (1080, 533), cream)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 18, 533), fill=teal if index != 2 else red)
+    d.text((50, 49), label, font=o.font(36, "Bold"), fill=teal, anchor="lm")
+    # The striped postage and envelope mark tie the draft and reply together.
+    for x in range(891, 1030, 24):
+        d.polygon([(x,28),(x+12,28),(x+2,55),(x-10,55)], fill=red)
+    d.line((50, 87, 1026, 87), fill="#b1b6a5", width=2)
+    final = index == 3
     for j, line in enumerate(lines):
-        s.text((67, y+157+86*j), line, font=o.font(59 if i==3 else 74,"Bold"), fill=ink, anchor="lm")
-    foot = ("To: Mira / Junior support rep", "Dispatch confirms: Friday.",
-            "Aryan: Give the ETA and your next step.", "Mira, Customer Support")[i]
-    s.line((66,y+395,1005,y+395), fill=blue, width=2)
-    s.text((67,y+451), foot, font=o.font(43,"SemiBold"), fill=blue, anchor="lm")
-    # Three ink plates form the parcel stamped on every support ticket.
-    x,b=930,y+85
-    s.polygon([(x-68,b),(x,b-31),(x+68,b),(x,b+32)],fill=red)
-    s.polygon([(x-68,b),(x,b+32),(x,b+93),(x-68,b+60)],fill=blue)
-    s.polygon([(x,b+32),(x+68,b),(x+68,b+60),(x,b+93)],fill=ink)
-    s.line([(x-37,b-14),(x+32,b+17),(x+32,b+39)],fill=paper,width=10)
-    for x in range(0,1072,24):
-        s.line((x,y+pitch-4,x+11,y+pitch-4),fill=blue,width=2)
-for y in range(17,sheet.height,36):
-    for x in (18,1054):
-        s.ellipse((x-5,y-5,x+5,y+5),fill=ink)
+        y = (145 + 74*j + (13 if j >= 3 else 0)) if final else 185+105*j
+        d.text((50,y), line, font=o.font(59 if final else 79,"Bold"),
+               fill=teal if final and j>=3 else ink, anchor="lm")
+    if foot:
+        d.line((50,389,1026,389), fill="#b1b6a5", width=2)
+        d.text((50,450),foot,font=o.font(48,"SemiBold"),fill=red,anchor="lm")
+    return im
+
+
+letters = tuple(letter(i) for i in range(4))
 
 
 def frame(t):
-    im=bench.copy()
-    offset=round(pitch*sum(o.smooth((t-b)/.65) for b in o.BEATS[1:]))
-    face=sheet.crop((0,offset,1072,offset+pitch))
-    if 7.4<t and 2*pitch<=offset<3*pitch:
-        d=ImageDraw.Draw(face)
-        end=o.ease((t-7.4)/.52)
-        width=o.font(74,"Bold").getlength(rows[2][1][1])
-        y=249+2*pitch-offset
-        d.line((67,y,67+round(width*end),y-5),fill=red,width=7)
-    im.paste(face,(64,128))
+    im=desk.copy()
     d=ImageDraw.Draw(im)
-    o.ty(d,64,63,"Aryan's brief clinic",48,paper)
-    o.ty(d,1136,63,"ILLUSTRATIVE",38,"#c1eed5",anchor="rm")
-    for x in (40,1160):
-        d.rectangle((x-9,119,x+9,665),fill=ink)
-        for y in range(125,660,16):
-            d.line((x-6,y,x+5,y-4),fill="#6b9c8e",width=2)
-    d.rectangle((53,658,1147,669),fill=ink)
-    phase=round(offset/pitch)
-    cue=("Support desk / Case 184", "Check the facts", "Review before sending",
-         "Next action: Mira sends tracking")[phase]
-    o.ty(d,264,705,cue,37,paper)
-    # The drum index turns by exactly one revolution per ticket.
-    for i in range(4):
-        x=68+i*46
-        d.rectangle((x,697,x+32,707),fill="#ffb391" if i<=round(offset/pitch) else "#517d73")
-    angle=2*math.pi*offset/pitch
-    d.ellipse((1092,681,1136,725),fill=ink,outline="#99b6a8",width=3)
-    d.line((1114,703,1114+16*math.sin(angle),703-16*math.cos(angle)),fill=paper,width=4)
+    o.ty(d,60,54,"The sales follow-up",53,cream)
+    o.ty(d,1140,54,"ILLUSTRATIVE",37,"#c8ebcc",anchor="rm")
+    i=max(j for j,b in enumerate(o.BEATS) if t>=b)
+    def place(j,x):
+        d.rectangle((x+7,139,x+1085,669),fill="#102f30")
+        im.paste(letters[j],(x,125))
+    if i and t-o.BEATS[i]<.5:
+        p=o.smooth((t-o.BEATS[i])/.5)
+        place(i-1,60-round(100*p))
+        place(i,60+round(1200*(1-p)))
+    else:
+        place(i,60)
+    if i==1 and t>5.25:
+        w=round(o.ease((t-5.25)/.4)*o.font(79,"Bold").getlength("just checking in."))
+        d.line((110,454,110+w,450),fill=red,width=7)
+    for j,(tab,*_) in enumerate(scenes):
+        x=60+j*280
+        d.rectangle((x,691,x+42,703),fill="#ffb897" if j==i else "#7b9b91")
+        o.ty(d,x+54,698,tab,32,"#fff6dd" if j==i else "#bad1c7")
     return im
 
 
 if __name__ == "__main__":
-    o.render(ROOT/"media","first-brief",frame,1.2)
+    o.render(ROOT/"media","first-brief",frame,2)
