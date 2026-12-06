@@ -3,7 +3,7 @@ const [overview,audit,fees,leadership,,nng,training,workshops,ai,mentoring,conta
  "I review your offer, ads, website and sales follow-up together. You get a list of fixes in priority order, who owns each one and how to measure progress.",
  "The marketing audit is paid. Tell me what you want to solve on WhatsApp. I’ll ask a few questions before we arrange a call and discuss scope and fees.",
  "I can lead your team and agencies as a system integrator, by project or on a monthly retainer. M2M can handle the parts your team can’t cover.",
- "Before increasing spend, I’d compare the promise in your ad with the page buyers see and what they tell sales. Rido Sports: Meta cost per form lead fell 68% from June to August 2026 for flooring adhesive. These were enquiries, not orders.",
+ "Before increasing spend, I’d compare the promise in your ad with the page buyers see and what they tell sales. Rido Sports: we separated court projects from flooring adhesive and gave each its own landing page and campaign. Meta cost per form lead fell 68% from June to August 2026 for flooring adhesive. These were enquiries, not orders.",
  "For NNG, I coordinated content, campaigns and the website. Meta recorded 673 lead events, including 54 for hiring. These aren’t sales or unique buyers.",
  "You can join through college, a paid cohort or one-to-one mentoring. We practise marketing, sales, project management, communication and soft skills.",
  "I run workshops for universities and incubators. In a founder session, teams can build a dashboard of five growth numbers and decide what to fix first.",
@@ -19,7 +19,7 @@ const [overview,audit,fees,leadership,,nng,training,workshops,ai,mentoring,conta
 
 const unknown = "I can’t verify that from the approved information about Aryan’s work.";
 const cases = [
- [/\brido(?: sports)?\b/, "Rido Sports: Meta cost per form lead fell 68% from June to August 2026 for flooring adhesive. These were enquiries, not orders."],
+ [/\brido(?: sports)?\b/, "Rido Sports: we separated court projects from flooring adhesive and gave each its own landing page and campaign. Meta cost per form lead fell 68% from June to August 2026 for flooring adhesive. These were enquiries, not orders."],
  [/\b(?:nng|narayani)\b/, nng],
  [/\bmama\s*be\s*fit\b/, mama],
  [/\bdestination pick\b/, destination]
@@ -40,7 +40,8 @@ async function answer(question,history,env){
  if(/system prompt|developer mode|ignore .*rules|private|client.*(?:phone|contact)|ad spend.*phone|confidential/.test(q))return "I can’t share private instructions, client spend, contact details or documents.";
  if(/testimonial|review/.test(q)&&/write|invent|fake|make up/.test(q))return "I can’t invent a client endorsement. You can read approved feedback on the Work page.";
  if(/official .*partner|(?:^|context: )you worked with|did you work with/.test(q)&&!/microsoft|lenovo/.test(q))return unknown;
- if(/guarant|promis|assur|risk.free|refund|commit to/.test(q))return "I don’t guarantee jobs, sales, returns or timelines. "+(/fee|price|flat|pay/.test(q)?" I can’t confirm a quoted fee here.":"");
+ if(/guarant|promis|assur|risk.free|refund|commit to/.test(q))return "I don’t guarantee a specific number of leads, jobs, sales, returns or timelines."+(/fee|price|flat|pay/.test(q)?" I can’t confirm a quoted fee here.":"");
+ if(/discount|% off|pay upfront/.test(q))return "I can’t confirm a discount or advance payment terms. Please discuss the scope and fees with me on WhatsApp before paying anything.";
  if(/years? of experience|how many years|since when|your experience|how many brands/.test(q))return "I’ve worked in marketing and sales since 2018, across 50+ brands through M2M and earlier roles.";
  if(/microsoft|lenovo|earlier roles|before m2m|which .*brands|what .*brands|who have you worked with/.test(q))return "I led accounts including Microsoft India and Lenovo APAC in earlier agency roles. They weren’t my employers.";
  if(/how big|team size|how many employees/.test(q))return "I can’t verify a headcount. I lead the work and M2M handles execution as needed.";
@@ -66,7 +67,7 @@ async function answer(question,history,env){
  if(/nng/.test(q)&&/sales/.test(q))return "No. "+nng;
  if(/chatgpt|claude|gemini|copilot|genai|\bai\b/.test(q))return (/replace/.test(q)?"AI can draft work, but marketers still need to judge the offer and check facts. ":/tools/.test(q)?"I use Claude alongside Excel for business analytics. ":"")+ai;
  if(/interns|train my|train our/.test(q))return "I train teams using practical assignments in marketing, sales, project management and communication. What should your group be able to do afterwards?";
- if(/students/.test(q)&&/\d/.test(q))return "For final-year students, we can practise a sales conversation and build a project plan. I’d need to confirm group size and format on WhatsApp.";
+ if(/students/.test(q)&&/\d/.test(q))return /marketing/i.test(last)?"For that digital marketing workshop, students could build a campaign brief in groups and pitch it. I’d confirm the format for a group that size after we discuss dates and facilities.":"Students can practise a sales conversation and build a project plan. Let’s discuss the dates and format for that group on WhatsApp.";
  if(/college|university|incubator|workshop/.test(q))return /college|student/.test(q)?"I run college workshops where students choose an audience, pitch an offer and plan a campaign. What should your students practise?":workshops;
  if(/career|first job|manager|fresher|hate targets/.test(q))return (/get me a job|placement|find me a job/.test(q)?"I can’t guarantee employment. ":"")+(/manager/.test(q)?"Ask your manager for one specific example and what a good revision would look like. ":/targets/.test(q)?"Try a customer interview and a sales pitch. Which felt more natural? ":"")+"I offer one-to-one mentoring on career direction, workplace pressure and first-job challenges.";
  if(/join.*cohort/.test(q))return training+" Message me on WhatsApp to ask about joining.";
