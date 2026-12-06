@@ -26,6 +26,9 @@ html[data-theme=dark] :is(aside,#analytics-choice)[aria-label="Analytics prefere
 html[data-theme=dark] :is(.story-method,.outcome,.fm.enquiry-form,.strip,.tb,.kp .hot,.cl-pair,.cl a,.pfi .pv a,.skip-link,.card,.res,.tq,.path i,.brow,.bfr){background:#202020;color:#eee;border-color:#505050}
 html[data-theme=dark] .story-method li:before{color:#ffa063}
 html[data-theme=dark] #pixel-launch{filter:none}
+#nav #pixel-launch{position:relative;inset:auto}
+html[data-theme=dark] body>#pixel-launch span{background:#111;color:white;text-shadow:none;padding:3px 4px;border-radius:4px}
+html[data-theme=dark] #pixel-chat .pixel-feed[role=log] .pixel-user{background:#493020;color:white}
 html[data-theme=dark] #pixel-chat :is(input,button,form,[role=log]>*){background:#242424;color:#eee}
 html[data-theme=dark] #pixel-chat :is(a,button){color:#ffa063}
 html[data-theme=dark] .mo .quick-contact a{background:#222;color:#ffa063}
