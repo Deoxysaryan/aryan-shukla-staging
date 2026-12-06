@@ -122,7 +122,7 @@
  compact.addEventListener('change',dock);
  dock();
  const find=s=>panel.querySelector(s), log=find('[role=log]'), options=find('.pixel-options'), feed=find('.pixel-feed'), sound=find('[data-sound]');
- let enabled=false,ctx,clip='start';
+ let enabled=false,clip='welcome';
  const player=new Audio();
  function stop(){player.pause();player.currentTime=0}
  function read(){
@@ -131,22 +131,12 @@
   player.src='img/pixel/'+clip+'.mp3';
   player.play().catch(()=>{if(panel.open&&enabled)sound.textContent='Retry audio'});
  }
- function ping(){
-  if(!enabled||!window.AudioContext)return;
-  ctx ||= new AudioContext();
-  const tone=ctx.createOscillator(), gain=ctx.createGain();
-  tone.frequency.value=660;
-  gain.gain.value=.045;
-  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);
-  tone.connect(gain).connect(ctx.destination);
-  tone.start();tone.stop(ctx.currentTime+.13);
- }
- player.onended=()=>{if(live){enabled=false;sound.textContent='Play intro';sound.setAttribute('aria-pressed','false')}};
+ player.onended=()=>{enabled=false;sound.textContent='Play intro';sound.setAttribute('aria-pressed','false')};
  sound.onclick=()=>{
   enabled=!enabled;
   sound.textContent=enabled?'Stop intro':'Play intro';
   sound.setAttribute('aria-pressed',String(enabled));
-  ping();read();
+  read();
  };
  function line(text,user=false){
   const bubble=document.createElement('p');
@@ -273,7 +263,7 @@
   turns.push({question:q,answer:body+' '+ask});
   feed.scrollTop=bubble.offsetTop-feed.offsetTop-10;
   busy=false;clip=voice;
-  if(panel.open){ping();read()}
+  if(panel.open){read()}
  }
  find('form').onsubmit=e=>{
   e.preventDefault();
@@ -287,7 +277,7 @@
   reply(q,topic);
  };
  line("What would you like to work on?");choices(topics);
- launch.onclick=()=>{panel.showModal();ping();read()};
+ launch.onclick=()=>{panel.showModal();read()};
  find('[data-close]').onclick=()=>panel.close();
  panel.onclose=()=>{request?.abort();stop();player.onended()};
  panel.onclick=e=>{if(e.target===panel && !panel.matches(':hover'))panel.close()};
