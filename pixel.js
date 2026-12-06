@@ -309,15 +309,50 @@
   lastOpen=Date.now();
  };
  launch.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')move(sprite,0)});
- panel.addEventListener('close',()=>{clearTimeout(reset);label.textContent='Automated guide';move(sprite,1)});
- let beat=0;
- function play(){
-  if(document.hidden||panel.open||[...document.querySelectorAll('video')].some(v=>!v.paused))return;
-  if(Date.now()-lastMove<7000)return;
-  lastMove=Date.now();
-  move(sprite,beat++);
+ panel.addEventListener('close',()=>{clearTimeout(reset);launch.querySelector('span').textContent='Ask Aryan';label.textContent='Automated guide';move(sprite,1)});
+ const walker=document.createElement('button');
+ walker.id='aryan-walk';
+ walker.type='button';
+ walker.setAttribute('aria-label','Poke Aryan');
+ walker.innerHTML='<span class="steps-body"><i></i><i></i><i></i></span><img alt=""><span role="status"></span>';
+ const still=walker.querySelector('img'), note=walker.querySelector('[role=status]');
+ let pause,step=0,finish;
+ function react(){
+  walker.classList.remove('striding');
+  clearTimeout(finish);
+  move(still,step);
+  note.textContent=['Hey!','That tickles!','Again?','You win!'][step++%4];
+  clearTimeout(pause);
+  pause=setTimeout(()=>note.textContent='',1500);
  }
- setInterval(play,18000);
+ walker.onclick=react;
+ function visit(section,next){
+  if(panel.open||document.hidden||document.querySelector('.mo.on,dialog[open]')||
+    [...document.querySelectorAll('video')].some(v=>!v.paused))return;
+  const box=section.getBoundingClientRect();
+  if(box.top<65||box.top>innerHeight-52||parseFloat(getComputedStyle(section).paddingTop)<48)return;
+  if(Date.now()-lastMove<(compact.matches?6500:4200)||note.textContent)return;
+  lastMove=Date.now();
+  still.src='img/pixel/'+next+'.png';
+  walker.classList.remove('striding');
+  section.append(walker);
+  walker.getBoundingClientRect();
+  if(!reduced.matches){
+   walker.classList.add('striding');
+   clearTimeout(finish);
+   finish=setTimeout(()=>{walker.classList.remove('striding');move(still,0)},1850);
+  }
+ }
+ document.addEventListener('play',()=>walker.classList.remove('striding'),true);
+ sprite.onclick=e=>{
+  e.stopPropagation();
+  move(sprite,step++);
+  const caption=launch.querySelector('span');
+  caption.textContent=['Hi!','Hey!','Again?'][step%3];
+  clearTimeout(reset);
+  reset=setTimeout(()=>caption.textContent='Ask Aryan',950);
+ };
+
  find('[data-close]').onclick=()=>panel.close();
  panel.onclose=()=>{request?.abort();stop();player.onended()};
  panel.onclick=e=>{if(e.target===panel && !panel.matches(':hover'))panel.close()};
@@ -329,11 +364,11 @@
      section.matches('#nng,.credentials,.spotlight')?'strategist':
      section.matches('#work,#project-stories,.home-services')?'builder':
      section.querySelector('.session-photo')?'trainer':pose;
-    play();
+    visit(section,next);
     const img=launch.querySelector('img');
     if(!img.src.endsWith('/'+next+'.png'))img.src='img/pixel/'+next+'.png';
    }
-  },{rootMargin:'-15% 0px -40%'});
+  },{rootMargin:'0px 0px -12%'});
   document.querySelectorAll('main section').forEach(el=>observer.observe(el));
  }
 })();

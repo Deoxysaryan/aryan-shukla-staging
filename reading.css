@@ -1,3 +1,21 @@
+#aryan-walk{position:absolute;top:2px;right:6%;z-index:2;background:none;border:0;padding:0;width:44px;height:44px;cursor:pointer}
+#aryan-walk img,#aryan-walk .steps-body,#aryan-walk i{position:absolute;inset:0;width:100%;height:100%}
+#aryan-walk i{background:url(img/pixel/contact.png) center/contain no-repeat}
+#aryan-walk i:first-child{clip-path:inset(0 0 44% 0)}
+#aryan-walk i:nth-child(2){clip-path:inset(55% 51% 0 0);transform-origin:43% 55%}
+#aryan-walk i:last-child{clip-path:inset(55% 0 0 49%);transform-origin:55% 55%}
+#aryan-walk [role=status]:not(:empty){position:absolute;right:100%;top:6px;white-space:nowrap;background:#ff882e;color:#111;font:700 14px/1.3 system-ui;padding:6px 10px;border-radius:8px}
+#aryan-walk .steps-body{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #aryan-walk.striding{animation:stroll 1.85s linear}
+ #aryan-walk.striding img{visibility:hidden}
+ #aryan-walk.striding .steps-body{display:block;animation:bob .23s steps(3) infinite alternate}
+ #aryan-walk.striding i:nth-child(2){animation:stride .23s linear infinite alternate}
+ #aryan-walk.striding i:last-child{animation:stride .23s linear infinite alternate-reverse}
+ @keyframes stroll{from{transform:translateX(max(-32vw,-240px))}}
+ @keyframes bob{to{transform:translateY(-2px)}}
+ @keyframes stride{from{transform:rotate(-19deg)}to{transform:rotate(19deg)}}
+}
 /* Mobile reading rhythm */
 @media(max-width:800px){
  body{--mobile-gutter:clamp(18px,5.6%,30px)}
