@@ -1,0 +1,62 @@
+.study h1,.study h2,.study h3,.story-title,.project-list h3{letter-spacing:0;line-height:1.15;text-wrap:balance}
+.study h1{font-size:48px;margin:8px 0 14px}
+.study h2{font-size:32px}
+.study h3,.project-list h3{font-size:21px}
+.study p{line-height:1.65;margin-top:14px;max-width:58ch;text-wrap:pretty}
+.study .scope,.study .story-title,.study .back-work,.project-nav a,.study figcaption a{color:var(--accent);font-weight:800}
+.study .scope{font-size:15px;margin:0}
+.study .story-title{font-size:26px;line-height:1.22}
+.study .btn{margin-top:22px}
+.study section{padding-block:58px}
+.study .study-open{padding-top:16px}
+.back-work,.project-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.back-work{margin-top:16px}
+.story-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:52px}
+.story-method{background:var(--paper)}
+.story-method .story-columns{align-items:start}
+.story-method ol{list-style:none;counter-reset:step}
+.story-method li{position:relative;padding-left:42px;counter-increment:step}
+.story-method li:before{content:counter(step,decimal-leading-zero);color:var(--accent);font-weight:800;position:absolute;left:0;top:0}
+.story-method li+li,.routes h3:not(:first-child){margin-top:24px;border-top:1px solid var(--hr);padding-top:24px}
+.story-method li+li:before{top:24px}
+.study li p,.routes p{margin-top:8px}
+.study img{border-radius:8px;width:100%;border:1px solid var(--hr)}
+.study figure img[src$="auralis_logo.jpg"]{max-width:390px;margin:auto}
+.study img.store-shot,.project-list img.store-shot,.portfolio-track .site .im img.store-shot{object-fit:cover;object-position:top;aspect-ratio:2.07;height:auto}
+.portfolio-track .site .im img.store-shot{aspect-ratio:16/10;object-fit:cover;height:100%;transform:scale(1.24);transform-origin:top center}
+.study figcaption,.study .source{font-size:14px;color:var(--g);margin-top:12px;line-height:1.6}
+.study table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.study caption{text-align:left;font-weight:800;font-size:18px;padding-bottom:12px}
+.study td,.study th{text-align:right;border-bottom:1px solid var(--hr);padding:12px 4px}
+.study th:first-child{text-align:left}
+.study td:last-child{color:var(--accent);font-weight:800}
+.outcome{background:var(--paper)}
+.outcome blockquote{font-size:23px;font-weight:700;line-height:1.42;color:var(--accent)}
+.project-nav{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;padding-block:22px}
+.saves-plot{background:#fcf2f3;border-radius:8px;padding:32px;color:#63283b;line-height:1.35}
+.saves-plot strong{display:block;font-size:24px}
+.saves-plot div{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px}
+.saves-plot b{font-size:26px;font-variant-numeric:tabular-nums}
+.saves-plot i{display:block;background:#aa6f81;height:16px;margin-top:6px;border-radius:3px}
+.saves-plot i:last-child{background:#782740}
+.project-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 36px}
+.project-list article{border:0;padding:0}
+.project-list figure{aspect-ratio:16/10;margin-bottom:16px;display:grid;align-items:center;background:#f6f6f5;border-radius:8px;overflow:hidden}
+.project-list figure img{margin:0;border:0}
+.project-list .saves-plot{display:flex;flex-direction:column;justify-content:center;height:100%;padding:20px 30px}
+.project-list .saves-plot div{margin-top:9px}
+.project-list p{margin-bottom:10px;max-width:52ch}
+.project-list a{margin-top:auto;font-weight:700}
+@media(max-width:800px){
+ .story-columns,.project-list{grid-template-columns:minmax(0,1fr);gap:28px}
+ .study section{padding-block:38px}
+ .study .study-open{padding-top:12px}
+ .study h1{font-size:36px}
+ .study h2{font-size:27px}
+ .study .story-title,.outcome blockquote{font-size:21px}
+ .study table{font-size:14px}
+ .project-list figure:has(.saves-plot){aspect-ratio:auto}
+ .saves-plot{padding:22px}
+ .project-list img.store-shot{aspect-ratio:2.07}
+}
+@media(max-width:380px){.study h1{font-size:30px}.project-nav{font-size:14px}.study th,.study td{padding-inline:2px}}

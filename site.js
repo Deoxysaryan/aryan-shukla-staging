@@ -306,7 +306,7 @@ function mk(host){
   follow.hidden=false;
   (byEmail?email:waLink).click();
  });
- setAudience(host.dataset.audience||'');
+ setAudience(host.dataset.audience||'',host.dataset.topic);
  var entryKey=null;
  return {start:function(w,pre){
   var nextKey=JSON.stringify([w||'',pre||'']);

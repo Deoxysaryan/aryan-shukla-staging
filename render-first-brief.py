@@ -3,7 +3,6 @@ import importlib.util
 from pathlib import Path
 import sys
 
-import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent
@@ -12,98 +11,102 @@ spec = importlib.util.spec_from_file_location("student_studio", ROOT / "render-o
 ov = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ov)
 
+from home_positioning import subject
+
 ov.LENGTH = 20
-ov.BEATS = (0, 4, 8, 12, 16)
-W, H = 1200, 1200
-ov.W, ov.H = W, H
-INK, WHITE, MINT = "#112627", "#fffdf6", "#96eed2"
-with Image.open(ROOT / "img/aryan-daylight.jpg") as source:
-    portrait = source.convert("RGB")
-
-# Fixed edge shading leaves the face untouched while keeping the identity readable.
-x = np.arange(W)
-shade = np.clip((468-x)/260, 0, 1)*.75
-alpha = Image.fromarray(np.tile(np.uint8(shade*255), (H, 1)))
-shadow = Image.new("RGB", (W,H), "#0c1e23")
-
-
-def label(d, x, y, s, size, color=INK):
-    f = ov.font(size, "Bold")
-    box = d.textbbox((x,y), s, font=f, anchor="lt")
-    if box[2] > W-24:
-        raise ValueError(f"Outside safe width: {s}")
-    d.text((x,y), s, font=f, anchor="lt", fill=color)
-
-
-# All five edits belong to the same training document, not a client record.
-SKILLS = ("Marketing", "Sales", "Project management", "Soft skills", "Communication")
-EDITS = (
-    ("Audience: everyone", "Team leads training new hires."),
-    ("Buyer follow-up", "Which setup step slows new hires down?"),
-    ("To do: prepare a demo", "Mira: draft the demo by Thursday."),
-    ("Teammate: show the first login.", "Added a first-login walkthrough."),
-    ("Team update", "Demo draft ready. First login is included."),
+ov.BEATS = (0, 2.6, 5.6, 8.6, 11.6, 14.6, 17.6)
+ov.W, ov.H = 1200, 1200
+INK, PAPER, MINT, PEACH = "#112627", "#fffdf6", "#99efd6", "#ffb684"
+SKILLS = (
+    ("Marketing", "Who is this for?", "Pick a buyer.", "Write an ad for them."),
+    ("Sales", "What do I say on a call?", "Ask what they need.", "Practise a follow-up."),
+    ("Project management", "Where do I start?", "Split the work into tasks.", "Set a deadline for each."),
+    ("Soft skills", "My teammate disagrees.", "Hear their concern.", "Agree on a way forward."),
+    ("Communication", "How do I pitch my idea?", "Explain the problem.", "Ask for a decision."),
 )
 
 
-def document(i, age):
-    sheet = Image.new("RGB",(W,730),WHITE)
-    d = ImageDraw.Draw(sheet)
-    x = 52
-    d.rectangle((0,0,W,8),fill=MINT)
-    label(d,x,37,"PRACTICE BRIEF  /  ONBOARDING DEMO",36,"#38635f")
-    label(d,x,107,SKILLS[i],68)
-    original, edited = EDITS[i]
-    label(d,x,225,original,45,"#3f5657")
-    if i in (0,2):
-        width=ov.font(45,"Bold").getlength(original)
-        d.line((x,251,x+round(width*ov.smooth(age/.6)),251),fill="#963c28",width=4)
-    progress=ov.smooth((age-.45)/.42)
-    inset=round(24*(1-progress))
-    if progress:
-        label(d,x+inset,302,edited,49)
-        if i==4:
-            label(d,x+inset,366,"Sam, please review it by Friday.",45)
-    d.line((x,463,W-x,463),fill="#a7bdb6",width=3)
-    for j in range(5):
-        start=x+222*j
-        d.rectangle((start,488,start+192,498),fill="#197c67" if j<=i else "#d7e2dc")
-    return sheet
+def title(d, y, words, size, color=PAPER, x=600, width=1090):
+    face = ov.font(size, "Bold")
+    while face.getlength(words)>width:
+        size -= 1
+        face = ov.font(size, "Bold")
+    d.text((x,y), words, fill=color, font=face, anchor="mm")
+
+
+def practice(d, i, t):
+    # One animated action per skill; labels remain still while the action resolves.
+    p = ov.smooth(t/.8)
+    q = ov.smooth((t-.65)/.65)
+    if i == 0:
+        for j,x in enumerate((320,600,880)):
+            color = MINT if j==1 else "#70918e"
+            d.ellipse((x-44,439,x+44,527),fill=color)
+            d.rounded_rectangle((x-81,545,x+81,635),radius=40,fill=color)
+        x = round(320+280*p)
+        d.rounded_rectangle((x-117,404,x+117,670),radius=45,outline=PEACH,width=10)
+        d.arc((x-136,384,x+136,690),-90,-90+round(359*q),fill=PEACH,width=4)
+    elif i in (1,3):
+        for j,(word,color) in enumerate((("Ask" if i==1 else "Listen",MINT),
+                                         ("Follow up" if i==1 else "Agree",PEACH))):
+            x = (410 if not j else 776)+round((1-(p if not j else q))*(-80 if not j else 80))
+            y = 457+j*160
+            d.rounded_rectangle((x-197,y-64,x+197,y+64),36,fill=color)
+            u = x+(-145 if not j else 145)
+            d.polygon([(u-28,y+52),(u+28,y+52),(u,y+92)],fill=color)
+            title(d,y,word,60,INK,x)
+    elif i == 2:
+        for j,word in enumerate(("Plan","Draft","Review")):
+            x=240+j*360
+            if j:
+                d.line((x-226,515,x-134,515),fill=MINT,width=6)
+            d.rounded_rectangle((x-134,428,x+134,603),23,outline="#70918e",width=5)
+            title(d,510,word,54,PAPER,x)
+            progress=ov.smooth((t-.39*j)/.50)
+            d.line((x-113,646,x-113+round(226*progress),646),fill=PEACH,width=12)
+    else:
+        d.rounded_rectangle((348,383,852,666),30,fill=PAPER)
+        d.rounded_rectangle((399,425,650,446),10,fill=INK)
+        for j,w in enumerate((388,338,229)):
+            y=490+46*j
+            d.rounded_rectangle((399,y,399+round(w*ov.ease((t-j*.12)/.64)),y+15),6,fill="#69817e")
+        x=round(783-120*q)
+        d.polygon([(x,549),(x+90,645),(x+46,640),(x+24,684)],fill=PEACH,outline=INK,width=6)
 
 
 def frame(t):
-    # A short lens move reveals Aryan; scaling is uniform at every frame.
-    zoom = 1.07-.07*ov.smooth(t/.85)+.025*ov.smooth((t-13)/7)
-    w = round(W*zoom)
-    h = round(w*portrait.height/portrait.width)
-    px = (w-W)//2+38
-    py = round(h*.04)
-    im = portrait.resize((w,h),Image.Resampling.BICUBIC)
-    # Offset the crop centre without exposing an empty edge.
-    px = min(w-W,px)
-    im = im.crop((px,py,px+W,py+H))
-    im = Image.composite(shadow,im,alpha)
-    d = ImageDraw.Draw(im)
-    reveal = round(27*(1-ov.smooth(t/.52)))
-    label(d,42,122+reveal,"Aryan",64,WHITE)
-    label(d,42,195+reveal,"Shukla",64,WHITE)
-    label(d,44,286+reveal,"Training for",42,MINT)
-    label(d,44,339+reveal,"students & freshers",37,WHITE)
-    i = max(k for k,b in enumerate(ov.BEATS) if t>=b)
-    age = t-ov.BEATS[i]
-    y = 457+round(40*(1-ov.smooth(t/.55)))
-    # The leading edge reveals each edit on the same surface; the document
-    # stays in place between revisions. No motion during the reading hold.
-    new = document(i,age)
-    if i and age<.30:
-        old = document(i-1,4)
-        cut = 57+round(1143*ov.smooth(age/.30))
-        new.paste(old.crop((cut,0,W,730)),(cut,0))
-        ImageDraw.Draw(new).line((cut,14,cut,236),fill="#258c75",width=4)
-    im.paste(new,(0,y))
-    ImageDraw.Draw(im).rectangle((0,min(H,y+730),W,H),fill=WHITE)
+    i=max(j for j,start in enumerate(ov.BEATS) if t>=start)
+    u=t-ov.BEATS[i]
+    im=Image.new("RGB",(1200,1200),INK)
+    d=ImageDraw.Draw(im)
+    if i in (0,6):
+        title(d,87,"ARYAN SHUKLA",51,MINT)
+        face=Image.new("RGB",(1200,750),INK)
+        subject(face,t,round(239+26*(1-ov.ease(u/.85))))
+        im.paste(face,(0,51))
+        title(d,744,"Students & freshers",70,PEACH)
+        if i==0:
+            title(d,890,"Five skills for",91)
+            title(d,1001,"your first job.",91)
+        else:
+            title(d,890,"Which skill do you",80)
+            title(d,992,"want to practise?",80)
+        return im
+    skill,question,line1,line2=SKILLS[i-1]
+    title(d,77,"Train with Aryan Shukla",52,MINT)
+    title(d,206,skill,89)
+    title(d,321,question,59,PEACH)
+    practice(d,i-1,u)
+    title(d,807,line1,75)
+    title(d,916,line2,75)
+    for j in range(5):
+        x=92+j*207
+        d.line((x,1060,x+186,1060),fill="#456064",width=9)
+        fraction = min(1,max(0,i-1-j+u/3))
+        if fraction:
+            d.line((x,1060,x+round(fraction*186),1060),fill=MINT,width=9)
     return im
 
 
 if __name__ == "__main__":
-    ov.render(ROOT/"media", "first-brief", frame, 2.2)
+    ov.render(ROOT/"media", "first-brief", frame, 1.6)
