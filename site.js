@@ -53,6 +53,17 @@ function initPositioningPlayer(controls){
  var play=$('[data-film-play]',controls),progress=$('[data-film-progress]',controls),
      timer=$('[data-film-time]',controls),mute=$('[data-film-mute]',controls),
      full=$('[data-film-full]',controls);
+ if(frame.matches('#enquiry-film .overview-player')){
+  var cover=play.cloneNode(true);
+  cover.removeAttribute('data-film-play');
+  cover.className='cover-play';
+  $('svg',cover).setAttribute('width','24');
+  $('svg',cover).setAttribute('fill','currentColor');
+  cover.onclick=function(){play.focus({preventScroll:true});play.click()};
+  video.addEventListener('play',function(){cover.remove()},{once:true});
+  video.addEventListener('error',function(){cover.remove()});
+  frame.appendChild(cover);
+ }
  function clock(seconds){
   var rounded=Math.floor(seconds);
   return Math.floor(rounded/60)+':'+String(rounded%60).padStart(2,'0');
@@ -169,6 +180,23 @@ function initHomeProof(){
  controls.hidden=false;update();setPlaying(rotating);followHash();
 }
 initHomeProof();
+if(!RM&&'IntersectionObserver' in window&&$('.numbers')){
+ var reveal=new IntersectionObserver(function(entries){
+  if(!entries[0].isIntersecting)return;
+  reveal.disconnect();
+  $('.numbers b').forEach(function(node){
+   var target=parseInt(node.textContent,10),start=performance.now();
+   node.parentElement.setAttribute('aria-label',node.parentElement.textContent);
+   function tick(now){
+    var t=Math.max(0,Math.min(1,(now-start)/650));
+    node.textContent=Math.round(target*(1-Math.pow(1-t,3)))+'+';
+    if(t<1)requestAnimationFrame(tick);
+   }
+   requestAnimationFrame(tick);
+  });
+ },{threshold:.25});
+ reveal.observe($('.numbers'));
+}
 
 /* Keep copy and metrics readable while illustrations reveal on scroll. */
 var vids=$$('video');
@@ -189,7 +217,7 @@ function cl(x){return x<0?0:x>1?1:x}
 function onS(){var y=scrollY,H=innerHeight,h=D.documentElement.scrollHeight-H,jb=jr?jr.getBoundingClientRect():null,cb=cd?cd.getBoundingClientRect():null;
  prog.style.transform='scaleX('+(h>0?Math.min(1,y/h):0).toFixed(4)+')';
  nav.classList.toggle('s',y>8);
- bar.classList.toggle('on',innerWidth<700&&!mo.classList.contains('on')&&!contactSurfaces.some(function(el){
+ bar.classList.toggle('on',innerWidth<700&&y>120&&!mo.classList.contains('on')&&!contactSurfaces.some(function(el){
   var rect=el.getBoundingClientRect();
   return rect.top<H-44&&rect.bottom>nav.offsetHeight+44;
  }));
