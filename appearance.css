@@ -1,4 +1,18 @@
 html {background:#fff;color-scheme:light}
+.session-journey{display:grid;list-style:none;padding:0;margin:20px 0 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.session-journey li{position:relative;padding-right:28px;font-size:16px;line-height:1.55}
+.session-journey li:last-child{padding-right:0}
+html[data-theme] #institutions .session-journey b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#111;background:var(--m2m-orange);margin-bottom:14px}
+.session-journey strong{display:block;font-size:19px;line-height:1.3;margin-bottom:6px}
+.session-journey li:not(:last-child)::after{content:"";position:absolute;left:46px;right:8px;top:18px;height:2px;background:#ed701f}
+html[data-theme=dark] #institutions .session-journey li{color:#ccc}
+@media(max-width:800px){
+ .session-journey{grid-template-columns:1fr}
+ .session-journey li{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:0 0 26px}
+ .session-journey li:last-child{padding-bottom:0}
+ .session-journey div{padding-top:6px}
+ .session-journey li:not(:last-child)::after{left:18px;top:46px;bottom:8px;height:auto;width:2px}
+}
 .career-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px;list-style:none;padding:0;margin:20px 0 0}
 .career-logos li{display:grid;justify-items:center;gap:6px;font-size:14px;font-weight:600}
 .career-logos img{box-sizing:border-box;width:100%;height:86px;padding:18px max(10px,50% - 78px);object-fit:contain;background:#fafafa;border:1px solid #ddd;border-radius:6px}
