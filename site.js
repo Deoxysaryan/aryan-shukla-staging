@@ -335,3 +335,35 @@ addEventListener('keydown',function(e){
  else if(!e.shiftKey&&active===end){e.preventDefault();first.focus()}
 });
 })();
+
+// Keep the full articles available without scripting and on wider screens.
+(() => {
+ const phone = matchMedia('(max-width: 700px)');
+ const items = [];
+ function fold(node, title) {
+  const panel = document.createElement('details');
+  panel.className = 'phone-detail';
+  const summary = document.createElement('summary');
+  summary.textContent = title;
+  panel.append(summary);
+  items.push({panel,node});
+ }
+ document.querySelectorAll('.story-method li > h3').forEach(h => {
+  const p = h.nextElementSibling;
+  if (p && p.matches('p')) fold(p, 'How we did it');
+ });
+ document.querySelectorAll('.service-evidence').forEach(e => {
+  const client = e.querySelector('strong');
+  fold(e, client ? client.textContent.replace(/:$/, '') + ' example' : 'See an example');
+ });
+ function layout() {
+  for (const {panel,node} of items) {
+   if (phone.matches) {
+    node.before(panel);
+    panel.append(node);
+   } else if (panel.isConnected) panel.replaceWith(node);
+  }
+ }
+ phone.addEventListener('change',layout);
+ layout();
+})();
