@@ -216,7 +216,7 @@ $$('.scr').forEach(function(s){s.addEventListener('keydown',function(e){
 var ENQUIRY={
  founder:{label:'Founder or business owner',question:'What is holding the business back?',
   problems:['Our offer is hard to explain','Too few relevant enquiries','Enquiries don’t turn into sales','Ads are costing too much','Low search visibility','Our website or app needs work','Content misses our audience','Our brand identity is unclear','Teams aren’t aligned','I need to understand my sales numbers'],
-  offers:['One-to-one founder consultation','Marketing audit','Marketing leadership','Positioning and GTM','Brand management','SEO and AI search','Paid ads','Website or app','Social and personal branding','Logo and brand identity','Decode Your Business with Data'],
+  offers:['One-to-one founder consultation','Marketing audit','System integrator','Positioning and GTM','SEO and AI search','Paid ads','Website or app','Social and personal branding','Logo and brand identity','Decode Your Business with Data'],
   context:'Business stage',stages:['Idea to first customers','First revenue','Growth','Established business'],org:'Company or startup',offerLabel:'Service'},
  institution:{label:'University or incubator',question:'What are you planning?',
   problems:['Founders need to test offers','Startups need feedback','Students need skills for work','We need a speaker or workshop','We need a training plan','Founders need help reading sales data'],
@@ -224,7 +224,7 @@ var ENQUIRY={
   context:'Audience for the session',stages:['Startup founders','Students or freshers','Founders and students','Faculty or programme team'],org:'Institution',offerLabel:'Training format'},
  fresher:{label:'Student or fresher',question:'What would you like help with?',
   problems:['Finding buyers for an offer','Pitching and following up','Planning and managing projects','Teamwork and handling feedback','Communicating clearly at work','Building a mix of skills'],
-  offers:['Individual enrolment','Training through my college','Marketing','Sales','Project management','Soft skills','Communication','Combined skills training'],
+  offers:['Paid cohort','One-to-one mentoring','Training through my college','Marketing','Sales','Project management','Soft skills','Communication','Combined skills training'],
   context:'Current stage',stages:['In college or university','Recently graduated','In my first role','Preparing for an internship'],org:'College or company',offerLabel:'Training area'}
 };
 Object.values(ENQUIRY).forEach(function(group){

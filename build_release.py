@@ -7,7 +7,9 @@ import sys
 import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parent
-host, target = sys.argv[1:]
+preview = sys.argv[-1:] == ['--preview']
+host, target = sys.argv[1:-1] if preview else sys.argv[1:]
+robots = 'noindex' if preview else 'index,follow,max-image-preview:large'
 origin = urlsplit(host)
 staging = 'https://deoxysaryan.github.io/aryan-shukla-staging/'
 if (origin.scheme != 'https' or origin.hostname != origin.netloc or not origin.hostname
@@ -27,8 +29,8 @@ for page in pages:
     html = page.read_text().replace(staging, base)
     html = html.replace('href="index.html"', 'href="/"').replace('href="index.html#', 'href="/#')
     html = html.replace('<meta name="robots" content="noindex">',
-                        f'<link rel="canonical" href="{url}">\n<meta name="robots" content="index,follow,max-image-preview:large">')
-    assert 'noindex' not in html and html.count('rel="canonical"') == 1
+                        f'<link rel="canonical" href="{url}">\n<meta name="robots" content="{robots}">')
+    assert ('noindex' in html) == preview and html.count('rel="canonical"') == 1
     assert f'property="og:url" content="{url}"' in html
     data = json.loads(html.split('application/ld+json">')[1].split('</script>')[0])
     assert data['@graph'][-1]['url'] == url
