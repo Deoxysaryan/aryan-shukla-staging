@@ -320,11 +320,87 @@
  walker.innerHTML='<span class="steps-body"><i></i><i></i><i></i></span><img alt=""><span role="status"></span>';
  const still=walker.querySelector('img'), note=walker.querySelector('[role=status]');
  let pause,step=0,finish;
- function react(){
-  walker.classList.remove('striding');
+ const scenes={
+  index:['contact','       o o/      oooo/      owokk/o    ooooo/ oooooooo/  oowwoo/  o    o','chase'],
+  services:['builder','  k k/ k k/       /oooooook/owwwwoko/oooooook/ ooooo/kkkkkkk','sip'],
+  audiences:['strategist',' kk   kk/oooo oooo/okkoookko/okko okko/oooo oooo','look'],
+  founders:['strategist','      ooo/       oo/    o o o/   o o/  o/ o/ooooooooo','climb'],
+  institutions:['trainer','kkkkkkkkk/kwwwwwwwk/kwookwwwk/kwwwkoowk/kwwwwwwwk/kkkkkkkkk/   k k/  k   k','teach'],
+  students:['mentor','   ooooo/   okkkk/   o   o/   o   o/ ooo ooo/ooo ooo','dance'],
+  'ai-enablement':['ai-enabler','    o/    k/ kkkkkkk/okwwkwwko/okkkkkkko/ kwoowwk/ kkkkkkk','glitch'],
+  work:['builder','  kkk/ kwwwk/kwwwwgk/kwgwgwk/kwwwwwk/ kwwwkk/  kkk oo/       oo','look'],
+  'rido-sports':['contact','w w w w/wowowow/ wowow/  ooo/  kkk/  www','serve'],
+  mamabefit:['mentor','   o o/ o owo o/  oowoo/gg ooo gg/ ggggggg/   ggg','balance'],
+  'destination-pick':['contact','   kkk/   k k/ooooooooo/okoooooko/okowwwoko/okoooooko/ooooooooo/ k     k','travel'],
+  auralis:['strategist','  ooooo/ owowowo/owwowowwo/ ooooooo/  owooo/   owo/    o','shine'],
+  'the-everyman':['contact',' k     k/kkk   kkk/kkkoookkk/kkk   kkk/ k     k','lift'],
+  about:['contact','  ooooo/ oooooo/ooo/ ooooo/    ooo/oooooo/ooooo','climb'],
+  contact:['contact',' kkkkk/ kwwwk/ kowok/ kwwwk/ kwwwk/ kkokk','ring'],
+  nng:['strategist','oo    oo/oo    oo/ k    k/  kkkk/   k/  ooo/  ooo','connect']
+ };
+ const pageKey=location.pathname.split('/').pop().replace('.html','')||'index';
+ const prop=document.createElement('canvas');
+ prop.width=prop.height=12;
+ prop.style.cssText='position:absolute;right:100%;top:11px;width:27px;height:27px;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 0 1px white)';
+ walker.append(prop);
+ const ctx=prop.getContext('2d');
+ function stopScene(){
   clearTimeout(finish);
+  walker.classList.remove('striding');
+  for(const el of [still,prop])el.getAnimations().forEach(a=>a.cancel());
+  prop.hidden=true;
+ }
+ function animate(el,frames,duration,iterations=1){
+  el.animate(frames.split('|').map(transform=>({transform})),{duration,iterations,easing:'ease-in-out'});
+ }
+ let visits=0;
+ function scene(section,next){
+  stopScene();
+  const key=section.id==='nng'&&visits?'nng':pageKey;
+  const [poseName,art,act]=scenes[key]||scenes.index;
+  still.src='img/pixel/'+(visits++%2?next:poseName)+'.png';
+  if(reduced.matches)return;
+  ctx.clearRect(0,0,12,12);
+  art.split('/').forEach((row,y)=>[...row].forEach((c,x)=>{
+   if(c===' ')return;
+   ctx.fillStyle={o:'#ff7919',k:'#191919',w:'#fff',g:'#35ae90'}[c];
+   ctx.fillRect(x,y+1,1,1);
+  }));
+  prop.hidden=false;
+  walker.getBoundingClientRect();
+  walker.classList.add('striding');
+  if(act==='chase')animate(prop,'none|translateY(-6px) rotate(-9deg)|none',305,6);
+  finish=setTimeout(()=>{
+   walker.classList.remove('striding');
+   const motion={
+    chase:['translateX(-5px)|translateX(4px)|none','none|translateX(-16px) rotate(-14deg)|none'],
+    sip:['none|translate(15px,-5px) rotate(28deg)|translate(15px,-5px) rotate(28deg)|none','none|rotate(-8deg)|none'],
+    look:['none|translate(12px,-7px)|translate(6px,5px)|none','none|rotate(-12deg)|none'],
+    climb:['translateY(7px)|none','none|translate(-12px,-3px)|translate(-22px,-5px)|none'],
+    teach:['scaleX(.2)|scaleX(1)|scaleX(1)','none|rotate(-8deg)|none'],
+    dance:['none|translate(-9px,-10px) rotate(18deg)|none','none|rotate(12deg)|rotate(-12deg)|none'],
+    glitch:['none|skew(25deg)|translateX(-5px)|skew(-20deg)|none','none|translateX(5px)|none'],
+    serve:['none|translate(9px,-10px)|translate(-48px,-9px) rotate(-90deg)|none','none|rotate(-16deg)|none'],
+    balance:['none|rotate(12deg)|none','none|rotate(16deg)|rotate(-23deg)|none'],
+    travel:['none|translateX(-10px) rotate(-15deg)|none','none|translateX(-7px)|none'],
+    shine:['scale(.7)|scale(1.3) rotate(15deg)|scale(1)','none|rotate(-9deg)|none'],
+    lift:['translateY(9px)|translateY(-10px)|translateY(9px)','none|scaleY(.8)|none'],
+    ring:['none|rotate(17deg)|rotate(-16deg)|none','none|rotate(-8deg)|none'],
+    connect:['scale(.3)|scale(1.2)|scale(1)','none|rotate(-9deg)|none']
+   }[act];
+   const beats=['dance','ring','glitch'].includes(act)?3:1;
+   animate(prop,motion[0],1500/beats,beats);
+   animate(still,motion[1],1500/beats,beats);
+  },1850);
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopScene()});
+ launch.addEventListener('click',stopScene);
+
+ function react(){
+  stopScene();
   move(still,step);
-  note.textContent=['Hey!','That tickles!','Again?','You win!'][step++%4];
+  if(step%5===3&&!reduced.matches)animate(still,'none|translateX(-85px)|none',850);
+  note.textContent=['Hey!','Huh?','Again?','Catch me!','Busy here!'][step++%5];
   clearTimeout(pause);
   pause=setTimeout(()=>note.textContent='',1500);
  }
@@ -336,17 +412,10 @@
   if(box.top<65||box.top>innerHeight-52||parseFloat(getComputedStyle(section).paddingTop)<48)return;
   if(Date.now()-lastMove<(compact.matches?6500:4200)||note.textContent)return;
   lastMove=Date.now();
-  still.src='img/pixel/'+next+'.png';
-  walker.classList.remove('striding');
   section.append(walker);
-  walker.getBoundingClientRect();
-  if(!reduced.matches){
-   walker.classList.add('striding');
-   clearTimeout(finish);
-   finish=setTimeout(()=>{walker.classList.remove('striding');move(still,0)},1850);
-  }
+  scene(section,next);
  }
- document.addEventListener('play',()=>walker.classList.remove('striding'),true);
+ document.addEventListener('play',stopScene,true);
 
  find('[data-close]').onclick=()=>panel.close();
  panel.onclose=()=>{request?.abort();stop();player.onended()};
