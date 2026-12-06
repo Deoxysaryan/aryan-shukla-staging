@@ -191,6 +191,10 @@ var ENQUIRY={
   offers:['Marketing','Sales','Project management','Soft skills','Communication','Combined skills training'],
   context:'Current stage',stages:['In college or university','Recently graduated','In my first role','Preparing for an internship'],org:'College or company',offerLabel:'Training area'}
 };
+Object.values(ENQUIRY).forEach(function(group){
+ group.offers.push('AI enablement training');
+ group.problems.push('Applying AI to real tasks');
+});
 var FORM_MARKUP=`
 <form class="fm enquiry-form">
  <div class="enquiry-fields">
@@ -245,7 +249,7 @@ function mk(host){
   }
   clearDraft();
  }
- x.audience.addEventListener('change',function(){setAudience(x.audience.value)});
+ x.audience.addEventListener('change',function(){setAudience(x.audience.value,host.dataset.topic)});
  f.addEventListener('input',function(){clearDraft();x.visitor.setCustomValidity('')});
  f.addEventListener('submit',function(e){
   e.preventDefault();
