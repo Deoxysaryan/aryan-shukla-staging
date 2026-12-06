@@ -277,7 +277,47 @@
   reply(q,topic);
  };
  line("What would you like to work on?");choices(topics);
- launch.onclick=()=>{panel.showModal();read()};
+ const sprite=launch.querySelector('img'), face=find('header img');
+ const poke=document.createElement('button');
+ poke.title='Poke Aryan';
+ poke.setAttribute('aria-label',poke.title);
+ face.replaceWith(poke);
+ poke.append(face);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const moves=[
+  ['none','rotate(-10deg)','rotate(8deg)','rotate(-5deg)','none'],
+  ['none','scale(1.08,.88)','translateY(-5px) scale(.95,1.07)','none'],
+  ['none','translateX(-3px) rotate(-8deg)','translateX(3px) rotate(8deg)','none']
+ ];
+ let count=0,reset,lastMove=0,lastOpen=0;
+ function move(el,n){
+  if(reduced.matches||!el.animate)return;
+  el.getAnimations().forEach(a=>a.cancel());
+  el.animate(moves[n%3].map(transform=>({transform})),{duration:540,easing:'ease-in-out'});
+ }
+ const label=find('header small');
+ label.setAttribute('aria-live','polite');
+ poke.onclick=()=>{
+  move(face,count);
+  label.textContent=['Hey there!','That tickles!','Still here!','Your turn!'][count++%4];
+  clearTimeout(reset);
+  reset=setTimeout(()=>{label.textContent='Automated guide';count=0},2200);
+ };
+ launch.onclick=()=>{
+  panel.showModal();
+  if(Date.now()-lastOpen<5000)poke.click();else move(face,1);
+  lastOpen=Date.now();
+ };
+ launch.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')move(sprite,0)});
+ panel.addEventListener('close',()=>{clearTimeout(reset);label.textContent='Automated guide';move(sprite,1)});
+ let beat=0;
+ function play(){
+  if(document.hidden||panel.open||[...document.querySelectorAll('video')].some(v=>!v.paused))return;
+  if(Date.now()-lastMove<7000)return;
+  lastMove=Date.now();
+  move(sprite,beat++);
+ }
+ setInterval(play,18000);
  find('[data-close]').onclick=()=>panel.close();
  panel.onclose=()=>{request?.abort();stop();player.onended()};
  panel.onclick=e=>{if(e.target===panel && !panel.matches(':hover'))panel.close()};
@@ -285,7 +325,11 @@
   const observer=new IntersectionObserver(entries=>{
    for(const entry of entries)if(entry.isIntersecting){
     const section=entry.target;
-    const next=section.id==='page-enquiry'?'contact':section.id==='nng'?'strategist':section.querySelector('.session-photo')?'trainer':pose;
+    const next=section.matches('.page-enquiry,.search-faq')?'contact':
+     section.matches('#nng,.credentials,.spotlight')?'strategist':
+     section.matches('#work,#project-stories,.home-services')?'builder':
+     section.querySelector('.session-photo')?'trainer':pose;
+    play();
     const img=launch.querySelector('img');
     if(!img.src.endsWith('/'+next+'.png'))img.src='img/pixel/'+next+'.png';
    }
