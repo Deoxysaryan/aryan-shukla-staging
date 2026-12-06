@@ -1,4 +1,4 @@
-"""An illustrated edit of the published NNG case, using its actual homepage."""
+"""NNG: Aryan brings separate workstreams into register, then reads the report."""
 import importlib.util
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -8,71 +8,83 @@ spec = importlib.util.spec_from_file_location("ov", ROOT / "render-overview.py")
 ov = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ov)
 ov.W, ov.H, ov.FPS, ov.LENGTH = 720, 900, 24, 20
-ov.BEATS = (0, 2.1, 4.6, 7.1, 9, 13.1, 16.3)
+ov.BEATS = (0, 2.65, 5.55, 8.15, 10.15, 13.05, 16.05)
+portrait = Image.open(ROOT/"img/aryan-daylight.jpg").convert("RGB")
 site = Image.open(ROOT/"img/nng.jpg").convert("RGB")
-ink, paper, green, gold = "#132e28", "#fff8e9", "#164936", "#f5cc85"
-
-
-def lines(d, strings, y, size, color, step):
-    for i, s in enumerate(strings):
-        ov.ty(d, 42, y+i*step, s, size, color)
+ink, ice, acid = "#102e32", "#f4f5e7", "#d4f888"
 
 
 def frame(t):
-    im = Image.new("RGB", (720,900), paper)
+    im = Image.new("RGB",(720,900),ink if t<12.5 else "#1d2540")
     d = ImageDraw.Draw(im)
-    if t < 4.6:
-        # Dr Garg's portrait is a detail of the delivered site, not session footage.
-        p = ov.smooth(t/4.6)
-        x, y, width = 731+12*p, 115+11*p, 367-20*p
-        crop = (x, y, x+width, y+width*535/720)
-        im.paste(site.resize((720,535), Image.Resampling.LANCZOS, crop),(0,0))
-        lines(d, ["Dr. Narayani Garg  /  NNG"], 579, 35, green, 1)
-        lines(d, ["“Before him, every", "vendor was doing", "their own thing.”"], 659, 56, ink, 68)
-    elif t < 9:
-        # Three separate strands physically join at the same destination.
-        im.paste(ink,(0,0,720,900))
-        lines(d, ["Aryan brought three", "teams onto one plan."], 110, 55, paper, 70)
-        q = ov.smooth((t-5.1)/2.6)
-        for j,(tag,color) in enumerate(zip(("Editing","Web","Ads"),(gold,"#9ed9c2","#f8ab91"))):
-            x = 124+j*236
-            ov.ty(d,x,353,tag,44,color,anchor="mm")
-            path = [(x,410),(x,465),(360,565),(360,596)]
-            for k in range(3):
-                v=ov.unit(q*3-k)
-                if v:
-                    a,b=path[k:k+2]
-                    d.line((a,(a[0]+v*(b[0]-a[0]),a[1]+v*(b[1]-a[1]))),fill=color,width=8)
-        if t>7.35:
-            w=round(580*ov.ease((t-7.35)/.65))
-            if w>2:
-                preview=site.resize((w,round(w*428/1100)),Image.Resampling.LANCZOS)
-                im.paste(preview,((720-w)//2,596))
-    elif t < 13.1:
-        # Pull from the real homepage into its two actionable contact routes.
-        q=ov.smooth((t-9.3)/2.0)
-        box=tuple(a+(b-a)*q for a,b in zip((0,0,1100,428),(48,249,515,428)))
-        shot=site.resize((720,round(720*(box[3]-box[1])/(box[2]-box[0]))),Image.Resampling.LANCZOS,box)
-        lines(d, ["The team launched", "NNG’s website."], 131, 57, ink, 73)
-        im.paste(shot,(0,305))
-        lines(d, ["Visitors could book", "or ask on WhatsApp."], 686, 52, green, 68)
+    def txt(y,s,n,c=ice):
+        ov.ty(d,360,y,s,n,c,anchor="mm")
+    # Optical reveal: keep the photographic plane rigid as the aperture opens.
+    q = ov.ease(t/.55)
+    width = round(576+64*q)
+    height = round(width*272/440)
+    photo = portrait.resize((width,height),Image.Resampling.LANCZOS,(99,19,539,291))
+    x,y=(720-width)//2,425-height//2
+    mask=ov.rounded(photo.size,17)
+    im.paste(photo,(x,y),mask)
+    for j in range(3):
+        # Registration rails snap into a common baseline on the action beat.
+        shift=round((j-1)*17*(1-ov.smooth((t-5.55)/.75)))
+        a=49+j*212
+        d.line((a,211+shift,a+194,211+shift),fill=(ice,acid,"#80c8bd")[j],width=4)
+    if t<2.65:
+        txt(74,"Aryan Shukla",65)
+        txt(150,"Brand Manager at NNG",43,acid)
+        txt(701,"Behind the consultation site",45)
+    elif t<5.55:
+        txt(77,"At NNG, each vendor",52)
+        txt(147,"worked separately.",52)
+    elif t<8.15:
+        txt(77,"Aryan put all three",52)
+        txt(146,"on one plan.",58,acid)
+    elif t<12.5:
+        txt(76,"The team launched",51)
+        txt(148,"NNG’s consultation site.",51,acid)
     else:
-        im.paste(ink,(0,0,720,900))
-        lines(d, ["Meta Ads Manager", "20 Oct to 30 Nov 2026"], 80, 36, paper, 49)
-        lines(d, ["673"], 290, 152, gold, 1)
-        lines(d, ["lead events across", "Aryan’s Meta campaigns"], 420, 46, paper, 61)
-        # Encode the subset as part of the total, never as a second total.
-        a,b=43,675
-        d.rounded_rectangle((a,550,b,583),12,fill="#a5c1b0")
-        end=a+round((b-a)*54/673*ov.smooth((t-15.45)/.65))
-        if end>a:
-            d.rectangle((a,550,end,583),fill=gold)
-        if t>=15.8:
-            d.line((a+25,583,a+25,630),fill=gold,width=4)
-            lines(d, ["54 of those were for", "sales and social hiring."], 683, 49, gold, 64)
-            lines(d, ["Lead events, not hires or sales."], 841, 37, paper, 1)
+        txt(74,"Separate report:",47)
+        txt(147,"Meta ad campaigns",57,acid)
+    if 2.65<=t<8.15:
+        # Three misregistered pieces resolve into the delivered website.
+        q=ov.smooth((t-5.55)/.8)
+        strip=site.resize((648,252),Image.Resampling.LANCZOS).crop((0,63,648,202))
+        for j,s in enumerate(("Editing","Web","Ads")):
+            x=36+j*216+round((j-1)*19*(1-q))
+            y=619+round((j%2)*22*(1-q))
+            piece=strip.crop((216*j,0,216*(j+1),139))
+            im.paste(piece,(x,y))
+            if t<6.35:
+                width=round(216*(1-q))
+                if width:
+                    cover=Image.new("RGB",(216,58),ink)
+                    pen=ImageDraw.Draw(cover)
+                    pen.text((108,29),s,font=ov.font(39,"Bold"),fill=ice,anchor="mm")
+                    im.paste(cover.crop((0,0,width,58)),(x,y+40))
+    elif 8.15<=t<12.5:
+        # Reveal the actual linked controls, not a reconstruction of the page.
+        p=ov.smooth((t-9.4)/1.2)
+        box=tuple(a+(b-a)*p for a,b in zip((0,0,1100,428),(47,274,489,428)))
+        target=round(680*(box[3]-box[1])/(box[2]-box[0]))
+        shot=site.resize((680,target),Image.Resampling.LANCZOS,box)
+        # A rising mask exposes the site without displacing Aryan at centre.
+        h=round(min(182,target)*ov.ease((t-8.15)/.42))
+        if h:
+            im.paste(shot.crop((0,target-h,680,target)),(20,795-h))
+    elif t>=12.5:
+        if t<14:
+            txt(680,"Ad account evidence,",48)
+            txt(746,"not website bookings.",48)
+        else:
+            txt(651,"673 lead events",55,acid)
+            txt(708,"20 Oct to 30 Nov 2026",38)
+            if t>=15.7:
+                txt(773,"Includes 54 for sales/social hiring",38)
     return im
 
 
 if __name__=="__main__":
-    ov.render(ROOT/"media","nng-film",frame,1.2)
+    ov.render(ROOT/"media","nng-film",frame,18)

@@ -5,6 +5,16 @@
 .featured-reel h3{font-size:20px;line-height:1.25;margin:12px 0 4px}
 .instagram-direct{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
 .ai-id,.ai-index{font:600 14px/1.5 ui-monospace,monospace}
+.ai-offer{width:100%;margin:0;min-width:0}
+.ai-offer video{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:6px;background:#10272b}
+.ai-offer figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:8px;font-size:15px;font-weight:700}
+.ai-offer figcaption span{white-space:nowrap;font-weight:500}
+.ai-offer summary,.ai-proof-link{min-height:44px;align-content:center;cursor:pointer}
+.ai-offer details p{font-size:15px;line-height:1.55}
+.ai-proof-link,.ai-offer details a{text-decoration:underline;text-underline-offset:3px}
+.ai-proof-link{display:inline-grid;font-size:15px;font-weight:700}
+#editing-comparison{scroll-margin-top:90px}
+@media(min-width:761px){.ai-hero .ai-stage{grid-template-columns:minmax(0,1fr) minmax(300px,42%)}}
 .ai-id{display:flex;align-items:center;gap:10px;color:#273d48}
 .ai-id:before{content:"";width:26px;height:3px;background:#1254a0}
 .ai h1{font-size:64px;line-height:1.04;margin:21px 0;color:inherit;letter-spacing:0}

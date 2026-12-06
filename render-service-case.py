@@ -1,110 +1,137 @@
-"""Rido Sports: one school buyer follows an infrastructure enquiry path."""
+"""Aryan and M2M: Destination Pick's positioning, identity, site and campaigns."""
 import importlib.util
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+import numpy as np
+from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("overview", ROOT / "render-overview.py")
 ov = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ov)
 ov.LENGTH = 20
-ov.BEATS = (0, 3.8, 6.5, 9, 11.8, 14.8, 17.4)
+ov.BEATS = (0, 3.6, 7.4, 9.5, 12, 14.2, 16.7)
 W, H = ov.W, ov.H
-cream, chalk, green, red = "#fff7df", "#f3eddc", "#194e41", "#b63428"
-site = Image.open(ROOT/"img/rido.jpg").convert("RGB")
-plan = Image.new("RGB", (W,H), "#2a6558")
-d = ImageDraw.Draw(plan)
-for n in range(-H,W+H,42):
-    d.line((n,0,n+160,H),fill="#337062")
-for n in range(0,H,42):
-    d.line((0,n,W,n),fill="#337062")
-# A drafted basketball court, with the procurement note on top.
-d.rectangle((110,177,1090,615),outline=chalk,width=5)
-d.line((600,177,600,615),fill=chalk,width=4)
-d.ellipse((528,324,672,468),outline=chalk,width=4)
-for x,side in ((110,1),(1090,-1)):
-    a,b=sorted((x,x+170*side))
-    d.rectangle((a,321,b,471),outline=chalk,width=4)
-    cx=x+170*side
-    d.ellipse((cx-63,333,cx+63,459),outline=chalk,width=4)
-    d.arc((x-260,166,x+260,626),-90 if side==1 else 90,90 if side==1 else 270,fill=chalk,width=4)
+PAPER, INK, GREEN, LIME = "#f5f3df", "#172b28", "#134a40", "#d8ed86"
+with Image.open(ROOT/"img/aryan-daylight.jpg") as src:
+    hero = ImageOps.fit(src.convert("RGB"), (W,H), centering=(.5,.22))
+    side = ImageOps.fit(src.convert("RGB"), (444,H), centering=(.59,.19))
+shade = Image.fromarray(np.uint8(np.tile(np.interp(np.arange(W),
+    [0,440,650,900,1200],[227,200,46,0,0]),(H,1))))
+hero = Image.composite(Image.new("RGB",(W,H),"#0a211d"),hero,shade)
 
 
-def slip(text, fill, w):
-    im=Image.new("RGB",(w,88),fill)
-    p=ImageDraw.Draw(im)
-    ov.ty(p,27,42,text,43,cream if fill==green else "#212c28")
+def put(d,x,y,s,n,color=INK):
+    ov.ty(d,x,y,s,n,color)
+
+
+def asset(name):
+    with Image.open(ROOT/"img"/name) as src:
+        return src.convert("RGB")
+
+
+dp, mark = (asset(n) for n in ("dp.jpg","dp_mark.jpg"))
+
+
+def desk():
+    im=Image.new("RGB",(W,H),PAPER)
+    im.paste(side,(756,0))
+    d=ImageDraw.Draw(im)
+    d.rectangle((756,635,W,H),fill=GREEN)
+    put(d,786,690,"Aryan Shukla",50,PAPER)
     return im
 
 
-infra=slip("Sports infrastructure",green,510)
-other=slip("Other offer", "#d4cdbb",316)
+def section(d,label):
+    put(d,48,68,label,32,GREEN)
+    d.line((48,116,704,116),fill="#a5b19a",width=2)
 
 
-def pointer(d,x,y):
-    d.polygon([(x,y),(x+13,y+52),(x+24,y+38),(x+39,y+59),
-               (x+49,y+52),(x+34,y+31),(x+54,y+27)],fill="white",outline="#172725",width=3)
+def brief(t):
+    im=hero.copy()
+    d=ImageDraw.Draw(im)
+    put(d,50,68,"ARYAN SHUKLA",38,LIME)
+    put(d,50,225,"Before you spend,",58,PAPER)
+    put(d,50,353,"I check what",66,PAPER)
+    put(d,50,434,"buyers need",66,PAPER)
+    put(d,50,515,"to do next.",66,PAPER)
+    return im
+
+
+def decision(t):
+    im=desk()
+    d=ImageDraw.Draw(im)
+    section(d,"DESTINATION PICK   /   POSITIONING")
+    thumb=ImageOps.contain(mark,(280,154))
+    im.paste(thumb,(50,145))
+    put(d,50,361,"Sell trips",60,"#687367")
+    q=ov.smooth(t/.85)
+    d.line((50,371,50+260*q,350),fill="#993f3b",width=6)
+    put(d,50,489,"Help couples plan",62,GREEN)
+    put(d,50,574,"a wedding abroad.",62,GREEN)
+    return im
+
+
+# Exact header control from the portfolio screenshot, not a typeset replica.
+cta = dp.crop((635,21,728,46)).resize((1008,271),Image.Resampling.LANCZOS)
+cta_mask = Image.new("L",cta.size)
+ImageDraw.Draw(cta_mask).rounded_rectangle((0,0,1007,270),radius=132,fill=255)
+
+
+def webpage(t):
+    im=Image.new("RGB",(W,H),PAPER)
+    d=ImageDraw.Draw(im)
+    put(d,64,90,"DESTINATION PICK   /   M2M IDENTITY + SITE",38,GREEN)
+    im.paste(cta,(96,206),cta_mask)
+    if t>=1.9:
+        put(d,96,601,"Next: share your wedding plans.",55,GREEN)
+    return im
+
+
+def acquisition(t):
+    im=desk()
+    d=ImageDraw.Draw(im)
+    section(d,"M2M   /   CAMPAIGN WORKFLOW")
+    # Trace the documented route, without simulating a click or conversion.
+    nodes=((195,("Meta + Google Ads",)),
+           (367,("Landing pages","by destination")),
+           (600,("Lead automation",)))
+    x=71
+    d.line((x,195,x,600),fill="#bdc5b0",width=4)
+    end=195+round(405*ov.smooth(t/2.2))
+    d.line((x,195,x,end),fill=GREEN,width=7)
+    for y,lines in nodes:
+        d.ellipse((x-13,y-13,x+13,y+13),fill=GREEN if end>=y else PAPER,
+                  outline=GREEN,width=3)
+        for j,line in enumerate(lines):
+            put(d,110,y+58*j,line,54,GREEN)
+    return im
+
+
+def handoff(t):
+    im=hero.copy()
+    d=ImageDraw.Draw(im)
+    put(d,49,70,"ARYAN SHUKLA",38,LIME)
+    put(d,49,220,"I prioritise",68,PAPER)
+    put(d,49,307,"the first fix.",68,PAPER)
+    put(d,49,481,"Your team or M2M",53,LIME)
+    put(d,49,553,"can deliver it.",53,LIME)
+    return im
+
+
+SHOTS=((0,brief),(3.6,decision),(7.4,webpage),(12,acquisition),(16.7,handoff))
 
 
 def frame(t):
-    im=plan.copy()
-    d=ImageDraw.Draw(im)
-    if t<8.7:
-        ov.ty(d,62,65,"RIDO SPORTS   /   ILLUSTRATIVE BUYER",32,cream)
-        # The buyer's brief stays on the drawing as Aryan isolates the relevant offer.
-        d.polygon([(85,210),(1080,194),(1102,495),(106,520)],fill="#173e35")
-        d.polygon([(79,195),(1075,179),(1095,478),(99,501)],fill=cream)
-        ov.ty(d,134,245,"SCHOOL SPORTS DIRECTOR",32,green)
-        ov.ty(d,130,331,"We need a court quote.",76,"#162e26")
-        shift=ov.smooth((t-3.8)/.65)
-        if shift:
-            x=round(145-760*(1-shift))
-            im.paste(infra,(x,385))
-            ox=round(663+585*ov.smooth((t-4.65)/.85))
-            im.paste(other,(ox,385))
-            p=ov.smooth((t-5.15)/1)
-            x=round(177+420*p)
-            d.line((177,460,x,457),fill="#ffd179",width=5)
-            if t>=5.15 and p<1:
-                d.polygon([(x,457),(x+13,489),(x+24,480)],fill="#dbc69f")
-                d.line((x+19,484,x+76,562),fill="#e8a343",width=13)
-        caption="Which Rido offer fits our school?" if t<3.8 else "Aryan separates the two offers."
-        d.rectangle((0,620,W,H),fill="#153e34")
-        ov.ty(d,60,679,caption,54,cream)
-    elif t<15:
-        # Push in on the actual site button without inventing an enquiry or a sale.
-        zoom=ov.smooth((t-10.45)/2.1)
-        width=round(748-472*zoom)
-        height=round(width*590/1200)
-        x=round(5+18*zoom)
-        y=min(site.height-height,round(84+(339-84)*zoom))
-        scene=site.crop((x,y,x+width,y+height)).resize((1200,590),Image.Resampling.LANCZOS)
-        im.paste(scene,(0,0))
-        pos=lambda sx,sy: (round((sx-x)*1200/width),round((sy-y)*590/height))
-        if t>10.6:
-            v=ov.smooth((t-10.6)/2.35)
-            px,py=pos(103,428)
-            pointer(d,round(981+(px-981)*v),round(496+(py-496)*v))
-            if 13<t<13.65:
-                rr=round(12+46*ov.ease((t-13)/.65))
-                d.ellipse((px-rr,py-rr,px+rr,py+rr),outline=cream,width=3)
-        d.rectangle((0,590,W,H),fill="#153e34")
-        ov.ty(d,60,669,"M2M builds the enquiry page." if t<11.8 else
-              "Now I can ask for a court quote.",56,cream)
-    else:
-        im=Image.new("RGB",(W,H),"#f5efdd")
-        d=ImageDraw.Draw(im)
-        ov.ty(d,66,82,"SEPARATE RESULT   /   RIDO SPORTS",34,green)
-        ov.ty(d,63,187,"Meta cost per enquiry",75,"#182d26")
-        for j,(month,amount) in enumerate((("May 2026","Rs 392"),("Aug 1-19, 2026","Rs 60"))):
-            y=330+j*119
-            d.line((66,y-50,1133,y-50),fill="#bcb7a5",width=2)
-            ov.ty(d,66,y,month,54,"#182d26")
-            ov.ty(d,1133,y,amount,76,green,anchor="rm")
-        ov.ty(d,66,638,"This does not isolate the site's effect.",48,"#374b40")
+    i=max(i for i,(start,_) in enumerate(SHOTS) if t>=start)
+    start,shot=SHOTS[i]
+    dt=t-start
+    im=shot(dt)
+    if i and dt<.20:
+        prev,fn=SHOTS[i-1]
+        return Image.blend(fn(start-prev),im,ov.smooth(dt/.20))
     return im
 
 
 if __name__=="__main__":
-    ov.render(ROOT/"media","service-case",frame,poster_at=2.2)
+    ov.render(ROOT/"media","service-case",frame,poster_at=5.8)

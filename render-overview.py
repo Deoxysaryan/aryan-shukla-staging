@@ -129,44 +129,10 @@ def icon(d, name, x, y):
         d.line(((x-13, y+11), (x-13, y+21), (x, y+11)), fill=a, width=4, joint="curve")
 
 
-# These are the three homepage audience cards, in reading order.
-HOME_BEATS = (0, 6.25, 12.5)
-HOME_COPY = (
-    ("Founders and businesses",
-     ("I find what's stalling sales", "and show you what to fix first.")),
-    ("Universities and incubators",
-     ("I coach startup founders and run", "skills workshops for students.")),
-    ("Students and freshers",
-     ("I train you in marketing, sales,", "project management, soft skills", "and communication.")),
-)
-HOME_FACE = image_panel("aryan-daylight.jpg", (112, 112), (.70, .30))
-
-
-def home_shot(shot, dt):
-    im = Image.new("RGB", (W, H), "#faf9f6")
-    d = ImageDraw.Draw(im)
-    im.paste(HOME_FACE, (66, 58), rounded(HOME_FACE.size, 56))
-    ty(d, 205, 88, "Aryan Shukla", 42)
-    ty(d, 205, 141, "Who I help", 32, STEEL, "SemiBold")
-    heading, lines = HOME_COPY[shot]
-    for j in range(3):
-        x = 955 + j * 63
-        d.rounded_rectangle((x, 106, x+47, 113), 3, fill=EMBER if j == shot else RULE)
-    y = 290 + round(10*(1-ease(dt/.38)))
-    ty(d, 64, y, heading, 75, EMBER)
-    for n, line in enumerate(lines):
-        ty(d, 64, 419+n*77, line, 60, INK, "SemiBold")
-    return im
-
-
 def video_frame(t):
-    i = max(j for j, start in enumerate(HOME_BEATS) if start <= t)
-    dt = t - HOME_BEATS[i]
-    incoming = home_shot(i, dt)
-    if i and dt < .2:
-        return Image.blend(home_shot(i-1, HOME_BEATS[i]-HOME_BEATS[i-1]),
-                           incoming, smooth(dt/.2))
-    return incoming
+    # The home composition is independent of the encoding tools used by other films.
+    from home_positioning import frame
+    return frame(t)
 
 
 def score(path):
@@ -241,6 +207,8 @@ if __name__ == "__main__":
     parser.add_argument("--out-dir", type=Path, default=ROOT/"media")
     parser.add_argument("--frames", action="store_true", help="Render hero frames only")
     args = parser.parse_args()
+    from home_positioning import SHOTS
+    BEATS = SHOTS
     if args.frames:
         args.out_dir.mkdir(parents=True, exist_ok=True)
         for index, t in enumerate(HERO_TIMES):

@@ -41,7 +41,8 @@ function wa(t){
 }
 $$('[data-wa]').forEach(function(a){a.href=wa(a.getAttribute('data-wa'));a.target='_blank';a.rel='noopener'});
 function initPositioningPlayer(controls){
- var video=$('video',controls.parentNode);
+ var frame=controls.previousElementSibling;
+ var video=frame&&(frame.matches('video')?frame:$('video',frame));
  if(!video)return;
  controls.innerHTML=
   '<button type="button" data-film-play aria-label="Play film"><svg viewBox="0 0 24 24" aria-hidden="true"><path data-film-play-icon d="m8 5 12 7-12 7z"/><path data-film-pause-icon d="M9 5v14m6-14v14" hidden/></svg></button>'+
@@ -72,6 +73,14 @@ function initPositioningPlayer(controls){
  }
  video.controls=false;
  controls.hidden=false;
+ var caption=Array.from(video.textTracks).find(function(track){return track.kind==='captions'});
+ if(caption){
+  var cc=D.createElement('button');
+  cc.type='button';cc.textContent='CC';cc.setAttribute('aria-label','English captions');cc.setAttribute('aria-pressed',String(caption.mode==='showing'));
+  cc.addEventListener('click',function(){caption.mode=caption.mode==='showing'?'hidden':'showing';cc.setAttribute('aria-pressed',String(caption.mode==='showing'))});
+  controls.insertBefore(cc,full);
+ }
+ video.addEventListener('click',function(){if(!video.controls)play.click()});
  full.hidden=!(video.requestFullscreen||video.webkitEnterFullscreen);
  ['loadedmetadata','timeupdate','play','pause','ended','volumechange','seeked'].forEach(function(event){
   video.addEventListener(event,update);

@@ -1,50 +1,82 @@
-"""A six-shot portfolio edit of original project assets, not rebuilt mockups."""
+"""A director's portfolio: follow three real identities into use."""
 import importlib.util
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location("ov", ROOT / "render-overview.py")
-ov = importlib.util.module_from_spec(spec)
+ROOT=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location("ov",ROOT/"render-overview.py")
+ov=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ov)
-ov.W, ov.H, ov.FPS, ov.LENGTH = 960, 600, 24, 18
-ov.BEATS = (0,3,6,9,12,15)
-# Each pair moves from a design to its application; coordinates refer to source pixels.
-shots = (
-    ("dp_box","Destination Pick","Gift packaging",(85,12,673,371),"#521c2c"),
-    ("dp","Destination Pick","Wedding enquiry site",(0,0,760,439),"#521c2c"),
-    ("deuce_label","Vsasj Deuce","Label artwork",(0,0,760,506),"#242322"),
-    ("deuce_bottle","Vsasj Deuce","Bottle identity",(140,0,760,427),"#242322"),
-    ("auralis_logo","Auralis","Jewellery identity",(0,0,613,494),"#0c1931"),
-    ("auralis_site","Auralis","Online storefront",(0,0,760,423),"#0c1931"),
-)
-assets=[Image.open(ROOT/"img"/(s[0]+".jpg")).convert("RGB").crop(s[3]) for s in shots]
+ov.W,ov.H,ov.FPS,ov.LENGTH=960,600,24,20
+ov.BEATS=(0,2.8,5.0,7.5,10.0,12.6,17.25)
+names=("aryan-daylight","dp_box","dp","deuce_label","deuce_bottle","auralis_logo","auralis_site")
+art={n:Image.open(ROOT/"img"/(n+".jpg")).convert("RGB") for n in names}
+paper,ink="#f6f4eb","#182627"
 
 
-def shot(i,dt):
-    _,name,deliverable,_,bg=shots[i]
-    src=assets[i]
-    im=Image.new("RGB",(960,600),bg)
-    q=ov.smooth(dt/3)
-    # Preserve the whole composition while allowing a restrained camera move.
-    scale=min(960/src.width,489/src.height)*(.96+.04*q)
-    pic=src.resize((round(src.width*scale),round(src.height*scale)),Image.Resampling.LANCZOS)
-    im.paste(pic,((960-pic.width)//2,(490-pic.height)//2))
+def portrait(t,closing):
+    im=Image.new("RGB",(960,600),ink)
     d=ImageDraw.Draw(im)
-    d.line((34,501,926,501),fill="#ac9b84",width=2)
-    ov.ty(d,34,551,name,46,"white")
-    ov.ty(d,926,551,deliverable,39,"#f7ddb4",anchor="rm")
+    ov.ty(d,480,45,"Aryan Shukla",57,paper,anchor="mm")
+    ov.ty(d,480,107,"With the M2M team." if closing else "Where does a brand go after the logo?",
+          43,paper,anchor="mm")
+    k=ov.ease(t/.48)
+    w=round(566+50*k)
+    h=round(w*244/440)
+    pic=art["aryan-daylight"].resize((w,h),Image.Resampling.LANCZOS,(94,22,534,266))
+    im.paste(pic,((960-w)//2,314-h//2),ov.rounded(pic.size,15))
     return im
 
 
+def plate(name,client,caption,bg,box1,box2,p):
+    im=Image.new("RGB",(960,600),bg)
+    box=tuple(a+(b-a)*p for a,b in zip(box1,box2))
+    width,height=box[2]-box[0],box[3]-box[1]
+    scale=min(960/width,395/height)
+    size=round(width*scale),round(height*scale)
+    pic=art[name].resize(size,Image.Resampling.LANCZOS,box)
+    im.paste(pic,((960-size[0])//2,100+(395-size[1])//2))
+    d=ImageDraw.Draw(im)
+    ov.ty(d,30,52,client,48,paper)
+    ov.ty(d,929,52,caption,49 if name=="dp" else 41,paper,anchor="rm")
+    return im
+
+
+# The bottle and storefront pulls begin on the printed / masthead detail.
+shots=[
+    (2.8,"dp_box","Destination Pick","Gift packaging","#511b30",(385,39,665,272),(85,12,673,371)),
+    (5.0,"dp","Destination Pick","Enquiry form","#511b30",(310,67,736,401),(408,96,621,196)),
+    (8.0,"deuce_label","Vsasj Deuce","Label artwork","#242322",(0,0,760,506),(84,90,676,423)),
+    (10.0,"deuce_bottle","Vsasj Deuce","On the bottle","#66330a",(523,196,677,306),(150,0,759,427)),
+    (12.6,"auralis_logo","Auralis","Jewellery identity","#0c1931",(0,0,613,494),(0,0,613,494)),
+    (14.7,"auralis_site","Auralis","Online storefront","#0c1931",(311,5,462,99),(0,0,760,419)),
+]
+
+
 def frame(t):
-    i=min(5,int(t//3))
-    dt=t-3*i
-    incoming=shot(i,dt)
-    if i and dt<.28:
-        return Image.blend(shot(i-1,3),incoming,ov.smooth(dt/.28))
-    return incoming
+    if t<2.8:
+        return portrait(t,False)
+    if t>=17.25:
+        front=portrait(t-17.25,True)
+        if t<17.65:
+            prior=plate(*shots[-1][1:],1)
+            # Close the portfolio like two proof sheets sliding off the desk.
+            gap=round(480*ov.smooth((t-17.25)/.4))
+            front.paste(prior.crop((0,0,480,600)),(-gap,0))
+            front.paste(prior.crop((480,0,960,600)),(480+gap,0))
+        return front
+    i=max(j for j,s in enumerate(shots) if t>=s[0])
+    dt=t-shots[i][0]
+    current=plate(*shots[i][1:],ov.smooth((dt-.17)/1.12))
+    if dt<.26:
+        prev=plate(*shots[i-1][1:],1) if i else portrait(2.8,False)
+        if i in (3,5):
+            return Image.blend(prev,current,ov.smooth(dt/.26))
+        shift=round(960*ov.smooth(dt/.26))
+        prev.paste(current.crop((0,0,shift,600)),(960-shift,0))
+        return prev
+    return current
 
 
 if __name__=="__main__":
-    ov.render(ROOT/"media","work-reel",frame,1.4)
+    ov.render(ROOT/"media","work-reel",frame,6.9)

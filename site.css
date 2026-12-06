@@ -851,6 +851,9 @@ footer{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
 .film-controls svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .film-controls [data-film-progress]{width:100%;min-width:0;height:44px;margin:0;accent-color:var(--dt)}
 .film-controls [data-film-time]{white-space:nowrap;color:var(--g);font-size:12px;font-variant-numeric:tabular-nums}
+.film-controls:has([aria-label="English captions"]){grid-template-columns:44px minmax(24px,1fr) auto repeat(3,44px)}
+.film-controls:has([aria-label="English captions"]):has([data-film-full][hidden]){grid-template-columns:44px minmax(24px,1fr) auto repeat(2,44px)}
+.film-controls button[aria-pressed="true"]{background:var(--t2);color:var(--dt)}
 .film-actions{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:3px}
 .film-actions a,.film-summary summary{display:inline-flex;align-items:center;min-height:44px;color:var(--dt);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .film-summary summary{display:list-item;padding-block:10px;cursor:pointer}
