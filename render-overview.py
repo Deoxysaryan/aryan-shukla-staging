@@ -129,89 +129,33 @@ def icon(d, name, x, y):
         d.line(((x-13, y+11), (x-13, y+21), (x, y+11)), fill=a, width=4, joint="curve")
 
 
-# Home-only timing; imported films keep their own beat maps and scores.
-HOME_BEATS = (0, 3.5, 9, 12.7, 16.35)
+# These are the three homepage audience cards, in reading order.
+HOME_BEATS = (0, 6.25, 12.5)
+HOME_COPY = (
+    ("Founders and businesses",
+     ("I find what's stalling sales", "and show you what to fix first.")),
+    ("Universities and incubators",
+     ("I coach startup founders and run", "skills workshops for students.")),
+    ("Students and freshers",
+     ("I train you in marketing, sales,", "project management, soft skills", "and communication.")),
+)
+HOME_FACE = image_panel("aryan-daylight.jpg", (112, 112), (.70, .30))
 
 
 def home_shot(shot, dt):
-    im = Image.new("RGB", (W, H), "#f7f8f3")
+    im = Image.new("RGB", (W, H), "#faf9f6")
     d = ImageDraw.Draw(im)
-    pine, accent = "#153e39", "#9e3710"
-    if shot == 0:
-        im.paste(PORTRAIT, (670, 88))
-        ty(d, 68, 117, "Scale with Aryan", 38, accent)
-        ty(d, 68, 240, "Aryan Shukla", 77, pine)
-        ty(d, 68, 350, "Marketing lead", 62)
-        ty(d, 68, 430, "and auditor", 62)
-        ty(d, 68, 518, "for businesses", 51, STEEL)
-    elif shot in (1, 2):
-        ty(d, 66, 85, "Example: bike repairs" if shot == 1 else "Who delivers the plan?", 58, pine)
-        travel = smooth(dt/1.55) if shot == 2 else 0
-        x, y = 100+round(164*travel), 160+round(89*travel)
-        if shot == 2:
-            d.rounded_rectangle((218, 250, 1170, 642), 20, fill="#d6a65f")
-            d.rounded_rectangle((235, 214, 555, 310), 20, fill="#d6a65f")
-        d.rectangle((x+9,y+9,x+872,y+418), fill="#ccd0c5")
-        d.rectangle((x,y,x+862,y+410), fill="#fffdf6", outline="#c0bcae", width=3)
-        d.rounded_rectangle((x+320,y-12,x+547,y+20), 9, fill="#768783")
-        ty(d, x+38, y+65, "Aryan’s audit plan", 43, STEEL)
-        ty(d, x+38, y+159, "Bike services", 70, STEEL)
-        p = 1 if shot == 2 else smooth((dt-.42)/.78)
-        if p:
-            end = x+40+round(431*p)
-            d.line((x+38,y+167,end,y+157), fill=accent, width=8)
-            if p < 1:
-                d.polygon(((end,y+157),(end+11,y+125),(end+74,y+62),
-                           (end+92,y+78),(end+26,y+146)),fill="#e8a040")
-                d.polygon(((end,y+157),(end+5,y+141),(end+15,y+149)),fill=INK)
-        if shot == 2 or dt > 1.18:
-            ty(d,x+38,y+269,"We fix bikes at your office.",57,pine)
-        if shot == 1:
-            ty(d, 103, 646, "Clarify the offer before buying ads.", 49, pine)
-        else:
-            d.polygon(((218,419),(582,419),(620,448),(1170,448),(1150,654),(240,654)),
-                      fill="#efd09a", outline="#935e2b", width=3)
-            ty(d, 278, 493, "Your existing team", 64, INK)
-            ty(d, 278, 583, "or M2M, if you need support", 48, INK)
-    elif shot == 3:
-        ty(d, 66, 78, "University and incubator cohorts", 57, pine)
-        # Field notebook: the question stays put as the customer's response arrives.
-        d.rounded_rectangle((84,165,1116,628), 18, fill="#b3b8aa")
-        d.rounded_rectangle((77,155,1108,617), 15, fill="#fffdf6")
-        d.line((173,160,173,613),fill="#dca59a",width=3)
-        for y in range(210,595,78):
-            d.ellipse((110,y,133,y+23),fill="#677972")
-            d.arc((71,y-10,123,y+17),130,365,fill="#475b56",width=6)
-        ty(d,213,222,"Test a startup idea",43,STEEL)
-        ty(d,213,326,"Where should we fix your bike?",53,pine)
-        p = smooth((dt-.72)/.6)
-        if p:
-            y = 455+round(65*(1-p))
-            d.rounded_rectangle((211,y-56,932,y+66),18,fill="#dcece2")
-            d.polygon(((238,y+57),(239,y+86),(281,y+58)),fill="#dcece2")
-            ty(d,246,y,"“At my office.”",68,pine)
-    else:
-        ty(d, 66, 78, "Students preparing for a first role", 55, pine)
-        # Reuse the buyer's context in a working reply, not another lesson slide.
-        d.rounded_rectangle((79,149,1120,615),20,fill=WHITE,outline="#abb8b4",width=4)
-        d.rounded_rectangle((79,149,1120,254),20,fill=pine)
-        d.rectangle((81,225,1118,254),fill=pine)
-        ty(d,119,201,"Buyer: Can you come on Friday?",53,WHITE)
-        ty(d,120,321,"Your reply",40,STEEL)
-        if dt < 1.22:
-            if dt > .62:
-                d.rectangle((115,373,286,455),fill="#f8d7b2")
-            ty(d,120,410,"Sure.",72)
-        else:
-            count = max(1,int((dt-1.22)*38))
-            for i,line in enumerate(("Yes. Which office", "and what time?")):
-                visible = line[:max(0,count)]
-                if visible:
-                    ty(d,120,400+86*i,visible,66,pine)
-                    if count <= len(line):
-                        cx=124+round(d.textlength(visible,font=font(66,"Bold")))
-                        d.line((cx,366+86*i,cx,440+86*i),fill=accent,width=4)
-                count -= len(line)
+    im.paste(HOME_FACE, (66, 58), rounded(HOME_FACE.size, 56))
+    ty(d, 205, 88, "Aryan Shukla", 42)
+    ty(d, 205, 141, "Who I help", 32, STEEL, "SemiBold")
+    heading, lines = HOME_COPY[shot]
+    for j in range(3):
+        x = 955 + j * 63
+        d.rounded_rectangle((x, 106, x+47, 113), 3, fill=EMBER if j == shot else RULE)
+    y = 290 + round(10*(1-ease(dt/.38)))
+    ty(d, 64, y, heading, 75, EMBER)
+    for n, line in enumerate(lines):
+        ty(d, 64, 419+n*77, line, 60, INK, "SemiBold")
     return im
 
 
