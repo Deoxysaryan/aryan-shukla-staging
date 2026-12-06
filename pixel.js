@@ -278,38 +278,41 @@
  };
  line("What would you like to work on?");choices(topics);
  const sprite=launch.querySelector('img'), face=find('header img');
- const poke=document.createElement('button');
- poke.title='Poke Aryan';
- poke.setAttribute('aria-label',poke.title);
- face.replaceWith(poke);
- poke.append(face);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const greeting=document.createElement('div');
+ const logo=document.querySelector('#nav .logo');
+ if(logo&&!reduced.matches&&!location.hash&&scrollY<10){
+  const internal=document.referrer.startsWith(location.origin+location.pathname.slice(0,location.pathname.lastIndexOf('/')+1));
+  const rect=logo.getBoundingClientRect();
+  greeting.setAttribute('aria-hidden','true');
+  greeting.style.cssText='position:fixed;pointer-events:none;z-index:9999;display:flex;align-items:center;gap:6px;left:'+Math.max(4,rect.left-10)+'px;top:'+(document.querySelector('#nav').getBoundingClientRect().bottom+4)+'px';
+  greeting.innerHTML='<img width="54" height="54" alt="" src="img/pixel/contact.png" style="object-fit:contain;transform-origin:bottom center;filter:drop-shadow(0 1px 2px #fff)">';
+  const wave=greeting.firstChild;
+  if(!internal)greeting.insertAdjacentHTML('beforeend','<strong style="background:#111;color:white;border-radius:12px 12px 12px 2px;padding:9px 13px;font-size:14px">Welcome to Scale with Aryan!</strong>');
+  document.body.append(greeting);
+  const duration=internal?950:2600;
+  greeting.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none',offset:.15},{opacity:1,offset:.8},{opacity:0}],{duration,fill:'forwards'});
+  wave.animate([0,-9,7,-6,0].map(angle=>({transform:'rotate('+angle+'deg)'})),{duration:730,iterations:internal?1:2});
+  const dismiss=()=>greeting.remove();
+  window.addEventListener('scroll',dismiss,{once:true,passive:true});
+  window.addEventListener('pointerdown',dismiss,{once:true});
+  setTimeout(dismiss,duration);
+ }
  const moves=[
   ['none','rotate(-10deg)','rotate(8deg)','rotate(-5deg)','none'],
   ['none','scale(1.08,.88)','translateY(-5px) scale(.95,1.07)','none'],
   ['none','translateX(-3px) rotate(-8deg)','translateX(3px) rotate(8deg)','none']
  ];
- let count=0,reset,lastMove=0,lastOpen=0;
+ let lastMove=0;
  function move(el,n){
   if(reduced.matches||!el.animate)return;
   el.getAnimations().forEach(a=>a.cancel());
   el.animate(moves[n%3].map(transform=>({transform})),{duration:540,easing:'ease-in-out'});
  }
- const label=find('header small');
- label.setAttribute('aria-live','polite');
- poke.onclick=()=>{
-  move(face,count);
-  label.textContent=['Hey there!','That tickles!','Still here!','Your turn!'][count++%4];
-  clearTimeout(reset);
-  reset=setTimeout(()=>{label.textContent='Automated guide';count=0},2200);
- };
  launch.onclick=()=>{
   panel.showModal();
-  if(Date.now()-lastOpen<5000)poke.click();else move(face,1);
-  lastOpen=Date.now();
+  greeting.remove();
  };
- launch.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')move(sprite,0)});
- panel.addEventListener('close',()=>{clearTimeout(reset);launch.querySelector('span').textContent='Ask Aryan';label.textContent='Automated guide';move(sprite,1)});
  const walker=document.createElement('button');
  walker.id='aryan-walk';
  walker.type='button';
