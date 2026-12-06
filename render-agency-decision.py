@@ -51,7 +51,7 @@ def proof(label, offer, team, tint, seed):
 
 ad = proof("AD", "Train your team", True, (245, 228, 191), 1)
 old_page = proof("LANDING PAGE", "Buy an individual course", False, (243, 209, 184), 2)
-new_page = proof("LANDING PAGE", "Book team training", True, (215, 231, 201), 3)
+new_page = proof("TEST PAGE", "Ask about team training", True, (215, 231, 201), 3)
 
 
 def frame(t):
@@ -59,8 +59,8 @@ def frame(t):
     d = ImageDraw.Draw(im)
     headline = ("Do I need another agency?" if t < 3.4 else
                 "One click. A different offer." if t < 8.2 else
-                "Aryan: Keep the agency." if t < 13 else
-                "Same team. One clear offer.")
+                "Aryan: Test the new page." if t < 13 else
+                "Track team enquiries.")
     ov.ty(d, 64, 137, headline, 68, "#fff7df")
     for y, leaf in ((219, ad), (398, new_page)):
         d.rectangle((73,y+7,1139,y+163), fill="#102320")
@@ -77,11 +77,11 @@ def frame(t):
     if t < 3.4:
         footer = "Follow the buyer from ad to page."
     elif t < 8.2:
-        footer = "Where can a team ask for training?"
+        footer = "Too soon to judge the agency."
     elif t < 13:
-        footer = "Ask your team to match the page to the ad."
+        footer = "Your team sends ad clicks to the test page."
     else:
-        footer = "Track team enquiries, not course sales."
+        footer = "Then review the agency decision."
     ov.ty(d, 68, 640, footer, 48, "#fff2d7")
     for i in range(61):
         x = 64+18*i
@@ -91,4 +91,4 @@ def frame(t):
 
 
 if __name__ == "__main__":
-    ov.render(ROOT/"media", "agency-decision", frame, poster_at=2.4)
+    ov.render(ROOT/"media", "agency-decision", frame, poster_at=1.8)

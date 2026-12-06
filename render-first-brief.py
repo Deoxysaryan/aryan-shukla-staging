@@ -1,4 +1,4 @@
-"""A four-part carbon ticket, pulled through a campus print bench."""
+"""A junior support rep revises a late-order email on a continuous case ticket."""
 import importlib.util
 import math
 import sys
@@ -12,14 +12,14 @@ sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("overview", ROOT / "render-overview.py")
 o = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(o)
-o.LENGTH, o.BEATS = 15, (0, 3.1, 7.45, 10.85)
+o.LENGTH, o.BEATS = 15, (0, 2.65, 5.95, 9.9)
 ink, paper, red, blue = "#192d32", "#fff4d6", "#b63827", "#195872"
 pitch = 530
 rows = (
-    ("MIRA / STUDENT DRAFT", ("Book swap.", "Tell everyone!")),
-    ("MIRA / FIRST-YEAR HALL CHAT", ("New on campus?", "Swap a book.", "Meet a neighbour.")),
-    ("MIRA / ADD AN RSVP", ("Reply YES", "to save a spot.")),
-    ("MIRA / FOLLOW-UP OWNER", ("I'll send the map", "to every YES", "by Friday, 3 pm.")),
+    ("ARYAN / FIRST ASSIGNMENT", ("Order 184 is late.", "Email the buyer.")),
+    ("MIRA / CHECK WITH DISPATCH", ("When will", "it arrive?")),
+    ("MIRA / EMAIL DRAFT", ("Sorry we're late.", "We'll be in touch.")),
+    ("MIRA / FINAL EMAIL TO BUYER", ("Sorry for the delay.", "Your order arrives Friday.", "I'll email tracking by 3 pm today.")),
 )
 
 
@@ -36,21 +36,17 @@ for i, (tag, lines) in enumerate(rows):
     s.rectangle((50, y+38, 63, y+77), fill=red)
     s.text((83, y+57), tag, font=o.font(36,"Bold"), fill=blue, anchor="lm")
     for j, line in enumerate(lines):
-        s.text((67, y+157+86*j), line, font=o.font(74,"Bold"), fill=ink, anchor="lm")
-    foot = ("Aryan: Who is this for?", "Friday, 4 pm / Library steps",
-            "First-year: YES, count me in!", "One task. One owner. One deadline.")[i]
+        s.text((67, y+157+86*j), line, font=o.font(59 if i==3 else 74,"Bold"), fill=ink, anchor="lm")
+    foot = ("To: Mira / Junior support rep", "Dispatch confirms: Friday.",
+            "Aryan: Give the ETA and your next step.", "Mira, Customer Support")[i]
     s.line((66,y+395,1005,y+395), fill=blue, width=2)
     s.text((67,y+451), foot, font=o.font(43,"SemiBold"), fill=blue, anchor="lm")
-    # A two-ink ex libris: staggered page blocks and a star on the cloth cover.
-    for j in range(3):
-        x,b = 813+12*j,y+260-42*j
-        s.polygon([(x,b),(x+133,b-35),(x+185,b-8),(x+51,b+30)],fill=red)
-        s.polygon([(x+51,b+30),(x+185,b-8),(x+185,b+6),(x+51,b+45)],fill=ink)
-        s.polygon([(x,b),(x+51,b+30),(x+51,b+45),(x,b+15)],fill=blue)
-        s.line((x+57,b+35,x+179,b+1), fill=paper,width=2)
-    cx,cy=930,y+171
-    s.polygon([(cx,cy-15),(cx+5,cy-4),(cx+22,cy-4),(cx+6,cy+2),
-               (cx,cy+12),(cx-5,cy+4),(cx-21,cy+5),(cx-5,cy-2)],fill=paper)
+    # Three ink plates form the parcel stamped on every support ticket.
+    x,b=930,y+85
+    s.polygon([(x-68,b),(x,b-31),(x+68,b),(x,b+32)],fill=red)
+    s.polygon([(x-68,b),(x,b+32),(x,b+93),(x-68,b+60)],fill=blue)
+    s.polygon([(x,b+32),(x+68,b),(x+68,b+60),(x,b+93)],fill=ink)
+    s.line([(x-37,b-14),(x+32,b+17),(x+32,b+39)],fill=paper,width=10)
     for x in range(0,1072,24):
         s.line((x,y+pitch-4,x+11,y+pitch-4),fill=blue,width=2)
 for y in range(17,sheet.height,36):
@@ -62,12 +58,12 @@ def frame(t):
     im=bench.copy()
     offset=round(pitch*sum(o.smooth((t-b)/.65) for b in o.BEATS[1:]))
     face=sheet.crop((0,offset,1072,offset+pitch))
-    if offset < pitch and t>1.55:
+    if 7.4<t and 2*pitch<=offset<3*pitch:
         d=ImageDraw.Draw(face)
-        end=o.ease((t-1.55)/.52)
-        width=o.font(74,"Bold").getlength("everyone!")
-        start=67+o.font(74,"Bold").getlength("Tell ")
-        d.line((start,247-offset,start+round(width*end),240-offset),fill=red,width=8)
+        end=o.ease((t-7.4)/.52)
+        width=o.font(74,"Bold").getlength(rows[2][1][1])
+        y=249+2*pitch-offset
+        d.line((67,y,67+round(width*end),y-5),fill=red,width=7)
     im.paste(face,(64,128))
     d=ImageDraw.Draw(im)
     o.ty(d,64,63,"Aryan's brief clinic",48,paper)
@@ -78,8 +74,8 @@ def frame(t):
             d.line((x-6,y,x+5,y-4),fill="#6b9c8e",width=2)
     d.rectangle((53,658,1147,669),fill=ink)
     phase=round(offset/pitch)
-    cue=("Campus book swap", "Aryan: How can they RSVP?",
-         "Aryan: Who follows up, and when?", "Brief ready to send")[phase]
+    cue=("Support desk / Case 184", "Check the facts", "Review before sending",
+         "Next action: Mira sends tracking")[phase]
     o.ty(d,264,705,cue,37,paper)
     # The drum index turns by exactly one revolution per ticket.
     for i in range(4):
@@ -92,4 +88,4 @@ def frame(t):
 
 
 if __name__ == "__main__":
-    o.render(ROOT/"media","first-brief",frame,4.2)
+    o.render(ROOT/"media","first-brief",frame,1.2)

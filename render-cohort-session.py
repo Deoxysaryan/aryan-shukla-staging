@@ -94,9 +94,8 @@ def frame(t):
     pen=ImageDraw.Draw(paper)
     rows=(("FOUNDER","Our customer is","everyone."),
           ("ARYAN ASKS","Who has just minutes","to grab lunch?"),
-          ("THE COHORT","Students between labs.","Offer lunch for pickup."),
-          ("FRIDAY'S TEST","Can we get 5 paid","lunch orders, not likes?"))
-    shift=sum(film.smooth((t-start)/.42) for start in (2.9, 6.2, 10.8))
+          ("THE COHORT","Students between labs.","Offer lunch for pickup."))
+    shift=sum(film.smooth((t-start)/.42) for start in (2.9, 6.2))
     for i,(label,a,b) in enumerate(rows):
         dy=round(225*(i-shift))
         for yy,line,size,col in ((26,label,33,"#8a371d"),(94,a,66,ink),(170,b,66,ink)):
@@ -104,7 +103,36 @@ def frame(t):
     im.paste(paper,(x,y+6))
     for j in range(0,1070,18):
         d.polygon(((x+j,y+226),(x+j+9,y+235),(x+j+18,y+226)),fill="#fff3d6")
+    # Feed the full experiment ticket out of the same slot and hold for review.
+    reveal = film.smooth((t-9.25)/.65)
+    if reveal:
+        ticket = experiment_ticket()
+        h = round(ticket.height*reveal)
+        if h:
+            im.paste(ticket.crop((0,0,ticket.width,h)), (x,686-h))
     return im
+
+
+@lru_cache(None)
+def experiment_ticket():
+    card = Image.new("RGB", (1070,546), "#fff3d6")
+    pen = ImageDraw.Draw(card)
+    pen.rectangle((0,0,1069,77), fill=ink)
+    pen.text((34,39),"Cohort test plan",font=film.font(52,"Bold"),fill="white",anchor="lm")
+    pen.text((1036,39),"NOT YET RUN",font=film.font(38,"Bold"),fill=mint,anchor="rm")
+    fields = (("Assumption","Everyone buys lunch."),
+              ("Buyer","Students between labs"),
+              ("Offer","Lunch for pickup"),
+              ("Friday test","Take preorders after lab."),
+              ("Pass if","5+ paid orders by noon"))
+    for i,(key,value) in enumerate(fields):
+        y = 78+92*i
+        if i == 4:
+            pen.rectangle((0,y,1069,545), fill="#bee8ce")
+        pen.line((32,y,1038,y),fill="#b3ad91",width=2)
+        pen.text((32,y+46),key,font=film.font(43,"Bold"),fill="#755035",anchor="lm")
+        pen.text((362,y+46),value,font=film.font(53,"Bold"),fill=ink,anchor="lm")
+    return card
 
 
 if __name__ == "__main__":

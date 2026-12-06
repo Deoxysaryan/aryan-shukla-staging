@@ -10,6 +10,7 @@ spec.loader.exec_module(studio)
 studio.BEATS = (0, 4.1, 8.6, 12.3, 16.5)
 ice, coral, chalk, ink = "#a0e0ec", "#ffa570", "#fcfaf7", "#15191c"
 screen = Image.open(root / "img/rido.jpg").convert("RGB")
+hero = screen.crop((0, 201, 760, 475)).resize((1072, 386), Image.Resampling.LANCZOS)
 
 
 def routes(d, t, split):
@@ -42,22 +43,18 @@ def frame(t):
     fg,accent = (ink,studio.EMBER) if light else (chalk,coral)
     def label(x,y,s,n,c=None):
         studio.ty(d,x,y,s,n,c or fg)
-    label(64,58,"RIDO SPORTS" if idx<4 else "SCALE WITH ARYAN",29,accent)
+    label(64,58,"RIDO SPORTS" if idx<4 else "M2M",38,accent)
     d.line((64,103,1136,103),fill="#7c8185",width=2)
     label(930,58,"0%d / 05"%(idx+1),29)
     if idx==0:
-        w=round(530+24*studio.smooth(dt/4.1))
-        panel=screen.resize((w,round(w*screen.height/screen.width)),Image.Resampling.LANCZOS)
-        studio.photo(im,panel,(1140-w,207),14)
-        label(64,243,"Two offers.",82)
-        label(64,350,"One page.",88,accent)
-        label(68,520,"Which offer fits",45)
-        label(68,580,"this buyer?",45)
+        label(64,184,"Two offers shared one page.",70)
+        studio.photo(im,hero,(64,259),14)
+        label(64,693,"Rido Sports website detail",40,accent)
     elif idx in (1,2):
-        label(64,197,"One page for both offers." if idx==1 else "Give each offer its own path.",65)
+        label(64,197,"Both ads led here." if idx==1 else "One page per offer.",76)
         split=0 if idx==1 else studio.smooth(dt/1.05)
         routes(d,t,split)
-        label(64,625,"Different buyers. One destination." if idx==1 else "Separate campaigns. Separate pages.",46)
+        label(64,625,"Buyers had to find their offer." if idx==1 else "Each campaign led to its own page.",52)
     elif idx==3:
         label(64,190,"Google Ads conversion rate",60)
         for i,(x,s,pct) in enumerate(((68,"6.1%",.061),(603,"13.6%",.136))):
@@ -67,11 +64,11 @@ def frame(t):
                    fill=studio.STEEL if not i else accent,width=12)
         label(64,644,"Recorded conversions per 100 ad interactions.",39)
     else:
-        label(64,212,"What should you fix first?",76)
-        label(64,350,"I identify the fix and how to measure it.",49)
-        label(64,447,"Your team or M2M puts it into practice.",49)
+        label(64,212,"Audit or project?",88)
+        label(64,350,"Need a diagnosis? Ask Aryan.",59)
+        label(64,447,"Know the fix? Brief M2M.",59)
         d.line((66,568,66+round(226*studio.ease(dt/.75)),568),fill=accent,width=6)
-        label(64,641,"Discuss your audit with Aryan",43,accent)
+        label(64,641,"Marketing services",46,accent)
     return im
 
 
