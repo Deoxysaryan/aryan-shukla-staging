@@ -12,6 +12,29 @@ if(document.querySelector('.hero')&&legacyTarget){
 }
 var WA='918860557250',D=document,$=function(s,r){return (r||D).querySelector(s)},$$=function(s,r){return [].slice.call((r||D).querySelectorAll(s))};
 var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function initNavigation(){
+ var header=$('#nav'),links=$('.site-links',header),toggle=D.createElement('button');
+ var compact=matchMedia('(max-width:849px)');
+ links.id='main-navigation';
+ toggle.type='button';toggle.className='nav-toggle';toggle.textContent='Menu';
+ toggle.setAttribute('aria-controls',links.id);
+ links.before(toggle);
+ function set(open){
+  toggle.hidden=!compact.matches;
+  toggle.setAttribute('aria-expanded',String(open));
+  links.hidden=compact.matches&&!open;
+ }
+ toggle.onclick=function(){set(links.hidden)};
+ links.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+ D.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&compact.matches&&!links.hidden){set(false);toggle.focus()}
+ });
+ D.addEventListener('pointerdown',function(e){if(!header.contains(e.target))set(false)});
+ header.addEventListener('focusout',function(e){if(e.relatedTarget&&!header.contains(e.relatedTarget))set(false)});
+ compact.addEventListener('change',function(){set(false)});
+ header.classList.add('has-menu');set(false);
+}
+initNavigation();
 function wa(t){
  var clean=t.replace(/(?:\p{Regional_Indicator}{2}|[0-9#*]\uFE0F?\u20E3|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})*(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})*)*)/gu,'');
  return 'https://wa.me/'+WA+'?text='+encodeURIComponent(clean.replace(/ {2,}/g,' ').replace(/ +$/gm,''));
@@ -210,10 +233,10 @@ var FORM_MARKUP=`
    <label class="enquiry-wide"><span>Anything else Aryan should know?</span><textarea name="notes" rows="3" maxlength="320"></textarea></label>
   </div>
  </details>
- <p class="enquiry-note">Opens a draft. Nothing is sent until you send it.</p>
+ <p class="enquiry-note">Review your message in WhatsApp or email before sending it to Aryan.</p>
  <div class="enquiry-actions">
-  <button class="btn wa" type="submit" value="whatsapp">WhatsApp draft</button>
-  <button class="btn bl" type="submit" value="email">Email draft</button>
+  <button class="btn wa" type="submit" value="whatsapp">Open WhatsApp draft</button>
+  <button class="btn bl" type="submit" value="email">Open email draft</button>
  </div>
  <p class="enquiry-status" role="status"></p>
  <div class="enquiry-followup" hidden>
@@ -271,7 +294,13 @@ function mk(host){
   (byEmail?email:waLink).click();
  });
  setAudience(host.dataset.audience||'');
- return {start:function(w,pre){f.reset();more.open=false;x.visitor.setCustomValidity('');setAudience(w,pre)}};
+ var entryKey=null;
+ return {start:function(w,pre){
+  var nextKey=JSON.stringify([w||'',pre||'']);
+  if(entryKey===nextKey)return;
+  entryKey=nextKey;
+  more.open=false;x.visitor.setCustomValidity('');setAudience(w,pre);
+ }};
 }
 var mod=mk($('#modalForm')),inlineHost=$('#inlineForm'),last=null;
 if(inlineHost)mk(inlineHost);

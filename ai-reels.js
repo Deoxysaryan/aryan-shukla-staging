@@ -1,4 +1,5 @@
 document.querySelectorAll('.ai-watch').forEach(panel => {
+  panel.hidden = false;
   panel.addEventListener('toggle', () => {
     const player = panel.querySelector('iframe');
     if (!panel.open) { player?.remove(); return; }
@@ -8,6 +9,7 @@ document.querySelectorAll('.ai-watch').forEach(panel => {
     });
     const frame = document.createElement('iframe');
     frame.title = panel.parentElement.querySelector('h3').textContent;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.allow = 'fullscreen; encrypted-media';
     frame.src = 'https://www.instagram.com/reel/' + panel.dataset.reel + '/embed/';
     panel.append(frame);
