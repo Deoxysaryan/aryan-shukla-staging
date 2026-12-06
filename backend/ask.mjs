@@ -68,16 +68,24 @@ async function answer(question,history,env){
  // Generated advice is limited to diagnostic actions and questions, never claims about Aryan.
  const words = new Set(('check compare review trace test ask look start map read find track note see try follow up list mark identify count measure separate split group against at by for the a an each your last recent first next same different before after between with and or to from on in of where when how what which why do does did are is can you they them their it most many any more fewer than through until as if whether then rather who whom about out into without actually only still get got make made want need expect expected say said hear heard ask asked asking match matches stop stopped leave leaving drop off stall lose lost reach reached respond response reply replied contact contacted buy bought book booked pay paid click clicked clicking request requested send sent receive received open visit visited fill submit submitted complete completed take took change changed happen happens see saw show shows promise offer message words price pricing budget source sources traffic search results keywords query mobile desktop phone website site pages page landing form forms fields button link links steps step point friction path funnel process quality conversations conversation buyers buyer prospects prospect customers customer audience lead leads qualified enquiries enquiry questions question sales calls call team time delay times ad ads spend campaign campaigns post posts content topic saves quote quotes objections feedback reasons reason whatsapp email replies order orders about value process call action interest signup rate conversion dropoff visitors entering leaving receiving expecting hear happening responding barriers friction benefit goal offering company before reaching comparing potential feedback lose losing concerns specific hesitation interested audience target path journey causes changes most often between experience high low people who abandon abandonments stops next take reason customers product service services objections address clicks filling out receive understand missing information reduce improve purchase making decision decides decision source offer quality generating quotes submitted lead followup paying paying bookings followups signups channel channels stage stages').split(' '));
  const messages=[
-  {role:'system',content:'Give a short practical marketing diagnostic for the latest question in context. Output exactly an imperative sentence starting Check, Compare, Review, Trace, Test or Ask, then one question starting What, Where, When, How, Which or Do. No names, numbers, claims, guarantees or personal data. Use only words from: '+[...words].join(' ')},
+  {role:'system',content:'You are a marketing coach. Give one practical action then ask one specific follow-up about the visitor’s situation. Plain English only. No names, numbers, promises or personal facts. Example: Review recent sales calls. What objections do buyers mention after the quote?'},
   {role:'user',content:JSON.stringify({prior,question})}
  ];
  try{
   const {response}=await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast',{messages,max_tokens:90,temperature:0.3});
-  const advice=response.trim().replace(/\s+/g,' ').replace(/^"|"$/g,'').replace(/\?$/,'?');
+  const advice=response.trim().replace(/\s+/g,' ').replace(/^"|"$/g,'');
+  // Retain only safe marketing noun phrases, even when the model adds extra prose.
+  const topics = /\b(?:landing page|contact form|pricing page|ad copy|website traffic|sales process|sales calls?|sales funnel|ad clicks|customer feedback|buyer feedback|pricing|follow.up|quote|enquiry form|checkout|ad targeting|search terms|ad campaign|lead quality|customer objections|call to action|conversion rate|customer journey|form fields|social media|website|enquiries|ads|content|messages|sales|leads|buyers|customers|traffic|clicks|offer|page|form|objections|budget|audience)\b/g;
+  const focus = [...new Set(advice.toLowerCase().replace(/follow.up/g,'follow-up').match(topics)||[])].filter(x=>/^[a-z -]+$/.test(x));
   if(/^(Check|Compare|Review|Trace|Test|Ask|Look|Track|Identify|Follow|Note|Find|Start) [a-z ,]{8,140}\. (What|Where|When|How|Which|Do) [a-z ,]{6,110}\?$/.test(advice)
      && advice.toLowerCase().match(/[a-z]+/g).every(word=>words.has(word)))return advice;
   const follow = advice.match(/(?:^|[.?!] )(What|Where|When|How|Which|Do) [a-z ,]{6,110}\?$/)?.[0].replace(/^[.?!] /,'');
   if(follow && follow.toLowerCase().match(/[a-z]+/g).every(w=>words.has(w)))return 'Trace the last step your buyers completed. '+follow;
+  if(focus.length){
+   const topic=focus[0];
+   const action=/pricing|quote|follow-up|sales|objections/.test(context)?'Look at the last conversation before each buyer went quiet.':/ad |ads|clicks/.test(context)?'Compare the ad with the first thing a buyer sees after clicking.':'Walk through the enquiry process as a first-time buyer.';
+   return action+' What have you noticed about your '+topic+' so far?';
+  }
  }catch{}
  return /ads?\b/.test(q)?checks.ads:/website|page/.test(q)?checks.page:/instagram|content/.test(q)?checks.content:checks.sales;
 }
