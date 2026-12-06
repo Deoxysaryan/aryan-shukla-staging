@@ -32,8 +32,12 @@ export default {
    for(const pair of history.slice(-4)){
     messages.push({role:'user',content:String(pair.question).slice(0,240)},{role:'assistant',content:String(pair.answer).slice(0,650)});
    }
+   if(/\b(write|draft|compose)\b/i.test(question))messages[0].content+=' Draft in the visitor’s voice as the seller, speaking to their buyer. Acknowledge the quote YOU sent and ask one easy question. No offers, promises, consultations or assumed reasons for silence.';
    messages.push({role:'user',content:question});
-   const {response}=await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast',{messages,max_tokens:180,temperature:.35});
+   let {response}=await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast',{messages,max_tokens:180,temperature:.35});
+   if(/complimentary|free (?:call|consultation|audit|session)|guaranteed|\d+% off/i.test(response)){
+    response="I can't confirm that offer. What terms have you already agreed with the buyer?";
+   }
    if(!response?.trim())return end(503);
    return new Response(JSON.stringify({text:response.trim()})+'\n{"done":true}\n',{headers});
   }catch{return end(503)}
