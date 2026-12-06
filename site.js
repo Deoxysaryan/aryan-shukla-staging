@@ -253,15 +253,19 @@ var FORM_MARKUP=`
  </div>
  <p class="enquiry-status" role="status"></p>
  <div class="enquiry-followup" hidden>
-  <a data-enquiry-wa target="_blank" rel="noopener">Open WhatsApp again</a>
-  <a data-enquiry-email>Open email again</a>
+  <a data-enquiry-wa target="_blank" rel="noopener">Open WhatsApp draft</a>
+  <a data-enquiry-email>Open email draft</a>
  </div>
 </form>`;
 function mk(host){
  var template=D.createElement('template');template.innerHTML=FORM_MARKUP.trim();
  var f=template.content.firstElementChild;host.appendChild(f);
  var x=f.elements,follow=$('.enquiry-followup',f),status=$('[role="status"]',f),more=$('.enquiry-more',f);
- function clearDraft(){follow.hidden=true;status.textContent=''}
+ function clearDraft(){
+  follow.hidden=true;
+  status.textContent='';
+  follow.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
+ }
  function options(select,placeholder,values){
   select.replaceChildren(new Option(placeholder,''));
   values.forEach(function(value){select.add(new Option(value,value))});
@@ -285,7 +289,7 @@ function mk(host){
   }
   clearDraft();
  }
- x.audience.addEventListener('change',function(){setAudience(x.audience.value,host.dataset.topic)});
+ x.audience.addEventListener('change',function(){setAudience(x.audience.value,host.dataset.topic||defaultTopic)});
  f.addEventListener('input',function(){clearDraft();x.visitor.setCustomValidity('')});
  f.addEventListener('submit',function(e){
   e.preventDefault();
@@ -297,21 +301,22 @@ function mk(host){
   if(x.context.value)msg.push(group.context+': '+x.context.value);
   if(x.org.value.trim())msg.push(group.org+': '+x.org.value.trim());
   if(x.notes.value.trim())msg.push('Details: '+x.notes.value.trim());
+  msg.push('Page: '+D.querySelector('main h1').innerText.replace(/\s+/g,' ').trim());
   var body=msg.join('\n');
   var waLink=$('[data-enquiry-wa]',follow),email=$('[data-enquiry-email]',follow);
   waLink.href=wa(body);
   email.href='mailto:marketing@scalewitharyan.com?subject='+encodeURIComponent('Enquiry from '+name)+'&body='+encodeURIComponent(body);
   var byEmail=e.submitter&&e.submitter.value==='email';
-  status.textContent='Your '+(byEmail?'email':'WhatsApp')+' draft is ready.';
+  status.textContent='Draft ready. Press Send in '+(byEmail?'your email app':'WhatsApp')+' to reach Aryan.';
   follow.hidden=false;
   (byEmail?email:waLink).click();
  });
  setAudience(host.dataset.audience||'',host.dataset.topic);
- var entryKey=null;
+ var entryKey=null,defaultTopic=null;
  return {start:function(w,pre){
   var nextKey=JSON.stringify([w||'',pre||'']);
   if(entryKey===nextKey)return;
-  entryKey=nextKey;
+  entryKey=nextKey;defaultTopic=pre;
   more.open=false;x.visitor.setCustomValidity('');setAudience(w,pre);
  }};
 }
