@@ -47,14 +47,14 @@ def frame(t):
     d.line((64,103,1136,103),fill="#7c8185",width=2)
     label(930,58,"0%d / 05"%(idx+1),29)
     if idx==0:
-        label(64,184,"Two offers shared one page.",70)
+        label(64,184,"M2M redesigned the site.",70)
         studio.photo(im,hero,(64,259),14)
-        label(64,693,"Rido Sports website detail",40,accent)
+        label(64,693,"Rido Sports homepage detail",40,accent)
     elif idx in (1,2):
-        label(64,197,"Both ads led here." if idx==1 else "One page per offer.",76)
+        label(64,197,"A dedicated enquiry page" if idx==1 else "Two offers. Two campaigns.",70)
         split=0 if idx==1 else studio.smooth(dt/1.05)
         routes(d,t,split)
-        label(64,625,"Buyers had to find their offer." if idx==1 else "Each campaign led to its own page.",52)
+        label(64,625,"A place for buyers to request a quote." if idx==1 else "Each campaign led to its offer page.",50)
     elif idx==3:
         label(64,190,"Google Ads conversion rate",60)
         for i,(x,s,pct) in enumerate(((68,"6.1%",.061),(603,"13.6%",.136))):
@@ -64,11 +64,10 @@ def frame(t):
                    fill=studio.STEEL if not i else accent,width=12)
         label(64,644,"Recorded conversions per 100 ad interactions.",39)
     else:
-        label(64,212,"Audit or project?",88)
-        label(64,350,"Need a diagnosis? Ask Aryan.",59)
-        label(64,447,"Know the fix? Brief M2M.",59)
-        d.line((66,568,66+round(226*studio.ease(dt/.75)),568),fill=accent,width=6)
-        label(64,641,"Marketing services",46,accent)
+        label(64,206,"Audit or project?",88)
+        label(64,321,"Need a diagnosis? Ask Aryan.",59)
+        label(64,413,"Know the fix? Brief M2M.",59)
+        label(64,505,"Rido Sports project by M2M",44,accent)
     return im
 
 

@@ -174,12 +174,16 @@ var io=new IntersectionObserver(function(entries){
 $$('.rv').forEach(function(el){if(RM)el.classList.add('in');else io.observe(el)});
 vids.forEach(function(v){io.observe(v)});
 /* Scroll progress, mobile actions, and diagram motion. */
-var prog=$('#prog'),nav=$('#nav'),bar=$('#bar'),jr=$('#jr'),talk=$('#talk')||$('#page-enquiry'),footer=$('footer'),mo=$('#mo'),cd=$('#cd'),cdu=$('#cd .up'),cds=$('#cd .stl'),tk=false;
+var prog=$('#prog'),nav=$('#nav'),bar=$('#bar'),jr=$('#jr'),mo=$('#mo'),cd=$('#cd'),cdu=$('#cd .up'),cds=$('#cd .stl'),tk=false;
+var contactSurfaces=$$('#inlineForm,#contact-methods,.footer-contact');
 function cl(x){return x<0?0:x>1?1:x}
-function onS(){var y=scrollY,H=innerHeight,h=D.documentElement.scrollHeight-H,tr=talk?talk.getBoundingClientRect():null,jb=jr?jr.getBoundingClientRect():null,cb=cd?cd.getBoundingClientRect():null;
+function onS(){var y=scrollY,H=innerHeight,h=D.documentElement.scrollHeight-H,jb=jr?jr.getBoundingClientRect():null,cb=cd?cd.getBoundingClientRect():null;
  prog.style.transform='scaleX('+(h>0?Math.min(1,y/h):0).toFixed(4)+')';
  nav.classList.toggle('s',y>8);
- bar.classList.toggle('on',innerWidth<700&&y>520&&(!tr||tr.top>H)&&footer.getBoundingClientRect().top>H&&!mo.classList.contains('on'));
+ bar.classList.toggle('on',innerWidth<700&&!mo.classList.contains('on')&&!contactSurfaces.some(function(el){
+  var rect=el.getBoundingClientRect();
+  return rect.top<H-44&&rect.bottom>nav.offsetHeight+44;
+ }));
  if(jr)jr.style.setProperty('--p',RM?1:cl((H*.72-jb.top)/(jb.height||1)).toFixed(3));
  if(cd){var p=RM?1:cl((H*.9-cb.top)/(H*.5));cdu.style.strokeDashoffset=(1.02*(1-cl(p/.6))).toFixed(3);cds.style.strokeDashoffset=(1.02*(1-cl((p-.6)/.4))).toFixed(3);cd.classList.toggle('p1',p>.3);cd.classList.toggle('p2',p>.72);}
  tk=false}

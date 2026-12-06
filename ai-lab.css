@@ -54,3 +54,11 @@
 .ai-collection li img{border-radius:4px}
 @media(max-width:800px){.ai-reels{grid-template-columns:1fr}.ai-reels article{grid-template-columns:minmax(92px,30%) minmax(0,1fr)}}
 @media(max-width:440px){.ai-reels article{gap:12px}.ai-reels h3{font-size:20px}}
+/* Keep the existing proofing artwork visible without placing text over the marked-up brief. */
+.ai-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#dfeaf0 32%,rgba(223,234,240,.9) 52%,transparent 80%),url("img/ai-proofing.webp") right center/auto 100% no-repeat}
+.featured-reel>div{background:#dfeaf0;padding:8px}
+.ai-reels .reel-cover::after,.ai-collection li a::after{content:"";position:absolute;pointer-events:none;width:36px;height:36px;border-radius:50%;background:#17262a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/21px no-repeat;top:50%;left:50%;transform:translate(-50%,-50%)}
+.ai-watch[open] .reel-cover::after{display:none}
+.ai-collection li a{position:relative}
+.ai-collection li a::after{left:32px;width:30px;height:30px}
+@media(max-width:760px){.ai-hero::before{background-position:right bottom;background-size:100% 100%,auto 40%}}
