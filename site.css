@@ -1157,3 +1157,24 @@ main .contact-enquiry .enquiry-form{padding:22px}
 }
 @media(max-width:370px){.debut h1{font-size:30px}.debut .cta .btn{font-size:13px;padding-inline:6px}.numbers b{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.buyer-options>div,.buyer-options .service-icon{transition:none;transform:none!important}}
+.fm .role-choice[hidden]{display:none}
+.fm .enquiry-actions .btn[value="email"]{background:white;color:#181818;border:1px solid #aaa}
+.fm .needs label{scroll-margin-block:90px}
+.fm .needs input[type=radio]{scroll-margin-block:100px}
+.fm .needs label:has(:focus-visible){outline:2px solid #151515;outline-offset:2px}
+.fm .needs input{flex:none}
+.fm .enquiry-actions .btn.wa{background:var(--m2m-orange);color:#121212;border-color:transparent}
+.accounts a,.pfi .pv a{display:inline-flex;align-items:center;min-height:44px;gap:6px}
+.pfi .pv a{padding:0 12px;background:#fff3e9;color:var(--dt);border-radius:7px;text-decoration:none}
+.pfi .pv{display:block;margin-top:8px}
+.strip.rv{min-height:0;padding:24px}
+.study-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:10px;margin-top:18px}
+.study-options a{padding:14px;border:1px solid #ddd;border-radius:8px;font-size:16px}
+.study-options b{display:block;color:var(--dt);margin-bottom:4px}
+.study-options a:hover{border-color:currentColor}
+.cost-bars{margin:18px 0;font-weight:700;font-size:16px}
+.cost-bars i{display:block;height:13px;background:#222;margin:6px 0 12px;border-radius:3px}
+.cost-bars i:last-child{background:var(--m2m-orange)}
+.portfolio-results .grid{margin-top:18px}
+#intro .vf img,.ai-offer video:not(.started){filter:grayscale(1)}
+.service-delivery details.phone-detail summary{cursor:pointer;color:var(--dt);font-weight:700;padding:12px 0}

@@ -44,6 +44,7 @@ function initPositioningPlayer(controls){
  var frame=controls.previousElementSibling;
  var video=frame&&(frame.matches('video')?frame:$('video',frame));
  if(!video)return;
+ if(video.closest('.ai-offer'))video.addEventListener('playing',function(){video.classList.add('started')},{once:true});
  controls.innerHTML=
   '<button type="button" data-film-play aria-label="Play film"><svg viewBox="0 0 24 24" aria-hidden="true"><path data-film-play-icon d="m8 5 12 7-12 7z"/><path data-film-pause-icon d="M9 5v14m6-14v14" hidden/></svg></button>'+
   '<input data-film-progress type="range" aria-label="Film position" min="0" max="20" step="0.1" value="0" disabled>'+
@@ -184,7 +185,7 @@ if(!RM&&'IntersectionObserver' in window&&$('.numbers')){
  var reveal=new IntersectionObserver(function(entries){
   if(!entries[0].isIntersecting)return;
   reveal.disconnect();
-  $('.numbers b').forEach(function(node){
+  $$('.numbers b').forEach(function(node){
    var target=parseInt(node.textContent,10),start=performance.now();
    node.parentElement.setAttribute('aria-label',node.parentElement.textContent);
    function tick(now){
@@ -267,7 +268,7 @@ var FORM_MARKUP=`
   <fieldset class="role-choice enquiry-wide"><legend>Which best describes you?</legend>
    ${Object.entries(ENQUIRY).map(([key,item])=>'<label><input type="radio" name="audience" required value="'+key+'"><span>'+item.label+'</span></label>').join('')}
   </fieldset>
-  <label class="enquiry-wide"><span data-problem-label>What do you need help with?</span><select name="problem" required disabled></select></label>
+  <fieldset class="role-choice enquiry-wide needs" hidden><legend data-problem-label></legend></fieldset>
   <label class="enquiry-wide"><span>Your name</span><input name="visitor" autocomplete="name" maxlength="90" required></label>
  </div>
  <details class="enquiry-more"><summary>Add details <small>(optional)</small></summary>
@@ -305,10 +306,18 @@ function mk(host){
  function setAudience(w,pre){
   var group=ENQUIRY[w];
   f.querySelectorAll('[name=audience]').forEach(input=>input.checked=!!group&&input.value===w);
-  options(x.problem,group?'Choose what fits':'Choose your audience first',group?group.problems.concat(['Not sure / something else']):[]);
+  var needs=$('.needs',f);
+  needs.hidden=!group;
+  needs.querySelectorAll('label').forEach(label=>label.remove());
+  if(group)group.problems.concat(['Not sure / something else']).forEach(function(value){
+   var choice=D.createElement('label'),input=D.createElement('input'),caption=D.createElement('span');
+   input.type='radio';input.name='problem';input.required=true;input.value=value;
+   caption.textContent=value;
+   choice.append(input,caption);needs.append(choice);
+  });
   options(x.offer,'Not sure / no preference',group?group.offers:[]);
   options(x.context,'Select if relevant',group?group.stages:[]);
-  x.problem.disabled=x.offer.disabled=x.context.disabled=!group;
+  x.offer.disabled=x.context.disabled=!group;
   $('[data-offer-field]',f).hidden=$('[data-context-field]',f).hidden=!group;
   $('[data-problem-label]',f).textContent=group?group.question:'What do you need help with?';
   $('[data-context-label]',f).textContent=group?group.context:'Stage';
@@ -397,7 +406,8 @@ addEventListener('keydown',function(e){
  });
  function layout() {
   for (const {panel,node} of items) {
-   if (phone.matches) {
+   if (phone.matches || node.matches(".service-evidence")) {
+    if(panel.isConnected)continue;
     node.before(panel);
     panel.append(node);
    } else if (panel.isConnected) panel.replaceWith(node);

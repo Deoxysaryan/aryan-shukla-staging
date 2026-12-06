@@ -4,7 +4,7 @@
 .featured-reel .reel-cover{display:block;position:relative;border-radius:6px;overflow:hidden;line-height:0}
 .featured-reel h3{font-size:20px;line-height:1.25;margin:12px 0 4px}
 .instagram-direct{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
-.ai-id,.ai-index{font:600 14px/1.5 ui-monospace,monospace}
+.ai-id,.ai-index{font-size:15px;line-height:1.5;font-family:inherit;font-weight:700}
 .ai-offer{width:100%;margin:0;min-width:0}
 .ai-offer video{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:6px;background:#191919}
 .ai-offer figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:8px;font-size:15px;font-weight:700}
