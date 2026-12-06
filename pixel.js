@@ -477,14 +477,14 @@
     [...document.querySelectorAll('video')].some(v=>!v.paused))return;
   const box=section.getBoundingClientRect();
   if(box.top<65||box.top>innerHeight-52||parseFloat(getComputedStyle(section).paddingTop)<48)return;
-  if(lastMove||scrollY<25||section.matches(".page-enquiry,.page-intro,.hero")||section.querySelector("form"))return;
+  if(["contact","audiences"].includes(pageKey)||lastMove||scrollY<25||section.matches(".page-enquiry,.page-intro,.hero,.search-faq,.credentials")||section.querySelector("form"))return;
   lastMove=Date.now();
   section.append(walker);
   prop.hidden=true;
   still.src='img/pixel/'+next+'.png';
   walker.setAttribute('aria-label','Play Aryan’s animation');
   const routes={
-   index:['home-quotes','Hear from clients'],institutions:['growth-numbers','See a workshop'],
+   index:['home-proof','Hear from clients'],institutions:['growth-numbers','See a workshop'],
    students:['training-areas','Explore skills'],services:['services','Compare services'],
    work:['nng','See the NNG case'],contact:['contact-enquiry','Prepare an enquiry'],
    'ai-enablement':['reels','Watch AI examples'],about:['record','See my experience']
@@ -495,10 +495,23 @@
   guide.href='#'+(ahead||pageKey==='contact'?id:'page-enquiry');
   guide.textContent=ahead||pageKey==='contact'?title:({
    students:'Ask about training',institutions:'Plan a workshop',founders:'Discuss an audit',
-   'ai-enablement':'Plan AI training',audiences:'Ask where to start',index:'Discuss an audit'
+   'ai-enablement':'Plan AI training',index:'Discuss an audit',
+   'rido-sports':'Review my ads',auralis:'Discuss brand identity',
+   'destination-pick':'Discuss positioning',mamabefit:'Plan social content',
+   'the-everyman':'Discuss a landing page'
   }[pageKey]||'Discuss your project');
+  const opener=document.querySelector('#inlineForm [data-open]');
+  if(!ahead&&opener){
+   guide.setAttribute('aria-haspopup','dialog');
+   guide.setAttribute('role','button');
+   guide.onkeydown=e=>{if(e.key===' '){e.preventDefault();guide.click()}};
+   guide.onclick=e=>{
+    e.preventDefault();
+    guide.focus({preventScroll:true});
+    opener.click();
+   };
+  }
   section.append(guide);
-  if(!reduced.matches)move(still,0);
  }
  document.addEventListener('play',stopScene,true);
  let settled;
