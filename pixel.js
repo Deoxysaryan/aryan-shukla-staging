@@ -1,0 +1,211 @@
+(() => {
+ const answers = [
+ [
+  "What does Aryan do?",
+  "I help founders find what’s holding back sales, set marketing priorities and lead the work. I also mentor founders and train students.",
+  "about",
+  "who|about|experience|aryan|hello|hi|background"
+ ],
+ [
+  "What’s in the audit?",
+  "I review your offer, ads, website and sales follow-up together. You get a list of fixes in priority order, who owns each one and how to measure progress.",
+  "services",
+  "audit|review|start|stuck|fix|positioning"
+ ],
+ [
+  "How much does it cost?",
+  "The marketing audit is paid. Tell me what you want to solve on WhatsApp. I’ll ask a few questions before we arrange a call and discuss scope and fees.",
+  "contact",
+  "fees?|cost|price|pricing|charges?|paid|free|turnaround|how much"
+ ],
+ [
+  "Who delivers the work?",
+  "I can lead your team and agencies as a system integrator, by project or on a monthly retainer. M2M can handle the parts your team can’t cover.",
+  "services",
+  "team|agency|agencies|integrator|m2m|leadership|services?|hire|deliver"
+ ],
+ [
+  "Why aren’t leads converting?",
+  "Before increasing spend, I’d compare the promise in your ad with the page buyers see and what they tell sales. At Rido, some callers wanted shoe glue, not sports flooring adhesive.",
+  "rido-sports",
+  "leads?|sales|ads?|rido|convert|converting|budget|enquiries"
+ ],
+ [
+  "Can I see results?",
+  "For NNG, I coordinated content, campaigns and the website. Meta recorded 673 lead events, including 54 for hiring. These aren’t sales or unique buyers.",
+  "work#nng",
+  "work|nng|results?|portfolio|case|proof|clients?"
+ ],
+ [
+  "Can I join as a student?",
+  "You can join through college, a paid cohort or one-to-one mentoring. We practise marketing, sales, project management, communication and soft skills.",
+  "students",
+  "students?|freshers?|enrol|career|skills?|college"
+ ],
+ [
+  "What can my cohort learn?",
+  "I run workshops for universities and incubators. In a founder session, teams can build a dashboard of five growth numbers and decide what to fix first.",
+  "institutions",
+  "cohort|university|universities|campus|incubators?|institutions?|workshops?|training|sharda"
+ ],
+ [
+  "How do AI sessions work?",
+  "Bring a task you repeat each week. I’ll show you how to brief an AI tool, check its claims and turn the draft into something you can use.",
+  "ai-enablement",
+  "ai|chatgpt|claude|prompts?|automation"
+ ],
+ [
+  "Do you mentor founders?",
+  "Yes. In one-to-one mentoring, we can work on who to sell to, where to spend next or how to get your team and agency working to one plan.",
+  "founders",
+  "founders?|business|startup|mentor|mentoring|1:1|one.to.one"
+ ],
+ [
+  "How do I reach Aryan?",
+  "Message me on WhatsApp or email marketing@scalewitharyan.com. A few questions on WhatsApp come first, then a call. I work online and in person, in India and internationally.",
+  "contact",
+  "contact|whatsapp|email|call|book|location|india|online|offline|where|reach"
+ ],
+ [
+  "Can you build my website?",
+  "Yes. I start with what the buyer needs to decide. M2M can build the website or landing page and connect it to your enquiry process.",
+  "the-everyman",
+  "everyman|website|landing|web|app"
+ ],
+ [
+  "How do you approach branding?",
+  "I start with who should choose you and why. For Destination Pick, we repositioned the brand around weddings, built destination pages and automated lead follow-up.",
+  "destination-pick",
+  "branding|brand|destination|weddings?|logo"
+ ],
+ [
+  "What about social media?",
+  "I look at what people do with the content. For Mamabefit, Instagram saves rose from 134 in May to 1,057 in June 2026.",
+  "mamabefit",
+  "social|mamabefit|instagram|content"
+ ],
+ [
+  "Can you help with search?",
+  "I check whether search engines can find your key pages and whether those pages answer the questions buyers ask before they enquire.",
+  "services",
+  "seo|aeo|search"
+ ]
+];
+ const page = location.pathname.split('/').pop().split('.')[0] || 'index';
+ const [pose, ...topics] = ({
+  index:['original-aryan',1,7,6], about:['contact',0,3,5], audiences:['mentor',9,7,6],
+  founders:['strategist',1,9,3], institutions:['trainer',7,8,6], students:['mentor',6,8,10],
+  'ai-enablement':['ai-enabler',8,7,6], work:['builder',5,4,13], services:['builder',1,3,2],
+  contact:['contact',10,2,0], 'rido-sports':['strategist',4,1,5], mamabefit:['strategist',13,5,1],
+  'the-everyman':['builder',11,1,3], auralis:['builder',12,11,3], 'destination-pick':['builder',12,4,3]
+ })[page] || ['contact',0,1,10];
+ const launch = document.createElement('button');
+ launch.id='pixel-launch';
+ launch.setAttribute('aria-haspopup','dialog');
+ launch.innerHTML='<img alt="" src="img/pixel/'+pose+'.png"><span>Ask Pixel Aryan</span>';
+ const panel=document.createElement('dialog');
+ panel.id='pixel-chat';
+ panel.setAttribute('aria-labelledby','pixel-name');
+ panel.innerHTML=`<header><img src="img/pixel/avatar.png" alt="" width="44" height="44"><div><b id="pixel-name">Pixel Aryan</b><small>Automated guide</small></div><button data-sound aria-pressed="false">Sound off</button><button data-close aria-label="Close chat">×</button></header>
+ <div class="pixel-feed"><div role="log" aria-live="polite"></div><div class="pixel-options"></div></div>
+ <form><input required aria-label="Ask about Aryan" maxlength="240" placeholder="Ask about Aryan’s work"><button>Ask</button></form>
+ <small>Preset answers · <span>Device voice</span> · <a href="https://wa.me/918860557250" target="_blank" rel="noopener">WhatsApp Aryan</a></small>`;
+ document.body.append(panel);
+ launch.title='Chat with Pixel Aryan';
+ const menu=document.querySelector('.nav-toggle');
+ menu.setAttribute('aria-label','Menu');
+ launch.setAttribute('aria-label','Ask Pixel Aryan');
+ const compact=matchMedia('(max-width:849px)');
+ function dock(){
+  launch.querySelector('span').textContent=compact.matches?'Chat':'Ask Pixel Aryan';
+  if(compact.matches)menu.before(launch);else document.body.append(launch);
+ }
+ compact.addEventListener('change',dock);
+ dock();
+ const find=s=>panel.querySelector(s), log=find('[role=log]'), options=find('.pixel-options'), feed=find('.pixel-feed'), sound=find('[data-sound]');
+ let enabled=false, ctx, last="Hi, I'm Pixel Aryan, your automated guide. What would you like to work on?";
+ function stop(){if(window.speechSynthesis?.speaking)window.speechSynthesis?.cancel()}
+ function read(){
+  stop();
+  if(!enabled || !window.speechSynthesis)return;
+  const voice=new SpeechSynthesisUtterance(last);
+  voice.lang='en-IN';
+  speechSynthesis.speak(voice);
+ }
+ function ping(){
+  if(!enabled||!window.AudioContext)return;
+  ctx ||= new AudioContext();
+  const tone=ctx.createOscillator(), gain=ctx.createGain();
+  tone.frequency.value=660;
+  gain.gain.value=.045;
+  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);
+  tone.connect(gain).connect(ctx.destination);
+  tone.start();tone.stop(ctx.currentTime+.13);
+ }
+ sound.onclick=()=>{
+  enabled=!enabled;
+  sound.textContent=enabled?'Sound on':'Sound off';
+  sound.setAttribute('aria-pressed',String(enabled));
+  ping();read();
+ };
+ function line(text,user=false){
+  const bubble=document.createElement('p');
+  bubble.textContent=text;
+  if(user)bubble.className='pixel-user';
+  log.append(bubble);
+  return bubble;
+ }
+ function choices(ids){
+  options.replaceChildren();
+  for(const i of ids){
+   const b=document.createElement('button');
+   b.textContent=answers[i][0];
+   b.onclick=()=>reply(b.textContent,i);
+   options.append(b);
+  }
+ }
+ function reply(q,i){
+  line(q,true);
+  const match=answers[i];
+  last=match?match[1]:"I don’t have a verified answer for that. You can ask Aryan directly on WhatsApp.";
+  const bubble=line(last), link=document.createElement('a');
+  if(match){
+   const [file,id]=match[2].split('#');
+   link.href=file+'.html'+(id?'#'+id:'');
+   link.textContent='Explore '+({about:'Aryan’s background',work:'the NNG case','the-everyman':'Everyman.fit','ai-enablement':'AI training',contact:'contact options'}[file]||file.replaceAll('-',' '));
+  }else{
+   link.href='https://wa.me/918860557250?text='+encodeURIComponent(q);
+   link.target='_blank';link.rel='noopener';link.textContent='Open WhatsApp draft';
+  }
+  bubble.append(link);
+  choices([...new Set([...topics,2,10,0])].filter(n=>n!==i).slice(0,3));
+  feed.scrollTop=bubble.offsetTop-feed.offsetTop-10;
+  ping();read();
+ }
+ find('form').onsubmit=e=>{
+  e.preventDefault();
+  const input=find('input'), q=input.value.trim();
+  if(!q)return;
+  input.value='';
+  const i=answers.findIndex(a=>a[0]===q);
+  if(i!==-1)return reply(q,i);
+  const topic=[2,10,8,6,7,9,13,12,11,14,1,5,4,3,0].find(n=>new RegExp('\\b('+answers[n][3]+')\\b','i').test(q) && (n!==0||/^(hi|hello|who|about|what does|tell me about|experience|background)\b/i.test(q)));
+  reply(q,topic);
+ };
+ line(last);choices(topics);
+ launch.onclick=()=>{panel.showModal();ping()};
+ find('[data-close]').onclick=()=>panel.close();
+ panel.onclose=stop;
+ panel.onclick=e=>{if(e.target===panel && !panel.matches(':hover'))panel.close()};
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting){
+    const section=entry.target;
+    const next=section.id==='page-enquiry'?'contact':section.id==='nng'?'strategist':section.querySelector('.session-photo')?'trainer':pose;
+    const img=launch.querySelector('img');
+    if(!img.src.endsWith('/'+next+'.png'))img.src='img/pixel/'+next+'.png';
+   }
+  },{rootMargin:'-15% 0px -40%'});
+  document.querySelectorAll('main section').forEach(el=>observer.observe(el));
+ }
+})();

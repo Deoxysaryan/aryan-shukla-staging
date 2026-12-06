@@ -181,23 +181,6 @@ function initHomeProof(){
  controls.hidden=false;update();setPlaying(rotating);followHash();
 }
 initHomeProof();
-if(!RM&&'IntersectionObserver' in window&&$('.numbers')){
- var reveal=new IntersectionObserver(function(entries){
-  if(!entries[0].isIntersecting)return;
-  reveal.disconnect();
-  $$('.numbers b').forEach(function(node){
-   var target=parseInt(node.textContent,10),start=performance.now();
-   node.parentElement.setAttribute('aria-label',node.parentElement.textContent);
-   function tick(now){
-    var t=Math.max(0,Math.min(1,(now-start)/650));
-    node.textContent=Math.round(target*(1-Math.pow(1-t,3)))+'+';
-    if(t<1)requestAnimationFrame(tick);
-   }
-   requestAnimationFrame(tick);
-  });
- },{threshold:.25});
- reveal.observe($('.numbers'));
-}
 
 /* Keep copy and metrics readable while illustrations reveal on scroll. */
 var vids=$$('video');
@@ -268,11 +251,11 @@ var FORM_MARKUP=`
   <fieldset class="role-choice enquiry-wide"><legend>Which best describes you?</legend>
    ${Object.entries(ENQUIRY).map(([key,item])=>'<label><input type="radio" name="audience" required value="'+key+'"><span>'+item.label+'</span></label>').join('')}
   </fieldset>
-  <fieldset class="role-choice enquiry-wide needs" hidden><legend data-problem-label></legend></fieldset>
   <label class="enquiry-wide"><span>Your name</span><input name="visitor" autocomplete="name" maxlength="90" required></label>
  </div>
  <details class="enquiry-more"><summary>Add details <small>(optional)</small></summary>
   <div class="enquiry-fields">
+  <fieldset class="role-choice enquiry-wide needs" hidden><legend data-problem-label></legend></fieldset>
    <label class="enquiry-wide" data-offer-field hidden><span data-offer-label>Service</span><select name="offer" disabled></select></label>
    <label data-context-field hidden><span data-context-label>Stage</span><select name="context" disabled></select></label>
    <label><span data-org-label>Organisation</span><input name="org" autocomplete="organization" maxlength="100"></label>
@@ -316,7 +299,7 @@ function mk(host){
   needs.querySelectorAll('label').forEach(label=>label.remove());
   if(group)group.problems.concat(['Not sure / something else']).forEach(function(value){
    var choice=D.createElement('label'),input=D.createElement('input'),caption=D.createElement('span');
-   input.type='radio';input.name='problem';input.required=true;input.value=value;
+   input.type='radio';input.name='problem';input.value=value;
    caption.textContent=value==='Communicating clearly at work'?'Clear workplace messages':value;
    choice.append(input,caption);needs.append(choice);
   });
@@ -344,7 +327,8 @@ function mk(host){
   var group=ENQUIRY[x.audience.value],name=x.visitor.value.trim();
   if(!name){x.visitor.setCustomValidity('Please enter your name.');f.reportValidity();return}
   if(!group||!f.reportValidity())return;
-  var msg=['Hi Aryan,','Audience: '+group.label,'I need help with: '+x.problem.value,'Name: '+name];
+  var msg=['Hi Aryan,','Audience: '+group.label,'Name: '+name];
+  if(x.problem.value)msg.push('I need help with: '+x.problem.value);
   if(x.offer.value)msg.push('Interested in: '+x.offer.value);
   if(x.context.value)msg.push(group.context+': '+x.context.value);
   if(x.org.value.trim())msg.push(group.org+': '+x.org.value.trim());
@@ -369,7 +353,7 @@ function mk(host){
  }};
 }
 var mod=mk($('#modalForm')),inlineHost=$('#inlineForm'),last=null;
-if(inlineHost)mk(inlineHost);
+if(inlineHost&&!inlineHost.closest('.short-close'))mk(inlineHost);
 var behind=[$('#nav'),$('#top'),$('footer'),bar,$('.skip-link')].filter(Boolean);
 function open(w,n){last=D.activeElement;mod.start(w||(inlineHost&&inlineHost.dataset.audience)||'',n);mo.classList.add('on');D.body.style.overflow='hidden';bar.classList.remove('on');behind.forEach(function(el){el.inert=true});$('#mox').focus()}
 function close(){mo.classList.remove('on');D.body.style.overflow='';behind.forEach(function(el){el.inert=false});onS();if(last)last.focus({preventScroll:true})}
