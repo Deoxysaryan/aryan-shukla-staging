@@ -344,14 +344,6 @@
   }
  }
  document.addEventListener('play',()=>walker.classList.remove('striding'),true);
- sprite.onclick=e=>{
-  e.stopPropagation();
-  move(sprite,step++);
-  const caption=launch.querySelector('span');
-  caption.textContent=['Hi!','Hey!','Again?'][step%3];
-  clearTimeout(reset);
-  reset=setTimeout(()=>caption.textContent='Ask Aryan',950);
- };
 
  find('[data-close]').onclick=()=>panel.close();
  panel.onclose=()=>{request?.abort();stop();player.onended()};
