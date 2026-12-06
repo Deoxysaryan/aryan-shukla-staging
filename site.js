@@ -392,7 +392,7 @@ addEventListener('keydown',function(e){
  });
  document.querySelectorAll('.service-evidence').forEach(e => {
   const client = e.querySelector('strong');
-  fold(e, client ? client.textContent.replace(/:$/, '') + ' example' : 'See an example');
+  fold(e, client ? client.textContent.replace(/:$/, '') + (client.textContent.startsWith('What we check') ? '' : ' example') : 'See an example');
  });
  function layout() {
   for (const {panel,node} of items) {

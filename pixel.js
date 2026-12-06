@@ -156,7 +156,7 @@
  }
  const endpoint='https://ask-aryan-staging.swa-release-ckljst.workers.dev/ask';
  let request;
- const needs={1:'Marketing audit',3:'System integrator',4:'Paid ads',6:'One-to-one mentoring',7:'College or university workshop',8:'AI enablement training',9:'One-to-one founder consultation',11:'Website or app',12:'Logo and brand identity',13:'Social and personal branding',14:'SEO and AI search'};
+ const needs={18:'Team training',15:'Paid student cohort',16:'Sales follow-up',17:'Scope and fees',1:'Marketing audit',3:'System integrator',4:'Paid ads',6:'One-to-one mentoring',7:'College or university workshop',8:'AI enablement training',9:'One-to-one founder consultation',11:'Website or app',12:'Logo and brand identity',13:'Social and personal branding',14:'SEO and AI search'};
  const proof={1:'Rido: diagnosing poor enquiries',3:'NNG: coordinating campaigns',4:'Rido: filtering irrelevant leads',5:'NNG: lead breakdown',11:'Everyman: coaching website',12:'Destination Pick: repositioning',13:'Mamabefit: Instagram saves'};
  const shown=new Set();
  let current;
@@ -165,11 +165,19 @@
   const reply=bubble.textContent;
   const blocked=/can’t verify|can’t share|can only help|don’t guarantee|couldn’t connect|can’t invent|not confirmed|not a guarantee/i.test(reply);
   const route=blocked?undefined:
+   /group new to AI|train your sales team/i.test(reply)?8:
+   /train my|train our|train.*interns/i.test(q)&&!/chatgpt|claude|gemini|copilot|\bai\b/i.test(q)?18:
+   /paid cohort|join.*cohort/i.test(q)?15:
+   /ads? (?:are|aren|pe)|ad spend/i.test(q)?4:
+   /sales team.*(?:close|convert)|after the quote/i.test(q)?16:
+   /fee amounts/i.test(reply)&&!/audit|workshop|cohort|mentor/i.test(q)?17:
+   /what do you do|wat u do|wht u do|who is aryan|what did you do for|experience|microsoft|lenovo/i.test(q)?undefined:
    /chatgpt|claude|gemini|copilot|\bai\b/i.test(q)?8:
    /college|universit|incubator|workshop|\d+ .*students/i.test(q)?7:
    /\bapps?\b|website|landing page/i.test(q)?11:
-   /career|first job|fresher|student|cohort/i.test(q)?6:
-   /audit/i.test(q)||/fee amounts/i.test(reply)?1:i;
+   /career|first job|fresher|student|hate targets/i.test(q)?6:
+   /audit/i.test(q)?1:
+   /^(?:it.s|mostly|they |we sell|so what|what about|and )/i.test(q)?current:i;
   current=route;
   i=blocked?undefined:/Rido Sports/i.test(reply)?4:/For NNG/i.test(reply)?5:/Destination Pick/i.test(reply)?12:/Mamabefit/i.test(reply)?13:undefined;
   const wa=find('small a'), need=needs[current];

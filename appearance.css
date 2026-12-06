@@ -95,5 +95,5 @@ html[data-theme=dark] .cost-bars i:first-of-type{background:#aaa}
 }
 @media(min-width:801px){
  .page-ai-enablement .ai-reels .reel-library:has(details[open]){grid-column:1/-1}
- .page-ai-enablement .ai-reels article:has(+ .reel-library details[open]){grid-column:1/-1}
+ .page-ai-enablement .ai-reels article:has(+ .reel-library details[open]){grid-column:1/-1;grid-template-columns:minmax(96px,calc(17% - 4px)) minmax(0,1fr)}
 }

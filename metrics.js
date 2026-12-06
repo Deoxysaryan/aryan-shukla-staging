@@ -27,8 +27,8 @@
     }
     panel.textContent = gpc ? 'Analytics off: Global Privacy Control is on.' :
       (settings ? 'Preference: ' + (choice === 'yes' ? 'allowed' : 'off') + '. ' : '') +
-      'Allow Google Analytics cookies to measure visits and interactions on the live site? ' +
-      (live ? '' : 'Analytics is inactive here. ');
+      (live ? 'Allow Google Analytics cookies to measure visits and interactions on this site? ' :
+      'Analytics is off on staging. This choice applies only here, not on the live site. ');
     if (!settings) {
       const link = document.createElement('a');
       link.href = new URL('privacy.html', source.src);
