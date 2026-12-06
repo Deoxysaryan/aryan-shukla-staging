@@ -43,6 +43,9 @@
  main .study-options a,main .pfi{padding-block:20px}
  main .service-delivery article{padding-block:26px}
  main .project-list{row-gap:28px}
+ #project-stories .project-list{grid-template-columns:1fr;grid-auto-rows:auto}
+ #project-stories .project-list article:nth-child(n){grid-column:1;min-height:0}
+ #project-stories .project-list article>a{margin-top:10px}
  main .project-list h3{margin-top:8px}
  main .project-list article p{margin-block:3px}
  main .project-list article+article{border-top:1px solid #ddd;padding-top:30px}
