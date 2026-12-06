@@ -1,4 +1,4 @@
-.ai-hero{background:#dfeaf0;color:#15252b;position:relative;isolation:isolate;overflow:hidden;padding:0}
+.ai-hero{background:#f8f9f7;color:#15252b;border-bottom:1px solid #dde2dc;padding:0}
 .ai-stage{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(240px,32%);gap:48px;padding-block:42px}
 .featured-reel{width:min(100%,280px);justify-self:center}
 .featured-reel .reel-cover{display:block;position:relative;border-radius:6px;overflow:hidden;line-height:0}
@@ -44,11 +44,7 @@
 .ai-collection li img{border-radius:4px}
 @media(max-width:800px){.ai-reels{grid-template-columns:1fr}.ai-reels article{grid-template-columns:minmax(92px,30%) minmax(0,1fr)}}
 @media(max-width:440px){.ai-reels article{gap:12px}.ai-reels h3{font-size:20px}}
-/* Keep the existing proofing artwork visible without placing text over the marked-up brief. */
-.ai-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#dfeaf0 32%,rgba(223,234,240,.9) 52%,transparent 80%),url("img/ai-proofing.webp") right center/auto 100% no-repeat}
-.featured-reel>div{background:#dfeaf0;padding:8px}
 .ai-collection li a{position:relative}
-@media(max-width:760px){.ai-hero::before{background-position:right bottom;background-size:100% 100%,auto 40%}}
 .reel-viewer{box-sizing:border-box;width:min(440px,100%);max-width:100%;max-height:96dvh;margin:auto;padding:12px;border:1px solid #a8b9ae;border-radius:8px;background:white;color:#15252b;overflow:auto}
 .reel-viewer::backdrop{background:rgba(15,30,31,.78)}
 .viewer-tools{display:flex;justify-content:space-between;align-items:center;gap:12px}
