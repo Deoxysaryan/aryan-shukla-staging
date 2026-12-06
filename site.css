@@ -1,3 +1,17 @@
+#rido-review,#who{scroll-margin-top:90px}
+.buyer-review,.buyer-options{display:grid;gap:32px;align-items:center}
+.buyer-review p,.buyer-options p{margin:12px 0;line-height:1.55;font-size:17px}
+.buyer-review h3,.buyer-options h3,.fm.enquiry-form h3{font-size:23px;line-height:1.2;margin-bottom:14px}
+.buyer-review dl{display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:22px}
+.buyer-review dd{margin:4px 0 0;font-size:24px;font-weight:750;color:#ab3900}
+.buyer-options{margin-top:28px;align-items:stretch;gap:22px}
+.buyer-options>div{display:flex;flex-direction:column;border-top:2px solid #f07a24;padding-top:18px}
+.buyer-options p{margin-top:0}
+.buyer-options a{margin-top:auto}
+.quick-contact{display:flex;gap:6px 18px;flex-wrap:wrap;margin-bottom:14px}
+.quick-contact a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;font-weight:700;color:inherit}
+.contact-enquiry .quick-contact{display:none}
+@media(min-width:900px){.buyer-review{grid-template-columns:1fr 1fr;gap:7%}.buyer-options{grid-template-columns:repeat(3,1fr)}}
 @font-face{font-family:'PJS Fallback';src:local('Arial'),local('ArialMT');font-weight:100 649;size-adjust:105.5%;ascent-override:98.6%;descent-override:20.9%;line-gap-override:0%}
 @font-face{font-family:'PJS Fallback';src:local('Arial Bold'),local('Arial-BoldMT');font-weight:650 900;size-adjust:100.4%;ascent-override:103.6%;descent-override:21.9%;line-gap-override:0%}
 :root{--o:#F07A24;--display-orange:#E25A00;--o2:#FA6B16;--o3:#FD8842;--oh:#B94300;--k:#191919;--t:#F6F6F5;--t2:#FAEEE6;--l:#DEDCD9;--g:#535452;--do:#B94300;--dt:#B94300;--hr:rgba(26,26,26,.15);--e:cubic-bezier(.2,.7,.2,1);--radius:8px}

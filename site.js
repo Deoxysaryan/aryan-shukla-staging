@@ -216,7 +216,7 @@ $$('.scr').forEach(function(s){s.addEventListener('keydown',function(e){
 var ENQUIRY={
  founder:{label:'Founder or business owner',question:'What is holding the business back?',
   problems:['Our offer is hard to explain','Too few relevant enquiries','Enquiries don’t turn into sales','Ads are costing too much','Low search visibility','Our website or app needs work','Content misses our audience','Our brand identity is unclear','Teams aren’t aligned','Not sure yet, I need a plan','I need to understand my sales numbers'],
-  offers:['Marketing audit','Positioning and GTM','Brand management','SEO and AI search','Paid ads','Website or app','Social and personal branding','Logo and brand identity','Decode Your Business with Data'],
+  offers:['Marketing audit','Marketing leadership','Positioning and GTM','Brand management','SEO and AI search','Paid ads','Website or app','Social and personal branding','Logo and brand identity','Decode Your Business with Data'],
   context:'Business stage',stages:['Idea to first customers','First revenue','Growth','Established business'],org:'Company or startup',offerLabel:'Service'},
  institution:{label:'University or incubator',question:'What are you planning?',
   problems:['Founders need to test offers','Startups need feedback','Students need skills for work','We need a speaker or workshop','We need a training plan','Founders need help reading sales data'],
@@ -232,7 +232,9 @@ Object.values(ENQUIRY).forEach(function(group){
  group.problems.push('Applying AI to real tasks');
 });
 var FORM_MARKUP=`
+<div class="quick-contact"><a href="https://wa.me/918860557250" target="_blank" rel="noopener">WhatsApp Aryan</a><a href="mailto:marketing@scalewitharyan.com">Email Aryan</a></div>
 <form class="fm enquiry-form">
+ <h3>Prepare an enquiry</h3>
  <div class="enquiry-fields">
   <label class="enquiry-audience"><span>Which best describes you?</span><select name="audience" required><option value="">Choose your audience</option><option value="founder">Founder or business</option><option value="institution">University or incubator</option><option value="fresher">Student or fresher</option></select></label>
   <label class="enquiry-wide"><span data-problem-label>What do you need help with?</span><select name="problem" required disabled></select></label>
@@ -259,7 +261,7 @@ var FORM_MARKUP=`
 </form>`;
 function mk(host){
  var template=D.createElement('template');template.innerHTML=FORM_MARKUP.trim();
- var f=template.content.firstElementChild;host.appendChild(f);
+ var f=template.content.querySelector('form');host.appendChild(template.content);
  var x=f.elements,follow=$('.enquiry-followup',f),status=$('[role="status"]',f),more=$('.enquiry-more',f);
  function clearDraft(){
   follow.hidden=true;
