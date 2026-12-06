@@ -1,116 +1,121 @@
-"""Illustrative marketing audit: follow one buyer, then change only the destination."""
+"""Follow one buyer from a commercial solar ad to the wrong enquiry form."""
 import importlib.util
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("overview", ROOT / "render-overview.py")
 ov = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ov)
-ov.BEATS = (0, 3.95, 8.4, 12.55, 16.6)
-
-INK, PAPER, ORANGE, GREEN = "#172626", "#faf9f6", "#ffae77", "#b5e0ce"
-WHITE, RULE = "#ffffff", "#a9b9b3"
-
-
-def seat(d, x, y, size, color):
-    # Draw the same moulded chair at both scales so the group-to-one cut reads instantly.
-    def poly(points, fill):
-        d.polygon([(round(x+a*size), round(y+b*size)) for a,b in points], fill=fill)
-    for a,b in ((-.28,.16),(.30,.05),(.12,.32)):
-        poly([(a,b),(a+.045,b),(a+.045,b+.25),(a,b+.25)], INK)
-    poly([(-.36,-.36),(.08,-.48),(.12,-.11),(-.32,.02)], color)
-    poly([(.08,-.48),(.13,-.45),(.17,-.08),(.12,-.11)], INK)
-    poly([(-.32,.02),(.12,-.11),(.39,.06),(-.06,.21)], color)
-    poly([(-.32,.02),(-.06,.21),(.39,.06),(.39,.11),(-.06,.27),(-.32,.08)], INK)
+ov.LENGTH = 20
+ov.BEATS = (0, 3.85, 7.55, 12.05, 16.6)
+W,H=1200,750
+INK="#142c30"
+JADE="#12584d"
+LIME="#d9ed98"
+PAPER="#faf9f3"
+WHITE="#ffffff"
+EDGE="#bdc8bc"
 
 
-def group(d, cx, cy, scale, color):
-    for row in range(2):
-        for col in range(3):
-            seat(d,cx+(col-1)*scale*.88+row*scale*.24,cy+row*scale*.64-col*scale*.13,
-                 scale,color)
+def txt(d,x,y,text,size,color=INK):
+    ov.ty(d,x,y,text,size,color)
 
 
-def txt(d,x,y,s,n,c=INK,weight="Bold"):
-    ov.ty(d,x,y,s,n,c,weight)
+def factory(d, x, y, scale):
+    def pt(xy):
+        return [(round(x+a*scale),round(y+b*scale)) for a,b in xy]
+    def poly(points,fill):
+        d.polygon(pt(points),fill=fill)
+    poly([(0,0),(160,-70),(267,-18),(107,54)],"#d6e3df")
+    poly([(0,0),(107,54),(107,124),(0,70)],"#eae9d7")
+    poly([(107,54),(267,-18),(267,52),(107,124)],"#a1b8ae")
+    for row in range(3):
+        for col in range(4):
+            a=19+col*33+row*27;b=-2-col*14+row*13
+            poly([(a,b),(a+29,b-13),(a+51,b-2),(a+21,b+11)],"#2a5363")
+            d.line(pt([(a+15,b-6),(a+36,b+5)]),fill="#678b93",width=2)
+    for col in range(4):
+        a=122+col*34;b=63-col*15
+        poly([(a,b),(a+23,b-10),(a+23,b+7),(a,b+17)],"#365c62")
+    poly([(24,42),(68,64),(68,100),(24,78)],"#697e76")
 
 
-def cursor(d, t, start):
-    p=ov.smooth((t-start)/.65)
-    if t<start:
-        return
-    x,y=round(1060-445*p),round(653-100*p)
-    pts=[(x,y),(x+8,y+41),(x+17,y+30),(x+28,y+47),(x+36,y+42),(x+25,y+26),(x+40,y+25)]
-    d.polygon(pts,fill=INK,outline=WHITE,width=3)
-    if .66 < t-start < 1:
-        r=round(8+60*(t-start-.66))
-        d.arc((x-r,y-r,x+r,y+r),175,295,fill=INK,width=3)
+def pointer(d,t,x,y,click=False):
+    d.polygon([(x,y),(x+6,y+43),(x+17,y+31),(x+29,y+49),
+               (x+38,y+43),(x+26,y+25),(x+43,y+25)],fill=INK,outline=WHITE,width=3)
+    if click:
+        rr=round(12+22*t)
+        d.arc((x-rr,y-rr,x+rr,y+rr),155,290,fill=JADE,width=4)
 
 
-def scene(i, t):
-    im=Image.new("RGB",(1200,750),PAPER)
+def page(im,state,t):
     d=ImageDraw.Draw(im)
-    txt(d,58,50,"ARYAN SHUKLA  /  MARKETING AUDIT",28)
-    ov.ty(d,1142,50,"ILLUSTRATIVE EXAMPLE",26,"#50605b",anchor="rm")
-    d.line((58,87,1142,87),fill=RULE,width=2)
-    titles=("Your ad gets the click.","But look where it lands.","The buyer needs a team quote.",
-            "Aryan's test: change the page.","Keep the ad. Keep the budget.")
-    txt(d,56,160,titles[i],64)
-    if i==2:
-        d.rounded_rectangle((64,235,1136,625),radius=26,fill=INK)
-        txt(d,107,307,"BUYER  /  TRAINING MANAGER",31,GREEN)
-        txt(d,104,412,"I need a price for my team,",69,WHITE)
-        txt(d,104,512,"not a ticket for myself.",69,WHITE)
-        txt(d,64,681,"More ad spend won't fix that mismatch.",48)
-    elif i<4:
-        names=("AD","CURRENT PAGE","CURRENT PAGE","TEST PAGE")
-        fields=(("Sales training","for your team","Explore team training"),
-                ("Sales course","for individuals","Buy one seat"),
-                ("Sales course","for individuals","Buy one seat"),
-                ("Sales training","for teams","Request a team quote"))
-        a,b,cta=fields[i]
-        tint=(GREEN,"#edc9ba","#edc9ba",GREEN)[i]
-        d.rounded_rectangle((64,235,1136,625),radius=26,fill=WHITE,outline=RULE,width=3)
-        d.rounded_rectangle((798,250,1120,610),radius=20,fill=tint)
-        if i in (0,3):
-            group(d,951,407,83,"#fff8ed")
-        else:
-            seat(d,956,426,221,"#fff8ed")
-        txt(d,106,291,names[i],32,"#4b5e57")
-        txt(d,102,364,a,64)
-        txt(d,102,435,b,64)
-        d.rounded_rectangle((102,506,701,589),radius=13,fill=INK)
-        ov.ty(d,402,546,cta,46,WHITE,anchor="mm")
-        if i==0:
-            cursor(d,t,2.88)
-        foot=("A manager wants training for the whole team.",
-              "The only option is to buy one seat.",
-              "Where does a manager ask for a team price?",
-              "Give the buyer a way to ask for team pricing.")[i]
-        txt(d,63,681,foot,43)
+    d.rounded_rectangle((58,163,1142,674),radius=22,fill=WHITE,outline=EDGE,width=3)
+    if state==1:
+        d.rounded_rectangle((687,188,1117,648),radius=15,fill="#e4edda")
+        factory(d,712,406,1.42)
+        txt(d,101,242,"SPONSORED  /  SOLAR INSTALLER",30,JADE)
+        txt(d,99,357,"Solar for",86)
+        txt(d,99,453,"factories.",86)
+        d.rounded_rectangle((98,537,618,626),radius=12,fill=INK)
+        txt(d,134,581,"Get a site quote",49,WHITE)
+        p=ov.smooth((t-5.98)/.75)
+        if t>5.98:
+            pointer(d,p,round(675-125*p),round(662-71*p),t>6.84)
     else:
-        d.rounded_rectangle((63,237,1137,621),radius=26,fill=INK)
-        txt(d,107,308,"SEND HALF THE AD CLICKS TO EACH PAGE",36,GREEN)
-        txt(d,104,411,"Which page brings in",73,WHITE)
-        txt(d,104,505,"more team enquiries?",73,WHITE)
-        txt(d,64,681,"Test that before spending more on ads.",48)
-    return im
+        txt(d,105,226,"QUOTE FORM" if state==2 else "PROPOSED QUOTE FORM",35,JADE)
+        txt(d,100,341,"What kind of home is it?" if state==2 else "What kind of site is it?",70)
+        labels=("Flat","House") if state==2 else ("Factory","Warehouse")
+        for j,label in enumerate(labels):
+            x=103+505*j
+            selected=state==3 and j==0 and t>13.7
+            d.rounded_rectangle((x,428,x+460,546),radius=14,
+                fill="#dceee0" if selected else PAPER,outline=JADE if selected else EDGE,width=4)
+            d.ellipse((x+26,467,x+64,505),outline=JADE,width=3)
+            if selected:
+                d.ellipse((x+36,477,x+54,495),fill=JADE)
+            txt(d,x+90,486,label,51)
+        if state==2:
+            p=ov.smooth((t-8.3)/1.15)
+            pointer(d,p,round(383+510*p),520)
+            if t>9.7:
+                txt(d,105,609,"Neither fits a factory.",49,"#9b401d")
+        else:
+            txt(d,105,610,"Request a commercial quote",48,JADE)
+            p=ov.smooth((t-12.8)/.9)
+            pointer(d,p,round(680-260*p),round(615-102*p),13.72<t<14.05)
+
+
+portrait=ImageOps.fit(Image.open(ROOT/"img/aryan-daylight.jpg").convert("RGB"),(365,340),centering=(.62,.36))
 
 
 def frame(t):
-    i=max(i for i,v in enumerate(ov.BEATS) if t>=v)
-    dt=t-ov.BEATS[i]
-    im=scene(i,t)
-    if i in (1,3) and dt<.27:
-        # A horizontal page load connects the click to its destination.
-        previous=scene(i-1,ov.BEATS[i]-.01)
-        edge=round(1200*ov.smooth(dt/.27))
-        previous.paste(im.crop((0,0,edge,750)),(0,0))
-        return previous
+    i=max(k for k,b in enumerate(ov.BEATS) if t>=b)
+    im=Image.new("RGB",(W,H),INK if i in (0,4) else PAPER)
+    d=ImageDraw.Draw(im)
+    dark=i in (0,4)
+    txt(d,57,54,"SCALE WITH ARYAN",33,LIME if dark else JADE)
+    ov.ty(d,1141,54,"ILLUSTRATIVE AUDIT",27,WHITE if dark else INK,anchor="rm")
+    if i==0:
+        txt(d,62,213,"A solar founder asks Aryan:",49,LIME)
+        txt(d,57,355,"Our ads get clicks.",86,WHITE)
+        txt(d,57,466,"Why don't factories",86,WHITE)
+        txt(d,57,573,"ask for quotes?",86,WHITE)
+    elif i==4:
+        im.paste(portrait,(728,210))
+        txt(d,59,182,"ARYAN'S RECOMMENDATION",36,LIME)
+        txt(d,56,301,"Fix the form.",77,WHITE)
+        txt(d,56,406,"Keep ad spend",77,WHITE)
+        txt(d,56,506,"the same.",77,WHITE)
+        txt(d,59,638,"Then compare factory enquiries.",56,LIME)
+    else:
+        page(im,i,t)
+        headlines={1:"I follow the factory buyer's click.",2:"The ad sends them here.",3:"Here's the form I'd test instead."}
+        txt(d,60,117,headlines[i],48)
     return im
 
 
-if __name__ == "__main__":
+if __name__=="__main__":
     ov.render(ROOT/"media","founder-buyer-journey",frame,poster_at=1)

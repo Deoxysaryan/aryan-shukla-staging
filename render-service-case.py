@@ -1,75 +1,110 @@
-"""Services short: follow two offers from a shared page to separate campaigns."""
+"""Rido Sports: one school buyer follows an infrastructure enquiry path."""
 import importlib.util
 from pathlib import Path
+
 from PIL import Image, ImageDraw
 
-root = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location("studio", root / "render-overview.py")
-studio = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(studio)
-studio.BEATS = (0, 4.1, 8.6, 12.3, 16.5)
-ice, coral, chalk, ink = "#a0e0ec", "#ffa570", "#fcfaf7", "#15191c"
-screen = Image.open(root / "img/rido.jpg").convert("RGB")
-hero = screen.crop((0, 201, 760, 475)).resize((1072, 386), Image.Resampling.LANCZOS)
+ROOT = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("overview", ROOT / "render-overview.py")
+ov = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ov)
+ov.LENGTH = 20
+ov.BEATS = (0, 3.8, 6.5, 9, 11.8, 14.8, 17.4)
+W, H = ov.W, ov.H
+cream, chalk, green, red = "#fff7df", "#f3eddc", "#194e41", "#b63428"
+site = Image.open(ROOT/"img/rido.jpg").convert("RGB")
+plan = Image.new("RGB", (W,H), "#2a6558")
+d = ImageDraw.Draw(plan)
+for n in range(-H,W+H,42):
+    d.line((n,0,n+160,H),fill="#337062")
+for n in range(0,H,42):
+    d.line((0,n,W,n),fill="#337062")
+# A drafted basketball court, with the procurement note on top.
+d.rectangle((110,177,1090,615),outline=chalk,width=5)
+d.line((600,177,600,615),fill=chalk,width=4)
+d.ellipse((528,324,672,468),outline=chalk,width=4)
+for x,side in ((110,1),(1090,-1)):
+    a,b=sorted((x,x+170*side))
+    d.rectangle((a,321,b,471),outline=chalk,width=4)
+    cx=x+170*side
+    d.ellipse((cx-63,333,cx+63,459),outline=chalk,width=4)
+    d.arc((x-260,166,x+260,626),-90 if side==1 else 90,90 if side==1 else 270,fill=chalk,width=4)
 
 
-def routes(d, t, split):
-    for i, col in enumerate((ice, coral)):
-        def pos(u):
-            sign = 1 if i else -1
-            fork = studio.smooth((u-.32)/.45)
-            y = sign * (92*(1-fork) + 74*fork*split)
-            return (round(82+922*u), round(431+y))
-        d.line([pos(k/200) for k in range(201)], fill=col, width=7)
-        for k in range(3):
-            x,y = pos((t*.17+k/3+.13*i)%1)
-            d.ellipse((x-9,y-9,x+9,y+9),fill=chalk)
-    for sign,col in ((-1,ice),(1,coral)):
-        y=431+round(sign*74*split)
-        edge=chalk if split<.05 else col
-        d.rounded_rectangle((1003,y-35,1109,y+35),9,fill=ink,outline=edge,width=4)
-        d.line((1005,y-15,1107,y-15),fill=edge,width=3)
-        d.rounded_rectangle((1017,y-3,1043,y+21),3,fill=edge)
-        for off in (1,13):
-            d.line((1052,y+off,1095,y+off),fill=edge,width=3)
+def slip(text, fill, w):
+    im=Image.new("RGB",(w,88),fill)
+    p=ImageDraw.Draw(im)
+    ov.ty(p,27,42,text,43,cream if fill==green else "#212c28")
+    return im
+
+
+infra=slip("Sports infrastructure",green,510)
+other=slip("Other offer", "#d4cdbb",316)
+
+
+def pointer(d,x,y):
+    d.polygon([(x,y),(x+13,y+52),(x+24,y+38),(x+39,y+59),
+               (x+49,y+52),(x+34,y+31),(x+54,y+27)],fill="white",outline="#172725",width=3)
 
 
 def frame(t):
-    idx = max(i for i,start in enumerate(studio.BEATS) if t>=start)
-    dt = t-studio.BEATS[idx]
-    light = idx==3
-    im = (studio.LIGHT_BG if light else studio.DARK_BG).copy()
-    d = ImageDraw.Draw(im)
-    fg,accent = (ink,studio.EMBER) if light else (chalk,coral)
-    def label(x,y,s,n,c=None):
-        studio.ty(d,x,y,s,n,c or fg)
-    label(64,58,"RIDO SPORTS" if idx<4 else "M2M",38,accent)
-    d.line((64,103,1136,103),fill="#7c8185",width=2)
-    label(930,58,"0%d / 05"%(idx+1),29)
-    if idx==0:
-        label(64,184,"M2M redesigned the site.",70)
-        studio.photo(im,hero,(64,259),14)
-        label(64,693,"Rido Sports homepage detail",40,accent)
-    elif idx in (1,2):
-        label(64,197,"A dedicated enquiry page" if idx==1 else "Two offers. Two campaigns.",70)
-        split=0 if idx==1 else studio.smooth(dt/1.05)
-        routes(d,t,split)
-        label(64,625,"A place for buyers to request a quote." if idx==1 else "Each campaign led to its offer page.",50)
-    elif idx==3:
-        label(64,190,"Google Ads conversion rate",60)
-        for i,(x,s,pct) in enumerate(((68,"6.1%",.061),(603,"13.6%",.136))):
-            label(x,354,s,115,studio.STEEL if not i else accent)
-            label(x,467,"Before" if not i else "After",43)
-            d.line((x,530,x+round(475*pct/.136*studio.ease((dt-i*.18)/.8)),530),
-                   fill=studio.STEEL if not i else accent,width=12)
-        label(64,644,"Recorded conversions per 100 ad interactions.",39)
+    im=plan.copy()
+    d=ImageDraw.Draw(im)
+    if t<8.7:
+        ov.ty(d,62,65,"RIDO SPORTS   /   ILLUSTRATIVE BUYER",32,cream)
+        # The buyer's brief stays on the drawing as Aryan isolates the relevant offer.
+        d.polygon([(85,210),(1080,194),(1102,495),(106,520)],fill="#173e35")
+        d.polygon([(79,195),(1075,179),(1095,478),(99,501)],fill=cream)
+        ov.ty(d,134,245,"SCHOOL SPORTS DIRECTOR",32,green)
+        ov.ty(d,130,331,"We need a court quote.",76,"#162e26")
+        shift=ov.smooth((t-3.8)/.65)
+        if shift:
+            x=round(145-760*(1-shift))
+            im.paste(infra,(x,385))
+            ox=round(663+585*ov.smooth((t-4.65)/.85))
+            im.paste(other,(ox,385))
+            p=ov.smooth((t-5.15)/1)
+            x=round(177+420*p)
+            d.line((177,460,x,457),fill="#ffd179",width=5)
+            if t>=5.15 and p<1:
+                d.polygon([(x,457),(x+13,489),(x+24,480)],fill="#dbc69f")
+                d.line((x+19,484,x+76,562),fill="#e8a343",width=13)
+        caption="Which Rido offer fits our school?" if t<3.8 else "Aryan separates the two offers."
+        d.rectangle((0,620,W,H),fill="#153e34")
+        ov.ty(d,60,679,caption,54,cream)
+    elif t<15:
+        # Push in on the actual site button without inventing an enquiry or a sale.
+        zoom=ov.smooth((t-10.45)/2.1)
+        width=round(748-472*zoom)
+        height=round(width*590/1200)
+        x=round(5+18*zoom)
+        y=min(site.height-height,round(84+(339-84)*zoom))
+        scene=site.crop((x,y,x+width,y+height)).resize((1200,590),Image.Resampling.LANCZOS)
+        im.paste(scene,(0,0))
+        pos=lambda sx,sy: (round((sx-x)*1200/width),round((sy-y)*590/height))
+        if t>10.6:
+            v=ov.smooth((t-10.6)/2.35)
+            px,py=pos(103,428)
+            pointer(d,round(981+(px-981)*v),round(496+(py-496)*v))
+            if 13<t<13.65:
+                rr=round(12+46*ov.ease((t-13)/.65))
+                d.ellipse((px-rr,py-rr,px+rr,py+rr),outline=cream,width=3)
+        d.rectangle((0,590,W,H),fill="#153e34")
+        ov.ty(d,60,669,"M2M builds the enquiry page." if t<11.8 else
+              "Now I can ask for a court quote.",56,cream)
     else:
-        label(64,206,"Audit or project?",88)
-        label(64,321,"Need a diagnosis? Ask Aryan.",59)
-        label(64,413,"Know the fix? Brief M2M.",59)
-        label(64,505,"Rido Sports project by M2M",44,accent)
+        im=Image.new("RGB",(W,H),"#f5efdd")
+        d=ImageDraw.Draw(im)
+        ov.ty(d,66,82,"SEPARATE RESULT   /   RIDO SPORTS",34,green)
+        ov.ty(d,63,187,"Meta cost per enquiry",75,"#182d26")
+        for j,(month,amount) in enumerate((("May 2026","Rs 392"),("Aug 1-19, 2026","Rs 60"))):
+            y=330+j*119
+            d.line((66,y-50,1133,y-50),fill="#bcb7a5",width=2)
+            ov.ty(d,66,y,month,54,"#182d26")
+            ov.ty(d,1133,y,amount,76,green,anchor="rm")
+        ov.ty(d,66,638,"This does not isolate the site's effect.",48,"#374b40")
     return im
 
 
 if __name__=="__main__":
-    studio.render(root/"media", "service-case", frame, 1.6)
+    ov.render(ROOT/"media","service-case",frame,poster_at=2.2)

@@ -2,7 +2,6 @@
 .ai-stage{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(240px,32%);gap:48px;padding-block:42px}
 .featured-reel{width:min(100%,280px);justify-self:center}
 .featured-reel .reel-cover{display:block;position:relative;border-radius:6px;overflow:hidden;line-height:0}
-.featured-reel .reel-cover svg{position:absolute;width:56px;left:50%;top:50%;transform:translate(-50%,-50%)}
 .featured-reel h3{font-size:20px;line-height:1.25;margin:12px 0 4px}
 .instagram-direct{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
 .ai-id,.ai-index{font:600 14px/1.5 ui-monospace,monospace}
@@ -30,23 +29,14 @@
 .ai-reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:32px 26px;margin:32px 0}
 .ai-reels article{border-top:2px solid #365b3e;padding-top:16px}
 .ai-reels h3{font-size:24px;line-height:1.2;margin-bottom:10px}
-.ai-reels article>a,.ai-watch summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:750;text-decoration:underline;text-underline-offset:4px}
-.ai-watch summary{color:#2e5639}.ai-watch iframe{display:block;width:100%;height:490px;border:0;background:white}
 .ai-library-title{margin:26px 0 16px}.ai-collection{border-top:1px solid #a8b9ae}.ai-collection summary{cursor:pointer;font-weight:800;padding:17px 0}.ai-collection ul{margin:0 0 14px;list-style:none}.ai-collection li a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}.ai-social{scroll-margin-top:100px}
-.ai-watch[hidden]{display:none}
 .ai-reels article,.ai-examples article{min-width:0}
-.ai-watch[open] summary{margin-bottom:8px}
-.ai-watch iframe{height:min(490px,70vh)}
 @media(max-width:760px){.ai-social{scroll-margin-top:16px}}
 .ai-reels{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ai-reels article{display:grid;grid-template-columns:minmax(96px,34%) minmax(0,1fr);align-items:start;gap:16px}
 .ai-reels .reel-cover{position:relative;display:block;border-radius:6px;overflow:hidden;cursor:pointer;list-style:none}
 .reel-cover::-webkit-details-marker{display:none}
 .reel-cover img,.ai-collection li img{display:block;width:100%;height:auto;aspect-ratio:9/16}
-.close-reel{display:none}.ai-watch[open]{grid-column:1/-1}
-.ai-watch[open] .reel-cover :is(img,svg){display:none}
-.ai-watch[open] .close-reel{display:inline-flex;align-items:center;min-height:44px}
-.ai-watch[open]+.reel-copy{grid-column:1/-1}
 .reel-copy .ai-index{margin:0 0 8px}
 .reel-copy>a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;text-decoration:underline;text-underline-offset:4px}
 .ai-collection ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 24px}
@@ -57,8 +47,13 @@
 /* Keep the existing proofing artwork visible without placing text over the marked-up brief. */
 .ai-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#dfeaf0 32%,rgba(223,234,240,.9) 52%,transparent 80%),url("img/ai-proofing.webp") right center/auto 100% no-repeat}
 .featured-reel>div{background:#dfeaf0;padding:8px}
-.ai-reels .reel-cover::after,.ai-collection li a::after{content:"";position:absolute;pointer-events:none;width:36px;height:36px;border-radius:50%;background:#17262a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/21px no-repeat;top:50%;left:50%;transform:translate(-50%,-50%)}
-.ai-watch[open] .reel-cover::after{display:none}
 .ai-collection li a{position:relative}
-.ai-collection li a::after{left:32px;width:30px;height:30px}
 @media(max-width:760px){.ai-hero::before{background-position:right bottom;background-size:100% 100%,auto 40%}}
+.reel-viewer{box-sizing:border-box;width:min(440px,100%);max-width:100%;max-height:96dvh;margin:auto;padding:12px;border:1px solid #a8b9ae;border-radius:8px;background:white;color:#15252b;overflow:auto}
+.reel-viewer::backdrop{background:rgba(15,30,31,.78)}
+.viewer-tools{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.viewer-tools h2{margin:0;font-size:18px;line-height:1.3}
+.viewer-tools button,.viewer-direct{min-height:44px;display:inline-flex;align-items:center}
+.viewer-tools button{border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.viewer-direct{color:#174778;text-decoration:underline}
+.reel-viewer iframe{display:block;width:100%;height:min(640px,calc(95dvh - 130px));border:0;background:#f1f4f4}

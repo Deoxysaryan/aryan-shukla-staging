@@ -1,29 +1,27 @@
-document.querySelectorAll('.ai-watch').forEach(panel => {
-  const card = panel.closest('article');
-  const cover = card.querySelector('.reel-cover');
-  const summary = panel.querySelector('summary');
-  const title = card.querySelector('h3').textContent;
-  cover.replaceWith(panel);
-  summary.replaceChildren(...cover.childNodes);
-  summary.classList.add('reel-cover');
-  const close = document.createElement('span');
-  close.className = 'close-reel';
-  close.textContent = 'Close player';
-  summary.append(close);
-  panel.hidden = false;
-  panel.addEventListener('toggle', () => {
-    summary.setAttribute('aria-label', (panel.open ? 'Close player: ' : 'Load Instagram reel: ') + title);
-    const player = panel.querySelector('iframe');
-    if (!panel.open) { player?.remove(); return; }
-    if (player) return;
-    document.querySelectorAll('.ai-watch[open]').forEach(other => {
-      if (other !== panel) other.open = false;
+const viewer = document.querySelector('.reel-viewer');
+if (viewer && typeof viewer.showModal === 'function') {
+  const fallback = viewer.querySelector('.viewer-direct');
+  const title = viewer.querySelector('h2');
+  for (const cover of document.querySelectorAll('a.reel-cover')) {
+    cover.setAttribute('aria-haspopup', 'dialog');
+    const label = cover.closest('article').querySelector('h3').textContent;
+    cover.setAttribute('aria-label', 'Open Instagram player: ' + label);
+    cover.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const id = new URL(cover.href).pathname.match(/\/reel\/([\w-]+)\//)?.[1];
+      if (!id) return;
+      event.preventDefault();
+      title.textContent = label;
+      fallback.href = cover.href;
+      const frame = document.createElement('iframe');
+      frame.title = label + ' on Instagram';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allow = 'fullscreen; encrypted-media';
+      frame.allowFullscreen = true;
+      frame.src = 'https://www.instagram.com/reel/' + id + '/embed/';
+      viewer.append(frame);
+      viewer.showModal();
     });
-    const frame = document.createElement('iframe');
-    frame.title = panel.parentElement.querySelector('h3').textContent;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.allow = 'fullscreen; encrypted-media';
-    frame.src = 'https://www.instagram.com/reel/' + panel.dataset.reel + '/embed/';
-    panel.append(frame);
-  });
-});
+  }
+  viewer.addEventListener('close', () => viewer.querySelector('iframe')?.remove());
+}

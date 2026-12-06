@@ -1,132 +1,133 @@
-"""Original paper-theatre animation: from a lecture screen to a marked-up brief."""
+"""An illustrative campus-lunch workshop, staged around one table."""
 import importlib.util
-from functools import lru_cache
+import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("overview", ROOT / "render-overview.py")
-film = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(film)
-film.LENGTH = 20
-film.BEATS = (0, 2.8, 5.7, 7.9, 10.6, 13.7, 16.6)
-INK, PAPER, RED, BLUE = "#192e46", "#fff9e9", "#b33827", "#254d87"
+ov = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ov)
+ov.LENGTH = 20
+ov.BEATS = (0, 3.7, 7.8, 12.1, 15.2)
+INK, WALL, PAPER = "#243632", "#e4e8d4", "#fff8e6"
+GOLD, TEAL, RED = "#e2aa40", "#25605c", "#b95339"
+SKIN, WOOD = "#b97852", "#ae7150"
 
 
-def label(d,x,y,s,size,color=INK):
-    d.text((x,y),s,font=film.font(size,"Bold"),fill=color,anchor="lm")
+def words(d, xy, text, size, color=INK, anchor="mm"):
+    d.text(xy, text, font=ov.font(size, "Bold"), fill=color, anchor=anchor)
 
 
-@lru_cache(None)
-def table():
-    im=Image.new("RGB",(1200,750),"#aabec1")
-    d=ImageDraw.Draw(im)
-    for x in range(0,1200,29):
-        d.line((x,0,x,750),fill="#9fb4b8")
-    for y in range(0,750,29):
-        d.line((0,y,1200,y),fill="#9fb4b8")
-    d.rectangle((0,0,1200,84),fill=INK)
-    label(d,48,42,"Your incubator",48,"white")
-    label(d,724,42,"Illustrative workshop",43,"#d5e7df")
-    return im
+def limb(d, start, bend, end, sleeve, skin):
+    d.line([start, bend], fill=sleeve, width=39)
+    d.ellipse((bend[0]-18,bend[1]-18,bend[0]+18,bend[1]+18), fill=sleeve)
+    d.line([bend, end], fill=skin, width=22)
+    x,y=end
+    d.ellipse((x-16,y-13,x+16,y+13), fill=skin)
 
 
-@lru_cache(None)
-def screen():
-    im=Image.new("RGB",(1070,480),"#ede6cf")
-    d=ImageDraw.Draw(im)
-    d.rectangle((18,16,1050,461),outline="#aaa78f",width=3)
-    label(d,60,85,"A guest talk",64)
-    label(d,60,197,"Founders hear:",52)
-    label(d,60,279,"Know your buyer.",67,BLUE)
-    # A lecturer at a lectern and rows of seated listeners, in two-colour ink.
-    d.ellipse((829,73,896,140),fill=RED)
-    d.polygon([(811,239),(820,153),(869,141),(920,173),(962,149),
-               (974,160),(925,201),(893,193),(900,239)],fill=RED)
-    d.polygon([(781,211),(930,211),(915,298),(796,298)],fill=INK)
-    for row in range(2):
-        for i in range(4):
-            x=682+i*89+row*24;y=296+row*62
-            d.ellipse((x,y,x+38,y+38),fill=BLUE)
-            d.pieslice((x-13,y+30,x+54,y+90),180,360,fill=BLUE)
-    return im
+def person(d, x, y, role, facing, t, reach):
+    jacket,skin = {"Founder":(GOLD,SKIN),"Aryan":(TEAL,"#a66748"),
+                   "Coordinator":("#71618b","#965c43")}[role]
+    bob = round(3*math.sin(2*t))
+    y += bob
+    d.rounded_rectangle((x-78,y+77,x+78,y+255),34,fill=jacket)
+    d.rectangle((x-14,y+46,x+17,y+87),fill=skin)
+    d.ellipse((x-45,y-50,x+45,y+59),fill=skin)
+    d.pieslice((x-49,y-57,x+48,y+38),155,348,fill=INK)
+    if role=="Founder":
+        d.ellipse((x-63,y-64,x-16,y-20),fill=INK)
+        d.line((x-35,y-38,x+24,y-44),fill=RED,width=8)
+    eye=x+facing*23
+    d.ellipse((eye-4,y-3,eye+4,y+5),fill=INK)
+    d.polygon([(x+facing*39,y),(x+facing*53,y+18),(x+facing*36,y+18)],fill=skin)
+    d.line((x+facing*19,y+36,x+facing*33,y+32),fill=INK,width=3)
+    words(d,(x,y+125),role,24,PAPER if role!="Founder" else INK)
+    limb(d,(x+facing*58,y+145),(x+facing*85,y+184),reach,jacket,skin)
+
+
+def tin(d, x, y):
+    d.rounded_rectangle((x,y,x+119,y+45),13,fill=RED,outline=INK,width=4)
+    d.rounded_rectangle((x-4,y-7,x+123,y+8),7,fill=PAPER,outline=INK,width=4)
+    d.arc((x+38,y-24,x+80,y+2),180,360,fill=INK,width=5)
+
+
+def bubble(d,x,lines,tail):
+    w=775; y=54; h=158
+    d.rounded_rectangle((x,y,x+w,y+h),30,fill=PAPER,outline=INK,width=4)
+    d.polygon([(tail-26,y+h-4),(tail+26,y+h-4),(tail,y+h+40)],fill=INK)
+    d.polygon([(tail-23,y+h-6),(tail+22,y+h-6),(tail,y+h+32)],fill=PAPER)
+    for i,line in enumerate(lines):
+        words(d,(x+40,y+48+i*64),line,54,anchor="lm")
 
 
 def frame(t):
-    im=table().copy()
+    im=Image.new("RGB",(1200,750),WALL)
     d=ImageDraw.Draw(im)
-    # The founder's folder stays in place when the overhead screen rolls away.
-    d.rounded_rectangle((62,118,1145,708),20,fill="#748b90")
-    d.rounded_rectangle((54,109,1137,698),20,fill="#e3ae50")
-    d.rectangle((83,145,1110,677),fill=PAPER)
-    label(d,109,187,"Founder's own startup",43,BLUE)
-    label(d,109,258,"Campus lunch",73)
-    # Custom screen-printed illustration: a handled lunch tin with a spoon.
-    d.arc((921,171,1000,235),180,360,fill=INK,width=10)
-    d.rounded_rectangle((870,198,1048,287),19,fill="#ef9966",outline=INK,width=6)
-    d.line((875,226,1041,226),fill=INK,width=5)
-    d.rounded_rectangle((947,216,969,240),5,fill=PAPER,outline=INK,width=3)
-    d.line((1071,216,1060,285),fill=INK,width=7)
-    d.ellipse((1059,180,1085,222),fill=INK)
-    d.line((108,315,1081,315),fill="#b9b7a8",width=3)
-    label(d,110,370,"Buyer",43,BLUE)
-    label(d,375,370,"Everyone.",62)
-    strike=film.smooth((t-8.0)/.6)
-    if strike:
-        d.line((371,380,371+300*strike,380-16*strike),fill=RED,width=7)
-    if t>=8.6:
-        label(d,375,440,"Students between labs",57,RED)
-    if t>=10.6:
-        label(d,110,525,"Offer",43,BLUE)
-        label(d,375,525,"Prepaid lunch for pickup",55)
-    if 5.65<=t<10.55:
-        y=round(544+163*(1-film.ease((t-5.65)/.38)))
-        d.rounded_rectangle((127,y,1071,y+87),12,fill=BLUE)
-        label(d,158,y+43,"Aryan: Who has ten minutes to eat?",51,"white")
-    elif t>=10.55:
-        label(d,110,614,"Evidence",43,BLUE)
-        label(d,375,614,"Paid orders, not likes.",52)
-    elif t>=3.59:
-        label(d,110,614,"Workshop",43,BLUE)
-        label(d,375,614,"Work on your own offer.",52)
-    # A carbon copy slides up over the original for the organiser to inspect.
-    r=film.smooth((t-12.35)/.65)
-    if r:
-        card=review_copy()
-        im.paste(card,(84,round(754-614*r)))
-    rise=film.smooth((t-2.85)/.74)
-    h=round(480*(1-rise))
-    if h:
-        im.paste(screen().crop((0,480-h,1070,480)),(65,130))
-        d.rounded_rectangle((58,124+h,1142,141+h),8,fill=INK)
-        d.line((599,140+h,599,172+h),fill=INK,width=5)
-        d.ellipse((588,168+h,611,191+h),outline=INK,width=4)
-    d.rounded_rectangle((44,99,1156,132),15,fill=INK)
-    d.line((73,109,1128,109),fill="#637782",width=3)
-    return im
-
-
-@lru_cache(None)
-def review_copy():
-    im=Image.new("RGB",(1025,540),PAPER)
-    d=ImageDraw.Draw(im)
-    d.rectangle((0,0,1025,87),fill=BLUE)
-    label(d,26,43,"Coordinator's copy",56,"white")
-    label(d,733,44,"NOT RUN",42,"#ffdfa1")
-    for i,(key,value) in enumerate((("Started with","Lunch for everyone"),
-                                   ("Buyer","Students between labs"),
-                                   ("Offer","Prepaid lunch for pickup"),
-                                   ("Friday test","Take orders outside labs"),
-                                   ("Pass if","5+ paid orders by noon"))):
-        y=88+89*i
-        if i==4:
-            d.rectangle((0,y,1025,540),fill="#f7d692")
-        d.line((24,y,1000,y),fill="#b9b7a8",width=2)
-        label(d,25,y+44,key,43,BLUE)
-        label(d,327,y+44,value,52)
+    d.rectangle((0,470,1200,750),fill="#a8b8a4")
+    d.line((0,470,1200,470),fill=INK,width=4)
+    # One wall clock remains in view when Aryan points to the lab break.
+    cx,cy=620,330
+    d.ellipse((cx-65,cy-65,cx+65,cy+65),fill=PAPER,outline=TEAL,width=9)
+    for i in range(12):
+        a=i*math.pi/6
+        d.line((cx+49*math.sin(a),cy-49*math.cos(a),
+                cx+55*math.sin(a),cy-55*math.cos(a)),fill=INK,width=3)
+    d.line((cx,cy-42,cx,cy,cx+31,cy+14),fill=INK,width=7)
+    swap=ov.smooth((t-11.7)/1)
+    ax=round(929+460*swap)
+    co=round(1430-470*swap)
+    p=ov.smooth((t-3.5)/.65)*(1-ov.smooth((t-7.8)/.7))
+    handoff=ov.smooth((t-12.1)/2.3)
+    person(d,ax,341,"Aryan",-1,t,(ax-113-137*p,515-165*p))
+    if swap:
+        person(d,co,341,"Coordinator",-1,t,(co-125,515))
+    fx=round(255+165*handoff)
+    set_down=ov.smooth(t/1.15)
+    write=ov.smooth((t-8.1)/.7)*(1-ov.smooth((t-11.5)/.6))
+    founder_hand=(fx+123+110*handoff+44*write,520+22*write)
+    person(d,fx,353,"Founder",1,t+.6,founder_hand)
+    d.polygon([(0,560),(1200,560),(1200,750),(0,750)],fill=WOOD)
+    d.line((0,561,1200,561),fill=INK,width=6)
+    for i in range(2):
+        tin(d,110+i*105,596+(i%2)*16)
+    tin(d,round(374-54*set_down),round(527+69*set_down))
+    if 8.1<=t<12.1:
+        x=round(378+114*ov.smooth((t-8.1)/.8))
+        y=round(555-25*ov.smooth((t-8.1)/.8))
+        d.rounded_rectangle((x-84,y-53,x+118,y+40),5,fill=PAPER,outline=RED,width=8)
+        words(d,(x+17,y-6),"PREORDERS",26)
+    if t<3.7:
+        bubble(d,90,["How many lunches","should I cook?"],251)
+    elif t<7.8:
+        bubble(d,315,["Aryan: Who has only","ten minutes to eat?"],913)
+    elif t<12.1:
+        bubble(d,90,["Students between labs.","I’ll take preorders."],251)
+    elif t<15.2:
+        # The same orange-edged test slip travels from founder to coordinator.
+        x=round(505+310*handoff); y=round(530-32*math.sin(math.pi*handoff))
+        d.rounded_rectangle((x-116,y-69,x+116,y+47),5,fill=PAPER,outline=RED,width=9)
+        words(d,(x,y-10),"FRIDAY TEST",29)
+        bubble(d,190,["For your review:","my Friday lunch test."],max(335,fx))
+    else:
+        # Eyeline match: close-up of the slip just received, held in both hands.
+        d.rectangle((0,0,1200,750),fill=TEAL)
+        d.polygon([(147,89),(1064,65),(1083,666),(166,689)],fill="#194b48")
+        d.rounded_rectangle((142,62,1058,645),12,fill=PAPER,outline=RED,width=11)
+        words(d,(600,134),"COORDINATOR’S COPY",39,TEAL)
+        d.line((208,185,992,185),fill=RED,width=4)
+        words(d,(600,267),"Friday, outside the labs",59)
+        words(d,(600,391),"5 paid preorders",84,RED)
+        words(d,(600,479),"by noon?",69)
+        words(d,(600,571),"Test planned, not yet run",42,TEAL)
+        for x,sgn in [(142,1),(1058,-1)]:
+            d.polygon([(x-70*sgn,750),(x+80*sgn,750),(x+23*sgn,586),
+                       (x-25*sgn,558)],fill="#71618b")
+            d.ellipse((x-28,495,x+28,592),fill="#965c43")
     return im
 
 
 if __name__=="__main__":
-    film.render(ROOT/"media","cohort-session",frame,14)
+    ov.render(ROOT/"media","cohort-session",frame,5.4)

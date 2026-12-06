@@ -129,147 +129,99 @@ def icon(d, name, x, y):
         d.line(((x-13, y+11), (x-13, y+21), (x, y+11)), fill=a, width=4, joint="curve")
 
 
-def opening(t):
-    im = DARK_BG.copy()
-    photo(im, PORTRAIT, (665 + round(42*(1-ease(t/.70))), 105), 34, "#000000")
+# Home-only timing; imported films keep their own beat maps and scores.
+HOME_BEATS = (0, 3.5, 9, 12.7, 16.35)
+
+
+def home_shot(shot, dt):
+    im = Image.new("RGB", (W, H), "#f7f8f3")
     d = ImageDraw.Draw(im)
-    eyebrow(d, "Scale with Aryan", ORANGE)
-    lift = round(28 * (1 - ease(t/.58)))
-    ty(d, 74, 213+lift, "Find what’s", 78, LIGHT)
-    ty(d, 74, 309+lift, "holding back", 78, LIGHT)
-    ty(d, 74, 405+lift, "sales.", 94, ORANGE)
-    ty(d, 77, 543+lift, "Aryan Shukla", 41, LIGHT)
-    ty(d, 77, 598+lift, "Founder of M2M", 33, "#c0c3ca", "SemiBold")
+    pine, accent = "#153e39", "#9e3710"
+    if shot == 0:
+        im.paste(PORTRAIT, (670, 88))
+        ty(d, 68, 117, "Scale with Aryan", 38, accent)
+        ty(d, 68, 240, "Aryan Shukla", 77, pine)
+        ty(d, 68, 350, "Marketing lead", 62)
+        ty(d, 68, 430, "and auditor", 62)
+        ty(d, 68, 518, "for businesses", 51, STEEL)
+    elif shot in (1, 2):
+        ty(d, 66, 85, "Example: bike repairs" if shot == 1 else "Who delivers the plan?", 58, pine)
+        travel = smooth(dt/1.55) if shot == 2 else 0
+        x, y = 100+round(164*travel), 160+round(89*travel)
+        if shot == 2:
+            d.rounded_rectangle((218, 250, 1170, 642), 20, fill="#d6a65f")
+            d.rounded_rectangle((235, 214, 555, 310), 20, fill="#d6a65f")
+        d.rectangle((x+9,y+9,x+872,y+418), fill="#ccd0c5")
+        d.rectangle((x,y,x+862,y+410), fill="#fffdf6", outline="#c0bcae", width=3)
+        d.rounded_rectangle((x+320,y-12,x+547,y+20), 9, fill="#768783")
+        ty(d, x+38, y+65, "Aryan’s audit plan", 43, STEEL)
+        ty(d, x+38, y+159, "Bike services", 70, STEEL)
+        p = 1 if shot == 2 else smooth((dt-.42)/.78)
+        if p:
+            end = x+40+round(431*p)
+            d.line((x+38,y+167,end,y+157), fill=accent, width=8)
+            if p < 1:
+                d.polygon(((end,y+157),(end+11,y+125),(end+74,y+62),
+                           (end+92,y+78),(end+26,y+146)),fill="#e8a040")
+                d.polygon(((end,y+157),(end+5,y+141),(end+15,y+149)),fill=INK)
+        if shot == 2 or dt > 1.18:
+            ty(d,x+38,y+269,"We fix bikes at your office.",57,pine)
+        if shot == 1:
+            ty(d, 103, 646, "Clarify the offer before buying ads.", 49, pine)
+        else:
+            d.polygon(((218,419),(582,419),(620,448),(1170,448),(1150,654),(240,654)),
+                      fill="#efd09a", outline="#935e2b", width=3)
+            ty(d, 278, 493, "Your existing team", 64, INK)
+            ty(d, 278, 583, "or M2M, if you need support", 48, INK)
+    elif shot == 3:
+        ty(d, 66, 78, "University and incubator cohorts", 57, pine)
+        # Field notebook: the question stays put as the customer's response arrives.
+        d.rounded_rectangle((84,165,1116,628), 18, fill="#b3b8aa")
+        d.rounded_rectangle((77,155,1108,617), 15, fill="#fffdf6")
+        d.line((173,160,173,613),fill="#dca59a",width=3)
+        for y in range(210,595,78):
+            d.ellipse((110,y,133,y+23),fill="#677972")
+            d.arc((71,y-10,123,y+17),130,365,fill="#475b56",width=6)
+        ty(d,213,222,"Test a startup idea",43,STEEL)
+        ty(d,213,326,"Where should we fix your bike?",53,pine)
+        p = smooth((dt-.72)/.6)
+        if p:
+            y = 455+round(65*(1-p))
+            d.rounded_rectangle((211,y-56,932,y+66),18,fill="#dcece2")
+            d.polygon(((238,y+57),(239,y+86),(281,y+58)),fill="#dcece2")
+            ty(d,246,y,"“At my office.”",68,pine)
+    else:
+        ty(d, 66, 78, "Students preparing for a first role", 55, pine)
+        # Reuse the buyer's context in a working reply, not another lesson slide.
+        d.rounded_rectangle((79,149,1120,615),20,fill=WHITE,outline="#abb8b4",width=4)
+        d.rounded_rectangle((79,149,1120,254),20,fill=pine)
+        d.rectangle((81,225,1118,254),fill=pine)
+        ty(d,119,201,"Buyer: Can you come on Friday?",53,WHITE)
+        ty(d,120,321,"Your reply",40,STEEL)
+        if dt < 1.22:
+            if dt > .62:
+                d.rectangle((115,373,286,455),fill="#f8d7b2")
+            ty(d,120,410,"Sure.",72)
+        else:
+            count = max(1,int((dt-1.22)*38))
+            for i,line in enumerate(("Yes. Which office", "and what time?")):
+                visible = line[:max(0,count)]
+                if visible:
+                    ty(d,120,400+86*i,visible,66,pine)
+                    if count <= len(line):
+                        cx=124+round(d.textlength(visible,font=font(66,"Bold")))
+                        d.line((cx,366+86*i,cx,440+86*i),fill=accent,width=4)
+                count -= len(line)
     return im
-
-
-def audit(t):
-    im = LIGHT_BG.copy()
-    d = ImageDraw.Draw(im)
-    eyebrow(d, "For founders & businesses")
-    ty(d, 74, 187, "I audit what stalls sales.", 75)
-    d.rounded_rectangle((74, 288, 1126, 608), 29, fill=WHITE, outline=RULE, width=2)
-    d.line((600, 317, 600, 577), fill=RULE, width=2)
-    d.line((106, 449, 1094, 449), fill=RULE, width=2)
-    for i, (label, symbol) in enumerate((("Offer","offer"), ("Website","web"), ("Ads","ads"),
-                                        ("Sales follow-up","sales"))):
-        x, y = 114+520*(i%2), 368+160*(i//2)
-        p = ease((t-i*.14)/.65)
-        lift = round(14*(1-p))
-        d.rounded_rectangle((x, y-32+lift, x+64, y+32+lift), 16, fill="#f8eae1")
-        icon(d, symbol, x+32, y+lift)
-        ty(d, x+90+round(16*(1-p)), y, label, 49)
-    scan = 106 + round(988 * ease(t / 2.65))
-    d.line((106, 609, scan, 609), fill=EMBER, width=5)
-    return im
-
-
-def delivery(t):
-    im = LIGHT_BG.copy()
-    d = ImageDraw.Draw(im)
-    eyebrow(d, "The audit gives you a plan")
-    p = ease(t/.90)
-    d.line((1053, 199, 1053, 199+round(217*p)), fill=RULE, width=3)
-    for i, (y, label) in enumerate(zip((199,304,409),
-                                      ("What to fix first.", "Who owns it.", "What to measure."))):
-        arrive = ease((t-i*.14)/.40)
-        ty(d, 74+round(16*(1-arrive)), y, label, 83, mix_color("#f6f7f8", INK, arrive))
-        if i==0 or 199+217*p>=y-4:
-            d.ellipse((1026,y-26,1080,y+28),fill="#f7e6d9")
-            check(d,1053,y, size=14)
-    reveal = ease((t-.16)/.63)
-    if reveal:
-        d.rounded_rectangle((74, 651-round(156*reveal), 1126, 651), 24, fill=INK)
-    if reveal>.80:
-        ty(d, 600, 549, "Your team or M2M delivers.", 51, LIGHT, anchor="mm")
-        ty(d, 600, 607, "Positioning, websites, search & ads", 40, "#d4d7db",
-           "SemiBold", "mm")
-    return im
-
-
-def proof(t):
-    im = LIGHT_BG.copy()
-    d = ImageDraw.Draw(im)
-    eyebrow(d, "Client result · Rido Sports")
-    ty(d, 74, 174, "Cost per Meta enquiry", 65)
-    y = 288 + round(25*(1-ease(t/.60)))
-    photo(im, RIDO, (616, y), 23)
-    d = ImageDraw.Draw(im)
-    ty(d, 74, 314, "Rs 392", 94, STEEL)
-    p = ease(t/.72)
-    d.line((81, 395, 81+round(315*p), 395), fill=EMBER, width=5)
-    if p>.92:
-        d.line(((379,379),(399,395),(379,411)), fill=EMBER, width=5, joint="curve")
-    arrive = ease((t-.12)/.59)
-    ty(d, 74, 500 + round(28*(1-arrive)), "Rs 60", 127, mix_color("#f6f7f8", EMBER, arrive))
-    ty(d, 78, 617, "May to Aug 2026", 39, STEEL, "SemiBold")
-    return im
-
-
-def campus(t):
-    im = LIGHT_BG.copy()
-    d = ImageDraw.Draw(im)
-    eyebrow(d, "For universities & incubators")
-    ty(d, 74, 205, "Train on real startups.", 79)
-    p = ease(t/.85)
-    d.line((77, 367, 77, 367+round(213*p)), fill=EMBER, width=5)
-    labels = ("Founder cohorts", "1:1 startup reviews", "Student workshops")
-    for i, label in enumerate(labels):
-        y = 380+104*i
-        r = round(11*ease((t-i*.12)/.32))
-        d.ellipse((77-r,y-r,77+r,y+r), fill=EMBER)
-        ty(d, 125+round(17*(1-ease((t-i*.08)/.5))), y, label, 60)
-    for i, (x,y) in enumerate(((975,545),(1036,468),(1097,391))):
-        q=ease((t-i*.13)/.65)
-        if q:
-            d.rounded_rectangle((x-30,y-round(100*q),x+17,y+22), 18,
-                                fill=mix_color("#f6f7f8", "#ecb18d", q))
-    return im
-
-
-def skills(t):
-    im = DARK_BG.copy()
-    d = ImageDraw.Draw(im)
-    eyebrow(d, "For students & freshers", ORANGE)
-    ty(d, 74, 195, "Build skills for work.", 82, LIGHT)
-    rows = (("Marketing", "Sales"), ("Project management",), ("Soft skills", "Communication"))
-    for i, row in enumerate(rows):
-        advance = ease((t-.08*i)/.49)
-        y = 311 + i*111 + round(18*(1-advance))
-        d.line((74, y-44, 74+round(1052*advance), y-44), fill="#3a3e46", width=2)
-        ty(d, 76, y, row[0], 60, mix_color("#1d1e22", LIGHT, advance))
-        if len(row)>1:
-            ty(d, 624, y, row[1], 60, mix_color("#1d1e22", LIGHT, advance))
-    d.line((74, 610, 74 + round(1052*ease(t/.93)), 610), fill=ORANGE, width=4)
-    return im
-
-
-def ending(t):
-    im = DARK_BG.copy()
-    d = ImageDraw.Draw(im)
-    dy = round(18*(1-ease(t/.45)))
-    ty(d, 600, 222+dy, "Scale with Aryan", 105, LIGHT, anchor="mm")
-    ty(d, 600, 335+dy, "Marketing audits & practical training", 48, "#c3c6cc",
-       "SemiBold", "mm")
-    p = ease((t-.13)/.55)
-    d.rounded_rectangle((359, 445+dy, 841, 545+dy), 50, fill=ORANGE)
-    ty(d, 585, 495+dy, "Start an enquiry", 45, INK, anchor="mm")
-    x = 778 + round(14*p)
-    d.line((x-17, 495+dy, x+15, 495+dy), fill=INK, width=4)
-    d.line(((x+3, 483+dy),(x+15,495+dy),(x+3,507+dy)), fill=INK, width=4, joint="curve")
-    return im
-
-
-SCENES = (opening, audit, delivery, proof, campus, skills, ending)
 
 
 def video_frame(t):
-    i = max(j for j, start in enumerate(BEATS) if start <= t)
-    dt = t - BEATS[i]
-    incoming = SCENES[i](dt)
-    if i and dt < .17:
-        outgoing = SCENES[i-1](BEATS[i] - BEATS[i-1])
-        return Image.blend(outgoing, incoming, smooth(dt/.17))
+    i = max(j for j, start in enumerate(HOME_BEATS) if start <= t)
+    dt = t - HOME_BEATS[i]
+    incoming = home_shot(i, dt)
+    if i and dt < .2:
+        return Image.blend(home_shot(i-1, HOME_BEATS[i]-HOME_BEATS[i-1]),
+                           incoming, smooth(dt/.2))
     return incoming
 
 

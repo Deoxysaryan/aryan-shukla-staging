@@ -1,79 +1,80 @@
-"""A junior sales rep turns a stalled draft into a useful buyer reply."""
+"""Animate a student's workshop invitation from draft to shared poster."""
 import importlib.util
-import sys
 from pathlib import Path
+import sys
 
-import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("overview", ROOT / "render-overview.py")
-o = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(o)
-o.LENGTH, o.BEATS = 19, (0, 3.8, 6.8, 10.6)
-
-ink, teal, red, cream = "#182c32", "#17675c", "#963623", "#fff9e9"
-noise = np.random.default_rng(14).normal(0, 1.4, (750, 1200, 1))
-desk = Image.fromarray(np.uint8(np.clip(np.array([26, 65, 64]) + noise, 0, 255)))
-scenes = (
-    ("INBOX", "DEV / BUYER", ("Can you train our", "sales team?"), "Aryan: Mira, take this enquiry."),
-    ("DRAFT", "MIRA / JUNIOR SALES REP", ("Hi Dev,", "just checking in."), "Draft not sent"),
-    ("REVIEW", "ARYAN / COACH", ("Ask which calls", "they struggle with."), "Give Dev a next step, too."),
-    ("REPLY", "MIRA TO DEV / RE: TEAM TRAINING",
-     ("Hi Dev, for sales training,", "which needs work: first calls", "or follow-ups? Reply by noon.",
-      "I’ll send a matching agenda", "by 3 pm today. Mira"), None),
-)
+ov = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ov)
+ov.LENGTH, ov.BEATS = 20, (0, 3, 8, 11, 15)
+ink, paper, blue, yellow = "#122b47", "#fffdf3", "#1743a2", "#ffdd68"
 
 
-def letter(index):
-    tab, label, lines, foot = scenes[index]
-    im = Image.new("RGB", (1080, 533), cream)
+def text(d, x, y, s, size, color=ink):
+    d.text((x, y), s, fill=color, font=ov.font(size, "Bold"), anchor="lt")
+
+
+def poster(t):
+    im = Image.new("RGB", (1030, 425), yellow)
     d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, 18, 533), fill=teal if index != 2 else red)
-    d.text((50, 49), label, font=o.font(36, "Bold"), fill=teal, anchor="lm")
-    # The striped postage and envelope mark tie the draft and reply together.
-    for x in range(891, 1030, 24):
-        d.polygon([(x,28),(x+12,28),(x+2,55),(x-10,55)], fill=red)
-    d.line((50, 87, 1026, 87), fill="#b1b6a5", width=2)
-    final = index == 3
-    for j, line in enumerate(lines):
-        y = (145 + 74*j + (13 if j >= 3 else 0)) if final else 185+105*j
-        d.text((50,y), line, font=o.font(59 if final else 79,"Bold"),
-               fill=teal if final and j>=3 else ink, anchor="lm")
-    if foot:
-        d.line((50,389,1026,389), fill="#b1b6a5", width=2)
-        d.text((50,450),foot,font=o.font(48,"SemiBold"),fill=red,anchor="lm")
+    # A folded CV with a pencil gives the invite a recognisable visual at thumbnail size.
+    d.polygon([(723,52),(885,30),(953,83),(982,296),(755,324)], fill=paper)
+    d.polygon([(885,30),(895,95),(953,83)], fill="#a5c0dd")
+    for x, y, w in ((780,120,65),(787,160,129),(794,196,92),(800,231,110)):
+        d.line((x,y,x+w,y-16), fill=ink, width=8)
+    d.polygon([(860,250),(951,134),(970,149),(879,266),(848,280)], fill=blue)
+    d.polygon([(848,280),(860,250),(879,266)], fill=ink)
+    art=im.crop((713,20,995,328)).resize((141,154),Image.Resampling.LANCZOS)
+    d.rectangle((0,0,1030,425),fill=yellow)
+    im.paste(art,(852,16))
+    if t<8:
+        text(d,42,72,"Join our CV clinic",75)
+        if t>=3:
+            d.line((43,164,43+round(599*ov.smooth((t-3)/.45)),164),fill=blue,width=6)
+    else:
+        headline="Applying for internships?"
+        text(d,42,44,headline[:round(len(headline)*ov.smooth((t-8)/1.1))],62)
+        if t>=10:
+            text(d,44,167,"Bring your CV. We’ll help you",50)
+            text(d,44,234,"rewrite your opening lines.",50)
+    d.rectangle((0,326,1030,425),fill=blue)
+    if t>=12:
+        text(d,42,345,"Reserve a seat",54,paper)
     return im
 
 
-letters = tuple(letter(i) for i in range(4))
+with Image.open(ROOT/"img/aryan.jpg") as pic:
+    avatar=ImageOps.fit(pic.convert("RGB"),(80,80),centering=(.5,.28))
+mask=Image.new("L",avatar.size)
+ImageDraw.Draw(mask).ellipse((0,0,79,79),fill=255)
 
 
 def frame(t):
-    im=desk.copy()
+    im=Image.new("RGB",(1200,750),"#e7edf0")
     d=ImageDraw.Draw(im)
-    o.ty(d,60,54,"The sales follow-up",53,cream)
-    o.ty(d,1140,54,"ILLUSTRATIVE",37,"#c8ebcc",anchor="rm")
-    i=max(j for j,b in enumerate(o.BEATS) if t>=b)
-    def place(j,x):
-        d.rectangle((x+7,139,x+1085,669),fill="#102f30")
-        im.paste(letters[j],(x,125))
-    if i and t-o.BEATS[i]<.5:
-        p=o.smooth((t-o.BEATS[i])/.5)
-        place(i-1,60-round(100*p))
-        place(i,60+round(1200*(1-p)))
-    else:
-        place(i,60)
-    if i==1 and t>5.25:
-        w=round(o.ease((t-5.25)/.4)*o.font(79,"Bold").getlength("just checking in."))
-        d.line((110,454,110+w,450),fill=red,width=7)
-    for j,(tab,*_) in enumerate(scenes):
-        x=60+j*280
-        d.rectangle((x,691,x+42,703),fill="#ffb897" if j==i else "#7b9b91")
-        o.ty(d,x+54,698,tab,32,"#fff6dd" if j==i else "#bad1c7")
+    sent=t>=15
+    text(d,68,44,"Class group" if sent else "Mira's draft for her class",53)
+    d.line((68,131,1132,131),fill="#aec0c9",width=3)
+    flyer=poster(t)
+    p=ov.smooth((t-15)/.65)
+    w=round(1030-80*p)
+    if w!=1030:
+        flyer=flyer.resize((w,round(w*425/1030)),Image.Resampling.LANCZOS)
+    x,y=85+round(60*p),179+round(14*p)
+    im.paste(flyer,(x,y))
+    if 3<=t<8:
+        dy=round(12*(1-ov.smooth((t-3)/.35)))
+        im.paste(avatar,(86,624+dy),mask)
+        text(d,190,615+dy,"Aryan",34,blue)
+        text(d,190,666+dy,"Who needs this, and why would they come?",42)
+    elif sent:
+        text(d,150,627,"Mira shared the invitation",43,blue)
     return im
 
 
 if __name__ == "__main__":
-    o.render(ROOT/"media","first-brief",frame,2)
+    ov.render(ROOT/"media","first-brief",frame,5.8)
