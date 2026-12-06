@@ -163,3 +163,18 @@
  main :is(div,ul,a,form)+h2{margin-top:40px}
 }
 @media(max-width:800px){main .contact-enquiry{margin-top:44px}}
+#contact-enquiry .enquiry-form>h3{display:none}
+.home-footer :is(a,p,.footer-place,summary){color:#dedede}
+.home-footer summary{cursor:pointer;padding-block:12px}
+@media(min-width:900px){
+ #work .portfolio-track.scr{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ main .section-jumps{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+ main .section-jumps a{border-bottom:1px solid #ddd;text-decoration:none}
+ main #project-stories .project-list{row-gap:25px}
+ main #project-stories .project-list article+article{padding-top:25px}
+ main .project-list article figure{margin-bottom:8px}
+ .home-footer :is(.footer-contact,.footer-sitemap) a{font-size:15px;font-weight:500}
+ main .audit-feedback{margin-top:20px}
+}
