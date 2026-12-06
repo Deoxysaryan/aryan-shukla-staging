@@ -31,72 +31,58 @@ ov.ty(d, 62, 47, "ARYAN SHUKLA   /   DECISION REGISTER", 28, "#c6d4bc")
 ov.ty(d, 1138, 47, "ILLUSTRATIVE", 25, "#c6d4bc", anchor="rm")
 
 
-def ticket(i, title, tint):
-    im = stock((1020, 108), tint, i)
-    p = ImageDraw.Draw(im)
-    for x in range(10, 1016, 15):
-        p.line((x, 99, x + 6, 99), fill="#a09278")
-    for y in (23, 52, 81):
-        p.ellipse((15, y-5, 25, y+5), fill="#33463b")
-    p.line((113, 9, 113, 92), fill="#a09278", width=2)
-    ov.ty(p, 49, 50, "0"+str(i+1), 31, red)
-    ov.ty(p, 142, 48, title, 50, ink)
-    # Engraved rosette, printed in registration at the right edge.
-    for j in range(14):
-        points = []
-        for k in range(161):
-            a = k * math.pi / 80
-            r = 27 + 7 * math.cos(7*a+j*.37)
-            points.append((947+r*math.cos(a), 49+r*math.sin(a)))
-        p.line(points, fill="#967c61")
+def proof(label, offer, team, tint, seed):
+    im = stock((1064, 156), tint, seed)
+    d = ImageDraw.Draw(im)
+    for y in range(18, 150, 24):
+        d.ellipse((12, y-4, 20, y+4), fill="#4e6054")
+    d.line((144, 12, 144, 143), fill="#938b71", width=2)
+    # A seal of one or three engraved silhouettes identifies the buyer.
+    for r in (43, 47, 52):
+        d.ellipse((82-r,78-r,82+r,78+r), outline="#8f917a", width=2)
+    for dx, dy in ([(-21, 3), (21, 3), (0, -6)] if team else [(0, -3)]):
+        x, y = 82+dx, 75+dy
+        d.ellipse((x-8,y-16,x+8,y), fill=ink)
+        d.pieslice((x-14,y+2,x+14,y+29), 180, 360, fill=ink)
+    ov.ty(d, 176, 36, label, 35, green if team else red)
+    ov.ty(d, 173, 101, offer, 63, ink)
     return im
 
 
-slips = [ticket(i, s, c) for i,(s,c) in enumerate((
-    ("Increase ad spend", (243, 213, 173)),
-    ("Redesign the website", (239, 226, 195)),
-    ("Fix follow-up", (214, 227, 201))))]
-ledger = stock((1040, 360), (245, 240, 219), 5)
-p = ImageDraw.Draw(ledger)
-ov.ty(p, 42, 43, "ENQUIRY LOG", 34, ink)
-ov.ty(p, 995, 43, "FOLLOW-UP OWNER", 32, red, anchor="rm")
-for i, label in enumerate(("Call requested", "Quote requested", "Demo requested")):
-    y = 117 + 94*i
-    p.line((40, y-42, 995, y-42), fill="#b3b29c", width=2)
-    ov.ty(p, 42, y, label, 43, ink)
-    ov.ty(p, 781, y, "Unassigned", 36, red)
+ad = proof("AD", "Train your team", True, (245, 228, 191), 1)
+old_page = proof("LANDING PAGE", "Buy an individual course", False, (243, 209, 184), 2)
+new_page = proof("LANDING PAGE", "Book team training", True, (215, 231, 201), 3)
 
 
 def frame(t):
     im = desk.copy()
     d = ImageDraw.Draw(im)
-    headline = ("Do I need another agency?" if t < 4.6 else
-                "Aryan checks the enquiry log." if t < 7.3 else
-                "Enquiries arrive. No one replies." if t < 10 else
-                "Park these two proposals." if t < 13 else
-                "Your team owns follow-up.")
-    ov.ty(d, 60, 135, headline, 64, "#fff7df")
-    d.rectangle((82, 245, 1130, 616), fill="#0f201c")
-    im.paste(ledger, (76, 235))
-    for i, slip in enumerate(slips):
-        # Pull the three physical leaves through the left guide to inspect the log.
-        pull = ov.smooth((t-4.6-i*.16)/1.0)
-        back = ov.smooth((t-9.7-i*.19)/.95)
-        x = round(85+i*7 - (1100+i*7)*pull*(1-back))
-        y = 242 + 116*i
-        d.rectangle((max(0,x+4), y+8, max(0,x+1025), y+115), fill="#786e58")
-        im.paste(slip,(x,y))
-        stamp = ov.ease((t-(10.9+i*.52 if i<2 else 13.25))/.22)
-        if stamp:
-            color = red if i<2 else green
-            sx, sy = x+745, y+15-round(12*(1-stamp))
-            d.rectangle((sx,sy,sx+258,sy+70), fill="#f2e9cd", outline=color, width=5)
-            ov.ty(d,sx+129,sy+33,"PARKED" if i<2 else "YOUR TEAM",39,color,anchor="mm")
-    footer = ("Three recommendations. One decision." if t<4.6 else
-              "Trace the enquiry to its next owner." if t<10 else
-              "Fix the handoff first." if t<14.4 else
-              "M2M fills delivery gaps only.")
-    ov.ty(d, 63, 668, footer, 49, "#f5e8ca")
+    headline = ("Do I need another agency?" if t < 3.4 else
+                "One click. A different offer." if t < 8.2 else
+                "Aryan: Keep the agency." if t < 13 else
+                "Same team. One clear offer.")
+    ov.ty(d, 64, 137, headline, 68, "#fff7df")
+    for y, leaf in ((219, ad), (398, new_page)):
+        d.rectangle((73,y+7,1139,y+163), fill="#102320")
+        im.paste(leaf,(68,y))
+    # Wind the old landing-page proof onto a roller, exposing the corrected offer.
+    turn = ov.smooth((t-9.8)/1.35)
+    edge = round(156*(1-turn))
+    if edge:
+        im.paste(old_page.crop((0,0,1064,edge)),(68,398))
+    if 0 < turn < 1:
+        for k in range(min(18,edge)):
+            d.line((68,397+edge-k,1131,397+edge-k),
+                   fill=ov.mix_color("#9c8168","#ffecd1",k/17))
+    if t < 3.4:
+        footer = "Follow the buyer from ad to page."
+    elif t < 8.2:
+        footer = "Where can a team ask for training?"
+    elif t < 13:
+        footer = "Ask your team to match the page to the ad."
+    else:
+        footer = "Track team enquiries, not course sales."
+    ov.ty(d, 68, 640, footer, 48, "#fff2d7")
     for i in range(61):
         x = 64+18*i
         d.line((x,719,x,719-(12 if i%5==0 else 6)),

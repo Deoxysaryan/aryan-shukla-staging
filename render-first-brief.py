@@ -12,14 +12,14 @@ sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("overview", ROOT / "render-overview.py")
 o = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(o)
-o.LENGTH, o.BEATS = 15, (0, 2.6, 6.9, 10.8)
+o.LENGTH, o.BEATS = 15, (0, 3.1, 7.45, 10.85)
 ink, paper, red, blue = "#192d32", "#fff4d6", "#b63827", "#195872"
 pitch = 530
 rows = (
-    ("RAW BRIEF", ("Book swap.", "Get everyone", "excited?")),
-    ("INVITE / FIRST-YEARS", ("New here?", "Trade a book. Meet", "a neighbour.")),
-    ("FOLLOW-UP / GROUP CHAT", ("Coming Friday?", "Reply YES. I’ll", "save you a spot.")),
-    ("HANDOFF / CHECK-IN", ("Mira takes", "the RSVP list.", "Fri 12 Jun, 3 pm.")),
+    ("MIRA / STUDENT DRAFT", ("Book swap.", "Tell everyone!")),
+    ("MIRA / FIRST-YEAR HALL CHAT", ("New on campus?", "Swap a book.", "Meet a neighbour.")),
+    ("MIRA / ADD AN RSVP", ("Reply YES", "to save a spot.")),
+    ("MIRA / FOLLOW-UP OWNER", ("I'll send the map", "to every YES", "by Friday, 3 pm.")),
 )
 
 
@@ -37,8 +37,8 @@ for i, (tag, lines) in enumerate(rows):
     s.text((83, y+57), tag, font=o.font(36,"Bold"), fill=blue, anchor="lm")
     for j, line in enumerate(lines):
         s.text((67, y+157+86*j), line, font=o.font(74,"Bold"), fill=ink, anchor="lm")
-    foot = ("REQUEST / CAMPUS BOOK SWAP", "Fri, 4 pm / Library steps",
-            "To: first-year hall chat", "From: Jo / To: Mira")[i]
+    foot = ("Aryan: Who is this for?", "Friday, 4 pm / Library steps",
+            "First-year: YES, count me in!", "One task. One owner. One deadline.")[i]
     s.line((66,y+395,1005,y+395), fill=blue, width=2)
     s.text((67,y+451), foot, font=o.font(43,"SemiBold"), fill=blue, anchor="lm")
     # A two-ink ex libris: staggered page blocks and a star on the cloth cover.
@@ -65,17 +65,22 @@ def frame(t):
     if offset < pitch and t>1.55:
         d=ImageDraw.Draw(face)
         end=o.ease((t-1.55)/.52)
-        for y,w in ((246,490),(332,320)):
-            d.line((62,y-offset,62+round(w*end),y-offset-8*end),fill=red,width=9)
+        width=o.font(74,"Bold").getlength("everyone!")
+        start=67+o.font(74,"Bold").getlength("Tell ")
+        d.line((start,247-offset,start+round(width*end),240-offset),fill=red,width=8)
     im.paste(face,(64,128))
     d=ImageDraw.Draw(im)
-    o.ty(d,64,63,"CAMPUS PRINT SHOP",45,paper)
-    o.ty(d,1136,63,"JOB  /  014",36,"#c1eed5",anchor="rm")
+    o.ty(d,64,63,"Aryan's brief clinic",48,paper)
+    o.ty(d,1136,63,"ILLUSTRATIVE",38,"#c1eed5",anchor="rm")
     for x in (40,1160):
         d.rectangle((x-9,119,x+9,665),fill=ink)
         for y in range(125,660,16):
             d.line((x-6,y,x+5,y-4),fill="#6b9c8e",width=2)
     d.rectangle((53,658,1147,669),fill=ink)
+    phase=round(offset/pitch)
+    cue=("Campus book swap", "Aryan: How can they RSVP?",
+         "Aryan: Who follows up, and when?", "Brief ready to send")[phase]
+    o.ty(d,264,705,cue,37,paper)
     # The drum index turns by exactly one revolution per ticket.
     for i in range(4):
         x=68+i*46

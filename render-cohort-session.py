@@ -11,7 +11,7 @@ spec = importlib.util.spec_from_file_location("overview", ROOT / "render-overvie
 film = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(film)
 film.LENGTH = 16
-film.BEATS = (0, 2.4, 4.1, 6.4, 8.9, 10.8, 13.3)
+film.BEATS = (0, 2.9, 4.3, 6.2, 8.5, 10.8, 13.3)
 ink, enamel, mint, coral = "#173a37", "#edf4e7", "#8dd5b3", "#e75632"
 skins = ("#d39269", "#a2624f", "#edbb90", "#985e42")
 
@@ -50,7 +50,7 @@ def frame(t):
         for y in range(141, 452, 32):
             d.ellipse((x,y,x+2,y+2), fill="#bdcfc2")
     film.ty(d, 68, 88, "Campus lunch", 53, ink)
-    film.ty(d, 1130, 88, "Workshop example", 43, ink, anchor="rm")
+    film.ty(d, 1130, 88, "Illustrative workshop", 43, ink, anchor="rm")
     d.line((68, 132, 1132, 132), fill="#8ba99b", width=3)
     p = film.smooth((t-3.8)/2.1)
     # The three selected magnets slide together as the rest leave the board.
@@ -92,9 +92,11 @@ def frame(t):
     d.rounded_rectangle((x-8,y-6,1143,y+19),10,fill=ink)
     paper=Image.new("RGB",(1070,221),"#fff3d6")
     pen=ImageDraw.Draw(paper)
-    rows=(("FOUNDER","Our customer is","everyone."),("COHORT","Students with a","short lunch break."),
-          ("FRIDAY'S TEST","Offer 5 students lunch","for pickup. Count orders."))
-    shift=film.smooth((t-3.85)/.75)+film.smooth((t-10.45)/.8)
+    rows=(("FOUNDER","Our customer is","everyone."),
+          ("ARYAN ASKS","Who has just minutes","to grab lunch?"),
+          ("THE COHORT","Students between labs.","Offer lunch for pickup."),
+          ("FRIDAY'S TEST","Can we get 5 paid","lunch orders, not likes?"))
+    shift=sum(film.smooth((t-start)/.42) for start in (2.9, 6.2, 10.8))
     for i,(label,a,b) in enumerate(rows):
         dy=round(225*(i-shift))
         for yy,line,size,col in ((26,label,33,"#8a371d"),(94,a,66,ink),(170,b,66,ink)):
@@ -106,4 +108,4 @@ def frame(t):
 
 
 if __name__ == "__main__":
-    film.render(ROOT/"media", "cohort-session", frame, 8)
+    film.render(ROOT/"media", "cohort-session", frame, 13.3)
