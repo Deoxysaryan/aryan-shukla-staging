@@ -2,6 +2,8 @@
 from pathlib import Path
 from urllib.parse import urlsplit
 import json
+import os
+import re
 import shutil
 import sys
 import xml.etree.ElementTree as ET
@@ -22,9 +24,19 @@ if root in out.parents:
     raise SystemExit('Use a new directory outside the staging repository')
 out.mkdir()
 urls = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+measurement = os.getenv('GA4_MEASUREMENT_ID', '')
+if measurement and not re.fullmatch(r'G-[A-Z0-9]{10}', measurement):
+    raise SystemExit('Invalid GA4 measurement ID')
+def analytics(html):
+    if not measurement or preview:
+        return html
+    return html.replace('</html>', f'<script src="/metrics.js" data-ga="{measurement}" defer></script></html>')
+if measurement and not preview:
+    shutil.copy2(root / 'metrics.js', out)
 pages = sorted(p for p in root.glob('*.html') if p.stem not in {'privacy','404'})
 for extra in ['privacy.html','404.html']:
-    (out / extra).write_text((root / extra).read_text().replace('href="','href="/'))
+    content = (root / extra).read_text().replace('href="','href="/')
+    (out / extra).write_text(analytics(content) if extra == 'privacy.html' else content)
 if not preview:
     shutil.copy2(root / '.htaccess', out)
 assert len(pages) == 15
@@ -38,7 +50,7 @@ for page in pages:
     assert f'property="og:url" content="{url}"' in html
     data = json.loads(html.split('application/ld+json">')[1].split('</script>')[0])
     assert data['@graph'][-1]['url'] == url
-    (out / page.name).write_text(html)
+    (out / page.name).write_text(analytics(html))
     ET.SubElement(ET.SubElement(urls, 'url'), 'loc').text = url
 for name in ['img','media']:
     shutil.copytree(root / name, out / name)
