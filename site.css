@@ -999,7 +999,7 @@ footer{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
  .bio-shot{display:block;width:100%;height:auto;border-radius:8px;margin:16px 0}
  .project-list article p{margin-block:4px}
  .project-list article a{min-height:44px;display:inline-flex;align-items:center}
- .story-method li,.training-copy .fmt li,.steps li{border-left:3px solid #fa660f;padding-left:14px}
+ .steps li{border-left:3px solid #fa660f;padding-left:14px}
  @supports(animation-timeline:view()){
   @media(prefers-reduced-motion:no-preference){
    .story-method li,.steps li,.training-copy .fmt li,.service-shortcuts a .service-icon{
@@ -1175,7 +1175,24 @@ main .contact-enquiry .enquiry-form{padding:22px}
 .cost-bars i{display:block;height:13px;background:#222;margin:6px 0 12px;border-radius:3px}
 .cost-bars i:last-child{background:var(--m2m-orange)}
 .portfolio-results .grid{margin-top:18px}
-.session-photo{margin:0 0 20px}
+.session-photo{margin:0 0 24px}
+.contact-enquiry>p{margin:8px 0 18px}
+.contact-directory>a[href^="mailto"]{font-size:16px;gap:10px;padding-inline:12px}
+.record-caption+.record-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:6px 20px}
+#institutions .pc .chips{display:grid;gap:0}
+#institutions .pc .chips span{border:none;border-bottom:1px solid #ddd;border-radius:0;padding:10px 0;font-size:16px;line-height:1.4}
+.audit-voices figure{display:flex;flex-direction:column}
+.audit-voices figure figcaption{margin-top:auto;display:flex;align-items:center;gap:10px;line-height:1.45}
+.audit-voices figure figcaption img.client-mark{width:68px;height:40px;margin:0;flex:none}
+@media(min-width:700px){.audit-voices figure figcaption{min-height:58px}}
+@media(max-width:700px){
+ .home-footer .footer-grid>div+div,.home-footer .footer-grid>nav{border-top:1px solid #414141;padding-top:20px}
+ .page-enquiry .lead+.enquiry-direct{margin-top:12px}
+ .audience-film figcaption,.home-overview figure figcaption{line-height:1.45;text-wrap:balance}
+ .portfolio-results .res{gap:4px}
+ .home-services .site-next a{min-height:48px}
+ .contact-directory>a[href^="mailto"]{font-size:15px}
+}
 .session-photo img{display:block;width:100%;height:auto;border-radius:8px}
 .session-photo figcaption{margin-top:9px;font-size:15px;color:#505050;line-height:1.45}
 #freshers .session-photo{max-width:320px;margin-inline:auto}
@@ -1204,7 +1221,13 @@ main .page-intro h1,main h1.hl{line-height:1.17}
 .audience-film figcaption span,.home-overview figcaption span{white-space:nowrap}
 .ai-offer .ai-proof-link{display:inline-flex;align-items:center;margin-top:6px}
 .fm .role-choice label input[type=radio]{flex:none}
-.fm .role-choice:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:8px}
+.fm .role-choice:not([hidden]){display:grid;grid-template-columns:1fr;gap:8px}
+.fm .enquiry-fields{container-type:inline-size}
+@container (min-width:480px){
+ .fm fieldset.role-choice:not(.needs):not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fm fieldset.role-choice:not(.needs) label{align-items:flex-start;padding:12px 9px;line-height:1.35}
+ .fm fieldset.role-choice:not(.needs) input[type=radio]{margin-top:2px}
+}
 .fm fieldset.needs:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
 .fm fieldset.needs label{padding:8px;line-height:1.28}
 .fm fieldset.needs label span{font-weight:600;overflow-wrap:normal}
