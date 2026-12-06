@@ -1,4 +1,10 @@
-#rido-review,#who{scroll-margin-top:90px}
+.fm .role-choice{min-width:0;border:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.fm .role-choice legend{font-weight:700;margin-bottom:8px}
+.fm fieldset.role-choice label{display:flex;flex-direction:row;align-items:center;gap:7px;cursor:pointer;min-height:44px;padding:6px 10px;border:1px solid #aaa;border-radius:6px}
+.fm fieldset.role-choice label:has(:checked){background:#fff5ed;border-color:#c54b00}
+.fm fieldset.role-choice input[type=radio]{width:17px;height:17px;min-height:0;accent-color:#bb4000;margin:0;appearance:auto}
+.fm fieldset.role-choice label span{margin:0;font-size:15px}
+#nng-review,#who{scroll-margin-top:90px}
 .buyer-review,.buyer-options{display:grid;gap:32px;align-items:center}
 .buyer-review p,.buyer-options p{margin:12px 0;line-height:1.55;font-size:17px}
 .buyer-review h3,.buyer-options h3,.fm.enquiry-form h3{font-size:23px;line-height:1.2;margin-bottom:14px}
@@ -758,7 +764,10 @@ footer .w{border-top:1px solid #333;padding-top:20px;display:flex;flex-wrap:wrap
 .home-quotes .proof-quote-only blockquote{font-size:22px;line-height:1.4;margin-top:14px}
 @media(min-width:700px){.home-quotes{grid-auto-columns:calc((100% - 16px)/2)}}
 .home-quotes .proof-result{margin:5px 0 10px;line-height:1.4}
-.proof-result strong{color:var(--dt);font-size:21px}
+.proof-result strong{color:inherit;font-size:inherit}
+.buyer-review dl{margin-left:0}
+.buyer-review dt{font-weight:600}
+.buyer-review dd{margin-left:0}
 .home-quotes blockquote{font-size:18px;line-height:1.55}
 .home-quotes figcaption{font-size:15px;color:var(--g);margin-top:10px}
 .service-film{margin-inline:0}

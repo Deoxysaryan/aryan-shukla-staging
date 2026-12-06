@@ -118,7 +118,7 @@ function initHomeProof(){
  if(!track||!controls)return;
  var slides=$$('figure',track),previous=$('[data-proof-prev]',controls),next=$('[data-proof-next]',controls),
      toggle=$('[data-proof-toggle]',controls),counter=$('[data-proof-count]',controls);
- var rotating=!RM,visible=false,hover=false,focused=false,timer=0;
+ var rotating=false,visible=false,hover=false,focused=false,timer=0;
  function step(){return slides[1].offsetLeft-slides[0].offsetLeft}
  function shown(){return Math.max(1,Math.round(track.clientWidth/step()))}
  function last(){return slides.length-shown()}
@@ -215,8 +215,8 @@ $$('.scr').forEach(function(s){s.addEventListener('keydown',function(e){
 /* The same enquiry form and choices serve inline and modal entry points. */
 var ENQUIRY={
  founder:{label:'Founder or business owner',question:'What is holding the business back?',
-  problems:['Our offer is hard to explain','Too few relevant enquiries','Enquiries don’t turn into sales','Ads are costing too much','Low search visibility','Our website or app needs work','Content misses our audience','Our brand identity is unclear','Teams aren’t aligned','Not sure yet, I need a plan','I need to understand my sales numbers'],
-  offers:['Marketing audit','Marketing leadership','Positioning and GTM','Brand management','SEO and AI search','Paid ads','Website or app','Social and personal branding','Logo and brand identity','Decode Your Business with Data'],
+  problems:['Our offer is hard to explain','Too few relevant enquiries','Enquiries don’t turn into sales','Ads are costing too much','Low search visibility','Our website or app needs work','Content misses our audience','Our brand identity is unclear','Teams aren’t aligned','I need to understand my sales numbers'],
+  offers:['One-to-one founder consultation','Marketing audit','Marketing leadership','Positioning and GTM','Brand management','SEO and AI search','Paid ads','Website or app','Social and personal branding','Logo and brand identity','Decode Your Business with Data'],
   context:'Business stage',stages:['Idea to first customers','First revenue','Growth','Established business'],org:'Company or startup',offerLabel:'Service'},
  institution:{label:'University or incubator',question:'What are you planning?',
   problems:['Founders need to test offers','Startups need feedback','Students need skills for work','We need a speaker or workshop','We need a training plan','Founders need help reading sales data'],
@@ -224,7 +224,7 @@ var ENQUIRY={
   context:'Audience for the session',stages:['Startup founders','Students or freshers','Founders and students','Faculty or programme team'],org:'Institution',offerLabel:'Training format'},
  fresher:{label:'Student or fresher',question:'What would you like help with?',
   problems:['Finding buyers for an offer','Pitching and following up','Planning and managing projects','Teamwork and handling feedback','Communicating clearly at work','Building a mix of skills'],
-  offers:['Marketing','Sales','Project management','Soft skills','Communication','Combined skills training'],
+  offers:['Individual enrolment','Training through my college','Marketing','Sales','Project management','Soft skills','Communication','Combined skills training'],
   context:'Current stage',stages:['In college or university','Recently graduated','In my first role','Preparing for an internship'],org:'College or company',offerLabel:'Training area'}
 };
 Object.values(ENQUIRY).forEach(function(group){
@@ -236,7 +236,9 @@ var FORM_MARKUP=`
 <form class="fm enquiry-form">
  <h3>Prepare an enquiry</h3>
  <div class="enquiry-fields">
-  <label class="enquiry-audience"><span>Which best describes you?</span><select name="audience" required><option value="">Choose your audience</option><option value="founder">Founder or business</option><option value="institution">University or incubator</option><option value="fresher">Student or fresher</option></select></label>
+  <fieldset class="role-choice enquiry-wide"><legend>Which best describes you?</legend>
+   ${Object.entries(ENQUIRY).map(([key,item])=>'<label><input type="radio" name="audience" required value="'+key+'"><span>'+item.label+'</span></label>').join('')}
+  </fieldset>
   <label class="enquiry-wide"><span data-problem-label>What do you need help with?</span><select name="problem" required disabled></select></label>
   <label class="enquiry-wide"><span>Your name</span><input name="visitor" autocomplete="name" maxlength="90" required></label>
  </div>
@@ -274,7 +276,7 @@ function mk(host){
  }
  function setAudience(w,pre){
   var group=ENQUIRY[w];
-  x.audience.value=group?w:'';
+  f.querySelectorAll('[name=audience]').forEach(input=>input.checked=!!group&&input.value===w);
   options(x.problem,group?'Choose what fits':'Choose your audience first',group?group.problems.concat(['Not sure / something else']):[]);
   options(x.offer,'Not sure / no preference',group?group.offers:[]);
   options(x.context,'Select if relevant',group?group.stages:[]);
@@ -291,7 +293,9 @@ function mk(host){
   }
   clearDraft();
  }
- x.audience.addEventListener('change',function(){setAudience(x.audience.value,host.dataset.topic||defaultTopic)});
+ f.querySelectorAll('[name=audience]').forEach(function(input){
+  input.addEventListener('change',function(){setAudience(input.value,host.dataset.topic||defaultTopic)});
+ });
  f.addEventListener('input',function(){clearDraft();x.visitor.setCustomValidity('')});
  f.addEventListener('submit',function(e){
   e.preventDefault();

@@ -1,3 +1,4 @@
+.project-page{--accent:#b53d00;--paper:#f7f7f7}
 .study h1,.study h2,.study h3,.story-title,.project-list h3{letter-spacing:0;line-height:1.15;text-wrap:balance}
 .study h1{font-size:48px;margin:8px 0 14px}
 .study h2{font-size:32px}
@@ -33,12 +34,12 @@
 .outcome{background:var(--paper)}
 .outcome blockquote{font-size:23px;font-weight:700;line-height:1.42;color:var(--accent)}
 .project-nav{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;padding-block:22px}
-.saves-plot{background:#fcf2f3;border-radius:8px;padding:32px;color:#63283b;line-height:1.35}
+.saves-plot{background:#f7f7f7;border-radius:8px;padding:32px;color:#b53d00;line-height:1.35}
 .saves-plot strong{display:block;font-size:24px}
 .saves-plot div{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px}
 .saves-plot b{font-size:26px;font-variant-numeric:tabular-nums}
-.saves-plot i{display:block;background:#aa6f81;height:16px;margin-top:6px;border-radius:3px}
-.saves-plot i:last-child{background:#782740}
+.saves-plot i{display:block;background:#f07a24;height:16px;margin-top:6px;border-radius:3px}
+.saves-plot i:last-child{background:#b53d00}
 .project-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 36px}
 .project-list article{border:0;padding:0}
 .project-list figure{aspect-ratio:16/10;margin-bottom:16px;display:grid;align-items:center;background:#f6f6f5;border-radius:8px;overflow:hidden}
