@@ -57,7 +57,7 @@ function initPositioningPlayer(controls){
   return Math.floor(rounded/60)+':'+String(rounded%60).padStart(2,'0');
  }
  function update(){
-  var active=!video.paused&&!video.ended,duration=Number.isFinite(video.duration)?video.duration:20;
+  var active=!video.paused&&!video.ended,duration=Number.isFinite(video.duration)?video.duration:(Number(controls.dataset.duration)||20);
   play.setAttribute('aria-label',active?'Pause film':video.ended?'Replay film':'Play film');
   $('[data-film-play-icon]',play).toggleAttribute('hidden',active);
   $('[data-film-pause-icon]',play).toggleAttribute('hidden',!active);
