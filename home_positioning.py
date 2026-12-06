@@ -141,23 +141,23 @@ def shot(t,i):
     if i in (0,4):
         radius+=round(14*(1-ease((dt-.22)/.78))) if i==0 else 0
         orbit(d,dt-.35 if i==0 else dt+.35)
-        footer="Marketing lead. Coach. Trainer." if i==0 else "Ask about an audit or training."
+        footer="Marketing lead. Coach. Trainer." if i==0 else "Talk to me about your goal."
     elif i==1:
         wire(d,(339,359),(866,359),ease(dt/1.1))
-        label(d,201,211,"WHAT TO CHECK",26,TEAL)
+        label(d,201,211,"I REVIEW",26,TEAL)
         for j,word in enumerate(("Offer","Website","Follow-up")):
             p=ease((dt-j*.12)/.66)
-            task(d,round(48-(1-p)*83),246+j*82,word,j,p)
+            task(d,round(48-(1-p)*32),246+j*82,word,j,p)
         p=ease((dt-.62)/.68)
         if p>0:
             xx=round(844+(1-p)*40)
             panel(d,xx,257,300,194,"#f5e6d1")
-            label(d,xx+28,299,"AUDIT PLAN",26,"#754329","lm")
+            label(d,xx+28,299,"YOUR PLAN",26,"#754329","lm")
             d.line((xx+27,324,xx+269,324),fill="#ad967a",width=2)
-            label(d,xx+28,360,"First fix",48,INK,"lm")
+            label(d,xx+28,360,"Priority",48,INK,"lm")
             if dt>1.65:
-                label(d,xx+28,417,"Who owns it",38,INK,"lm")
-        footer="Find what to fix before you spend."
+                label(d,xx+28,417,"Who leads",38,INK,"lm")
+        footer="I find where you lose buyers."
     elif i==2:
         plates(d,dt,"left",("Your founders","Your students"))
         plates(d,dt-.35,"right",("Startup coaching","Skills workshops"))
@@ -166,7 +166,7 @@ def shot(t,i):
             if 0<p<1:
                 xx=round(743+p*75);yy=round(356+(2*j-1)*p*40)
                 d.ellipse((xx-7,yy-7,xx+7,yy+7),fill=PEACH)
-        footer="Bring hands-on training to your campus."
+        footer="I coach founders and train students."
     else:
         learned=dt>=2.7
         shift=dt-2.7 if learned else dt
@@ -174,7 +174,7 @@ def shot(t,i):
                ("Marketing","Sales","Project management"))
         plates(d,shift-.18,"right",("Act on feedback","Pitch an idea") if learned else
                ("Soft skills","Communication"))
-        footer="Practise the work before your first job."
+        footer="Practise your first job with me."
     subject(im,t,radius)
     if i in (0,4):
         # The lower label sits beyond the portrait and remains in the playback safe zone.

@@ -12,7 +12,7 @@ spec.loader.exec_module(ov)
 ov.W = ov.H = 960
 ov.LENGTH, ov.FPS = 20, 30
 # The original instrumental changes chord on each reveal and the final lockup.
-ov.BEATS = (0, 1.7, 6.25, 10.45, 14.75, 18.25)
+ov.BEATS = (0, 4.2, 8.4, 12.6, 16.8)
 FACE = Image.open(ROOT / "img/aryan-daylight.jpg").convert("RGB")
 INK, MUTED, ACCENT = "#142b30", "#475b5c", "#0b6656"
 SHEET, RULE = "#fbfbf6", "#c6d3cc"
@@ -32,73 +32,55 @@ def portrait(width):
     return im
 
 
-def brief(t):
-    page = Image.new("RGB", (874, 257), SHEET)
-    d = ImageDraw.Draw(page)
-    d.line((29,75,845,75), fill=RULE, width=2)
-    src = "Destination Pick" if t < 6.25 else "Founder audit"
-    txt(d, 30, 38, src, 36, MUTED)
-    if t < 6.25:
-        # Only the published CTA is quoted; the audit framing is not historical copy.
-        txt(d, 842, 38, "Positioning brief" if t < 3.1 else "Website CTA", 34, ACCENT, anchor="rm")
-        if t < 3.1:
-            txt(d, 30, 151, "Beyond travel packages", 59)
-        else:
-            dy = round(16*(1-ov.ease((t-3.1)/.4)))
-            txt(d, 30, 137+dy, "“Plan Your Wedding”", 69, ACCENT)
-            txt(d, 32, 213, "The invitation to couples", 40, MUTED)
-    elif t < 10.45:
-        txt(d, 842, 38, "Spend order", 34, ACCENT, anchor="rm")
-        q = ov.smooth((t-7.05)/.72)
-        # A fixed ranking gutter makes the swap visible without another title.
-        for y,n in ((123,"1"),(200,"2")):
-            txt(d,35,y,n,52,MUTED)
-        # Move spend into a side lane before the two rows cross.
-        dx = round(456*min(ov.smooth(q/.25),ov.smooth((1-q)/.25)))
-        swap = ov.smooth((q-.25)/.5)
-        txt(d,105+dx,123+round(77*swap),"More ads",49,MUTED)
-        txt(d,105,200-round(77*swap),"Fix enquiry path",52,ACCENT)
-    elif t < 14.75:
-        txt(d, 842, 38, "Decide who to hire", 34, ACCENT, anchor="rm")
-        txt(d,30,126,"Sales follow-up",54)
-        q = ov.smooth((t-11.1)/1.05)
-        d.line((60,206,738,206),fill=RULE,width=5)
-        x = 30+round(318*q)
-        d.rounded_rectangle((x,166,x+487,240),12,fill=ACCENT)
-        txt(d,x+244,202,"Founder" if q<.5 else "Sales hire",49,"white",anchor="mm")
-    else:
-        txt(d,842,38,"One delivery plan",34,ACCENT,anchor="rm")
-        q = ov.smooth((t-14.75)/.85)
-        for i,(owner,job) in enumerate((("Sales team","Follow-up"),("Agency","Enquiry page"))):
-            y = 121+i*82
-            dx = round((1-q)*95)*(1 if i else -1)
-            txt(d,125+dx,y,owner,46,ACCENT)
-            txt(d,495-dx,y,job,48)
-        d.line((66,121,66,121+round(82*q)),fill=ACCENT,width=5)
-        for y in (121,203):
-            d.ellipse((57,y-9,75,y+9),fill=ACCENT)
-    return page
+DECISIONS = [["Positioning","Why choose you?","I help you show buyers","what sets you apart."],["Budget","More ads?","I find where you lose buyers","before you spend more."],["Hiring","Doing it all?","We decide what to keep,","hire for or outsource."],["Leadership","Teams out of sync?","I give staff and agencies","one plan with clear roles."],["Your next step","Talk to Aryan","Bring me the decision","you’re stuck on."]]
+
+def decision_map(im, i, dt):
+    if i == 4:
+        return
+    # Slide the portrait aside to reveal the working decision, then reset for the next beat.
+    p = ov.smooth((dt - .38)/.62) * ov.smooth((4.2 - dt)/.45)
+    panel = Image.new("RGB", (560, 440), SHEET)
+    pen = ImageDraw.Draw(panel)
+    rows = (("Buyer", "Need", "Your offer"), ("Ad", "Website", "Sales call"),
+            ("Keep", "Hire", "Outsource"), ("Your team", "Agency", "One plan"))[i]
+    for j, word in enumerate(rows):
+        q = ov.ease((dt-.7-.48*j)/.54)
+        y = 75 + j*120
+        if j:
+            pen.line((69,y-94,69,y-94+round(68*q)), fill=ACCENT,width=6)
+        pen.ellipse((43,y-26,95,y+26),fill=ov.mix_color(RULE,ACCENT,q))
+        if q > .85:
+            ov.check(pen,69,y,"white",14)
+        if j == (2,1,1,2)[i]:
+            pen.rounded_rectangle((118,y-44,118+round(390*q),y+44),12,
+                                  fill="#c4ecdd")
+        txt(pen,140+round(23*(1-q)),y,word,49,ov.mix_color(MUTED,INK,q))
+    im.paste(im.crop((0,123,960,563)),(-round(265*p),123))
+    im.paste(panel,(960-round(560*p),123))
 
 
 def frame(t):
-    q = ov.smooth(t/1.25)
-    im = portrait(1140+round(68*(1-q))).copy()
+    i = max(j for j, start in enumerate(ov.BEATS) if start <= t)
+    dt = t - ov.BEATS[i]
+    topic, question, first, second = DECISIONS[i]
+    im = portrait(1140 + round(54 * (1 - ov.ease(dt/1.6)))).copy()
+    decision_map(im, i, dt)
     d = ImageDraw.Draw(im)
-    d.rectangle((0,0,960,123),fill=INK)
-    txt(d,47,59,"Aryan Shukla",57,"white")
-    txt(d,913,60,"Founder audit",43,"#c4e6d7",anchor="rm")
-    # A single sheet rises from the desk and stays registered through all four edits.
-    top = 570+round(397*(1-ov.ease((t-.85)/.85)))
-    if top < 950:
-        d.rounded_rectangle((51,top+10,925,top+267),12,fill="#384745")
-        im.paste(brief(t),(43,top))
-        d.rectangle((43,top,50,top+256),fill="#59b198")
-    if t < 1.45:
-        label = "Before you spend more."
-        d.rectangle((42,622,912,731),fill=INK)
-        txt(d,480,675,label,62,"white",anchor="mm")
+    d.rectangle((0,0,960,123), fill=INK)
+    txt(d,47,59,"Aryan Shukla",55,"white")
+    txt(d,913,60,"Founder audit",42,"#c4e6d7",anchor="rm")
+    y = 519 + round(45*(1-ov.ease(dt/.35)))
+    d.rectangle((0,y,959,959),fill=INK)
+    txt(d,48,y+52,topic,39,"#9affa8")
+    for j,start in enumerate(ov.BEATS):
+        x = 580 + 66*j
+        d.line((x,y+52,x+48,y+52),fill="#9affa8" if j<=i else "#476466",width=8)
+    txt(d,48,y+148,question,65,SHEET)
+    for j,line in enumerate((first,second)):
+        p = ov.ease((dt-.16-.10*j)/.30)
+        txt(d,49,y+253+j*68+round(18*(1-p)),line,53,ov.mix_color(INK,"#ffbe8e",p))
     return im
 
 
 if __name__ == "__main__":
-    ov.render(ROOT/"media","founder-buyer-journey",frame,poster_at=4.3)
+    ov.render(ROOT/"media","founder-buyer-journey",frame,poster_at=2.9)

@@ -18,7 +18,7 @@ def portrait(t,closing):
     im=Image.new("RGB",(960,600),ink)
     d=ImageDraw.Draw(im)
     ov.ty(d,480,45,"Aryan Shukla",57,paper,anchor="mm")
-    ov.ty(d,480,107,"With the M2M team." if closing else "Where does a brand go after the logo?",
+    ov.ty(d,480,107,"Talk to me about your brand." if closing else "I lead brand identity projects at M2M.",
           43,paper,anchor="mm")
     k=ov.ease(t/.48)
     w=round(566+50*k)
@@ -44,11 +44,11 @@ def plate(name,client,caption,bg,box1,box2,p):
 
 # The bottle and storefront pulls begin on the printed / masthead detail.
 shots=[
-    (2.8,"dp_box","Destination Pick","Gift packaging","#511b30",(385,39,665,272),(85,12,673,371)),
-    (5.0,"dp","Destination Pick","Enquiry form","#511b30",(310,67,736,401),(408,96,621,196)),
+    (2.8,"dp_box","Destination Pick","Box concept","#511b30",(385,39,665,272),(85,12,673,371)),
+    (5.0,"dp","Destination Pick","Wedding site","#511b30",(235,65,720,390),(0,0,760,475)),
     (8.0,"deuce_label","Vsasj Deuce","Label artwork","#242322",(0,0,760,506),(84,90,676,423)),
     (10.0,"deuce_bottle","Vsasj Deuce","On the bottle","#66330a",(523,196,677,306),(150,0,759,427)),
-    (12.6,"auralis_logo","Auralis","Jewellery identity","#0c1931",(0,0,613,494),(0,0,613,494)),
+    (12.6,"auralis_logo","Auralis","Original identity","#0c1931",(0,0,613,494),(0,0,613,494)),
     (14.7,"auralis_site","Auralis","Online storefront","#0c1931",(311,5,462,99),(0,0,760,419)),
 ]
 
@@ -79,4 +79,4 @@ def frame(t):
 
 
 if __name__=="__main__":
-    ov.render(ROOT/"media","work-reel",frame,6.9)
+    ov.render(ROOT/"media","work-reel",frame,1.6)

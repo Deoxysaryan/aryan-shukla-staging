@@ -21,8 +21,8 @@ SKILLS = (
     ("Marketing", "Who is this for?", "Pick a buyer.", "Write an ad for them."),
     ("Sales", "What do I say on a call?", "Ask what they need.", "Practise a follow-up."),
     ("Project management", "Where do I start?", "Split the work into tasks.", "Set a deadline for each."),
-    ("Soft skills", "My teammate disagrees.", "Hear their concern.", "Agree on a way forward."),
-    ("Communication", "How do I pitch my idea?", "Explain the problem.", "Ask for a decision."),
+    ("Soft skills", "My teammate disagrees.", "Hear their concern.", "Agree on the next step."),
+    ("Communication", "How do I pitch my idea?", "Show how it helps.", "Ask for a decision."),
 )
 
 
@@ -80,17 +80,17 @@ def frame(t):
     im=Image.new("RGB",(1200,1200),INK)
     d=ImageDraw.Draw(im)
     if i in (0,6):
-        title(d,87,"ARYAN SHUKLA",51,MINT)
         face=Image.new("RGB",(1200,750),INK)
         subject(face,t,round(239+26*(1-ov.ease(u/.85))))
         im.paste(face,(0,51))
+        title(d,89,"Train with Aryan Shukla",55,MINT)
         title(d,744,"Students & freshers",70,PEACH)
         if i==0:
             title(d,890,"Five skills for",91)
             title(d,1001,"your first job.",91)
         else:
-            title(d,890,"Which skill do you",80)
-            title(d,992,"want to practise?",80)
+            title(d,890,"Tell me what you",80)
+            title(d,992,"want to practise.",80)
         return im
     skill,question,line1,line2=SKILLS[i-1]
     title(d,77,"Train with Aryan Shukla",52,MINT)

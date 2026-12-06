@@ -41,11 +41,11 @@ def portrait(zoom):
 
 SESSIONS = (
     ("Aryan", "Shukla", "Training for universities", "and startup incubators", ""),
-    ("Founder", "cohort", "Pick a first customer.", "Choose an offer to test", "for your own startup."),
+    ("Founder", "cohort", "I coach founders to choose", "a first customer and test", "an offer for their startup."),
     ("Optional", "add-on", "Decode Your Business with Data", "Track five numbers each week", "to spot where you lose buyers."),
-    ("Startup", "1:1", "I review your sales process.", "We decide what to fix first.", ""),
+    ("Startup", "1:1", "I trace where buyers leave.", "We decide what to fix first.", ""),
     ("Student", "workshop", "I teach students to plan a project.", "They assign tasks, set deadlines", "and present their plan as a team."),
-    ("Guest", "talk", "Your campus picks the topic.", "How do you win your first customer?", ""),
+    ("Guest", "talk", "Invite me to speak.", "Topic: winning your first customer.", ""),
 )
 
 

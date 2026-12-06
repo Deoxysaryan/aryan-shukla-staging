@@ -51,10 +51,10 @@ def brief(t):
     im=hero.copy()
     d=ImageDraw.Draw(im)
     put(d,50,68,"ARYAN SHUKLA",38,LIME)
-    put(d,50,225,"Before you spend,",58,PAPER)
-    put(d,50,353,"I check what",66,PAPER)
-    put(d,50,434,"buyers need",66,PAPER)
-    put(d,50,515,"to do next.",66,PAPER)
+    put(d,50,225,"Destination Pick",58,PAPER)
+    put(d,50,353,"How do we",66,PAPER)
+    put(d,50,434,"win wedding",66,PAPER)
+    put(d,50,515,"clients?",66,PAPER)
     return im
 
 
@@ -64,11 +64,10 @@ def decision(t):
     section(d,"DESTINATION PICK   /   POSITIONING")
     thumb=ImageOps.contain(mark,(280,154))
     im.paste(thumb,(50,145))
-    put(d,50,361,"Sell trips",60,"#687367")
-    q=ov.smooth(t/.85)
-    d.line((50,371,50+260*q,350),fill="#993f3b",width=6)
-    put(d,50,489,"Help couples plan",62,GREEN)
-    put(d,50,574,"a wedding abroad.",62,GREEN)
+    put(d,50,361,"I led the rebrand.",60,GREEN)
+    lift=round(28*(1-ov.ease(t/.6)))
+    put(d,50,487+lift,"We put wedding",61)
+    put(d,50,571+lift,"planning first.",61)
     return im
 
 
@@ -78,23 +77,22 @@ def webpage(t):
     section(d,"DESTINATION PICK   /   M2M WEBSITE")
     width=round(524+56*ov.smooth(t/.6))
     im.paste(ImageOps.contain(dp,(width,390)),(W-width-32,187))
-    put(d,48,221,"Website button",43,GREEN)
-    put(d,48,318,"“Book Consultation”",51,"#6b1133")
+    put(d,48,221,"M2M built the",59,GREEN)
+    put(d,48,303,"full website.",59,GREEN)
     d.line((48,387,48+round(464*ov.smooth(t/.76)),387),fill="#6b1133",width=5)
-    if t>=1.9:
-        put(d,48,483,"Couples share",54,GREEN)
-        put(d,48,555,"their wedding plans.",51,GREEN)
+    put(d,48,483,"Each destination",54)
+    put(d,48,555,"got its own page.",54)
     return im
 
 
 def acquisition(t):
     im=desk()
     d=ImageDraw.Draw(im)
-    section(d,"M2M   /   CAMPAIGN WORKFLOW")
+    section(d,"M2M   /   LEAD GENERATION")
     # Trace the documented route, without simulating a click or conversion.
     nodes=((195,("Meta + Google Ads",)),
-           (367,("Landing pages","by destination")),
-           (600,("Lead automation",)))
+           (367,("Target by place","and interest")),
+           (600,("Automate lead routing",)))
     x=71
     d.line((x,195,x,600),fill="#bdc5b0",width=4)
     end=195+round(405*ov.smooth(t/2.2))
@@ -111,10 +109,10 @@ def handoff(t):
     im=hero.copy()
     d=ImageDraw.Draw(im)
     put(d,49,70,"ARYAN SHUKLA",38,LIME)
-    put(d,49,220,"I prioritise",68,PAPER)
-    put(d,49,307,"the first fix.",68,PAPER)
-    put(d,49,481,"Your team or M2M",53,LIME)
-    put(d,49,553,"can deliver it.",53,LIME)
+    put(d,49,220,"Planning a",68,PAPER)
+    put(d,49,307,"relaunch?",68,PAPER)
+    put(d,49,481,"Talk to me about",53,LIME)
+    put(d,49,553,"your positioning.",53,LIME)
     return im
 
 
@@ -129,4 +127,4 @@ def frame(t):
 
 
 if __name__=="__main__":
-    ov.render(ROOT/"media","service-case",frame,poster_at=5.8)
+    ov.render(ROOT/"media","service-case",frame,poster_at=1.5)

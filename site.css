@@ -938,3 +938,30 @@ footer{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
  .has-menu .site-links:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:0 12px;border-top:1px solid var(--hr);max-height:60dvh;overflow:auto;padding-block:4px 8px}
  .has-menu .site-links a{justify-content:flex-start;font-size:15px}
 }
+
+/* Lead with the relevant film before the detailed curriculum. */
+.prh:has(#agency-film){align-items:center;gap:24px 48px}
+.prh .lead,.per .pt .lead,#who h1+.lead,.ttx h1+.lead{margin-top:14px}
+.prh .btn{margin-top:18px}
+#agency-film,.per>.audience-film{margin:0;width:100%;max-width:480px;justify-self:center;min-width:0}
+.per>.training-copy{min-width:0}
+.per .training-copy .kk{margin-top:0}
+#results .grid a{color:inherit;text-decoration:none;gap:12px}
+#results .grid a:hover strong,#results .grid a:focus-visible strong{text-decoration:underline}
+#results .grid a>span{font-size:15px;line-height:1.45}
+@media(max-width:540px){#results .grid{grid-template-columns:1fr}}
+@media(min-width:900px){
+ .per:has(>.audience-film){grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+ .per>.audience-film{grid-column:2;grid-row:1/3}
+ .per>.training-copy{grid-column:1;grid-row:2}
+ .per:has(>.audience-film)>.pc{grid-column:2;grid-row:3;margin:0}
+ .per:has(>.audience-film)>.pn{grid-column:1;grid-row:3}
+ #freshers .per>.pc{grid-column:1/-1;display:flex;align-items:center;gap:24px}
+ #freshers .pc .art{flex:0 0 25%}
+ #freshers .pc .record-caption{font-size:22px}
+ #freshers .pc .pq{margin:0;max-width:53ch}
+}
+@media(max-width:899px){
+ .per:has(>.audience-film){grid-template-columns:minmax(0,1fr)}
+ .per:has(>.audience-film)>*{grid-column:auto;grid-row:auto;margin-top:0}
+}

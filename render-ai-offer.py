@@ -57,15 +57,15 @@ def frame(t):
 
     if t<3.5:
         lift=round(34*(1-reveal))
-        text(d,54,566+lift,"ONE VIDEO BRIEF",41,mint)
-        text(d,54,654+lift,"Edit this footage.",84)
-        text(d,54,745+lift,"Make its thumbnail.",78)
+        text(d,54,566+lift,"WHAT I TEACH",41,mint)
+        text(d,54,654+lift,"How to judge",84)
+        text(d,54,745+lift,"an AI edit.",78)
     elif t<6.4:
-        text(d,54,561,"SAME FOOTAGE. SAME BRIEF.",40,mint)
+        text(d,54,561,"I GAVE ONE BRIEF TO",40,mint)
         text(d,54,662,"Claude Code",78)
         text(d,54,756,"and Codex.",78)
     elif t<12.5:
-        text(d,54,538,"ARYAN'S CHOICE FOR THIS JOB",41,mint)
+        text(d,54,538,"MY PICKS FOR THIS REEL",41,mint)
         text(d,54,635,"Cut",58,mint)
         text(d,397,635,"Claude Code",70)
         if t>=9.4:
@@ -75,11 +75,11 @@ def frame(t):
     elif t<16:
         im=night.copy()
         im.paste(cover,(0,0))
-        text(ImageDraw.Draw(im),54,796,"Published reel cover / detail",45,mint)
+        text(ImageDraw.Draw(im),54,796,"The cover promises a comparison.",45,mint)
     else:
-        text(d,54,551,"THE FINAL CHECK",40,mint)
-        text(d,54,656,"Does the cut deliver",76)
-        text(d,54,752,"what the cover promises?",65)
+        text(d,54,551,"YOUR TEST",40,mint)
+        text(d,54,656,"Do we see both edits?",70)
+        text(d,54,752,"Check before posting.",65)
     return im
 
 

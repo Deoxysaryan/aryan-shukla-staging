@@ -35,19 +35,19 @@ def frame(t):
     if t<2.65:
         txt(74,"Aryan Shukla",65)
         txt(150,"Brand Manager at NNG",43,acid)
-        txt(701,"Behind the consultation site",45)
+        txt(701,"I led marketing across three teams.",36)
     elif t<5.55:
-        txt(77,"At NNG, each vendor",52)
-        txt(147,"worked separately.",52)
+        txt(77,"Three vendors.",52)
+        txt(147,"Three separate plans.",52)
     elif t<8.15:
-        txt(77,"Aryan put all three",52)
+        txt(77,"I aligned all three",52)
         txt(146,"on one plan.",58,acid)
     elif t<12.5:
         txt(76,"The team launched",51)
         txt(148,"NNG’s consultation site.",51,acid)
     else:
-        txt(74,"Separate report:",47)
-        txt(147,"Meta ad campaigns",57,acid)
+        txt(74,"Hiring at NNG" if t<15.6 else "Meta campaigns",47)
+        txt(147,"I set up recruitment." if t<15.6 else "673 lead events",54,acid)
     if 2.65<=t<8.15:
         # Three misregistered pieces resolve into the delivered website.
         q=ov.smooth((t-5.55)/.8)
@@ -77,15 +77,15 @@ def frame(t):
             im.paste(shot,((720-width)//2,718))
     elif t>=12.5:
         if t<15.6:
-            txt(680,"Aryan also set up hiring",45)
-            txt(746,"for sales and social roles.",44)
+            txt(680,"We ran hiring ads for",45)
+            txt(746,"sales and social roles.",44)
         else:
-            txt(651,"673 lead events",55,acid)
-            txt(708,"20 Oct to 30 Nov 2026",38)
-            txt(769,"54 of 673 were recruitment leads",38)
-            txt(821,"Not a count of bookings.",35)
+            txt(668,"54 were for recruitment.",44,acid)
+            txt(816,"20 Oct to 30 Nov 2026",38)
+            txt(739,"619 were from other campaigns.",37)
+
     return im
 
 
 if __name__=="__main__":
-    ov.render(ROOT/"media","nng-film",frame,18)
+    ov.render(ROOT/"media","nng-film",frame,1.5)
