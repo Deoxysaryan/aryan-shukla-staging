@@ -136,7 +136,7 @@ function initHomeProof(){
  function index(){return Math.max(0,Math.min(last(),Math.round(track.scrollLeft/step())))}
  function update(){
   var i=index(),end=i+shown();
-  counter.textContent=(shown()>1?(i+1)+'–'+end:i+1)+' of '+slides.length;
+  counter.textContent=(shown()>1?(i+1)+' to '+end:i+1)+' of '+slides.length;
   previous.disabled=i===0;next.disabled=i===last();
  }
  function go(i,instant){track.scrollTo({left:Math.max(0,Math.min(last(),i))*step(),behavior:instant||RM?'instant':'smooth'})}
