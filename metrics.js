@@ -20,7 +20,7 @@
   if (settings || (!gpc && !['yes','no'].includes(choice))) {
     const panel = settings || document.createElement('aside');
     panel.setAttribute('aria-label','Analytics preferences');
-    panel.style.cssText = 'background:white;color:#222;padding:14px;font:15px/1.45 system-ui;border:1px solid #ccc;border-radius:8px;box-sizing:border-box';
+    panel.style.cssText = 'background:white;color:#222;padding:14px;font-family:inherit;font-size:15px;line-height:1.45;border:1px solid #ccc;border-radius:8px;box-sizing:border-box';
     if (!settings) {
       panel.style.cssText += ';position:fixed;left:12px;bottom:12px;width:min(360px,calc(100% - 24px));max-height:50vh;overflow:auto;z-index:2147483647';
       document.body.append(panel);
@@ -40,7 +40,7 @@
     if (!gpc) for (const value of ['no','yes']) {
       const button = document.createElement('button');
       button.textContent = value === 'yes' ? 'Allow' : choice === 'yes' ? 'Withdraw' : 'Decline';
-      button.style.cssText = 'font:600 15px system-ui;background:white;color:#942f00;border:1px solid;border-radius:5px;margin:8px 8px 0 0;padding:10px 15px;cursor:pointer';
+      button.style.cssText = 'font-family:inherit;font-size:15px;font-weight:600;background:white;color:#942f00;border:1px solid;border-radius:5px;margin:8px 8px 0 0;padding:10px 15px;cursor:pointer';
       button.onclick = () => {
         if (value === 'no') stop();
         try { localStorage.setItem(key, value); }

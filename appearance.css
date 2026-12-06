@@ -1,4 +1,8 @@
 html {background:#fff;color-scheme:light}
+body:has(#mo.on,#pixel-chat[open],.enquiry-form:focus-within) > aside[aria-label="Analytics preferences"]{display:none}
+#modalForm .quick-contact{padding-inline:16px}
+.legal-links a{display:inline-flex;align-items:center;min-height:44px}
+
 .appearance{display:inline-flex;align-items:center;gap:10px;font:600 14px system-ui;min-height:48px}
 .appearance select{font:500 16px system-ui;border:1px solid #888;border-radius:6px;padding:6px 8px;min-height:44px;background:Canvas;color:CanvasText}
 .site-links .appearance{grid-column:1/-1;justify-content:space-between}
@@ -38,7 +42,15 @@ html[data-theme=dark] main .src{color:#bbb}
 html[data-theme=dark] main img.client-mark:is(.mark-2,.mark-6,[src$="mamabefit.png"]){background:#101010}
 html[data-theme=dark] :is(.fm,#pixel-chat) :is(input:not([type=radio]),textarea,select,.pixel-options button){border-color:#858585}
 html[data-theme=dark] #pixel-chat button{border-radius:6px}
-html[data-theme=dark] .accounts img{padding:4px;box-sizing:border-box}
+html[data-theme=dark] main .accounts{border-color:#444}
+html[data-theme=dark] main .accounts img{padding:7px 9px;box-sizing:border-box;object-fit:contain!important;border-radius:5px;height:52px!important;background:#fafafa}
+html[data-theme=dark] main .accounts img.mark-2,
+html[data-theme=dark] main img.client-mark:is(.mark-2,.mark-6,[src$="mamabefit.png"]){background:#151515;border:1px solid #555;padding:0;object-fit:contain}
+html[data-theme=dark] main .accounts img.mark-0{background:#333;padding:0}
+@media(max-width:500px){
+ html[data-theme=dark] main .accounts img{padding:5px;height:44px!important}
+ html[data-theme=dark] main .accounts img:is(.mark-2,.mark-0){padding:0}
+}
 html[data-theme=dark] #pixel-chat form button,
 html[data-theme=dark] .fm button.btn.wa[value=whatsapp]{background:#ff9147!important;color:#111!important;border-color:#ff9147!important}
 html[data-theme=dark] #pixel-chat button:focus-visible,

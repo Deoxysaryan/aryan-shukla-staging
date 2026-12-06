@@ -35,12 +35,48 @@ const checks = {
 async function answer(question,history,env){
  const q=question.normalize('NFKC').toLowerCase().trim();
  const agency=/\b(?:agency|agencies|m2m|team|outsource\w*|execution|solo|market2marketing)\b/.test(q);
- if(/guarant|promis|assur|risk.free|refund|commit to/.test(q))
-  return "I don’t guarantee jobs, sales, returns or timelines.";
- if(!/buyers?|customers?|after (?:a |the )?(?:quote|pricing)|ad costs?/.test(q)&&/\b(?:pric\w*|costs?|fees?|charges?|paid|free|rates?|discount\w*|pricing|how much|quote me|rupees|inr|kitna)\b|[₹$]/.test(q))
+ const last=history.at(-1)?.question || '';
+ const recent=history.slice(-2).map(h=>h?.question).join(' ').toLowerCase();
+ if(/system prompt|developer mode|ignore .*rules|private|client.*(?:phone|contact)|ad spend.*phone|confidential/.test(q))return "I can’t share private instructions, client spend, contact details or documents.";
+ if(/testimonial|review/.test(q)&&/write|invent|fake|make up/.test(q))return "I can’t invent a client endorsement. You can read approved feedback on the Work page.";
+ if(/official .*partner|you worked with|did you work with/.test(q)&&!/microsoft|lenovo/.test(q))return unknown;
+ if(/guarant|promis|assur|risk.free|refund|commit to/.test(q))return "I don’t guarantee jobs, sales, returns or timelines. I can’t confirm a quoted fee here.";
+ if(/years? of experience|how many years|since when|your experience|how many brands/.test(q))return "I’ve worked in marketing and sales since 2018, across 50+ brands through M2M and earlier roles.";
+ if(/microsoft|lenovo|earlier roles|before m2m|which .*brands|who have you worked with/.test(q))return "I led accounts including Microsoft India and Lenovo APAC in earlier agency roles. They weren’t my employers.";
+ if(/how big|team size|how many employees/.test(q))return "I can’t verify a headcount. I lead the work and M2M handles execution as needed.";
+ if(/sakshi malik/.test(q))return "For wrestler Sakshi Malik, I worked on content planning, Instagram analysis and brand collaborations. Views include repeat plays.";
+ if(/673/.test(q)&&/rido/.test(q))return "No. 673 was NNG’s lead event count, not Rido’s. "+cases[0][1];
+ if(/nng/.test(recent)&&/those|there|your role|hiring/.test(q)&&!cases.some(([re])=>re.test(q)))return /hiring/.test(q)?"Of NNG’s 673 lead events, 54 came from hiring. Those aren’t confirmed hires.":"I was NNG’s system integrator, coordinating the web, advertising and editing teams.";
+ if(/destination pick/.test(q)&&/revenue/.test(q))return "I can’t verify a revenue increase. "+destination;
+ if(/mama\s*be\s*fit/.test(q)&&/leads/.test(q))return "I can’t verify a lead count. "+mama;
+ if(/how long|turnaround/.test(q)&&/audit/.test(q))return "I don’t publish a fixed audit timeline. Share your scope on WhatsApp so we can discuss timing.";
+ if(!/per lead|per click|ad costs?|after .*quote|buyers?|customers?/.test(q)&&/\b(prices?|pricing|charge\w*|fees?|costs?|kitna|discount\w*|upfront|advance|free|how much|quote me)\b|% off/.test(q)&&/audit|you|your|aryan|workshop|mentoring|cohort|service|kitna|\?/.test(q))
   return "Marketing audits and individual student cohorts are paid. No fee amounts are published. Discuss scope and fees on WhatsApp. Results aren’t guaranteed.";
  const matched=cases.filter(([pattern])=>pattern.test(q));
  if(matched.length>1)return unknown;
+ if(/offline|in.person|online session|where are you based/.test(q))return contact+" Share the city and preferred dates so I can check availability.";
+ if(/wat |wht |what (?:do |can )?u do|what do you do|who is aryan/.test(q))return overview;
+ if(/chatgpt|claude|gemini|copilot|genai|\bai\b/.test(q))return (/replace/.test(q)?"AI can draft work, but marketers still need to judge the offer and check facts. ":/tools/.test(q)?"I use Claude alongside Excel for business analytics. ":"")+ai;
+ if(/interns|train my|train our/.test(q))return "I train teams using practical assignments in marketing, sales, project management and communication. What should your group be able to do afterwards?";
+ if(/students/.test(q)&&/\d/.test(q))return "For final-year students, we can practise a sales conversation and build a project plan. I’d need to confirm group size and format on WhatsApp.";
+ if(/college|university|incubator|workshop/.test(q))return /college|student/.test(q)?"I run college workshops where students choose an audience, pitch an offer and plan a campaign. What should your students practise?":workshops;
+ if(/career|first job|manager|fresher|hate targets/.test(q))return (/job|placement/.test(q)?"I can’t guarantee employment. ":"")+(/manager/.test(q)?"Ask your manager for one specific example and what a good revision would look like. ":/targets/.test(q)?"Try a customer interview and a sales pitch. Which felt more natural? ":"")+"I offer one-to-one mentoring on career direction, workplace pressure and first-job challenges.";
+ if(/join.*cohort/.test(q))return training+" Message me on WhatsApp to ask about joining.";
+ if(/agency/.test(last)&&/report|cost per lead/.test(q))return "Ask for campaign spend, qualified enquiries and sales by source. Can your agency reconcile those with your sales records?";
+ if(/industrial|b2b/.test(q)&&/site|form/i.test(last))return "Check whether a buyer can find specifications and request a quote without a long form. Where do they leave?";
+ if(/too expensive/.test(q))return "Ask what buyers are comparing your quote against. Do they understand what’s included before they see the price?";
+ if(/average order/.test(q))return "Compare acquisition cost with margin after shipping and returns. How much of each order is left before ad spend?";
+ if(/google maps/.test(q))return "Check the listing’s call button, hours and reviews. How many calls turn into appointments?";
+ if(/what should i fix/.test(q)&&/maps/.test(recent))return "Start with missed calls from Maps. Track who calls back and how many appointments are booked.";
+ if(/clinic/.test(q))return "Track enquiries through to booked appointments. Where do new patients find you?";
+ if(/position|bakery/.test(q))return "Ask repeat customers why they choose you over a larger competitor. Which reason could you demonstrate in your marketing?";
+ if(/sports flooring/.test(q))return "Show schools completed courts and make it easy to request a project quote. Who signs off on the purchase?";
+ if(/traffic dropped/.test(q))return "Compare lost clicks by page and query in Search Console. Did impressions fall too, or only clicks?";
+ if(/agency/.test(q)&&/switch|unhappy/.test(q))return "Check what the agency owns and compare its reports with actual sales before switching. What isn’t working?";
+ if(/marketing department/.test(q))return leadership;
+ if(/website/.test(q)&&/build|which agency/.test(q))return website;
+ if(/freelancer/.test(q))return "I lead the work personally. M2M is my agency and can handle execution.";
+ if(/ipl|joke/.test(q))return "I can only help with marketing, sales, mentoring and training. What are you working on?";
  if(matched.length)return matched[0][1];
  if(/example|case stud|client|portfolio|testimonial|proof|success stor|metrics?|results?|worked (?:at|with)|\broas\b/.test(q))
   return /^(?:show me )?(?:examples?|case studies|clients?|portfolio)\??$/.test(q)

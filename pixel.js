@@ -156,12 +156,22 @@
  }
  const endpoint='https://ask-aryan-staging.swa-release-ckljst.workers.dev/ask';
  let request;
- const needs={1:'Marketing audit',3:'System integrator',4:'Paid ads',6:'One-to-one mentoring',7:'Decode Your Business with Data',8:'AI enablement training',9:'One-to-one founder consultation',11:'Website or app',12:'Logo and brand identity',13:'Social and personal branding',14:'SEO and AI search'};
+ const needs={1:'Marketing audit',3:'System integrator',4:'Paid ads',6:'One-to-one mentoring',7:'College or university workshop',8:'AI enablement training',9:'One-to-one founder consultation',11:'Website or app',12:'Logo and brand identity',13:'Social and personal branding',14:'SEO and AI search'};
  const proof={1:'Rido: diagnosing poor enquiries',3:'NNG: coordinating campaigns',4:'Rido: filtering irrelevant leads',5:'NNG: lead breakdown',11:'Everyman: coaching website',12:'Destination Pick: repositioning',13:'Mamabefit: Instagram saves'};
  const shown=new Set();
  let current;
  function chatProof(bubble,i){
-  if(i!==2&&i!==10&&i!==undefined)current=i;
+  const q=turns.at(-1)?.question || '';
+  const reply=bubble.textContent;
+  const blocked=/can’t verify|can’t share|can only help|don’t guarantee|couldn’t connect|can’t invent|not confirmed|not a guarantee/i.test(reply);
+  const route=blocked?undefined:
+   /chatgpt|claude|gemini|copilot|\bai\b/i.test(q)?8:
+   /college|universit|incubator|workshop|\d+ .*students/i.test(q)?7:
+   /\bapps?\b|website|landing page/i.test(q)?11:
+   /career|first job|fresher|student|cohort/i.test(q)?6:
+   /audit/i.test(q)||/fee amounts/i.test(reply)?1:i;
+  current=route;
+  i=blocked?undefined:/Rido Sports/i.test(reply)?4:/For NNG/i.test(reply)?5:/Destination Pick/i.test(reply)?12:/Mamabefit/i.test(reply)?13:undefined;
   const wa=find('small a'), need=needs[current];
   wa.search=need?'?text='+encodeURIComponent('Hi Aryan, I’d like to discuss: '+need):'';
   wa.referrerPolicy='no-referrer';
@@ -210,7 +220,7 @@
    }
    if(!received||!done)throw Error('Interrupted');
   }catch{
-   if(!received)bubble.textContent=guarantee(question)?disclaimer:answers[i]?.[1]||'I couldn’t connect. Please try again.';
+   if(!received)bubble.textContent='I couldn’t connect. Please try again or use WhatsApp.'
   }finally{
    clearTimeout(timeout);
    chatProof(bubble,i);
