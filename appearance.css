@@ -32,5 +32,12 @@ html[data-theme=dark] .mo .quick-contact a{background:#222;color:#ffa063}
 html[data-theme=dark] main .art{--k:#191919}
 html[data-theme=dark] .appearance{color:white}
 html[data-theme=dark] main .src{color:#bbb}
+html[data-theme=dark] main img.client-mark:is(.mark-2,.mark-6,[src$="mamabefit.png"]){background:#101010}
+html[data-theme=dark] :is(.fm,#pixel-chat) :is(input:not([type=radio]),textarea,select,.pixel-options button){border-color:#858585}
+html[data-theme=dark] #pixel-chat button{border-radius:6px}
+html[data-theme=dark] #pixel-chat form button,
+html[data-theme=dark] body .fm.enquiry-form button.btn.wa[value=whatsapp]{background:#ff9147;color:#111;border-color:#ff9147}
+html[data-theme=dark] #pixel-chat button:focus-visible,
+html[data-theme=dark] .fm :focus-visible{outline:2px solid #ffa063;outline-offset:2px}
 html[data-theme=dark] :is(.fm,.mo,#pixel-chat) input::placeholder{color:#bbb}
 html[data-theme=dark] .nav-toggle:before{border-color:currentColor}
