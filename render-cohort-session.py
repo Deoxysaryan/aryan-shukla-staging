@@ -10,7 +10,7 @@ spec = importlib.util.spec_from_file_location("overview", ROOT / "render-overvie
 ov = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ov)
 ov.LENGTH = 20
-ov.BEATS = (0, 2.2, 6.35, 10.6, 14.85, 18.45)
+ov.BEATS = (0, 2.2, 5.65, 9.85, 13.35, 17.15)
 INK, PAPER, ACCENT, MUTED = "#191b1d", "#fbfaf7", "#a93c11", "#585a5a"
 photo = Image.open(ROOT / "img/aryan.jpg").convert("RGB")
 TOP = 437
@@ -41,11 +41,11 @@ def portrait(zoom):
 
 SESSIONS = (
     ("Aryan", "Shukla", "Training for universities", "and startup incubators", ""),
-    ("Founder", "cohort", "Founders work on their own ideas.", "They choose a first customer", "and an offer to test."),
-    ("Startup", "1:1", "I review one startup at a time.", "We find where buyers drop out", "and decide what to fix first."),
+    ("Founder", "cohort", "Pick a first customer.", "Choose an offer to test", "for your own startup."),
+    ("Optional", "add-on", "Decode Your Business with Data", "Track five numbers each week", "to spot where you lose buyers."),
+    ("Startup", "1:1", "I review your sales process.", "We decide what to fix first.", ""),
     ("Student", "workshop", "I teach students to plan a project.", "They assign tasks, set deadlines", "and present their plan as a team."),
-    ("Guest", "talk", "Your campus picks the topic.", "For example: how to find", "your first paying customer."),
-    ("Aryan", "Shukla", "Plan a session with me.", "Who will attend?", ""),
+    ("Guest", "talk", "Your campus picks the topic.", "How do you win your first customer?", ""),
 )
 
 
@@ -63,7 +63,7 @@ def frame(t):
         if not s:
             continue
         y=611+72*j if end else 638
-        label(d,55,y+round(16*(1-ov.ease(u/.5))),s,54 if end else 66)
+        label(d,55,y+round(16*(1-ov.ease(u/.5))),s,54 if end or i==5 else 66)
     span=(ov.BEATS[i+1] if i+1<len(ov.BEATS) else ov.LENGTH)-ov.BEATS[i]
     d.rectangle((0,TOP-8,round(1200*u/span),TOP),fill=ACCENT)
     return im
