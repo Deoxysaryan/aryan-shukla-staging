@@ -16,6 +16,13 @@
  @keyframes bob{to{transform:translateY(-2px)}}
  @keyframes stride{from{transform:rotate(-19deg)}to{transform:rotate(19deg)}}
 }
+.audit-voices figure:only-child{grid-column:1/-1;max-width:44rem}
+.audit-voices figure:only-child blockquote{font-size:20px;line-height:1.5}
+@media(min-width:1024px){
+ .audit-voices figure:only-child blockquote{font-size:24px}
+ .story-method p,.home-services p{line-height:1.6;max-width:62ch}
+}
+.home-footer a[href="privacy.html"]{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
 /* Mobile reading rhythm */
 @media(max-width:800px){
  body{--mobile-gutter:clamp(18px,5.6%,30px)}

@@ -380,6 +380,7 @@ addEventListener('keydown',function(e){
  function fold(node, title) {
   const panel = document.createElement('details');
   panel.className = 'phone-detail';
+  panel.open = !!node.closest('.story-method li:first-child');
   const summary = document.createElement('summary');
   summary.textContent = title;
   panel.append(summary);
