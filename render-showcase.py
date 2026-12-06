@@ -219,10 +219,18 @@ def services(i,t,p):
             path((241,412+157*j),(703,490),ease((t-.25*j)/1.1))
             pill(233,412+157*j,327,s)
         pill(872,490,495,"Destination page",mint)
+    elif i==5:
+        brand("Destination Pick")
+        label(600,193,"When a couple enquires,",74)
+        route(["Form","Lead","Team"],367,t)
+        label(600,570,"we route the lead to the team",65)
+        label(600,653,"automatically.",71,mint)
     else:
-        shot("dp",326,15,548,463,1.31+.04*p,.731,.485,25)
-        label(600,558,"When a couple enquires,",68)
-        label(600,654,"our automation captures the lead.",55,mint)
+        brand("Destination Pick")
+        label(600,196,"From sitemap to live website",67)
+        label(600,391,"6 weeks",164,mint)
+        path((183,535),(183+834*ease(t/1.3),535),1,orange,10)
+        label(600,634,"Reported by Stanley Alexander",52)
 
 def nng(i,t,p):
     brand("NNG")
@@ -402,7 +410,7 @@ def student(i,t,p):
 films = {
     "scale-overview": (overview,750,(0,2.6,6.6,10.3,13.75,17.2)),
     "founder-buyer-journey": (founders,1200,(0,3.4,7.7,12.1,16)),
-    "service-case": (services,750,(0,3,5.4,8.6,12.3,16)),
+    "service-case": (services,750,(0,2.45,4.85,7.65,10.75,14,17.0)),
     "nng-film": (nng,1500,(0,4.5,9.1,13.9)),
     "work-reel": (reel,750,(0,2.5,5,7.5,10,12.5,15.7)),
     "ai-offer": (ai,1200,(0,4,8,10.6,15.3)),
