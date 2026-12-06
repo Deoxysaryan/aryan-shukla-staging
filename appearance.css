@@ -1,4 +1,10 @@
 html {background:#fff;color-scheme:light}
+html[data-theme] body main img.client-mark.mark-2{
+ background:transparent!important;border:0!important;padding:0!important;
+ object-fit:cover!important;filter:brightness(0)
+}
+html[data-theme=dark] body main img.client-mark.mark-2{filter:brightness(0) invert(1)}
+
 .session-journey{display:grid;list-style:none;padding:0;margin:20px 0 0;grid-template-columns:repeat(3,minmax(0,1fr))}
 .session-journey li{position:relative;padding-right:28px;font-size:16px;line-height:1.55}
 .session-journey li:last-child{padding-right:0}
