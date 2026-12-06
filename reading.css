@@ -1,0 +1,59 @@
+/* Mobile reading rhythm */
+@media(max-width:800px){
+ body{--mobile-gutter:clamp(18px,5.6%,30px)}
+ main .w,.home-footer .w{padding-inline:var(--mobile-gutter)}
+ main section:not(.debut){padding-block:52px}
+ main section:is(.page-intro,.study-open,.hero:not(.debut)){padding-block:36px 42px}
+ main .debut .intro-copy{padding-block:28px 36px}
+ main .debut .hero-audience{margin:9px 0 18px;line-height:1.5}
+ main .debut .lead,main p.lead{margin-block:18px 24px;line-height:1.62;font-size:17px}
+ main p.lead+p.lead{margin-top:-9px}
+ main :is(h1,h2,h3){text-wrap:balance}
+ main :is(h2,h3)+p,main .study p{margin-top:14px}
+ main :is(p,li,figcaption){text-wrap:pretty}
+ main :is(article p,.fmt span,.pq,.pfi p,.study p,.steps span,.short-close p.lead){line-height:1.65}
+ main section.credentials:not(.debut){padding-top:0}
+ main .accounts{gap:24px;padding-block:28px}
+ main .numbers{padding-top:28px;gap:14px;align-items:flex-start}
+ main .numbers div{font-weight:550}
+ main .numbers b{margin-bottom:7px}
+ main .per:has(>.audience-film){row-gap:28px}
+ main .training-copy .fmt li,main .story-method li{padding-block:22px}
+ main .training-copy .fmt li:before{top:22px}
+ main .fmt span{margin-top:8px}
+ main .study-options,main .pf,main .buyer-options,main .service-shortcuts{gap:16px}
+ main .study-options a,main .pfi{padding-block:20px}
+ main .service-delivery article{padding-block:26px}
+ main .project-list{row-gap:28px}
+ main .project-list h3{margin-top:8px}
+ main .project-list article p{margin-block:3px}
+ main .project-list article+article{border-top:1px solid #ddd;padding-top:30px}
+ main .project-list .proof-line{margin:4px 0 6px;font-size:19px}
+ main .overview-player{margin-top:12px}
+ main .film-controls{margin-top:8px}
+ main .overview-player+figcaption,main .audience-film figcaption{padding-top:14px;line-height:1.5}
+ main .search-faq summary{padding-block:21px}
+ main .short-close #inlineForm{display:grid;gap:12px}
+ main .short-close .btn{width:100%}
+ main #inlineForm .enquiry-form{margin-top:26px}
+ main .enquiry-layout{row-gap:24px}
+ main .short-close p.lead{margin-bottom:0}
+ main .enquiry-form .role-choice label{padding-block:14px}
+ main .ai-social article{padding-block:24px}
+ main .reel-copy p:not(.ai-index){line-height:1.6;margin-top:12px}
+ #bar{display:none}
+ #pixel-chat{height:min(600px,90dvh)}
+ #pixel-chat .pixel-feed{padding:18px 15px}
+ #pixel-chat .pixel-feed p{line-height:1.6;padding:14px;margin-bottom:16px}
+ #pixel-chat .pixel-options{gap:10px}
+ #pixel-chat .pixel-options button{padding:12px}
+ #pixel-chat form{padding:14px}
+ #pixel-chat>small{padding-bottom:18px}
+}
+@media(max-width:370px){
+ main .numbers{gap:8px}
+ main .debut .cta{gap:8px}
+ main .debut .cta .btn{padding-inline:4px}
+ main .debut h1{font-size:30px}
+ main .film-controls{column-gap:2px}
+}
