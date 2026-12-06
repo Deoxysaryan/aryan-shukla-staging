@@ -924,6 +924,12 @@ footer{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
 }
 
 .nav-toggle[hidden],.site-links[hidden]{display:none}
+.hero .c2 span{display:block;max-width:12ch}
+@media(max-width:699px){
+ .hero .hv .c2{position:static;display:flex;align-items:baseline;gap:8px;margin-top:6px;padding:4px 0;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none}
+ .hero .hv .c2 b{font-size:20px;margin:0}
+ .hero .hv .c2 span{max-width:none}
+}
 .nav-toggle{min-height:44px;padding:0 12px;font-weight:800;display:flex;gap:9px;align-items:center}
 .nav-toggle::before{content:"";width:17px;height:10px;border-block:2px solid currentColor}
 .nav-toggle[aria-expanded="true"]::before{height:0;border-bottom:0}
