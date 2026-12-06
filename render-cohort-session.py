@@ -97,14 +97,7 @@ def shot(i,u):
 def frame(t):
     i=max(n for n,start in enumerate(ov.BEATS) if start<=t)
     u=t-ov.BEATS[i]
-    im=shot(i,u)
-    # The portrait stays stationary through the match cut; only the work surface wipes.
-    if i and u<.22:
-        prev=shot(i-1,ov.BEATS[i]-ov.BEATS[i-1])
-        seam=round(1200*ov.ease(u/.22))
-        if seam<1200:
-            im.paste(prev.crop((seam,TOP,1200,750)),(seam,TOP))
-    return im
+    return shot(i,u)
 
 
 if __name__=="__main__":

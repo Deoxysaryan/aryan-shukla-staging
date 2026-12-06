@@ -72,19 +72,18 @@ def decision(t):
     return im
 
 
-# Exact header control from the portfolio screenshot, not a typeset replica.
-cta = dp.crop((635,21,728,46)).resize((1008,271),Image.Resampling.LANCZOS)
-cta_mask = Image.new("L",cta.size)
-ImageDraw.Draw(cta_mask).rounded_rectangle((0,0,1007,270),radius=132,fill=255)
-
-
 def webpage(t):
     im=Image.new("RGB",(W,H),PAPER)
     d=ImageDraw.Draw(im)
-    put(d,64,90,"DESTINATION PICK   /   M2M IDENTITY + SITE",38,GREEN)
-    im.paste(cta,(96,206),cta_mask)
+    section(d,"DESTINATION PICK   /   M2M WEBSITE")
+    width=round(524+56*ov.smooth(t/.6))
+    im.paste(ImageOps.contain(dp,(width,390)),(W-width-32,187))
+    put(d,48,221,"Website button",43,GREEN)
+    put(d,48,318,"“Book Consultation”",51,"#6b1133")
+    d.line((48,387,48+round(464*ov.smooth(t/.76)),387),fill="#6b1133",width=5)
     if t>=1.9:
-        put(d,96,601,"Next: share your wedding plans.",55,GREEN)
+        put(d,48,483,"Couples share",54,GREEN)
+        put(d,48,555,"their wedding plans.",51,GREEN)
     return im
 
 
@@ -126,11 +125,7 @@ def frame(t):
     i=max(i for i,(start,_) in enumerate(SHOTS) if t>=start)
     start,shot=SHOTS[i]
     dt=t-start
-    im=shot(dt)
-    if i and dt<.20:
-        prev,fn=SHOTS[i-1]
-        return Image.blend(fn(start-prev),im,ov.smooth(dt/.20))
-    return im
+    return shot(dt)
 
 
 if __name__=="__main__":
