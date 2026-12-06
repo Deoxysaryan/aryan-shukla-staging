@@ -1175,5 +1175,12 @@ main .contact-enquiry .enquiry-form{padding:22px}
 .cost-bars i{display:block;height:13px;background:#222;margin:6px 0 12px;border-radius:3px}
 .cost-bars i:last-child{background:var(--m2m-orange)}
 .portfolio-results .grid{margin-top:18px}
+.portfolio-results .res,#results .res{container-type:inline-size;min-width:0;gap:6px}
+.portfolio-results .res b,#results .res b{font-size:clamp(18px,14cqi,30px);line-height:1.23;letter-spacing:0;text-wrap:balance}
+#results .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1060px){.portfolio-results .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#results .grid{grid-template-columns:1fr}}
+@media(max-width:369px){.portfolio-results .grid,.brands{grid-template-columns:1fr}}
+main .page-intro h1,main h1.hl{line-height:1.17}
 #intro .vf img,.ai-offer video:not(.started){filter:grayscale(1)}
 .service-delivery details.phone-detail summary{cursor:pointer;color:var(--dt);font-weight:700;padding:12px 0}
