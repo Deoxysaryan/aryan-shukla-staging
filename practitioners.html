@@ -31,10 +31,17 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
 @media(max-width:660px){.reason-list{grid-template-columns:1fr;gap:0}.reason{grid-template-columns:25px minmax(0,1fr);gap:7px;padding:11px 0 4px}.reason h3{font-size:16px}.reason p:not(.mini){font-size:14px}.reason .text-link{font-size:13px;margin-top:0}.case-next{margin-top:17px}.case-next .text-link{font-size:13px}}
 @media(max-width:660px) and (prefers-color-scheme:dark){.logo img{width:112px}}
 .faq summary:focus-visible{outline-offset:-3px}.faq details[open] p{padding-top:8px}
+
+.reason-layout{display:grid;grid-template-columns:minmax(0,.79fr) minmax(0,1.38fr);align-items:start;gap:36px}.reason-portrait{overflow:hidden;border-radius:8px;border:1px solid var(--line);background:var(--soft)}.reason-portrait img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 38%}.reason-portrait figcaption{padding:10px 13px;font-size:13px;font-weight:700}.reason-portrait figcaption span{display:block;font-weight:500;color:var(--muted);font-size:12px}.reason-layout .reason-list{column-gap:20px}.reason-layout .reason{grid-template-columns:22px minmax(0,1fr);gap:7px}.reason-layout .reason>svg{width:19px;height:19px}.reason-layout .reason h3{line-height:1.22}
+.filmwalk{border-radius:8px;border:1px solid var(--line);background:var(--soft);overflow:hidden}.walk-tools{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:12px;padding:10px 13px}.walk-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex:1}.walk-steps button,.walk-play{font:inherit;border:1px solid transparent;border-radius:6px;color:var(--ink);background:transparent;cursor:pointer;min-height:44px;line-height:1.25;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px;text-align:center}.walk-steps button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--paper)}.walk-steps button:hover,.walk-play:hover{background:var(--paper)}.walk-steps button span{font-size:11px;font-weight:800}.walk-steps button b,.walk-play span{font-size:13px;font-weight:800}.walk-steps svg,.walk-play svg{width:17px;height:17px}.walk-play{flex:none}.walk-panel[hidden]{display:none}.walk-panel{min-height:334px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:26px;align-items:center;padding:26px}.walk-copy h3{font-size:30px;line-height:1.12;margin-top:7px;text-wrap:initial}.walk-copy ul{list-style:none;padding:0;margin:13px 0 0}.walk-copy li{display:flex;gap:8px;margin:6px 0;align-items:baseline;font-size:15px;color:var(--muted)}.walk-copy li svg{color:var(--accent);width:15px;height:15px;align-self:center}.walk-figure{overflow:hidden;border-radius:7px;border:1px solid var(--line);background:var(--paper)}.walk-figure>img{width:100%;aspect-ratio:1100/428;object-fit:contain}.walk-figure figcaption{padding:8px 12px;font-weight:700;font-size:13px;border-top:1px solid var(--line)}.search-visual{min-height:190px;padding:19px;display:grid;gap:9px;align-content:center}.search-visual>span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.search-visual>strong{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:16px}.search-match{padding:8px 0 0}.search-match small,.search-match strong,.search-match a{display:block}.search-match small{font-size:12px;color:var(--muted)}.search-match a{color:var(--accent);font-size:13px;font-weight:800;min-height:44px;display:inline-flex;align-items:center;gap:6px}.search-match a svg{width:16px;height:16px}.measure-flow{list-style:none;padding:16px 18px;min-height:190px;display:grid;align-content:center}.measure-flow li{display:flex;align-items:center;gap:10px;padding:11px 0;font-weight:750;border-bottom:1px solid var(--line)}.measure-flow li:last-child{border-bottom:0}.measure-flow svg{color:var(--accent);width:18px;height:18px}
+@media(prefers-reduced-motion:no-preference){.walk-panel:not([hidden]) .walk-figure{animation:walk-in .28s ease-out both}@keyframes walk-in{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:none}}}
+@media(max-width:900px){.reason-layout{gap:22px;grid-template-columns:minmax(0,.68fr) minmax(0,1.42fr)}.walk-panel{padding:20px;gap:18px}.walk-steps svg{display:none}}
+@media(max-width:660px){.reason-layout{grid-template-columns:1fr;gap:16px}.reason-portrait img{aspect-ratio:16/9;object-position:50% 36%}.reason-portrait figcaption span{display:inline;margin-left:5px}.walk-tools{padding:7px;gap:3px;display:grid}.walk-steps{gap:3px}.walk-steps button{gap:4px;padding:5px 3px;min-height:48px;flex-direction:column}.walk-steps button b{font-size:11px}.walk-steps button span{font-size:10px}.walk-play{justify-self:start;font-size:12px;min-height:44px;padding-inline:7px}.walk-panel{grid-template-columns:1fr;gap:14px;padding:14px;min-height:0;align-items:start}.walk-copy h3{font-size:25px}.walk-copy li{font-size:14px}.search-visual,.measure-flow{min-height:140px;padding:12px}.walk-figure figcaption{font-size:12px}}
+.track-settings{margin-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.track-settings summary{color:var(--ink);font-weight:800;min-height:44px;padding:11px 0;text-decoration:underline;text-underline-offset:3px}.track-settings p{max-width:58ch}.track-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.track-actions button{min-height:44px;padding:8px 10px;border:1px solid var(--field-line);border-radius:6px;color:var(--ink);background:var(--paper);font:inherit;font-weight:800;cursor:pointer}.track-actions button:hover{background:var(--soft)}#track-state{margin-top:7px}.walk-tools[hidden]{display:none}
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="wrap bar-in"><a class="logo" href="https://scalewitharyan.com/"><picture><source srcset="img/pixel/horizontal-dark.webp" media="(prefers-color-scheme:dark)"><img src="img/pixel/stacked.webp" alt="Scale with Aryan" width="124" height="46"></picture></a><nav aria-label="On this page"><a href="#nng">NNG case study</a><a href="#faq">FAQs</a></nav><a class="btn header-btn" href="#enquire">Discuss your project <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></header>
+<header class="bar"><div class="wrap bar-in"><a class="logo" href="https://scalewitharyan.com/"><picture><source srcset="img/pixel/horizontal-dark.webp" media="(prefers-color-scheme:dark)"><img src="img/pixel/stacked.webp" alt="Scale with Aryan" width="124" height="46"></picture></a><nav aria-label="On this page"><a href="#nng">NNG case study</a><a href="#conversion">What we build</a><a href="#faq">FAQs</a></nav><a class="btn header-btn" href="#enquire">Discuss your project <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></header>
 <main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title">
 <div class="wrap hero-copy"><p class="eyebrow">Marketing for astrologers &amp; spiritual practices</p><h1 id="hero-title">Get found. Make it easy<br class="desktop-break"> to <em>book or buy.</em></h1><p class="lede">We build consultation websites and online shops, then use SEO and ads to bring people to the right page and make it easier to enquire, book or buy.</p><div class="actions"><a class="btn" href="#enquire">Discuss your project <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="plain" href="#nng">See the NNG case <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div></div>
@@ -42,10 +49,11 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
 </section>
 <section class="band" id="services"><div class="wrap">
 <header class="intro"><p class="eyebrow">Where to start</p><h2>Where do clients drop off?</h2><p>Start with the step that’s losing you enquiries or orders.</p></header>
-<div class="reason-list"><article class="reason"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><div><p class="mini">SEO for your services</p><h3>People can’t find me on Google.</h3><p>Build a search-ready page for each consultation or programme you want people to find.</p><a class="text-link" href="#enquire" data-topic="Show up in search">Discuss SEO <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></article>
+<div class="reason-layout"><figure class="reason-portrait"><img src="https://nngarg.com/landing/life-map/a/approach-narayani-900.webp" alt="Dr. Narayani Garg, founder of Transformation with NNG" width="900" height="720" loading="lazy"><figcaption>Dr. Narayani Garg <span>Transformation with NNG</span></figcaption></figure><div class="reason-list"><article class="reason"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><div><p class="mini">SEO for your services</p><h3>People can’t find me on Google.</h3><p>Build a search-ready page for each consultation or programme you want people to find.</p><a class="text-link" href="#enquire" data-topic="Show up in search">Discuss SEO <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></article>
 <article class="reason"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><div><p class="mini">Website &amp; booking</p><h3>People look, but don’t enquire.</h3><p>Show what each session includes and how to book. For shops, make it easy to find and buy a product.</p><a class="text-link" href="#enquire" data-topic="Build or improve my website">Discuss your website <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></article>
 <article class="reason"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 17-5v12L3 14v-3Zm5 4 2 5m10-7h2"/></svg><div><p class="mini">Meta &amp; Google Ads</p><h3>I’m paying for clicks, not conversations.</h3><p>Match the ad to a page for that offer. Track which clicks become enquiries before increasing spend.</p><a class="text-link" href="#enquire" data-topic="Bring in better enquiries">Discuss paid campaigns <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></article>
 <article class="reason"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><div><p class="mini">Follow-up &amp; sales</p><h3>Enquiries come in, then go quiet.</h3><p>Give every enquiry an owner and track what turns into a booking or payment.</p><a class="text-link" href="#enquire" data-topic="Fix follow-up and bookings">Discuss follow-up <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></article></div>
+</div>
 <p class="who">For astrology, numerology, Vastu, tarot, Reiki, crystal shops, manifestation and spiritual coaching.</p>
 </div></section>
 <section class="band flagship" id="nng"><div class="wrap">
@@ -55,8 +63,15 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
 <ol class="journey"><li><span class="step"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><strong>Find the right service</strong><p>Dedicated search-ready pages for individual services.</p><a class="text-link" href="https://nngarg.com/services/numerology/">See the numerology page <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><span class="step"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span><strong>Understand the offer</strong><p>Life Map had its own page explaining the consultation and answering questions.</p></li><li><span class="step"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/></svg></span><strong>Make an enquiry</strong><p>Meta campaigns sent people to the offer page or opened an instant form, depending on the campaign.</p></li></ol>
 </div></section>
 <section class="band" id="conversion"><div class="wrap">
-<header class="intro"><p class="eyebrow">After the enquiry</p><h2>See which enquiries turn into<br class="desktop-break"> bookings and sales.</h2><p>Lead volume tells you where interest comes from. Give follow-up an owner, then check confirmed bookings and payments to see what brought in revenue.</p></header>
-<ol class="stages"><li><span class="step">01</span><strong>Enquiry received</strong><p>Record which offer and channel brought it in.</p></li><li><span class="step">02</span><strong>Fit confirmed</strong><p>Check what they need and whether your offer matches.</p></li><li><span class="step">03</span><strong>Booking confirmed</strong><p>Record the call or session they actually booked.</p></li><li><span class="step">04</span><strong>Payment received</strong><p>Check what sold and which offer brought in the payment.</p></li></ol><div class="case-next"><a class="text-link" href="#enquire" data-topic="Fix follow-up and bookings">Discuss your enquiry flow <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+<header class="intro"><p class="eyebrow">From visibility to revenue</p><h2>What we build for your practice.</h2><p>Start with the missing step or connect the whole journey.</p></header>
+<div class="filmwalk" id="filmwalk" data-stage="0">
+<div class="walk-tools" hidden><div class="walk-steps" role="group" aria-label="Choose a stage"><button type="button" data-stage="0" aria-controls="walk-0" aria-pressed="true"><span>01</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><b>Be found</b></button><button type="button" data-stage="1" aria-controls="walk-1" aria-pressed="false"><span>02</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><b>Book or buy</b></button><button type="button" data-stage="2" aria-controls="walk-2" aria-pressed="false"><span>03</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 17-5v12L3 14v-3Zm5 4 2 5m10-7h2"/></svg><b>Bring in enquiries</b></button><button type="button" data-stage="3" aria-controls="walk-3" aria-pressed="false"><span>04</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><b>Measure revenue</b></button></div><button type="button" class="walk-play" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg><span>Play walkthrough</span></button></div>
+<article class="walk-panel" id="walk-0" ><div class="walk-copy"><p class="eyebrow">Be found</p><h3>Show up for the services people search for.</h3><ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><span>Keyword map by consultation or product</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><span>Search-ready service pages</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><span>Indexing and measurement checks</span></li></ul></div><figure class="walk-figure"><div class="search-visual"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg> Example search</span><strong>Numerology consultation</strong><div class="search-match"><small>Published service page</small><strong>Numerology | Dr. Narayani Garg</strong><a href="https://nngarg.com/services/numerology/">View the NNG service page <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div><figcaption>Know what your clients search for.</figcaption></figure></article>
+<article class="walk-panel" id="walk-1" hidden><div class="walk-copy"><p class="eyebrow">Book or buy</p><h3>Give visitors a clear next step.</h3><ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><span>Practice website or online shop</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><span>Offer-specific landing pages</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><span>Booking, enquiry or checkout flow</span></li></ul></div><figure class="walk-figure"><img src="img/nng.jpg" width="1100" height="428" alt="The real NNG website with a consultation booking action" loading="lazy"><figcaption>Give one offer its own page.</figcaption></figure></article>
+<article class="walk-panel" id="walk-2" hidden><div class="walk-copy"><p class="eyebrow">Bring in enquiries</p><h3>Send the right people to the right offer.</h3><ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><span>Meta and Google campaign setup</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><span>Ad creative matched to the landing page</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><span>Campaign and enquiry tracking</span></li></ul></div><figure class="walk-figure"><div class="life-img"><img src="https://nngarg.com/landing/life-map/a/hx-room-1100.webp" width="1100" height="488" alt="" loading="lazy"><img src="https://nngarg.com/landing/life-map/a/hx-fg-1100.webp" width="1100" height="488" alt="Dr. Narayani Garg with her Life Map book" loading="lazy"></div><figcaption>Match the ad to the offer.</figcaption></figure></article>
+<article class="walk-panel" id="walk-3" hidden><div class="walk-copy"><p class="eyebrow">Measure revenue</p><h3>See which enquiries become paid work.</h3><ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><span>Enquiry routing and follow-up ownership</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><span>Separate lead, booking and payment stages</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><span>Booking or revenue reporting from your records</span></li></ul></div><figure class="walk-figure"><ol class="measure-flow" aria-label="What we measure"><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/></svg><span>Enquiry received</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><span>Booking confirmed</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M8 13h4m-4 4h8m-2-11 2 2 4-4"/></svg><span>Payment received</span></li></ol><figcaption>Track what actually converts.</figcaption></figure></article>
+<noscript><ul><li><strong>Be found:</strong> Keyword map by consultation or product, Search-ready service pages, Indexing and measurement checks.</li><li><strong>Book or buy:</strong> Practice website or online shop, Offer-specific landing pages, Booking, enquiry or checkout flow.</li><li><strong>Bring in enquiries:</strong> Meta and Google campaign setup, Ad creative matched to the landing page, Campaign and enquiry tracking.</li><li><strong>Measure revenue:</strong> Enquiry routing and follow-up ownership, Separate lead, booking and payment stages, Booking or revenue reporting from your records.</li></ul></noscript>
+</div><div class="case-next"><a class="text-link" href="#enquire" data-topic="Fix follow-up and bookings">Discuss your enquiry flow <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
 </div></section>
 <section class="band projects" id="work"><div class="wrap">
 <header class="intro"><p class="eyebrow">Selected work</p><h2>Built around how people buy.</h2></header>
@@ -78,27 +93,146 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
 <details name="faq"><summary><span>Can we work together if I’m outside India?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. We work remotely with practices in India and internationally. We’ll discuss your market, what you offer and what needs fixing first.</p></details>
 </div></section>
 <section class="band" id="enquire"><div class="wrap contact-grid">
-<div><header class="intro"><p class="eyebrow">Talk to Aryan</p><h2>What should we fix first?</h2><p>Share what you offer and where people drop off. I’ll ask a few questions on WhatsApp first, then we can plan a call.</p></header><a class="plain" href="https://wa.me/918860557250?text=Hi%20Aryan%2C%20I'd%20like%20to%20discuss%20marketing%20for%20my%20practice.">WhatsApp Aryan directly <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+<div><header class="intro"><p class="eyebrow">Talk to Aryan</p><h2>What should we fix first?</h2><p>Share what you offer and where people drop off. I’ll ask a few questions on WhatsApp first, then we can plan a call.</p></header><a class="plain" id="direct-wa" href="https://wa.me/918860557250?text=Hi%20Aryan%2C%20I'd%20like%20to%20discuss%20marketing%20for%20my%20practice.">WhatsApp Aryan directly <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
 <form id="brief" action="https://wa.me/918860557250" method="get"><fieldset id="fields" disabled>
 <label for="practice">What do you offer?</label><select id="practice" required><option value="">Choose a practice</option><option>Astrology</option><option>Numerology</option><option>Vastu</option><option>Tarot</option><option>Reiki</option><option>Crystal shop</option><option>Manifestation coaching</option><option>Spiritual coaching</option><option>Other</option></select>
 <label for="priority">What do you want to improve?</label><select id="priority" required><option value="">Choose a priority</option><option>Show up in search</option><option>Build or improve my website</option><option>Bring in better enquiries</option><option>Fix follow-up and bookings</option><option>Not sure yet</option></select>
 <label for="profile">Website or Instagram <small>(optional)</small></label><input id="profile" maxlength="180" placeholder="Link or @username" type="text" inputmode="url" autocomplete="off" spellcheck="false">
-<button class="btn" type="submit" aria-describedby="draft-note">Open WhatsApp draft <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><p class="note" id="draft-note">Review and send in WhatsApp. Nothing is sent from this page.</p>
-</fieldset><noscript><p>Use the direct WhatsApp link to start a conversation.</p></noscript></form>
+<button class="btn" type="submit" aria-describedby="draft-note">Open WhatsApp draft <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><p class="note" id="draft-note">Review and send in WhatsApp. The message isn’t sent until you send it in WhatsApp.</p>
+</fieldset><details class="track-settings" id="track-settings"><summary>Analytics preferences</summary><p>Allow measurement of visits and WhatsApp clicks on this staging page. We don’t send your form answers or message to Google.</p><div class="track-actions"><button type="button" data-track="allow">Allow analytics</button><button type="button" data-track="off">Keep analytics off</button></div><p id="track-state" class="note" role="status"></p></details><noscript><p>Use the direct WhatsApp link to start a conversation.</p></noscript></form>
 </div></section>
 </main>
 <footer><div class="wrap foot"><a class="logo" href="https://scalewitharyan.com/"><picture><source srcset="img/pixel/horizontal-dark.webp" media="(prefers-color-scheme:dark)"><img src="img/pixel/stacked.webp" alt="Scale with Aryan" width="124" height="46"></picture></a><div><a href="mailto:marketing@scalewitharyan.com">Email Aryan</a><a href="https://scalewitharyan.com/privacy.html">Privacy</a><a href="https://scalewitharyan.com/terms.html">Terms</a></div></div></footer>
 <script>
-const form=document.getElementById('brief');
-const priority=document.getElementById('priority');
-document.querySelectorAll('[data-topic]').forEach(link=>link.addEventListener('click',()=>{priority.value=link.dataset.topic}));
-form.addEventListener('submit',event=>{
- event.preventDefault();
- const offer=document.getElementById('practice').value;
- const profile=document.getElementById('profile').value.trim();
- const message=["Hi Aryan, I'd like to discuss marketing for my practice.",'What I offer: '+offer,'What I want to improve: '+priority.value,profile&&'Website or Instagram: '+profile].filter(Boolean).join('\n');
- location.href=form.action+'?text='+encodeURIComponent(message);
-});
-document.getElementById('fields').disabled=false;
+(() => {
+  const form = document.getElementById('brief');
+  const priority = document.getElementById('priority');
+  const direct = document.getElementById('direct-wa');
+  const settings = document.getElementById('track-settings');
+  const status = document.getElementById('track-state');
+  const id = 'G-ZQBWMLHDPV';
+  const key = 'swa-practitioner-stage-analytics';
+  const host = location.origin === 'https://deoxysaryan.github.io' && location.pathname === '/aryan-shukla-staging/practitioners.html';
+  const canonical = location.origin + location.pathname;
+  const params = new URLSearchParams(location.search);
+  const allowedSource = ['google', 'facebook', 'instagram', 'meta', 'whatsapp', 'linkedin', 'outreach'];
+  const source = allowedSource.includes(params.get('utm_source')) ? params.get('utm_source') : 'unattributed';
+  const qa = params.get('qa') === '1';
+  const gpc = navigator.globalPrivacyControl === true;
+  let choice = '';
+  try { choice = localStorage.getItem(key) || ''; } catch {}
+  let enabled = false;
+  let configured = false;
+  let opening = false;
+  function send() { window.dataLayer.push(arguments); }
+  function start() {
+    if (!host || gpc || choice !== 'yes') return;
+    enabled = true;
+    window['ga-disable-' + id] = false;
+    if (configured) return;
+    configured = true;
+    window.dataLayer = window.dataLayer || [];
+    send('js', new Date());
+    send('config', id, { send_page_view:false, allow_google_signals:false,
+      allow_ad_personalization_signals:false, cookie_domain:'none',
+      cookie_path:'/aryan-shukla-staging/', page_location:canonical, page_referrer:'', ignore_referrer:true });
+    const script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'no-referrer';
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(script);
+    send('event', 'page_view', {send_to:id, page_location:canonical, page_referrer:'', source_bucket:source,
+      ...(qa ? {debug_mode:true} : {})});
+  }
+  function stop() {
+    enabled = false;
+    window['ga-disable-' + id] = true;
+    if (host && configured) {
+      for (const name of ['_ga','_ga_' + id.slice(2)]) {
+        document.cookie = name + '=;Max-Age=0;Path=/aryan-shukla-staging/;Secure;SameSite=Lax';
+      }
+    }
+  }
+  function renderChoice() {
+    status.textContent = gpc ? 'Analytics is off because Global Privacy Control is on.' :
+      (!host ? 'Analytics is off here.' : (enabled ? 'Analytics is on.' : 'Analytics is off.'));
+    settings.querySelector('[data-track="allow"]').disabled = !host || gpc || enabled;
+    settings.querySelector('[data-track="off"]').disabled = gpc || !host || choice === 'no';
+  }
+  settings.open = host && !gpc && !['yes','no'].includes(choice);
+  for (const button of settings.querySelectorAll('[data-track]')) button.addEventListener('click', () => {
+    if (!host || gpc) return;
+    choice = button.dataset.track === 'allow' ? 'yes' : 'no';
+    try { localStorage.setItem(key, choice); } catch { if (choice === 'yes') choice = ''; }
+    if (choice === 'yes') start(); else stop();
+    renderChoice();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    choice = event.newValue || '';
+    if (choice === 'yes') start(); else stop();
+    renderChoice();
+  });
+  if (choice === 'yes') start();
+  renderChoice();
+  function openDraft(lines, route) {
+    if (opening) return;
+    opening = true;
+    const ref = (qa ? 'SWA-QA-' : 'SWA-') + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2,'0')).join('').toUpperCase();
+    const url = new URL(form.action);
+    url.searchParams.set('text', [...lines, 'Ref: ' + ref].filter(Boolean).join('\n'));
+    let redirected = false;
+    const go = () => { if (!redirected) { redirected = true; location.assign(url.href); } };
+    if (!enabled || gpc) { go(); return; }
+    send('event','whatsapp_click',{ send_to:id, page_location:canonical, page_referrer:'',
+      source_bucket:source, cta_variant:route, enquiry_ref:ref, transport_type:'beacon',
+      ...(qa ? {debug_mode:true} : {}), event_callback:go, event_timeout:275 });
+    setTimeout(go,300);
+  }
+  window.addEventListener('pageshow', () => { opening = false; });
+  document.querySelectorAll('[data-topic]').forEach(link => link.addEventListener('click', () => { priority.value = link.dataset.topic; }));
+  direct.addEventListener('click', event => {
+    if (!event.isTrusted || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openDraft(["Hi Aryan, I'd like to discuss marketing for my practice."], 'direct');
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!event.isTrusted || !form.checkValidity()) return;
+    const offer = document.getElementById('practice').value;
+    const profile = document.getElementById('profile').value.trim();
+    openDraft(["Hi Aryan, I'd like to discuss marketing for my practice.", 'What I offer: ' + offer,
+      'What I want to improve: ' + priority.value, profile && 'Website or Instagram: ' + profile], 'guided');
+  });
+  document.getElementById('fields').disabled = false;
+  const film = document.getElementById('filmwalk');
+  const selectors = [...film.querySelectorAll('.walk-steps button')];
+  const panels = [...film.querySelectorAll('.walk-panel')];
+  const play = film.querySelector('.walk-play');
+  let stage = 0;
+  let timer;
+  const choose = index => {
+    stage = index;
+    film.dataset.stage = String(index);
+    selectors.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    panels.forEach((panel, i) => { panel.hidden = i !== index; });
+  };
+  const mark = active => {
+    play.setAttribute('aria-pressed', String(active));
+    play.querySelector('span').textContent = active ? 'Pause walkthrough' : 'Play walkthrough';
+    play.querySelector('path').setAttribute('d', active ? 'M9 5v14m6-14v14' : 'M8 5v14l11-7z');
+  };
+  const pause = () => { clearInterval(timer); timer = undefined; mark(false); };
+  selectors.forEach((btn, i) => btn.addEventListener('click', () => { pause(); choose(i); }));
+  play.addEventListener('click', () => {
+    if (timer) { pause(); return; }
+    if (stage === panels.length - 1) choose(0);
+    mark(true);
+    timer = setInterval(() => { if (stage === panels.length - 1) pause(); else choose(stage + 1); }, 4100);
+  });
+  film.addEventListener('focusin', event => { if (event.target.closest('.walk-panel')) pause(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  film.querySelector('.walk-tools').hidden = false;
+})();
 </script>
 </body></html>
