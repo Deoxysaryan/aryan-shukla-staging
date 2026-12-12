@@ -332,7 +332,7 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
     button.disabled = true;
     state.textContent = 'Loading film';
     const source = document.createElement('script');
-    source.src = 'nng-journey-video.js';
+    source.src = 'nng-journey-video.js?v=2';
     source.onload = () => {
       if (!video.src) { fail(); return; }
       state.textContent = '';
