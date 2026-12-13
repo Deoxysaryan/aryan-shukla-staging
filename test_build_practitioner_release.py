@@ -6,7 +6,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from build_practitioner_release import (
-    APEX, CASE_LINKS, Page, SHARE_IMAGE, STAGING_ID, VIDEO_SCRIPT, build, render,
+    APEX, CASE_FILM, CASE_LINKS, CASE_POSTER, Page, SHARE_IMAGE, STAGING_ID, build, render,
 )
 
 
@@ -72,8 +72,10 @@ class PractitionerReleaseTest(unittest.TestCase):
             self.assertIn(ORIGIN + "%{REQUEST_URI}", (release / ".htaccess").read_text())
             self.assertNotIn("X-Robots-Tag", (release / ".htaccess").read_text())
             self.assertEqual((release / SHARE_IMAGE).read_bytes(), b"asset fixture")
-            self.assertTrue((release / VIDEO_SCRIPT).exists())
-            (src / VIDEO_SCRIPT).unlink()
+            self.assertTrue((release / CASE_FILM).exists())
+            self.assertTrue((release / CASE_POSTER).exists())
+            self.assertNotIn('src="nng-life-map-case.mp4"', (release / "index.html").read_text().replace('data-src="', 'lazy-asset="').replace('href="', 'link="'))
+            (src / CASE_FILM).unlink()
             with self.assertRaisesRegex(ValueError, "Missing or invalid source asset"):
                 build(src, parent / "missing-video", ORIGIN)
 

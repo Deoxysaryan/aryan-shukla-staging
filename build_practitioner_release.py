@@ -15,23 +15,24 @@ APEX = "https://scalewitharyan.com/"
 STAGING_ID = "G-ZQBWMLHDPV"
 APEX_ID = "G-G5MG85MECB"
 SHARE_IMAGE = "img/nng.jpg"
-VIDEO_SCRIPT = "nng-journey-video.js"
+CASE_FILM = "nng-life-map-case.mp4"
+CASE_POSTER = "nng-life-map-poster.webp"
 CASE_LINKS = {"mamabefit.html", "destination-pick.html", "rido-sports.html", "the-everyman.html"}
 
 
 class Page(HTMLParser):
     def __init__(self, html):
         super().__init__()
-        self.assets = {VIDEO_SCRIPT}
+        self.assets = set()
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        candidates = [attrs.get(key, "") for key in ("src", "href", "poster")]
+        candidates = [attrs.get(key, "") for key in ("src", "href", "poster", "data-src")]
         candidates.extend(chunk.strip().split()[0] for chunk in attrs.get("srcset", "").split(",")
                           if chunk.strip())
         for value in candidates:
-            if value.startswith("img/"):
+            if value.startswith("img/") or value in {CASE_FILM, CASE_POSTER}:
                 path = urlsplit(value).path
                 if ".." in Path(path).parts or Path(path).is_absolute():
                     raise ValueError(f"Invalid asset path: {path}")
@@ -100,7 +101,7 @@ def build(source, output, origin, *, release=False, measurement_id=""):
     origin = validate_origin(origin)
     html = render((source / "practitioners.html").read_text(encoding="utf-8"),
                   origin, release=release, measurement_id=measurement_id)
-    assets = Page(html).assets | {SHARE_IMAGE}
+    assets = Page(html).assets | {SHARE_IMAGE, CASE_FILM, CASE_POSTER}
     for name in sorted(assets):
         asset = source / name
         if not asset.is_file() or source not in asset.resolve().parents:
