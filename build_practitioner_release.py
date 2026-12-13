@@ -1,0 +1,148 @@
+"""Build only the practitioner LP. Never publish or change DNS."""
+
+import argparse
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import shutil
+from urllib.parse import urlsplit
+import xml.etree.ElementTree as ET
+
+
+ROOT = Path(__file__).resolve().parent
+APEX = "https://scalewitharyan.com/"
+STAGING_ID = "G-ZQBWMLHDPV"
+APEX_ID = "G-G5MG85MECB"
+SHARE_IMAGE = "img/nng.jpg"
+VIDEO_SCRIPT = "nng-journey-video.js"
+CASE_LINKS = {"mamabefit.html", "destination-pick.html", "rido-sports.html", "the-everyman.html"}
+
+
+class Page(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.assets = {VIDEO_SCRIPT}
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        candidates = [attrs.get(key, "") for key in ("src", "href", "poster")]
+        candidates.extend(chunk.strip().split()[0] for chunk in attrs.get("srcset", "").split(",")
+                          if chunk.strip())
+        for value in candidates:
+            if value.startswith("img/"):
+                path = urlsplit(value).path
+                if ".." in Path(path).parts or Path(path).is_absolute():
+                    raise ValueError(f"Invalid asset path: {path}")
+                self.assets.add(path)
+
+
+def once(html, pattern, new):
+    updated, count = re.subn(pattern, lambda _: new, html)
+    if count != 1:
+        raise ValueError(f"Expected one match for {pattern}, found {count}")
+    return updated
+
+
+def validate_origin(origin):
+    url = urlsplit(origin)
+    name = url.hostname or ""
+    if (url.scheme != "https" or url.netloc != name or url.path not in ("", "/")
+            or url.query or url.fragment
+            or not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.scalewitharyan\.com", name)
+            or name == "www.scalewitharyan.com"):
+        raise ValueError("Use the confirmed HTTPS practitioner subdomain, without a path.")
+    return f"https://{name}"
+
+
+def render(html, origin, *, release=False, measurement_id=""):
+    origin = validate_origin(origin)
+    if release and (not re.fullmatch(r"G-[A-Z0-9]{10}", measurement_id)
+                    or measurement_id in {STAGING_ID, APEX_ID}):
+        raise ValueError("A release requires a separate, verified practitioner GA4 measurement ID.")
+    canonical = origin + "/"
+    tracking = {"measurementId": measurement_id if release else "", "origin": origin,
+                "pathname": "/", "storageKey": "swa-practitioner-live-analytics",
+                "cookiePath": "/", "qa": False}
+    robots = "index, follow, max-image-preview:large" if release else "noindex, follow"
+    html = once(html, r'<meta name="robots" content="[^"]*">',
+                f'<meta name="robots" content="{robots}">\n'
+                f'<link rel="canonical" href="{canonical}">\n'
+                f'<meta property="og:url" content="{canonical}">')
+    html = once(html, r'<meta property="og:image" content="[^"]*">',
+                f'<meta property="og:image" content="{canonical}{SHARE_IMAGE}">')
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    if len(blocks) != 1:
+        raise ValueError("Expected exactly one Service schema block.")
+    schema = json.loads(blocks[0])
+    if schema.get("@type") != "Service":
+        raise ValueError("Expected Service schema.")
+    schema.update(url=canonical, **{"@id": canonical + "#marketing-service"})
+    html = once(html, r'<script type="application/ld\+json">[\s\S]*?</script>',
+                '<script type="application/ld+json">' + json.dumps(schema) + '</script>')
+    config = '<script type="application/json" id="lp-tracking-config">'
+    html = once(html, re.escape(config) + r'[\s\S]*?</script>',
+                config + json.dumps(tracking, separators=(",", ":")) + '</script>')
+    if release:
+        html = once(html, r"on this staging page", "on this page")
+    for case in CASE_LINKS:
+        if f'href="{case}"' not in html:
+            raise ValueError(f"Missing expected case link: {case}")
+        html = html.replace(f'href="{case}"', f'href="{APEX}{case}"')
+    return html
+
+
+def build(source, output, origin, *, release=False, measurement_id=""):
+    source, output = Path(source).resolve(), Path(output).resolve()
+    if source == output or source in output.parents or output.exists():
+        raise ValueError("Choose a new output directory outside the repo.")
+    origin = validate_origin(origin)
+    html = render((source / "practitioners.html").read_text(encoding="utf-8"),
+                  origin, release=release, measurement_id=measurement_id)
+    assets = Page(html).assets | {SHARE_IMAGE}
+    for name in sorted(assets):
+        asset = source / name
+        if not asset.is_file() or source not in asset.resolve().parents:
+            raise ValueError(f"Missing or invalid source asset: {name}")
+    output.mkdir(parents=True)
+    (output / "index.html").write_text(html, encoding="utf-8")
+    for name in sorted(assets):
+        target = output / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source / name, target)
+    robots_text = "User-agent: *\nAllow: /\n"
+    if release:
+        root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+        ET.SubElement(ET.SubElement(root, "url"), "loc").text = origin + "/"
+        ET.ElementTree(root).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+        robots_text += f"Sitemap: {origin}/sitemap.xml\n"
+    (output / "robots.txt").write_text(robots_text, encoding="utf-8")
+    rules = [
+        "RewriteEngine On",
+        "RewriteCond %{HTTPS} !=on",
+        f"RewriteRule ^ {origin}%{{REQUEST_URI}} [R=301,L,NE]",
+        r"RewriteCond %{THE_REQUEST} \s/+(?:index|practitioners)\.html[?\s] [NC]",
+        r"RewriteRule ^(?:index|practitioners)\.html$ / [R=301,L,NC]",
+    ]
+    if not release:
+        rules += ["<IfModule mod_headers.c>", '  Header always set X-Robots-Tag "noindex, follow"',
+                  "</IfModule>"]
+    (output / ".htaccess").write_text("\n".join(rules) + "\n", encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("origin", help="Confirmed HTTPS practitioner subdomain")
+    parser.add_argument("output", type=Path, help="New directory outside the repo")
+    parser.add_argument("--release", action="store_true", help="Build an indexable package; does not deploy")
+    parser.add_argument("--measurement-id", default="", help="Dedicated GA4 ID; required only for --release")
+    args = parser.parse_args()
+    try:
+        build(ROOT, args.output, args.origin, release=args.release, measurement_id=args.measurement_id)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()

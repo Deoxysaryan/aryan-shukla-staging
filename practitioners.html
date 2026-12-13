@@ -274,6 +274,7 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
 </div></section>
 </main>
 <footer><div class="wrap foot"><a class="logo" href="https://scalewitharyan.com/"><picture><source srcset="img/pixel/horizontal-dark.webp" media="(prefers-color-scheme:dark)"><img src="img/pixel/stacked.webp" alt="Scale with Aryan" width="124" height="46"></picture></a><div><a href="mailto:marketing@scalewitharyan.com">Email Aryan</a><a href="https://scalewitharyan.com/privacy.html">Privacy</a><a href="https://scalewitharyan.com/terms.html">Terms</a></div></div></footer>
+<script type="application/json" id="lp-tracking-config">{"measurementId":"G-ZQBWMLHDPV","origin":"https://deoxysaryan.github.io","pathname":"/aryan-shukla-staging/practitioners.html","storageKey":"swa-practitioner-stage-analytics","cookiePath":"/aryan-shukla-staging/","qa":true}</script>
 <script>
 (() => {
   const form = document.getElementById('brief');
@@ -287,14 +288,15 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
   const selected = document.getElementById('pixel-selected');
   const settings = document.getElementById('track-settings');
   const status = document.getElementById('track-state');
-  const id = 'G-ZQBWMLHDPV';
-  const key = 'swa-practitioner-stage-analytics';
-  const host = location.origin === 'https://deoxysaryan.github.io' && location.pathname === '/aryan-shukla-staging/practitioners.html';
+  const tracking = JSON.parse(document.getElementById('lp-tracking-config').textContent);
+  const id = tracking.measurementId;
+  const key = tracking.storageKey;
+  const host = Boolean(id) && location.origin === tracking.origin && location.pathname === tracking.pathname;
   const canonical = location.origin + location.pathname;
   const params = new URLSearchParams(location.search);
   const allowedSource = ['google', 'facebook', 'instagram', 'meta', 'whatsapp', 'linkedin', 'outreach'];
   const source = allowedSource.includes(params.get('utm_source')) ? params.get('utm_source') : 'unattributed';
-  const qa = params.get('qa') === '1';
+  const qa = tracking.qa && params.get('qa') === '1';
   const gpc = navigator.globalPrivacyControl === true;
   let choice = '';
   try { choice = localStorage.getItem(key) || ''; } catch {}
@@ -312,7 +314,7 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
     send('js', new Date());
     send('config', id, { send_page_view:false, allow_google_signals:false,
       allow_ad_personalization_signals:false, cookie_domain:'none',
-      cookie_path:'/aryan-shukla-staging/', page_location:canonical, page_referrer:'', ignore_referrer:true });
+      cookie_path:tracking.cookiePath, page_location:canonical, page_referrer:'', ignore_referrer:true });
     const script = document.createElement('script');
     script.async = true;
     script.referrerPolicy = 'no-referrer';
@@ -326,7 +328,7 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
     window['ga-disable-' + id] = true;
     if (host && configured) {
       for (const name of ['_ga','_ga_' + id.slice(2)]) {
-        document.cookie = name + '=;Max-Age=0;Path=/aryan-shukla-staging/;Secure;SameSite=Lax';
+        document.cookie = name + '=;Max-Age=0;Path=' + tracking.cookiePath + ';Secure;SameSite=Lax';
       }
     }
   }
