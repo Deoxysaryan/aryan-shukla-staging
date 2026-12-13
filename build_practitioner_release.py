@@ -15,7 +15,7 @@ APEX = "https://scalewitharyan.com/"
 STAGING_ID = "G-ZQBWMLHDPV"
 APEX_ID = "G-G5MG85MECB"
 SHARE_IMAGE = "img/nng.jpg"
-CASE_FILM = "nng-life-map-case.mp4"
+CASE_FILM = "nng-life-map-case-v2.mp4"
 CASE_POSTER = "nng-life-map-poster.webp"
 CASE_LINKS = {"mamabefit.html", "destination-pick.html", "rido-sports.html", "the-everyman.html"}
 
