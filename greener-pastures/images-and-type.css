@@ -1,0 +1,196 @@
+/* Match the photo resolution to the space used by the existing project images. */
+[data-photo-size="card"] {
+    --gp-photo-selected: var(--gp-photo-small);
+}
+
+[data-photo-size="wide"] {
+    --gp-photo-selected: var(--gp-photo-medium);
+}
+
+@media (max-width: 700px) and (max-resolution: 1.5dppx) {
+    [data-photo-size="wide"] {
+        --gp-photo-selected: var(--gp-photo-small);
+    }
+}
+
+@media (min-width: 980px) and (min-resolution: 1.5dppx) {
+    [data-photo-size="card"] {
+        --gp-photo-selected: var(--gp-photo-medium);
+    }
+}
+
+@media (min-width: 1800px), (min-width: 1200px) and (min-resolution: 2dppx) {
+    [data-photo-size="wide"] {
+        --gp-photo-selected: var(--gp-photo-full);
+    }
+}
+
+html[data-photo-quality="4k"] [data-photo-size] {
+    --gp-photo-selected: var(--gp-photo-full);
+}
+
+/* Keep the approved typefaces and give each heading level a consistent scale. */
+:root {
+    --gp-page-heading: clamp(2.95rem, 7vw, 7.25rem);
+    --gp-long-page-heading: clamp(2.65rem, 5.9vw, 6.2rem);
+    --gp-section-heading: clamp(2.25rem, 4.65vw, 4.65rem);
+    --gp-support-heading: clamp(1.62rem, 3vw, 2.85rem);
+}
+
+#app .spa-page .page-source h1 {
+    font-size: var(--gp-page-heading) !important;
+    line-height: 1.02 !important;
+    text-wrap: balance;
+}
+
+#app .page-source :is(.gp-video-caption, .gp-water-opening, .gp-service-opening-grid) h1,
+#app [data-page="contact"] .page-source h1 {
+    font-size: var(--gp-long-page-heading) !important;
+}
+
+#app .page-source .gp-video-caption h1 {
+    width: min(18ch, 100%);
+}
+
+#app .page-source .gp-video-caption p:not(.gp-home-proof) {
+    max-inline-size: 42ch;
+}
+
+#app .page-source .case-study-title {
+    margin-block-end: clamp(1rem, 2vw, 1.75rem);
+}
+
+#app .page-source .case-study-intro {
+    max-inline-size: 58ch;
+    font-size: clamp(1rem, 1.5vw, 1.22rem);
+    line-height: 1.61;
+    text-wrap: pretty;
+}
+
+#app .spa-page .page-source h2 {
+    font-size: var(--gp-section-heading) !important;
+    line-height: 1.07 !important;
+    text-wrap: balance;
+}
+
+#app .page-source :is(.gp-intro, .gp-water-opening) h2 {
+    max-inline-size: 34ch;
+    font-size: var(--gp-support-heading) !important;
+    line-height: 1.13 !important;
+}
+
+#app .page-source .gp-journey-lead h2 {
+    font-size: clamp(2.85rem, 6.15vw, 6.2rem) !important;
+    line-height: 1 !important;
+}
+
+#app .page-source .case-study-heading {
+    max-inline-size: 21ch;
+}
+
+#app .page-source :is(h3.font-editorial-italic, h3.font-display-sm) {
+    font-size: var(--gp-support-heading) !important;
+    line-height: 1.12 !important;
+    text-wrap: balance;
+}
+
+#app .page-source .font-body-lg h3,
+#app .page-source h3.font-body-lg {
+    line-height: 1.28;
+}
+
+.gp-legal-content h1 {
+    font-size: clamp(3.2rem, 7.1vw, 6.1rem);
+    text-wrap: balance;
+}
+
+.gp-legal-content h2 {
+    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+    text-wrap: balance;
+}
+
+.gp-legal-content p {
+    max-inline-size: 64ch;
+}
+
+/* Photo-led descriptions of the work shown in each case study. */
+#app .case-study-page .gp-case-scope-grid:has(> .case-study-stat > .gp-scope-image) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.9rem, 2.1vw, 2rem);
+    align-items: start;
+    border: 0;
+    background: transparent;
+}
+
+#app .case-study-page .gp-case-scope-grid > .case-study-stat:has(> .gp-scope-image) {
+    min-inline-size: 0;
+    padding: 0;
+    background: transparent;
+}
+
+#app .gp-scope-image {
+    aspect-ratio: 3 / 2;
+    margin: 0 0 clamp(0.6rem, 1.2vw, 1rem);
+    overflow: hidden;
+    border-radius: clamp(0.55rem, 1vw, 0.95rem);
+    background: #e3e7dc;
+}
+
+#app .gp-scope-image > img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: var(--gp-scope-focus, 50% 50%);
+}
+
+#app .gp-case-scope-grid .gp-scope-image ~ .case-study-stat-number {
+    margin-block-end: 0.25rem;
+    font-size: clamp(1.52rem, 2.45vw, 2.25rem) !important;
+    line-height: 1.08 !important;
+    text-wrap: pretty;
+}
+
+#app .gp-case-scope-grid .gp-scope-image ~ .case-study-stat-label {
+    max-inline-size: 30ch;
+    font-size: clamp(0.83rem, 1.05vw, 0.96rem);
+    line-height: 1.46;
+}
+
+@media (max-width: 840px) {
+    #app .case-study-page .gp-case-scope-grid:has(> .case-study-stat > .gp-scope-image) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 1.12rem;
+    }
+}
+
+@media (max-width: 490px) {
+    #app .gp-scope-image {
+        aspect-ratio: 5 / 4;
+    }
+}
+
+@media (max-width: 355px) {
+    #app .case-study-page .gp-case-scope-grid:has(> .case-study-stat > .gp-scope-image) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #app .gp-scope-image {
+        aspect-ratio: 3 / 2;
+    }
+}
+
+#app .gp-scope-image {
+    position: relative;
+}
+
+#app .gp-scope-image figcaption {
+    position: absolute;
+    inset: auto auto .48rem .48rem;
+    max-inline-size: calc(100% - .96rem);
+    padding: .24rem .45rem;
+    border-radius: .3rem;
+    background: #102c23;
+    color: #fff;
+    font: 500 .69rem / 1.2 Inter, sans-serif;
+}

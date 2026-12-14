@@ -8,6 +8,11 @@
     <meta name="description"
         content="Greener Pastures is a landscape construction company based in Noida, India. See how we build paving, planting, irrigation, pools and water features.">
     <meta name="robots" content="noindex">
+    <script>
+        if (new URLSearchParams(location.search).get('quality') === '4k') {
+            document.documentElement.dataset.photoQuality = '4k';
+        }
+    </script>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Greener Pastures">
     <meta property="og:title" content="Landscape Construction Company in India | Greener Pastures">
@@ -1600,7 +1605,7 @@ grid-column: auto;
                 min-height: 460px;
             }
         }
-    
+
 </style>
 
     <style>
@@ -1620,6 +1625,7 @@ grid-column: auto;
         }
     </style>
     <link rel="stylesheet" href="refinements.css?v=20261214-review">
+    <link rel="stylesheet" href="images-and-type.css?v=20261214">
 </head>
 
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
@@ -1678,8 +1684,8 @@ grid-column: auto;
                 <header class="gp-video-hero relative w-full h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
                     <div class="absolute inset-0 z-0">
                         <div class="absolute inset-0 overflow-hidden">
-                            <video class="w-full h-full object-cover" id="heroVideo" muted loop playsinline preload="none" poster="assets/live-photos/night-courtyard-poster-1600.webp"
-                                aria-label="Greener Pastures landscape video">
+                            <video class="w-full h-full object-cover" id="heroVideo" muted loop playsinline preload="none" poster="assets/4k/night-courtyard-poster-1600.webp"
+                                aria-label="Greener Pastures landscape video" data-photo-master="assets/4k/night-courtyard-poster-3840.webp" data-photo-small="assets/4k/night-courtyard-poster-800.webp">
                                 <source src="assets/bannar.mp4" type="video/mp4">
                             </video>
                             <div class="absolute inset-0 bg-primary/30"></div>
@@ -1690,8 +1696,8 @@ grid-column: auto;
                     </div>
                     <div class="gp-video-caption relative">
                         <p class="gp-home-proof" data-cms-ignore>Established 2000 <span aria-hidden="true">·</span> Based in Noida</p>
-                        <h1 data-cms-ignore>Landscape construction for hotels, estates and workplaces.</h1>
-                        <p data-cms-ignore>We build stonework, planting, irrigation, pools and water features from your project drawings.</p>
+                        <h1 data-cms-ignore>Landscape construction</h1>
+                        <p data-cms-ignore>We build landscapes for hotels, estates and workplaces.</p>
                         <div class="gp-home-actions" data-cms-ignore>
                             <a class="gp-home-enquiry" href="#contact/contact-inquiry" data-route="contact" data-anchor="contact-inquiry">Discuss your project</a>
                             <a href="#projects" data-route="projects">See our work
@@ -1715,7 +1721,7 @@ grid-column: auto;
                         <div class="gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
 
                             <figure class="gp-photo-frame gp-photo-frame--landscape">
-                                <img alt="Circular stone paving and steps beside curved lawns and planting beds" class="gp-photo" data-live-photo="landscape" src="assets/live-photos/circular-stone-terrace-587.webp" srcset="assets/live-photos/circular-stone-terrace-360.webp 360w, assets/live-photos/circular-stone-terrace-587.webp 587w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" width="587" height="392" loading="lazy" decoding="async" />
+                                <img alt="Circular stone paving and steps beside curved lawns and planting beds" class="gp-photo" data-live-photo="landscape" src="assets/4k/circular-stone-terrace-1600.webp" srcset="assets/live-photos/circular-stone-terrace-360.webp 360w, assets/live-photos/circular-stone-terrace-587.webp 587w, assets/4k/circular-stone-terrace-800.webp 800w, assets/4k/circular-stone-terrace-1600.webp 1600w, assets/4k/circular-stone-terrace-3840.webp 3840w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" width="587" height="392" loading="lazy" decoding="async" data-photo-master="assets/4k/circular-stone-terrace-3840.webp" />
                                 <span
                                         class="gp-photo-note">Established <span>2000</span></span>
                             </figure>
@@ -1724,7 +1730,7 @@ grid-column: auto;
                                 <span class="font-eyebrow text-eyebrow uppercase text-on-surface-variant">About Greener Pastures</span>
                                 <h2
                                     class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase leading-tight">
-                                    A landscape contractor for the whole site
+                                    Built from your plans
                                 </h2>
                                 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
                                     We work with landscape architects, project managers and owners to build from their plans. On commercial landscaping projects and private estates, we coordinate stonework with planting, irrigation and water features so the work fits together on site.
@@ -1783,7 +1789,7 @@ grid-column: auto;
                             class="font-display-xl text-display-xl text-primary mb-8 md:text-[140px] md:leading-[120px]">
                             Built with care, on site</h1>
                         <p class="font-editorial-italic text-editorial-italic text-on-surface-variant max-w-2xl">
-                            We work as a landscape contractor alongside the architects, project managers and owners of hotels, estates and workplaces.
+                            We build alongside landscape architects, project managers and owners.
                         </p>
                     </div>
                 </header>
@@ -1792,11 +1798,11 @@ grid-column: auto;
                     class="gp-section gp-about-practice bg-surface pt-20 pb-32 px-margin-mobile md:px-gutter rounded-t-section-radius relative z-20 mt-section-overlap shadow-[0_-10px_30px_rgba(0,0,0,0.02)]">
                     <div class="max-w-max-width mx-auto gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
                         <figure class="gp-photo-frame gp-photo-frame--wide">
-                            <img alt="Stone seating and lanterns across a terraced courtyard at night" class="gp-photo" data-live-photo="night" src="assets/live-photos/terraced-stone-courtyard-1600.webp" srcset="assets/live-photos/terraced-stone-courtyard-480.webp 480w, assets/live-photos/terraced-stone-courtyard-768.webp 768w, assets/live-photos/terraced-stone-courtyard-1120.webp 1120w, assets/live-photos/terraced-stone-courtyard-1600.webp 1600w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" width="1600" height="904" loading="lazy" decoding="async" />
+                            <img alt="Stone seating and lanterns across a terraced courtyard at night" class="gp-photo" data-live-photo="night" src="assets/4k/terraced-stone-courtyard-1600.webp" srcset="assets/live-photos/terraced-stone-courtyard-480.webp 480w, assets/live-photos/terraced-stone-courtyard-768.webp 768w, assets/4k/terraced-stone-courtyard-800.webp 800w, assets/4k/terraced-stone-courtyard-1600.webp 1600w, assets/4k/terraced-stone-courtyard-3840.webp 3840w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" width="1600" height="904" loading="lazy" decoding="async" data-photo-master="assets/4k/terraced-stone-courtyard-3840.webp" />
                             <figcaption class="gp-photo-note" data-cms-ignore>Established 2000</figcaption>
                         </figure>
                         <div class="space-y-8 max-w-xl">
-                            <h2 class="font-editorial-italic text-editorial-italic text-primary">How we build from your drawings</h2>
+                            <h2 class="font-editorial-italic text-editorial-italic text-primary">How we build</h2>
                             <div class="space-y-6 font-body-lg text-body-lg text-on-surface-variant">
                                 <p>We work with architects, owners and project teams to build the landscape they have planned. Our work starts with the realities of the site, including access, levels and the way the different trades fit together.</p>
                                 <p>Our teams coordinate stonework, soil preparation, planting, irrigation and water features as part of the same construction programme.</p>
@@ -1817,28 +1823,28 @@ grid-column: auto;
                             <div class="gp-journey-aside" data-cms-ignore>
                                 <div class="gp-journey-preview" aria-hidden="true">
                                     <figure class="gp-journey-frame is-current" data-journey-frame="scope">
-                                        <img src="assets/live-photos/circular-stone-terrace-587.webp" width="587" height="392" alt="" loading="lazy" decoding="async" data-cms-ignore-image />
+                                        <img src="assets/4k/circular-stone-terrace-1600.webp" width="587" height="392" alt="" loading="lazy" decoding="async" data-cms-ignore-image srcset="assets/4k/circular-stone-terrace-800.webp 800w, assets/4k/circular-stone-terrace-1600.webp 1600w, assets/4k/circular-stone-terrace-3840.webp 3840w" sizes="(min-width: 1440px) 735px, (min-width: 960px) 52vw, calc(100vw - 40px)" data-photo-master="assets/4k/circular-stone-terrace-3840.webp" />
                                         <figcaption>
                                             <span class="gp-journey-current">01 / 04</span>
                                             <span>A courtyard where stone steps, paving and planting meet.</span>
                                         </figcaption>
                                     </figure>
                                     <figure class="gp-journey-frame" data-journey-frame="site">
-                                        <img src="assets/live-photos/journey-excavation-587.webp" width="587" height="392" alt="" loading="lazy" decoding="async" data-cms-ignore-image />
+                                        <img src="assets/4k/journey-excavation-1600.webp" width="587" height="392" alt="" loading="lazy" decoding="async" data-cms-ignore-image srcset="assets/4k/journey-excavation-800.webp 800w, assets/4k/journey-excavation-1600.webp 1600w, assets/4k/journey-excavation-3840.webp 3840w" sizes="(min-width: 1440px) 735px, (min-width: 960px) 52vw, calc(100vw - 40px)" data-photo-master="assets/4k/journey-excavation-3840.webp" />
                                         <figcaption>
                                             <span class="gp-journey-current">02 / 04</span>
                                             <span>Groundwork in progress, with the excavation and steel grid visible.</span>
                                         </figcaption>
                                     </figure>
                                     <figure class="gp-journey-frame" data-journey-frame="build">
-                                        <img src="assets/live-photos/journey-formwork-587.webp" width="587" height="392" alt="" loading="lazy" decoding="async" data-cms-ignore-image />
+                                        <img src="assets/4k/journey-formwork-1600.webp" width="587" height="392" alt="" loading="lazy" decoding="async" data-cms-ignore-image srcset="assets/4k/journey-formwork-800.webp 800w, assets/4k/journey-formwork-1600.webp 1600w, assets/4k/journey-formwork-3840.webp 3840w" sizes="(min-width: 1440px) 735px, (min-width: 960px) 52vw, calc(100vw - 40px)" data-photo-master="assets/4k/journey-formwork-3840.webp" />
                                         <figcaption>
                                             <span class="gp-journey-current">03 / 04</span>
                                             <span>Timber formwork and steel reinforcement in place during construction.</span>
                                         </figcaption>
                                     </figure>
                                     <figure class="gp-journey-frame" data-journey-frame="handover">
-                                        <img src="assets/live-photos/pool-terrace-at-dusk-1120.webp" width="1120" height="633" alt="" loading="lazy" decoding="async" data-cms-ignore-image />
+                                        <img src="assets/4k/pool-terrace-at-dusk-1600.webp" width="1120" height="633" alt="" loading="lazy" decoding="async" data-cms-ignore-image srcset="assets/4k/pool-terrace-at-dusk-800.webp 800w, assets/4k/pool-terrace-at-dusk-1600.webp 1600w, assets/4k/pool-terrace-at-dusk-3840.webp 3840w" sizes="(min-width: 1440px) 735px, (min-width: 960px) 52vw, calc(100vw - 40px)" data-photo-master="assets/4k/pool-terrace-at-dusk-3840.webp" />
                                         <figcaption>
                                             <span class="gp-journey-current">04 / 04</span>
                                             <span>A finished pool terrace brings paving, planting and water together.</span>
@@ -1872,7 +1878,7 @@ grid-column: auto;
                                     </div>
                                     <figure class="gp-journey-figure" data-cms-ignore>
                                         <div class="gp-journey-image">
-                                            <img src="assets/live-photos/circular-stone-terrace-587.webp" width="587" height="392" alt="Paving curves around broad steps, with planted areas on either side." loading="lazy" decoding="async" data-cms-ignore-image />
+                                            <img src="assets/4k/circular-stone-terrace-1600.webp" width="587" height="392" alt="Paving curves around broad steps, with planted areas on either side." loading="lazy" decoding="async" data-cms-ignore-image srcset="assets/4k/circular-stone-terrace-800.webp 800w, assets/4k/circular-stone-terrace-1600.webp 1600w, assets/4k/circular-stone-terrace-3840.webp 3840w" sizes="(min-width: 1440px) 735px, (min-width: 960px) 52vw, calc(100vw - 40px)" data-photo-master="assets/4k/circular-stone-terrace-3840.webp" />
                                         </div>
                                         <figcaption>A courtyard where stone steps, paving and planting meet.</figcaption>
                                     </figure>
@@ -1887,7 +1893,7 @@ grid-column: auto;
                                     </div>
                                     <figure class="gp-journey-figure" data-cms-ignore>
                                         <div class="gp-journey-image">
-                                            <img src="assets/live-photos/journey-excavation-587.webp" width="587" height="392" alt="Workers stand on a steel grid inside a large excavation." loading="lazy" decoding="async" data-cms-ignore-image />
+                                            <img src="assets/4k/journey-excavation-1600.webp" width="587" height="392" alt="Workers stand on a steel grid inside a large excavation." loading="lazy" decoding="async" data-cms-ignore-image srcset="assets/4k/journey-excavation-800.webp 800w, assets/4k/journey-excavation-1600.webp 1600w, assets/4k/journey-excavation-3840.webp 3840w" sizes="(min-width: 1440px) 735px, (min-width: 960px) 52vw, calc(100vw - 40px)" data-photo-master="assets/4k/journey-excavation-3840.webp" />
                                         </div>
                                         <figcaption>Groundwork in progress, with the excavation and steel grid visible.</figcaption>
                                     </figure>
@@ -1902,7 +1908,7 @@ grid-column: auto;
                                     </div>
                                     <figure class="gp-journey-figure" data-cms-ignore>
                                         <div class="gp-journey-image">
-                                            <img src="assets/live-photos/journey-formwork-587.webp" width="587" height="392" alt="Workers beside timber formwork and upright steel reinforcement." loading="lazy" decoding="async" data-cms-ignore-image />
+                                            <img src="assets/4k/journey-formwork-1600.webp" width="587" height="392" alt="Workers beside timber formwork and upright steel reinforcement." loading="lazy" decoding="async" data-cms-ignore-image srcset="assets/4k/journey-formwork-800.webp 800w, assets/4k/journey-formwork-1600.webp 1600w, assets/4k/journey-formwork-3840.webp 3840w" sizes="(min-width: 1440px) 735px, (min-width: 960px) 52vw, calc(100vw - 40px)" data-photo-master="assets/4k/journey-formwork-3840.webp" />
                                         </div>
                                         <figcaption>Timber formwork and steel reinforcement in place during construction.</figcaption>
                                     </figure>
@@ -1917,7 +1923,7 @@ grid-column: auto;
                                     </div>
                                     <figure class="gp-journey-figure" data-cms-ignore>
                                         <div class="gp-journey-image">
-                                            <img src="assets/live-photos/pool-terrace-at-dusk-1120.webp" width="1120" height="633" alt="Finished pool terrace at dusk, with planting and paving around illuminated water." loading="lazy" decoding="async" data-cms-ignore-image />
+                                            <img src="assets/4k/pool-terrace-at-dusk-1600.webp" width="1120" height="633" alt="Finished pool terrace at dusk, with planting and paving around illuminated water." loading="lazy" decoding="async" data-cms-ignore-image srcset="assets/4k/pool-terrace-at-dusk-800.webp 800w, assets/4k/pool-terrace-at-dusk-1600.webp 1600w, assets/4k/pool-terrace-at-dusk-3840.webp 3840w" sizes="(min-width: 1440px) 735px, (min-width: 960px) 52vw, calc(100vw - 40px)" data-photo-master="assets/4k/pool-terrace-at-dusk-3840.webp" />
                                         </div>
                                         <figcaption>A finished pool terrace brings paving, planting and water together.</figcaption>
                                     </figure>
@@ -1942,7 +1948,7 @@ grid-column: auto;
                     <div class="gp-service-opening-grid">
                         <div class="gp-service-opening-copy z-10 relative">
                             <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-8">SERVICES</p>
-                            <h2 class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Planting that suits the site</h2>
+                            <h2 class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Planting for your site</h2>
                             <h1
                                 class="font-display-xl text-display-xl text-primary uppercase tracking-tighter break-words max-w-5xl">
                                 SOFTSCAPE / 02</h1>
@@ -1950,7 +1956,7 @@ grid-column: auto;
                         </div>
                         <figure class="gp-service-visual">
                             <div class="gp-photo-frame gp-photo-frame--landscape">
-                                <img data-cms-ignore-image alt="Layered shrubs and flowering plants at the edge of a lawn" class="gp-photo" data-live-photo="plants" src="assets/live-photos/layered-garden-planting-587.webp" srcset="assets/live-photos/layered-garden-planting-360.webp 360w, assets/live-photos/layered-garden-planting-587.webp 587w" sizes="(min-width: 1300px) 550px, (min-width: 950px) 43vw, calc(100vw - 2.5rem)" width="587" height="392" loading="lazy" decoding="async" />
+                                <img data-cms-ignore-image alt="Layered shrubs and flowering plants at the edge of a lawn" class="gp-photo" data-live-photo="plants" src="assets/4k/layered-garden-planting-1600.webp" srcset="assets/live-photos/layered-garden-planting-360.webp 360w, assets/live-photos/layered-garden-planting-587.webp 587w, assets/4k/layered-garden-planting-800.webp 800w, assets/4k/layered-garden-planting-1600.webp 1600w, assets/4k/layered-garden-planting-3840.webp 3840w" sizes="(min-width: 1300px) 550px, (min-width: 950px) 43vw, calc(100vw - 2.5rem)" width="587" height="392" loading="lazy" decoding="async" data-photo-master="assets/4k/layered-garden-planting-3840.webp" />
                             </div>
                             <figcaption>Low flowering plants sit in front of taller shrubs along the lawn.</figcaption>
                         </figure>
@@ -1964,12 +1970,12 @@ grid-column: auto;
                     class="gp-section bg-background rounded-t-[5rem] mt-section-overlap relative z-20 py-24 px-margin-mobile md:px-gutter">
                     <div class="max-w-max-width mx-auto gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                         <figure class="gp-photo-frame gp-photo-frame--landscape">
-                            <img class="gp-photo" alt="Trees and layered shrubs around a path in a planted courtyard" data-live-photo="plants" src="assets/live-photos/planted-courtyard-500.webp" width="500" height="375" loading="lazy" decoding="async" />
+                            <img class="gp-photo" alt="Trees and layered shrubs around a path in a planted courtyard" data-live-photo="plants" src="assets/4k/planted-courtyard-1600.webp" width="500" height="375" loading="lazy" decoding="async" srcset="assets/4k/planted-courtyard-800.webp 800w, assets/4k/planted-courtyard-1600.webp 1600w, assets/4k/planted-courtyard-3840.webp 3840w" sizes="(min-width: 1440px) 735px, (min-width: 960px) 52vw, calc(100vw - 40px)" data-photo-master="assets/4k/planted-courtyard-3840.webp" />
                         </figure>
                         <div class="flex flex-col gap-6 max-w-xl">
                             <h3 class="font-editorial-italic text-editorial-italic text-primary">Build from the soil up
                             </h3>
-                            <p class="font-body-lg text-body-lg text-on-surface-variant">As a landscape planting contractor, we prepare the ground and install trees, shrubs, turf and groundcover from your project team’s planting plans.</p>
+                            <p class="font-body-lg text-body-lg text-on-surface-variant">We prepare the ground and install trees, shrubs, turf and groundcover from your planting plans.</p>
                             <p class="font-body-lg  text-body-lg text-on-surface-variant">We coordinate soil preparation and planting around drainage, irrigation and paving so each area is ready for the plants it will support.</p>
                             <div class="gp-service-brief"><span>Share the site location and any planting plans you have.</span> <span>Include soil or drainage concerns, if known.</span></div>
                             <a class="gp-service-proof" href="#projects" data-route="projects" data-cms-ignore>See project examples <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
@@ -2086,7 +2092,7 @@ grid-column: auto;
                             </div>
                             <figure class="gp-service-visual">
                                 <div class="gp-photo-frame gp-photo-frame--landscape">
-                                    <img data-cms-ignore-image alt="Curving bands of pale stone paving across an open courtyard" class="gp-photo" data-live-photo="landscape" src="assets/live-photos/curved-stone-paving-587.webp" srcset="assets/live-photos/curved-stone-paving-360.webp 360w, assets/live-photos/curved-stone-paving-587.webp 587w" sizes="(min-width: 1300px) 550px, (min-width: 950px) 43vw, calc(100vw - 2.5rem)" width="587" height="392" loading="lazy" decoding="async" />
+                                    <img data-cms-ignore-image alt="Curving bands of pale stone paving across an open courtyard" class="gp-photo" data-live-photo="landscape" src="assets/4k/curved-stone-paving-1600.webp" srcset="assets/live-photos/curved-stone-paving-360.webp 360w, assets/live-photos/curved-stone-paving-587.webp 587w, assets/4k/curved-stone-paving-800.webp 800w, assets/4k/curved-stone-paving-1600.webp 1600w, assets/4k/curved-stone-paving-3840.webp 3840w" sizes="(min-width: 1300px) 550px, (min-width: 950px) 43vw, calc(100vw - 2.5rem)" width="587" height="392" loading="lazy" decoding="async" data-photo-master="assets/4k/curved-stone-paving-3840.webp" />
                                 </div>
                                 <figcaption>The curves in the paving follow the edge of the courtyard steps.</figcaption>
                             </figure>
@@ -2101,14 +2107,14 @@ grid-column: auto;
                         class="gp-section bg-surface-bright py-32 px-margin-mobile md:px-gutter rounded-t-section-radius mt-section-overlap relative z-20">
                         <div class="max-w-max-width mx-auto gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
                             <figure class="gp-photo-frame gp-photo-frame--landscape">
-                                <img class="gp-photo" alt="Circular paving and steps beside curved lawns and planting beds" data-live-photo="landscape" src="assets/live-photos/circular-stone-terrace-587.webp" width="587" height="392" loading="lazy" decoding="async" srcset="assets/live-photos/circular-stone-terrace-360.webp 360w, assets/live-photos/circular-stone-terrace-587.webp 587w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" />
+                                <img class="gp-photo" alt="Circular paving and steps beside curved lawns and planting beds" data-live-photo="landscape" src="assets/4k/circular-stone-terrace-1600.webp" width="587" height="392" loading="lazy" decoding="async" srcset="assets/live-photos/circular-stone-terrace-360.webp 360w, assets/live-photos/circular-stone-terrace-587.webp 587w, assets/4k/circular-stone-terrace-800.webp 800w, assets/4k/circular-stone-terrace-1600.webp 1600w, assets/4k/circular-stone-terrace-3840.webp 3840w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" data-photo-master="assets/4k/circular-stone-terrace-3840.webp" />
                             </figure>
                             <div class="flex flex-col justify-center">
                                 <h2
                                     class="font-headline-lg text-headline-lg text-primary mb-8 md:text-headline-lg text-headline-lg-mobile">
-                                    Stonework that shapes the site</h2>
+                                    Paving and stonework</h2>
                                 <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
-                                    As a hardscape contractor, we build driveways, paths, courtyards and decks from your project team’s drawings. Our work includes stone paving, setting levels, and detailing joints and edges.
+                                    We build driveways, paths, courtyards and decks from your drawings, including paving, levels, joints and edges.
 
                                 </p>
                                 <p class="font-body-md text-body-md text-on-surface-variant mb-12">
@@ -2132,7 +2138,7 @@ grid-column: auto;
                     <div class="gp-service-opening-grid">
                         <div class="gp-service-opening-copy z-10 relative">
                             <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-8">SERVICES</p>
-                            <h2 class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Water where the landscape needs it</h2>
+                            <h2 class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Water for your landscape</h2>
                             <h1
                                 class="font-display-xl text-display-xl text-primary uppercase tracking-tighter break-words max-w-5xl">
                                 IRRIGATION / 03</h1>
@@ -2140,7 +2146,7 @@ grid-column: auto;
                         </div>
                         <figure class="gp-service-visual">
                             <div class="gp-photo-frame gp-photo-frame--landscape">
-                                <img data-cms-ignore-image class="gp-photo" alt="A drop of water forming beneath a black irrigation tube just above the soil" data-live-photo="plants" src="assets/live-photos/drip-line-detail-587.webp" width="587" height="392" loading="lazy" decoding="async" />
+                                <img data-cms-ignore-image class="gp-photo" alt="A drop of water forming beneath a black irrigation tube just above the soil" data-live-photo="plants" src="assets/4k/drip-line-detail-1600.webp" width="587" height="392" loading="lazy" decoding="async" srcset="assets/4k/drip-line-detail-800.webp 800w, assets/4k/drip-line-detail-1600.webp 1600w, assets/4k/drip-line-detail-3840.webp 3840w" sizes="(min-width: 1440px) 735px, (min-width: 960px) 52vw, calc(100vw - 40px)" data-photo-master="assets/4k/drip-line-detail-3840.webp" />
                             </div>
                             <figcaption>A drip line releases water close to the soil.</figcaption>
                         </figure>
@@ -2155,7 +2161,7 @@ grid-column: auto;
                     <div class="max-w-max-width mx-auto gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                         <figure class="gp-irrigation-figure gp-irrigation-with-photo" data-cms-ignore>
                             <figcaption>How water reaches the landscape</figcaption>
-                            <img alt="Sprinklers watering a green lawn" class="gp-irrigation-photo" data-live-photo="plants" src="assets/live-photos/lawn-sprinklers-587.webp" srcset="assets/live-photos/lawn-sprinklers-360.webp 360w, assets/live-photos/lawn-sprinklers-587.webp 587w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" width="587" height="392" loading="lazy" decoding="async" />
+                            <img alt="Sprinklers watering a green lawn" class="gp-irrigation-photo" data-live-photo="plants" src="assets/4k/lawn-sprinklers-1600.webp" srcset="assets/live-photos/lawn-sprinklers-360.webp 360w, assets/live-photos/lawn-sprinklers-587.webp 587w, assets/4k/lawn-sprinklers-800.webp 800w, assets/4k/lawn-sprinklers-1600.webp 1600w, assets/4k/lawn-sprinklers-3840.webp 3840w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" width="587" height="392" loading="lazy" decoding="async" data-photo-master="assets/4k/lawn-sprinklers-3840.webp" />
                             <ol>
                                 <li><span class="material-symbols-outlined" aria-hidden="true">water_drop</span> Water supply</li>
                                 <li><span class="material-symbols-outlined" aria-hidden="true">tune</span> Zone control</li>
@@ -2165,7 +2171,7 @@ grid-column: auto;
                         <div class="flex flex-col gap-6 max-w-xl">
                             <h3 class="font-editorial-italic text-editorial-italic text-primary">Landscape irrigation installation</h3>
 
-                            <p class="font-body-lg text-body-lg text-on-surface-variant">We install drip lines and sprinklers to suit the planting, site levels and available water supply. We can coordinate installation with your wider landscape work.</p>
+                            <p class="font-body-lg text-body-lg text-on-surface-variant">We install drip lines and sprinklers to suit your planting, site levels and water supply.</p>
                             <p class="font-body-lg text-body-lg text-on-surface-variant">Systems can include separate watering zones, timers and compatible sensors. Annual maintenance contracts are available for complete irrigation systems.</p>
                             <div class="gp-service-brief"><span>Share the site location and areas to water.</span> <span>Include the water source or drawings if available.</span></div>
                             <div class="pt-4">
@@ -2352,7 +2358,7 @@ grid-column: auto;
                         <div class="mb-8">
                             <span class="font-eyebrow text-eyebrow text-secondary">SERVICES</span>
                         </div>
-                        <h2 class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Water features built into the landscape</h2>
+                        <h2 class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Built into the landscape</h2>
                         <h1
                             class="font-display-xl text-display-xl text-primary mb-12 uppercase break-words hyphens-auto">
                             POOLS &amp; WATER FEATURES <br class="hidden md:block" /> <span
@@ -2361,17 +2367,17 @@ grid-column: auto;
                         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-gutter items-end">
                             <div class="gp-service-buyer-copy md:col-span-5 pb-8">
                                 <p class="font-editorial-italic text-editorial-italic text-on-surface-variant mb-6">
-                                    Swimming pool construction
+                                    Pool construction
                                 </p>
                                 <p class="font-body-lg text-body-lg text-on-surface-variant">
-                                    We build swimming pools, fountains and water features to your project team’s drawings and specifications.</p>
+                                    We build pools, fountains and water features from your drawings and specifications.</p>
                                     <p class="font-body-lg text-body-lg text-on-surface-variant">
                                     Our work as a pool and water feature contractor includes coordinating decks, finishes and services with the surrounding paving, planting and drainage.</p>
                                 <a class="gp-service-buyer-action" href="#pools/inquiry" data-route="pools" data-anchor="inquiry" data-cms-ignore>Discuss a pool or water feature <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                             </div>
                             <figure class="gp-service-visual md:col-span-7">
                                 <div class="gp-photo-frame gp-photo-frame--wide">
-                                    <img alt="Illuminated pool terrace edged by timber decking and planters at dusk" class="w-full object-contain" data-live-photo="night" src="assets/live-photos/pool-terrace-at-dusk-1600.webp" srcset="assets/live-photos/pool-terrace-at-dusk-480.webp 480w, assets/live-photos/pool-terrace-at-dusk-768.webp 768w, assets/live-photos/pool-terrace-at-dusk-1120.webp 1120w, assets/live-photos/pool-terrace-at-dusk-1600.webp 1600w" sizes="(min-width: 1440px) 800px, (min-width: 768px) calc(58vw - 72px), calc(100vw - 40px)" width="1600" height="904" loading="lazy" decoding="async" />
+                                    <img alt="Illuminated pool terrace edged by timber decking and planters at dusk" class="w-full object-contain" data-live-photo="night" src="assets/4k/pool-terrace-at-dusk-1600.webp" srcset="assets/live-photos/pool-terrace-at-dusk-480.webp 480w, assets/live-photos/pool-terrace-at-dusk-768.webp 768w, assets/4k/pool-terrace-at-dusk-800.webp 800w, assets/4k/pool-terrace-at-dusk-1600.webp 1600w, assets/4k/pool-terrace-at-dusk-3840.webp 3840w" sizes="(min-width: 1440px) 800px, (min-width: 768px) calc(58vw - 72px), calc(100vw - 40px)" width="1600" height="904" loading="lazy" decoding="async" data-photo-master="assets/4k/pool-terrace-at-dusk-3840.webp" />
                                 </div>
                                 <figcaption>The deck and planted borders frame the pool terrace at dusk.</figcaption>
                             </figure>
@@ -2434,7 +2440,7 @@ grid-column: auto;
                                         <p class="font-body-md text-body-md text-on-surface-variant">Shallow pools with carefully set levels and edges to create a still surface.</p>
                                     </div>
                                     <div class="gp-photo-frame gp-photo-frame--landscape gp-reflecting-photo w-full md:w-1/3">
-                                        <img alt="Blue pool reflecting a sandstone colonnade and open sky" class="w-full h-full object-cover" data-live-photo="water" src="assets/live-photos/sandstone-reflecting-pool-587.webp" srcset="assets/live-photos/sandstone-reflecting-pool-360.webp 360w, assets/live-photos/sandstone-reflecting-pool-587.webp 587w" sizes="(min-width: 1440px) 325px, (min-width: 768px) calc(25vw - 44px), calc(50vw - 28px)" width="587" height="392" loading="lazy" decoding="async" />
+                                        <img alt="Blue pool reflecting a sandstone colonnade and open sky" class="w-full h-full object-cover" data-live-photo="water" src="assets/4k/sandstone-reflecting-pool-1600.webp" srcset="assets/live-photos/sandstone-reflecting-pool-360.webp 360w, assets/live-photos/sandstone-reflecting-pool-587.webp 587w, assets/4k/sandstone-reflecting-pool-800.webp 800w, assets/4k/sandstone-reflecting-pool-1600.webp 1600w, assets/4k/sandstone-reflecting-pool-3840.webp 3840w" sizes="(min-width: 1440px) 325px, (min-width: 768px) calc(25vw - 44px), calc(50vw - 28px)" width="587" height="392" loading="lazy" decoding="async" data-photo-master="assets/4k/sandstone-reflecting-pool-3840.webp" />
                                     </div>
                                 </div>
                             </div>
@@ -2485,27 +2491,27 @@ grid-column: auto;
                                 class="gp-original-water-gallery grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
 
                                 <div class="col-span-2 row-span-2 rounded-xl overflow-hidden group">
-                                    <img alt="Long courtyard pool surrounded by illuminated sandstone terraces at night" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-live-photo="night" src="assets/live-photos/courtyard-pool-at-night-587.webp" srcset="assets/live-photos/courtyard-pool-at-night-360.webp 360w, assets/live-photos/courtyard-pool-at-night-587.webp 587w" sizes="(min-width: 1440px) 680px, (min-width: 768px) calc(50vw - 60px), calc(100vw - 40px)" width="587" height="392" loading="lazy" decoding="async" />
+                                    <img alt="Long courtyard pool surrounded by illuminated sandstone terraces at night" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-live-photo="night" src="assets/4k/courtyard-pool-at-night-1600.webp" srcset="assets/live-photos/courtyard-pool-at-night-360.webp 360w, assets/live-photos/courtyard-pool-at-night-587.webp 587w, assets/4k/courtyard-pool-at-night-800.webp 800w, assets/4k/courtyard-pool-at-night-1600.webp 1600w, assets/4k/courtyard-pool-at-night-3840.webp 3840w" sizes="(min-width: 1440px) 680px, (min-width: 768px) calc(50vw - 60px), calc(100vw - 40px)" width="587" height="392" loading="lazy" decoding="async" data-photo-master="assets/4k/courtyard-pool-at-night-3840.webp" />
                                 </div>
 
                                 <div class="rounded-xl overflow-hidden group">
-                                    <img alt="Water cascading from a stone wall into a blue-tiled pool" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-live-photo="water" src="assets/live-photos/stone-wall-cascades-587.webp" srcset="assets/live-photos/stone-wall-cascades-360.webp 360w, assets/live-photos/stone-wall-cascades-587.webp 587w" sizes="(min-width: 1440px) 325px, (min-width: 768px) calc(25vw - 44px), calc(50vw - 28px)" width="587" height="392" loading="lazy" decoding="async" />
+                                    <img alt="Water cascading from a stone wall into a blue-tiled pool" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-live-photo="water" src="assets/4k/stone-wall-cascades-1600.webp" srcset="assets/live-photos/stone-wall-cascades-360.webp 360w, assets/live-photos/stone-wall-cascades-587.webp 587w, assets/4k/stone-wall-cascades-800.webp 800w, assets/4k/stone-wall-cascades-1600.webp 1600w, assets/4k/stone-wall-cascades-3840.webp 3840w" sizes="(min-width: 1440px) 325px, (min-width: 768px) calc(25vw - 44px), calc(50vw - 28px)" width="587" height="392" loading="lazy" decoding="async" data-photo-master="assets/4k/stone-wall-cascades-3840.webp" />
                                 </div>
 
                                 <div class="rounded-xl overflow-hidden group">
-                                    <img alt="Curved turquoise pool with a mosaic in its floor" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-live-photo="water" src="assets/live-photos/curved-mosaic-pool-587.webp" srcset="assets/live-photos/curved-mosaic-pool-360.webp 360w, assets/live-photos/curved-mosaic-pool-587.webp 587w" sizes="(min-width: 1440px) 325px, (min-width: 768px) calc(25vw - 44px), calc(50vw - 28px)" width="587" height="392" loading="lazy" decoding="async" />
+                                    <img alt="Curved turquoise pool with a mosaic in its floor" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-live-photo="water" src="assets/4k/curved-mosaic-pool-1600.webp" srcset="assets/live-photos/curved-mosaic-pool-360.webp 360w, assets/live-photos/curved-mosaic-pool-587.webp 587w, assets/4k/curved-mosaic-pool-800.webp 800w, assets/4k/curved-mosaic-pool-1600.webp 1600w, assets/4k/curved-mosaic-pool-3840.webp 3840w" sizes="(min-width: 1440px) 325px, (min-width: 768px) calc(25vw - 44px), calc(50vw - 28px)" width="587" height="392" loading="lazy" decoding="async" data-photo-master="assets/4k/curved-mosaic-pool-3840.webp" />
                                 </div>
 
                                 <div class="col-span-2 rounded-xl overflow-hidden group">
-                                    <img alt="Wide view of a pool terrace with planted islands and stone paving" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-live-photo="water" src="assets/live-photos/pool-and-planting-islands-587.webp" srcset="assets/live-photos/pool-and-planting-islands-360.webp 360w, assets/live-photos/pool-and-planting-islands-587.webp 587w" sizes="(min-width: 1440px) 680px, (min-width: 768px) calc(50vw - 60px), calc(100vw - 40px)" width="587" height="392" loading="lazy" decoding="async" />
+                                    <img alt="Wide view of a pool terrace with planted islands and stone paving" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-live-photo="water" src="assets/4k/pool-and-planting-islands-1600.webp" srcset="assets/live-photos/pool-and-planting-islands-360.webp 360w, assets/live-photos/pool-and-planting-islands-587.webp 587w, assets/4k/pool-and-planting-islands-800.webp 800w, assets/4k/pool-and-planting-islands-1600.webp 1600w, assets/4k/pool-and-planting-islands-3840.webp 3840w" sizes="(min-width: 1440px) 680px, (min-width: 768px) calc(50vw - 60px), calc(100vw - 40px)" width="587" height="392" loading="lazy" decoding="async" data-photo-master="assets/4k/pool-and-planting-islands-3840.webp" />
                                 </div>
 
                                 <div class="rounded-xl overflow-hidden group">
-                                    <img alt="Two carved stone spouts running water into a feature below" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-live-photo="water" src="assets/live-photos/carved-stone-spouts-587.webp" srcset="assets/live-photos/carved-stone-spouts-360.webp 360w, assets/live-photos/carved-stone-spouts-587.webp 587w" sizes="(min-width: 1440px) 325px, (min-width: 768px) calc(25vw - 44px), calc(50vw - 28px)" width="587" height="392" loading="lazy" decoding="async" />
+                                    <img alt="Two carved stone spouts running water into a feature below" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-live-photo="water" src="assets/4k/carved-stone-spouts-1600.webp" srcset="assets/live-photos/carved-stone-spouts-360.webp 360w, assets/live-photos/carved-stone-spouts-587.webp 587w, assets/4k/carved-stone-spouts-800.webp 800w, assets/4k/carved-stone-spouts-1600.webp 1600w, assets/4k/carved-stone-spouts-3840.webp 3840w" sizes="(min-width: 1440px) 325px, (min-width: 768px) calc(25vw - 44px), calc(50vw - 28px)" width="587" height="392" loading="lazy" decoding="async" data-photo-master="assets/4k/carved-stone-spouts-3840.webp" />
                                 </div>
 
                                 <div class="rounded-xl overflow-hidden group">
-                                    <img alt="Evenly spaced water jets spilling into a blue tiled basin" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-live-photo="water" src="assets/live-photos/linear-water-jets-587.webp" srcset="assets/live-photos/linear-water-jets-360.webp 360w, assets/live-photos/linear-water-jets-587.webp 587w" sizes="(min-width: 1440px) 325px, (min-width: 768px) calc(25vw - 44px), calc(50vw - 28px)" width="587" height="392" loading="lazy" decoding="async" />
+                                    <img alt="Evenly spaced water jets spilling into a blue tiled basin" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-live-photo="water" src="assets/4k/linear-water-jets-1600.webp" srcset="assets/live-photos/linear-water-jets-360.webp 360w, assets/live-photos/linear-water-jets-587.webp 587w, assets/4k/linear-water-jets-800.webp 800w, assets/4k/linear-water-jets-1600.webp 1600w, assets/4k/linear-water-jets-3840.webp 3840w" sizes="(min-width: 1440px) 325px, (min-width: 768px) calc(25vw - 44px), calc(50vw - 28px)" width="587" height="392" loading="lazy" decoding="async" data-photo-master="assets/4k/linear-water-jets-3840.webp" />
                                 </div>
                             </div>
                         </div>
@@ -2617,7 +2623,7 @@ grid-column: auto;
                                 Landscape construction case studies
                             </h3>
                             <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-                                See what we built and how each site shaped the work, from private estate landscaping to hotel and resort projects.
+                                See what we built for hotels, resorts and private estates.
                             </p>
                         </div>
                     </section>
@@ -2653,7 +2659,7 @@ grid-column: auto;
                                 <div role="img"
                                     aria-label="An evening view of the stone terraces at Six Senses Fort Barwara"
                                     class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105"
-                                    style="background-image: url('assets/Ranthambore.jpg')">
+                                    style="background-image:var(--gp-photo-selected,url('assets/4k/ranthambore-1600.webp'));--gp-photo-small:url('assets/4k/ranthambore-800.webp');--gp-photo-medium:url('assets/4k/ranthambore-1600.webp');--gp-photo-full:url('assets/4k/ranthambore-3840.webp')" data-photo-size="wide">
                                 </div>
                                 <div
                                     class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent">
@@ -2697,7 +2703,7 @@ grid-column: auto;
                                     <div class="gp-project-card-photo relative overflow-hidden rounded-2xl mb-4">
                                         <div role="img" aria-label="Girtara courtyard with checkerboard stone paving at dusk"
                                             class="w-full aspect-[4/5] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                                            style="background-image:url('assets/GIRTARA1.jpeg')"></div>
+                                            style="background-image:var(--gp-photo-selected,url('assets/4k/girtara1-1600.webp'));--gp-photo-small:url('assets/4k/girtara1-800.webp');--gp-photo-medium:url('assets/4k/girtara1-1600.webp');--gp-photo-full:url('assets/4k/girtara1-3840.webp')" data-photo-size="card"></div>
                                     </div>
                                     <span
                                         class="font-eyebrow text-xs text-secondary tracking-widest uppercase block mb-2">Private
@@ -2712,7 +2718,7 @@ grid-column: auto;
                                         <div role="img"
                                             aria-label="Six Senses Fort Barwara terraces and stepped water feature"
                                             class="w-full aspect-square bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                                            style="background-image:url('assets/Ranthambore1.jpg')"></div>
+                                            style="background-image:var(--gp-photo-selected,url('assets/4k/ranthambore1-1600.webp'));--gp-photo-small:url('assets/4k/ranthambore1-800.webp');--gp-photo-medium:url('assets/4k/ranthambore1-1600.webp');--gp-photo-full:url('assets/4k/ranthambore1-3840.webp')" data-photo-size="card"></div>
                                     </div>
                                     <span
                                         class="font-eyebrow text-xs text-secondary tracking-widest uppercase block mb-2">Hotels
@@ -2727,7 +2733,7 @@ grid-column: auto;
                                     <div class="gp-project-card-photo relative overflow-hidden rounded-2xl mb-4">
                                         <div role="img" aria-label="Taj Palace Lucknow hotel and planted arrival terraces"
                                             class="w-full aspect-[3/4] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                                            style="background-image:url('assets/TAJ-LUCKNOW.jpg')"></div>
+                                            style="background-image:var(--gp-photo-selected,url('assets/4k/taj-lucknow-1600.webp'));--gp-photo-small:url('assets/4k/taj-lucknow-800.webp');--gp-photo-medium:url('assets/4k/taj-lucknow-1600.webp');--gp-photo-full:url('assets/4k/taj-lucknow-3840.webp')" data-photo-size="card"></div>
                                     </div>
                                     <span
                                         class="font-eyebrow text-xs text-secondary tracking-widest uppercase block mb-2">Hotels
@@ -2818,13 +2824,13 @@ grid-column: auto;
             <div class="page-source case-study-page">
                 <div>
                     <section class="case-study-hero">
-                        <div class="case-study-hero-image" style="background-image:url('assets/GIRTARA2.jpeg')"></div>
+                        <div class="case-study-hero-image" style="background-image:var(--gp-photo-selected,url('assets/4k/girtara2-1600.webp'));--gp-photo-small:url('assets/4k/girtara2-800.webp');--gp-photo-medium:url('assets/4k/girtara2-1600.webp');--gp-photo-full:url('assets/4k/girtara2-3840.webp')" data-photo-size="wide"></div>
                         <div class="case-study-hero-overlay"></div>
                         <div class="case-study-hero-content">
                             <div class="case-study-eyebrow">Case Study / Stone Craftsmanship</div>
                             <h1 class="case-study-title">GIRTARA</h1>
                             <div class="case-study-location">Private estate landscaping · Stonework and fountains</div>
-                            <p class="case-study-intro">Greener Pastures built stone inlay, paving and fountains on a site with difficult ground and limited access.</p>
+                            <p class="case-study-intro">Stone inlay, paving and fountains on difficult ground with limited access.</p>
                         </div>
                     </section>
                     <section class="case-study-section">
@@ -2838,18 +2844,48 @@ grid-column: auto;
                             </div>
                             <div class="case-study-grid gp-case-scope-grid">
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 50% 53%">
+                                        <img data-cms-ignore-image src="assets/4k/girtara-approach-800.webp"
+                                            srcset="assets/4k/girtara-approach-800.webp 800w, assets/4k/girtara-approach-1600.webp 1600w, assets/4k/girtara-approach-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="526" alt="The completed central path leading to the Girtara courtyard entrance." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/girtara-approach-3840.webp" />
+                                        <figcaption>Completed approach</figcaption>
+                                    </figure>
                                     <div class="case-study-stat-number">Access</div>
                                     <div class="case-study-stat-label">Working platforms on uneven ground</div>
                                 </div>
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 48% 56%">
+                                        <img data-cms-ignore-image src="assets/4k/girtara-stone-rim-800.webp"
+                                            srcset="assets/4k/girtara-stone-rim-800.webp 800w, assets/4k/girtara-stone-rim-1600.webp 1600w, assets/4k/girtara-stone-rim-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="480" alt="A close view of the fountain’s shaped stone rim above the planted border." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/girtara-stone-rim-3840.webp" />
+                                        <figcaption>Finished stonework</figcaption>
+                                    </figure>
                                     <div class="case-study-stat-number">Carved stone</div>
                                     <div class="case-study-stat-label">Moving and fitting heavy pieces</div>
                                 </div>
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 50% 69%">
+                                        <img data-cms-ignore-image src="assets/4k/girtara-paving-detail-800.webp"
+                                            srcset="assets/4k/girtara-paving-detail-800.webp 800w, assets/4k/girtara-paving-detail-1600.webp 1600w, assets/4k/girtara-paving-detail-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="374" alt="Alternating light and dark stone slabs in the Girtara courtyard paving." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/girtara-paving-detail-3840.webp" />
+                                    </figure>
                                     <div class="case-study-stat-number">Inlay and paving</div>
                                     <div class="case-study-stat-label">Setting out the stone patterns</div>
                                 </div>
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 50% 63%">
+                                        <img data-cms-ignore-image src="assets/4k/girtara2-800.webp"
+                                            srcset="assets/4k/girtara2-800.webp 800w, assets/4k/girtara2-1600.webp 1600w, assets/4k/girtara2-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="600" alt="The patterned fountain basin lit from beneath its stone rim, with low planting around it." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/girtara2-3840.webp" />
+                                    </figure>
                                     <div class="case-study-stat-number">Fountains</div>
                                     <div class="case-study-stat-label">Stone edges and surrounding planting</div>
                                 </div>
@@ -2907,9 +2943,9 @@ grid-column: auto;
                                 <div class="case-study-highlight-text">Level checks let the crew keep the paving pattern and fountain edges aligned.</div>
                                 <figure class="gp-case-detail gp-case-detail--girtara" data-cms-ignore>
                                     <div class="gp-case-detail__photo">
-                                        <img data-cms-ignore-image src="assets/GIRTARA2.jpeg"
+                                        <img data-cms-ignore-image src="assets/4k/girtara2-1600.webp"
                                             width="1280" height="960" loading="lazy" decoding="async"
-                                            alt="Shaped stone rim around a fountain, with planting outside the basin." />
+                                            alt="Shaped stone rim around a fountain, with planting outside the basin." srcset="assets/4k/girtara2-800.webp 800w, assets/4k/girtara2-1600.webp 1600w, assets/4k/girtara2-3840.webp 3840w" sizes="(min-width: 1440px) 735px, (min-width: 960px) 52vw, calc(100vw - 40px)" data-photo-master="assets/4k/girtara2-3840.webp" />
                                     </div>
                                     <figcaption>The shaped stone rim defines the edge between the fountain basin and the planting.</figcaption>
                                 </figure>
@@ -2933,14 +2969,14 @@ grid-column: auto;
             <div class="page-source case-study-page">
                 <div>
                     <section class="case-study-hero">
-                        <div class="case-study-hero-image" style="background-image:url('assets/Ranthambore1.jpg')">
+                        <div class="case-study-hero-image" style="background-image:var(--gp-photo-selected,url('assets/4k/ranthambore1-1600.webp'));--gp-photo-small:url('assets/4k/ranthambore1-800.webp');--gp-photo-medium:url('assets/4k/ranthambore1-1600.webp');--gp-photo-full:url('assets/4k/ranthambore1-3840.webp')" data-photo-size="wide">
                         </div>
                         <div class="case-study-hero-overlay"></div>
                         <div class="case-study-hero-content">
                             <div class="case-study-eyebrow">Case Study / Heritage landscape construction</div>
                             <h1 class="case-study-title">SIX SENSES<br> FORT BARWARA</h1>
                             <div class="case-study-location">Rajasthan, India · Heritage Hospitality</div>
-                            <p class="case-study-intro">Greener Pastures built terraces, paths and water features, and installed planting across the steep site of this Rajasthan fort.</p>
+                            <p class="case-study-intro">Terraces, paths, planting and water features on the fort’s steep site.</p>
                         </div>
                     </section>
                     <section class="case-study-section">
@@ -2953,18 +2989,47 @@ grid-column: auto;
                             </div>
                             <div class="case-study-grid gp-case-scope-grid">
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 56% 50%">
+                                        <img data-cms-ignore-image src="assets/4k/ranthambore-800.webp"
+                                            srcset="assets/4k/ranthambore-800.webp 800w, assets/4k/ranthambore-1600.webp 1600w, assets/4k/ranthambore-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="534" alt="Stairs and terraced paths connecting the different elevations of Fort Barwara." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/ranthambore-3840.webp" />
+                                    </figure>
                                     <div class="case-study-stat-number">Levels</div>
                                     <div class="case-study-stat-label">Setting out the terraces</div>
                                 </div>
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 56% 59%">
+                                        <img data-cms-ignore-image src="assets/4k/fort-barwara-retaining-walls-800.webp"
+                                            srcset="assets/4k/fort-barwara-retaining-walls-800.webp 800w, assets/4k/fort-barwara-retaining-walls-1600.webp 1600w, assets/4k/fort-barwara-retaining-walls-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="506" alt="Sandstone walls and steps below the upper fort terrace." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/fort-barwara-retaining-walls-3840.webp" />
+                                        <figcaption>Completed terracing</figcaption>
+                                    </figure>
                                     <div class="case-study-stat-number">Civil work</div>
                                     <div class="case-study-stat-label">Coordination with structural teams</div>
                                 </div>
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 50% 62%">
+                                        <img data-cms-ignore-image src="assets/4k/ranthambore1-800.webp"
+                                            srcset="assets/4k/ranthambore1-800.webp 800w, assets/4k/ranthambore1-1600.webp 1600w, assets/4k/ranthambore1-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="600" alt="Lit stone basins stepping down through the Fort Barwara garden." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/ranthambore1-3840.webp" />
+                                    </figure>
                                     <div class="case-study-stat-number">Water</div>
                                     <div class="case-study-stat-label">Drainage and stepped features</div>
                                 </div>
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 50% 56%">
+                                        <img data-cms-ignore-image src="assets/4k/fort-barwara-planting-800.webp"
+                                            srcset="assets/4k/fort-barwara-planting-800.webp 800w, assets/4k/fort-barwara-planting-1600.webp 1600w, assets/4k/fort-barwara-planting-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="534" alt="Layered planting flanking the stepped sandstone water axis at Fort Barwara." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/fort-barwara-planting-3840.webp" />
+                                    </figure>
                                     <div class="case-study-stat-number">Planting</div>
                                     <div class="case-study-stat-label">Soil preparation and installation</div>
                                 </div>
@@ -3049,9 +3114,9 @@ grid-column: auto;
                                 <div class="case-study-highlight-text">The terrace levels set the route for paving, drainage and the stepped water features.</div>
                                 <figure class="gp-case-detail gp-case-detail--fortbarwara" data-cms-ignore>
                                     <div class="gp-case-detail__photo">
-                                        <img data-cms-ignore-image src="assets/Ranthambore1.jpg"
+                                        <img data-cms-ignore-image src="assets/4k/ranthambore1-1600.webp"
                                             width="1400" height="1050" loading="lazy" decoding="async"
-                                            alt="A series of illuminated fountain basins surrounded by planted beds." />
+                                            alt="A series of illuminated fountain basins surrounded by planted beds." srcset="assets/4k/ranthambore1-800.webp 800w, assets/4k/ranthambore1-1600.webp 1600w, assets/4k/ranthambore1-3840.webp 3840w" sizes="(min-width: 1440px) 735px, (min-width: 960px) 52vw, calc(100vw - 40px)" data-photo-master="assets/4k/ranthambore1-3840.webp" />
                                     </div>
                                     <figcaption>The fountain basins step down the slope between the planted beds.</figcaption>
                                 </figure>
@@ -3075,13 +3140,13 @@ grid-column: auto;
             <div class="page-source case-study-page">
                 <div>
                     <section class="case-study-hero">
-                        <div class="case-study-hero-image" style="background-image:url('assets/TAJ-PALACE.jpg')"></div>
+                        <div class="case-study-hero-image" style="background-image:var(--gp-photo-selected,url('assets/4k/taj-palace-1600.webp'));--gp-photo-small:url('assets/4k/taj-palace-800.webp');--gp-photo-medium:url('assets/4k/taj-palace-1600.webp');--gp-photo-full:url('assets/4k/taj-palace-3840.webp')" data-photo-size="wide"></div>
                         <div class="case-study-hero-overlay"></div>
                         <div class="case-study-hero-content">
                             <div class="case-study-eyebrow">Case Study / Hotel landscape construction</div>
                             <h1 class="case-study-title">TAJ PALACE<br> LUCKNOW</h1>
                             <div class="case-study-location">Lucknow, India · Hospitality</div>
-                            <p class="case-study-intro">Greener Pastures coordinated landscape works from the hotel entrance to its upper pool terrace.</p>
+                            <p class="case-study-intro">We coordinated landscape works from the entrance to the upper pool terrace.</p>
                         </div>
                     </section>
                     <section class="case-study-section">
@@ -3095,18 +3160,48 @@ grid-column: auto;
                             </div>
                             <div class="case-study-grid gp-case-scope-grid">
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 43% 63%">
+                                        <img data-cms-ignore-image src="assets/4k/taj-lucknow-arrival-800.webp"
+                                            srcset="assets/4k/taj-lucknow-arrival-800.webp 800w, assets/4k/taj-lucknow-arrival-1600.webp 1600w, assets/4k/taj-lucknow-arrival-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="408" alt="The hotel entrance and planted areas at its base." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/taj-lucknow-arrival-3840.webp" />
+                                    </figure>
                                     <div class="case-study-stat-number">Arrival</div>
                                     <div class="case-study-stat-label">Ground-level landscape</div>
                                 </div>
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 57% 59%">
+                                        <img data-cms-ignore-image src="assets/4k/taj-lucknow-grounds-800.webp"
+                                            srcset="assets/4k/taj-lucknow-grounds-800.webp 800w, assets/4k/taj-lucknow-grounds-1600.webp 1600w, assets/4k/taj-lucknow-grounds-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="230" alt="An overview of the planted grounds and paved connections near the hotel." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/taj-lucknow-grounds-3840.webp" />
+                                        <figcaption>Grounds overview</figcaption>
+                                    </figure>
                                     <div class="case-study-stat-number">Ramps</div>
                                     <div class="case-study-stat-label">Connections between levels</div>
                                 </div>
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 62% 59%">
+                                        <img data-cms-ignore-image src="assets/4k/taj-lucknow-raised-grounds-800.webp"
+                                            srcset="assets/4k/taj-lucknow-raised-grounds-800.webp 800w, assets/4k/taj-lucknow-raised-grounds-1600.webp 1600w, assets/4k/taj-lucknow-raised-grounds-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="412" alt="Raised outdoor areas and planting beside the lower hotel wings." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/taj-lucknow-raised-grounds-3840.webp" />
+                                        <figcaption>Exterior overview</figcaption>
+                                    </figure>
                                     <div class="case-study-stat-number">Podium</div>
                                     <div class="case-study-stat-label">Raised outdoor areas</div>
                                 </div>
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 62% 73%">
+                                        <img data-cms-ignore-image src="assets/4k/taj-palace-800.webp"
+                                            srcset="assets/4k/taj-palace-800.webp 800w, assets/4k/taj-palace-1600.webp 1600w, assets/4k/taj-palace-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="533" alt="A view of a pool bordered by a deck and warm timber finishes." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/taj-palace-3840.webp" />
+                                    </figure>
                                     <div class="case-study-stat-number">Pool terrace</div>
                                     <div class="case-study-stat-label">Landscape at the upper level</div>
                                 </div>
@@ -3183,18 +3278,48 @@ grid-column: auto;
                             <h2 class="case-study-heading">Civil work and landscape finishes</h2>
                             <div class="case-study-grid gp-case-scope-grid">
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 54% 53%">
+                                        <img data-cms-ignore-image src="assets/4k/taj-lucknow-800.webp"
+                                            srcset="assets/4k/taj-lucknow-800.webp 800w, assets/4k/taj-lucknow-1600.webp 1600w, assets/4k/taj-lucknow-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="457" alt="The hotel exterior showing the relationships between the surrounding buildings and grounds." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/taj-lucknow-3840.webp" />
+                                        <figcaption>Hotel exterior</figcaption>
+                                    </figure>
                                     <div class="case-study-stat-number">Civil work</div>
                                     <div class="case-study-stat-label">Ground and terrace levels</div>
                                 </div>
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 56% 71%">
+                                        <img data-cms-ignore-image src="assets/4k/taj-pool-paving-800.webp"
+                                            srcset="assets/4k/taj-pool-paving-800.webp 800w, assets/4k/taj-pool-paving-1600.webp 1600w, assets/4k/taj-pool-paving-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="396" alt="The paved pool surround and its junction with the water edge." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/taj-pool-paving-3840.webp" />
+                                    </figure>
                                     <div class="case-study-stat-number">Hardscape</div>
                                     <div class="case-study-stat-label">Paving and outdoor surfaces</div>
                                 </div>
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 70% 61%">
+                                        <img data-cms-ignore-image src="assets/4k/taj-pool-finishes-800.webp"
+                                            srcset="assets/4k/taj-pool-finishes-800.webp 800w, assets/4k/taj-pool-finishes-1600.webp 1600w, assets/4k/taj-pool-finishes-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="646" alt="Timber slats beside the pool edge." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/taj-pool-finishes-3840.webp" />
+                                    </figure>
                                     <div class="case-study-stat-number">Finishes</div>
                                     <div class="case-study-stat-label">Details and transitions across levels</div>
                                 </div>
                                 <div class="case-study-stat">
+                                    <figure class="gp-scope-image" style="--gp-scope-focus: 43% 72%">
+                                        <img data-cms-ignore-image src="assets/4k/taj-lucknow-planting-800.webp"
+                                            srcset="assets/4k/taj-lucknow-planting-800.webp 800w, assets/4k/taj-lucknow-planting-1600.webp 1600w, assets/4k/taj-lucknow-planting-3840.webp 3840w"
+                                            sizes="(max-width: 355px) calc(100vw - 48px), (max-width: 840px) calc(50vw - 32px), (max-width: 1440px) calc(25vw - 37px), 325px"
+                                            width="800" height="298" alt="Planting and tree cover in the grounds below the hotel." decoding="async" loading="lazy"
+                                            data-photo-master="assets/4k/taj-lucknow-planting-3840.webp" />
+                                        <figcaption>Completed planting</figcaption>
+                                    </figure>
                                     <div class="case-study-stat-number">Irrigation and planting</div>
                                     <div class="case-study-stat-label">Coordinated landscape installation</div>
                                 </div>
@@ -3230,7 +3355,7 @@ grid-column: auto;
                         </h1>
                         <p
                             class="font-editorial-italic text-editorial-italic text-on-surface-variant max-w-3xl mx-auto">
-                            See selected hotel, resort and corporate campus landscaping clients, alongside our private estate work.
+                            Selected hotel, resort and corporate clients, plus private estate projects.
                         </p>
                     </div>
                 </section>
@@ -3274,10 +3399,10 @@ grid-column: auto;
                                 class="font-eyebrow text-eyebrow text-on-surface-variant uppercase tracking-widest mb-6 block">Get in touch</span>
                             <h1
                                 class="font-headline-lg-mobile text-headline-lg-mobile md:font-display-ml md:text-display-ml text-primary max-w-4xl md:max-w-3xl mb-8 leading-[1.05] text-[42px] md:text-[58px] lg:text-[64px]">
-                                Discuss your<br class="hidden sm:block" /> landscape project
+                                Discuss your project
                             </h1>
                             <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
-                                Speak to our landscape construction team in Noida about a site in Delhi NCR or elsewhere in India. Share the location, what you need built and when.
+                                Tell our Noida team where the site is, what you need built and when.
                             </p>
                         </div>
                     </section>
@@ -3631,6 +3756,22 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
             </section>
         </div>
     </div>
+    <script>
+        if (document.documentElement.dataset.photoQuality === '4k') {
+            for (const image of document.querySelectorAll('img[data-photo-master]')) {
+                image.removeAttribute('srcset');
+                image.removeAttribute('sizes');
+                image.src = image.dataset.photoMaster;
+            }
+        }
+        const heroPoster = document.querySelector('video[data-photo-master]');
+        if (document.documentElement.dataset.photoQuality === '4k' ||
+            matchMedia('(min-width: 1800px), (min-width: 1200px) and (min-resolution: 2dppx)').matches) {
+            heroPoster.poster = heroPoster.dataset.photoMaster;
+        } else if (matchMedia('(max-width: 700px) and (max-resolution: 1.5dppx)').matches) {
+            heroPoster.poster = heroPoster.dataset.photoSmall;
+        }
+    </script>
     <script>
             (function () {
                 'use strict';
@@ -4009,7 +4150,79 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     img.src = url;
                 }
 
-                function loadCms() { try { cms = JSON.parse(localStorage.getItem(STORAGE) || '{}') } catch (e) { cms = {} }; document.querySelectorAll('[data-cms-key]').forEach(el => { const v = cms[el.dataset.cmsKey]; if (v != null) el.textContent = v }); document.querySelectorAll('[data-cms-image]').forEach(el => { setCmsImage(el, cms[el.dataset.cmsImage]) }); document.querySelectorAll('[data-cms-bg]').forEach(el => { const v = cms[el.dataset.cmsBg]; if (v) el.style.backgroundImage = 'url(\'' + v.replace(/'/g, "\\'") + '\')' }) }
+                // Older saves contain every field, including copies of the former defaults.
+                // Keep authored values in those saves while letting unchanged fields use the refreshed content.
+                const previousCmsDefaults = {
+                    "home::text::3": "A landscape contractor for the whole site",
+                    "about::text::2": "We work as a landscape contractor alongside the architects, project managers and owners of hotels, estates and workplaces.",
+                    "about::text::3": "How we build from your drawings",
+                    "softscape::text::1": "Planting that suits the site",
+                    "softscape::text::4": "As a landscape planting contractor, we prepare the ground and install trees, shrubs, turf and groundcover from your project team’s planting plans.",
+                    "hardscape::text::2": "Stonework that shapes the site",
+                    "hardscape::text::3": "As a hardscape contractor, we build driveways, paths, courtyards and decks from your project team’s drawings. Our work includes stone paving, setting levels, and detailing joints and edges.",
+                    "irrigation::text::1": "Water where the landscape needs it",
+                    "irrigation::text::4": "We install drip lines and sprinklers to suit the planting, site levels and available water supply. We can coordinate installation with your wider landscape work.",
+                    "pools::text::1": "Water features built into the landscape",
+                    "pools::text::4": "Swimming pool construction",
+                    "pools::text::5": "We build swimming pools, fountains and water features to your project team’s drawings and specifications.",
+                    "projects::text::3": "See what we built and how each site shaped the work, from private estate landscaping to hotel and resort projects.",
+                    "girtara::text::1": "Greener Pastures built stone inlay, paving and fountains on a site with difficult ground and limited access.",
+                    "fortbarwara::text::1": "Greener Pastures built terraces, paths and water features, and installed planting across the steep site of this Rajasthan fort.",
+                    "tajpalace::text::1": "Greener Pastures coordinated landscape works from the hotel entrance to its upper pool terrace.",
+                    "clients::text::2": "See selected hotel, resort and corporate campus landscaping clients, alongside our private estate work.",
+                    "contact::text::1": "Discuss your landscape project",
+                    "contact::text::2": "Speak to our landscape construction team in Noida about a site in Delhi NCR or elsewhere in India. Share the location, what you need built and when.",
+                    "home::image::0": "assets/live-photos/circular-stone-terrace-587.webp",
+                    "about::image::0": "assets/live-photos/terraced-stone-courtyard-1600.webp",
+                    "softscape::image::0": "assets/live-photos/planted-courtyard-500.webp",
+                    "hardscape::image::0": "assets/live-photos/circular-stone-terrace-587.webp",
+                    "irrigation::image::0": "assets/live-photos/lawn-sprinklers-587.webp",
+                    "pools::image::0": "assets/live-photos/pool-terrace-at-dusk-1600.webp",
+                    "pools::image::1": "assets/live-photos/sandstone-reflecting-pool-587.webp",
+                    "pools::image::2": "assets/live-photos/courtyard-pool-at-night-587.webp",
+                    "pools::image::3": "assets/live-photos/stone-wall-cascades-587.webp",
+                    "pools::image::4": "assets/live-photos/curved-mosaic-pool-587.webp",
+                    "pools::image::5": "assets/live-photos/pool-and-planting-islands-587.webp",
+                    "pools::image::6": "assets/live-photos/carved-stone-spouts-587.webp",
+                    "pools::image::7": "assets/live-photos/linear-water-jets-587.webp",
+                    "projects::bg::0": "assets/Ranthambore.jpg",
+                    "projects::bg::1": "assets/GIRTARA1.jpeg",
+                    "projects::bg::2": "assets/Ranthambore1.jpg",
+                    "projects::bg::3": "assets/TAJ-LUCKNOW.jpg",
+                    "girtara::bg::0": "assets/GIRTARA2.jpeg",
+                    "fortbarwara::bg::0": "assets/Ranthambore1.jpg",
+                    "tajpalace::bg::0": "assets/TAJ-PALACE.jpg"
+                };
+
+                function loadCms() {
+                    try {
+                        const saved = JSON.parse(localStorage.getItem(STORAGE) || '{}');
+                        cms = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+                    } catch {
+                        cms = {};
+                    }
+
+                    for (const [key, previous] of Object.entries(previousCmsDefaults)) {
+                        const saved = cms[key];
+                        if (saved === previous ||
+                            (key.includes('::image::') && saved === new URL(previous, document.baseURI).href)) {
+                            delete cms[key];
+                        }
+                    }
+
+                    document.querySelectorAll('[data-cms-key]').forEach(el => {
+                        const value = cms[el.dataset.cmsKey];
+                        if (value != null && value !== el.textContent.trim()) el.textContent = value;
+                    });
+                    document.querySelectorAll('[data-cms-image]').forEach(el => {
+                        setCmsImage(el, cms[el.dataset.cmsImage]);
+                    });
+                    document.querySelectorAll('[data-cms-bg]').forEach(el => {
+                        const value = cms[el.dataset.cmsBg];
+                        const current = (el.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/) || [])[1];
+                        if (value && value !== current) el.style.backgroundImage = 'url("' + value.replace(/"/g, '\\"') + '")';
+                    });
+                }
                 function indexCms() { pages.forEach(pg => { let i = 0; pg.querySelectorAll('h1,h2,h3,h4,p,button,a,span').forEach(el => { if (el.closest('[data-cms-ignore]') || el.closest('.material-symbols-outlined') || el.querySelector('.material-symbols-outlined') || el.closest('#globalNav') || el.closest('.site-footer') || el.closest('.cms-panel')) return; if (!el.textContent.trim()) return; if (!el.dataset.cmsKey) el.dataset.cmsKey = pg.dataset.page + '::text::' + (i++) }); pg.querySelectorAll('img:not([data-cms-ignore-image])').forEach((img, j) => { if (!img.dataset.cmsImage) img.dataset.cmsImage = pg.dataset.page + '::image::' + j }); pg.querySelectorAll('[style*="background-image"]').forEach((el, j) => { if (!el.dataset.cmsBg) el.dataset.cmsBg = pg.dataset.page + '::bg::' + j }) }) }
                 function renderCms() { const list = document.getElementById('cmsList'); list.innerHTML = ''; const pg = document.querySelector('.spa-page[data-page="' + cmsPage + '"]'); if (!pg) return; const els = [...pg.querySelectorAll('[data-cms-key]')].filter(el => el.getAttribute('aria-hidden') !== 'true'); els.forEach((el, i) => { const key = el.dataset.cmsKey; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>' + el.tagName + ' · ' + (el.textContent.trim().slice(0, 55) || 'Untitled') + '</label><textarea></textarea>'; field.querySelector('textarea').value = cms[key] ?? el.textContent.trim(); field.querySelector('textarea').addEventListener('input', e => { el.textContent = e.target.value }); list.appendChild(field) }); pg.querySelectorAll('[data-cms-image]').forEach((img, i) => { const key = img.dataset.cmsImage; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>IMAGE ' + (i + 1) + '</label><input type="url" placeholder="Image URL">'; const input = field.querySelector('input'); input.value = cms[key] ?? img.src; input.addEventListener('input', e => setCmsImage(img, e.target.value)); list.appendChild(field) }); pg.querySelectorAll('[data-cms-bg]').forEach((el, i) => { const key = el.dataset.cmsBg; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>BACKGROUND IMAGE ' + (i + 1) + '</label><input type="url" placeholder="Image URL">'; const input = field.querySelector('input'); const current = (el.style.backgroundImage.match(/url\([\"\']?(.*?)[\"\']?\)/) || [])[1] || ''; input.value = cms[key] ?? current; input.addEventListener('input', e => el.style.backgroundImage = 'url(\'' + e.target.value.replace(/'/g, "\\'") + '\')'); list.appendChild(field) }) }
                 function openCms() { indexCms(); document.getElementById('cmsPanel').classList.add('open'); document.getElementById('cmsPanel').setAttribute('aria-hidden', 'false'); document.body.classList.add('cms-editing'); cmsPage = current; buildCmsPages(); renderCms() }
