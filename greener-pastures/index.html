@@ -204,56 +204,6 @@
             transition: transform 0.3s ease;
         }
 
-        .marquee-container {
-            overflow: hidden;
-            white-space: nowrap;
-            position: relative;
-            display: flex;
-        }
-
-        .marquee-content {
-            display: inline-flex;
-            animation: marquee 30s linear infinite;
-        }
-
-        .marquee-content.reverse {
-            animation: marquee-reverse 35s linear infinite;
-        }
-
-        @keyframes marquee {
-            0% {
-                transform: translateX(0%);
-            }
-
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-
-        @keyframes marquee-reverse {
-            0% {
-                transform: translateX(-50%);
-            }
-
-            100% {
-                transform: translateX(0%);
-            }
-        }
-
-        .text-outline {
-            -webkit-text-stroke: 2px currentColor;
-            color: transparent;
-        }
-
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
         body {
             background-color: theme('colors.background');
             color: theme('colors.on-background');
@@ -1669,7 +1619,7 @@ grid-column: auto;
             .spa-page .fade-up { opacity: 1; transform: none; }
         }
     </style>
-    <link rel="stylesheet" href="refinements.css">
+    <link rel="stylesheet" href="refinements.css?v=20261214-3">
 </head>
 
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
@@ -1788,7 +1738,7 @@ grid-column: auto;
                     </div>
                 </section>
                 <section
-                    class="gp-home-summary w-full bg-surface-container-low py-20 px-margin-mobile md:px-gutter border-y border-outline-variant/20">
+                    class="gp-home-summary w-full bg-surface-container-low py-20 px-margin-mobile md:px-gutter">
                     <div class="max-w-max-width mx-auto gp-service-strip" aria-label="Landscape construction services">
                             <a class="gp-service-link" href="#hardscape" data-route="hardscape" data-cms-ignore>
                                 <span class="material-symbols-outlined gp-service-symbol" aria-hidden="true" data-cms-ignore>grid_view</span>
@@ -1854,28 +1804,51 @@ grid-column: auto;
                 </section>
 
                 <section
-                    class="gp-about-summary bg-surface-container-low py-24 px-margin-mobile md:px-gutter rounded-t-section-radius relative z-30 mt-section-overlap border-t border-outline-variant/20">
-                    <div class="max-w-max-width mx-auto gp-process-strip" data-gp-art-reveal>
-                        <div class="gp-project-step">
-                            <span class="material-symbols-outlined gp-process-symbol" aria-hidden="true" data-cms-ignore>description</span>
-                            <h3>Scope</h3>
-                            <p>Review the plans and agree on the work to be built.</p>
-                        </div>
-                        <div class="gp-project-step">
-                            <span class="material-symbols-outlined gp-process-symbol" aria-hidden="true" data-cms-ignore>straighten</span>
-                            <h3>Site</h3>
-                            <p>Coordinate access, levels and the sequence of trades.</p>
-                        </div>
-                        <div class="gp-project-step">
-                            <span class="material-symbols-outlined gp-process-symbol" aria-hidden="true" data-cms-ignore>handyman</span>
-                            <h3>Build</h3>
-                            <p>Bring together stonework, services and planting.</p>
-                        </div>
-                        <div class="gp-project-step">
-                            <span class="material-symbols-outlined gp-process-symbol" aria-hidden="true" data-cms-ignore>fact_check</span>
-                            <h3>Handover</h3>
-                            <p>Walk through the work and agree on next steps.</p>
-                        </div>
+                    class="gp-about-summary bg-surface-container-low py-24 px-margin-mobile md:px-gutter rounded-t-section-radius relative z-30 mt-section-overlap">
+                    <div class="max-w-max-width mx-auto">
+                        <h2 id="project-journey" class="gp-process-heading" data-cms-ignore>How a project takes shape</h2>
+                        <ol class="gp-process-strip" role="list" aria-labelledby="project-journey">
+                            <li class="gp-project-step" data-gp-art-reveal>
+                                <div class="gp-stage-marker" aria-hidden="true" data-cms-ignore>
+                                    <span class="material-symbols-outlined gp-process-symbol" aria-hidden="true" data-cms-ignore>description</span>
+                                    <span class="gp-stage-number">01</span>
+                                </div>
+                                <div class="gp-stage-copy">
+                                    <h3>Scope</h3>
+                                    <p>Review the plans and agree on the work to be built.</p>
+                                </div>
+                            </li>
+                            <li class="gp-project-step" data-gp-art-reveal>
+                                <div class="gp-stage-marker" aria-hidden="true" data-cms-ignore>
+                                    <span class="material-symbols-outlined gp-process-symbol" aria-hidden="true" data-cms-ignore>straighten</span>
+                                    <span class="gp-stage-number">02</span>
+                                </div>
+                                <div class="gp-stage-copy">
+                                    <h3>Site</h3>
+                                    <p>Coordinate access, levels and the sequence of trades.</p>
+                                </div>
+                            </li>
+                            <li class="gp-project-step" data-gp-art-reveal>
+                                <div class="gp-stage-marker" aria-hidden="true" data-cms-ignore>
+                                    <span class="material-symbols-outlined gp-process-symbol" aria-hidden="true" data-cms-ignore>handyman</span>
+                                    <span class="gp-stage-number">03</span>
+                                </div>
+                                <div class="gp-stage-copy">
+                                    <h3>Build</h3>
+                                    <p>Bring together stonework, services and planting.</p>
+                                </div>
+                            </li>
+                            <li class="gp-project-step" data-gp-art-reveal>
+                                <div class="gp-stage-marker" aria-hidden="true" data-cms-ignore>
+                                    <span class="material-symbols-outlined gp-process-symbol" aria-hidden="true" data-cms-ignore>fact_check</span>
+                                    <span class="gp-stage-number">04</span>
+                                </div>
+                                <div class="gp-stage-copy">
+                                    <h3>Handover</h3>
+                                    <p>Walk through the work and agree on next steps.</p>
+                                </div>
+                            </li>
+                        </ol>
                     </div>
                 </section>
 
@@ -1886,23 +1859,21 @@ grid-column: auto;
                 class="page-source bg-background text-on-background antialiased selection:bg-moss-accent selection:text-primary">
 
                 <section
-                    class="gp-intro gp-service-intro gp-service-art-intro min-h-screen bg-surface flex flex-col justify-end px-margin-mobile md:px-gutter pb-24 pt-48 relative overflow-hidden">
-                        <div class="gp-service-art gp-service-art--softscape" aria-hidden="true" data-cms-ignore>
-                            <span class="gp-service-art__guide"></span>
-                            <span class="gp-service-art__subject">
-                                <span class="gp-service-art__piece"></span>
-                                <span class="gp-service-art__piece"></span>
-                                <span class="gp-service-art__piece"></span>
-                                <span class="gp-service-art__piece"></span>
-                            </span>
-                            <span class="gp-service-art__symbol material-symbols-outlined">eco</span>
+                    class="gp-intro gp-service-intro gp-service-photo-opening min-h-screen bg-surface flex flex-col justify-end px-margin-mobile md:px-gutter pb-24 pt-48 relative overflow-hidden">
+                    <div class="gp-service-opening-grid">
+                        <div class="gp-service-opening-copy z-10 relative">
+                            <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-8">SERVICES</p>
+                            <h2 class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Planting that suits the site</h2>
+                            <h1
+                                class="font-display-xl text-display-xl text-primary uppercase tracking-tighter break-words max-w-5xl">
+                                SOFTSCAPE / 02</h1>
                         </div>
-                    <div class="max-w-max-width mx-auto w-full z-10 relative">
-                        <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-8">- SERVICES</p>
-                        <h2 class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Planting that suits the site</h2>
-                        <h1
-                            class="font-display-xl text-display-xl text-primary uppercase tracking-tighter break-words max-w-5xl">
-                            SOFTSCAPE / 02</h1>
+                        <figure class="gp-service-visual">
+                            <div class="gp-photo-frame gp-photo-frame--landscape">
+                                <img data-cms-ignore-image alt="Layered shrubs and flowering plants at the edge of a lawn" class="gp-photo" data-live-photo="plants" src="assets/live-photos/layered-garden-planting-587.webp" srcset="assets/live-photos/layered-garden-planting-360.webp 360w, assets/live-photos/layered-garden-planting-587.webp 587w" sizes="(min-width: 1300px) 550px, (min-width: 950px) 43vw, calc(100vw - 2.5rem)" width="587" height="392" loading="lazy" decoding="async" />
+                            </div>
+                            <figcaption>Low flowering plants sit in front of taller shrubs along the lawn.</figcaption>
+                        </figure>
                     </div>
 
                     <div
@@ -1913,7 +1884,7 @@ grid-column: auto;
                     class="gp-section bg-background rounded-t-[5rem] mt-section-overlap relative z-20 py-24 px-margin-mobile md:px-gutter">
                     <div class="max-w-max-width mx-auto gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                         <figure class="gp-photo-frame gp-photo-frame--landscape">
-                            <img alt="Layered shrubs and flowering plants at the edge of a lawn" class="gp-photo" data-live-photo="plants" src="assets/live-photos/layered-garden-planting-587.webp" srcset="assets/live-photos/layered-garden-planting-360.webp 360w, assets/live-photos/layered-garden-planting-587.webp 587w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" width="587" height="392" loading="lazy" decoding="async" />
+                            <img class="gp-photo" alt="Trees and layered shrubs around a path in a planted courtyard" data-live-photo="plants" src="assets/live-photos/planted-courtyard-500.webp" width="500" height="375" loading="lazy" decoding="async" />
                         </figure>
                         <div class="flex flex-col gap-6 max-w-xl">
                             <h3 class="font-editorial-italic text-editorial-italic text-primary">Build from the soil up
@@ -1939,7 +1910,7 @@ grid-column: auto;
                     class="gp-section bg-olive rounded-t-[5rem] mt-section-overlap relative z-30 py-32 px-margin-mobile md:px-gutter">
                     <div class="max-w-max-width mx-auto">
                         <div class="mb-16 flex flex-col items-center text-center">
-                            <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-4">- EXPERTISE</p>
+                            <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-4">EXPERTISE</p>
                             <h2
                                 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase">
 
@@ -1990,7 +1961,7 @@ grid-column: auto;
                             <div
                                 class="bg-surface-container/50 p-8 rounded-3xl border border-outline-variant/20 hover:bg-surface-container transition-colors duration-300">
                                 <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;">sports_golf</span>
+                                    style="font-variation-settings: 'FILL' 0;">texture</span>
                                 <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Artificial Turf</h3>
                                 <p class="font-body-md text-body-md text-on-surface-variant">Install artificial turf where it suits the intended use and approved specification.</p>
                             </div>
@@ -2015,7 +1986,7 @@ grid-column: auto;
                             <div
                                 class="bg-surface-container/50 p-8 rounded-3xl border border-outline-variant/20 hover:bg-surface-container transition-colors duration-300">
                                 <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;">wall_art</span>
+                                    style="font-variation-settings: 'FILL' 0;">yard</span>
                                 <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Green Walls</h3>
                                 <p class="font-body-md text-body-md text-on-surface-variant">Install vertical planting where ground-level space is limited.</p>
                             </div>
@@ -2032,27 +2003,24 @@ grid-column: auto;
                 <div>
 
                     <section
-                        class="gp-intro gp-service-intro gp-service-art-intro min-h-screen bg-surface flex flex-col justify-end pb-32 pt-40 px-margin-mobile md:px-gutter rounded-t-section-radius relative overflow-hidden">
-                        <div class="gp-service-art gp-service-art--hardscape" aria-hidden="true" data-cms-ignore>
-                            <span class="gp-service-art__guide"></span>
-                            <span class="gp-service-art__subject">
-                                <span class="gp-service-art__piece"></span>
-                                <span class="gp-service-art__piece"></span>
-                                <span class="gp-service-art__piece"></span>
-                                <span class="gp-service-art__piece"></span>
-                            </span>
-                            <span class="gp-service-art__symbol material-symbols-outlined">grid_view</span>
-                        </div>
-                        <div class="max-w-max-width mx-auto w-full relative z-10">
-                            <span class="font-eyebrow text-eyebrow text-secondary uppercase block mb-8">-
-                                SERVICES</span>
-                            <div class="font-editorial-italic text-editorial-italic text-on-surface mb-6 max-w-3xl">
-                                Stonework, paving and built outdoor features
+                        class="gp-intro gp-service-intro gp-service-photo-opening min-h-screen bg-surface flex flex-col justify-end pb-32 pt-40 px-margin-mobile md:px-gutter rounded-t-section-radius relative overflow-hidden">
+                        <div class="gp-service-opening-grid">
+                            <div class="gp-service-opening-copy relative z-10">
+                                <span class="font-eyebrow text-eyebrow text-secondary uppercase block mb-8">SERVICES</span>
+                                <div class="font-editorial-italic text-editorial-italic text-on-surface mb-6 max-w-3xl">
+                                    Stonework, paving and built outdoor features
+                                </div>
+                                <h1
+                                    class="font-display-xl text-display-xl text-primary uppercase md:text-display-xl text-headline-lg-mobile leading-none">
+                                    HARDSCAPE / 01
+                                </h1>
                             </div>
-                            <h1
-                                class="font-display-xl text-display-xl text-primary uppercase md:text-display-xl text-headline-lg-mobile leading-none">
-                                HARDSCAPE / 01
-                            </h1>
+                            <figure class="gp-service-visual">
+                                <div class="gp-photo-frame gp-photo-frame--landscape">
+                                    <img data-cms-ignore-image alt="Curving bands of pale stone paving across an open courtyard" class="gp-photo" data-live-photo="landscape" src="assets/live-photos/curved-stone-paving-587.webp" srcset="assets/live-photos/curved-stone-paving-360.webp 360w, assets/live-photos/curved-stone-paving-587.webp 587w" sizes="(min-width: 1300px) 550px, (min-width: 950px) 43vw, calc(100vw - 2.5rem)" width="587" height="392" loading="lazy" decoding="async" />
+                                </div>
+                                <figcaption>The curves in the paving follow the edge of the courtyard steps.</figcaption>
+                            </figure>
                         </div>
 
                         <div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none"
@@ -2064,7 +2032,7 @@ grid-column: auto;
                         class="gp-section bg-surface-bright py-32 px-margin-mobile md:px-gutter rounded-t-section-radius mt-section-overlap relative z-20">
                         <div class="max-w-max-width mx-auto gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
                             <figure class="gp-photo-frame gp-photo-frame--landscape">
-                                <img alt="Curving bands of pale stone paving across an open courtyard" class="gp-photo" data-live-photo="landscape" src="assets/live-photos/curved-stone-paving-587.webp" srcset="assets/live-photos/curved-stone-paving-360.webp 360w, assets/live-photos/curved-stone-paving-587.webp 587w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" width="587" height="392" loading="lazy" decoding="async" />
+                                <img class="gp-photo" alt="Circular paving and steps beside curved lawns and planting beds" data-live-photo="landscape" src="assets/live-photos/circular-stone-terrace-587.webp" width="587" height="392" loading="lazy" decoding="async" srcset="assets/live-photos/circular-stone-terrace-360.webp 360w, assets/live-photos/circular-stone-terrace-587.webp 587w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" />
                             </figure>
                             <div class="flex flex-col justify-center">
                                 <h2
@@ -2095,22 +2063,21 @@ grid-column: auto;
                 class="page-source bg-background text-on-background antialiased selection:bg-moss-accent selection:text-primary">
 
                 <section
-                    class="gp-intro gp-service-intro gp-service-art-intro min-h-screen bg-surface flex flex-col justify-end px-margin-mobile md:px-gutter pb-24 pt-48 relative overflow-hidden">
-                        <div class="gp-service-art gp-service-art--irrigation" aria-hidden="true" data-cms-ignore>
-                            <span class="gp-service-art__guide"></span>
-                            <span class="gp-service-art__subject">
-                                <span class="gp-service-art__piece"></span>
-                                <span class="gp-service-art__piece"></span>
-                                <span class="gp-service-art__piece"></span>
-                            </span>
-                            <span class="gp-service-art__symbol material-symbols-outlined">water_drop</span>
+                    class="gp-intro gp-service-intro gp-service-photo-opening min-h-screen bg-surface flex flex-col justify-end px-margin-mobile md:px-gutter pb-24 pt-48 relative overflow-hidden">
+                    <div class="gp-service-opening-grid">
+                        <div class="gp-service-opening-copy z-10 relative">
+                            <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-8">SERVICES</p>
+                            <h2 class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Water where the landscape needs it</h2>
+                            <h1
+                                class="font-display-xl text-display-xl text-primary uppercase tracking-tighter break-words max-w-5xl">
+                                IRRIGATION / 03</h1>
                         </div>
-                    <div class="max-w-max-width mx-auto w-full z-10 relative">
-                        <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-8">- SERVICES</p>
-                        <h2 class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Water where the landscape needs it</h2>
-                        <h1
-                            class="font-display-xl text-display-xl text-primary uppercase tracking-tighter break-words max-w-5xl">
-                            IRRIGATION / 03</h1>
+                        <figure class="gp-service-visual">
+                            <div class="gp-photo-frame gp-photo-frame--landscape">
+                                <img data-cms-ignore-image class="gp-photo" alt="A drop of water forming beneath a black irrigation tube just above the soil" data-live-photo="plants" src="assets/live-photos/drip-line-detail-587.webp" width="587" height="392" loading="lazy" decoding="async" />
+                            </div>
+                            <figcaption>A drip line releases water close to the soil.</figcaption>
+                        </figure>
                     </div>
                     <div
                         class="absolute top-1/4 right-[-10%] w-1/2 h-1/2 bg-sage/20 rounded-full blur-[120px] pointer-events-none">
@@ -2155,7 +2122,7 @@ grid-column: auto;
                     class="gp-section bg-olive rounded-t-[5rem] mt-section-overlap relative z-30 py-32 px-margin-mobile md:px-gutter">
                     <div class="max-w-max-width mx-auto">
                         <div class="mb-16 flex flex-col items-center text-center">
-                            <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-4">- EXPERTISE</p>
+                            <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-4">EXPERTISE</p>
                             <h2
                                 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase">
 
@@ -2321,20 +2288,9 @@ grid-column: auto;
                 class="page-source bg-background text-on-background selection:bg-moss-accent selection:text-primary min-h-screen flex flex-col antialiased">
                 <div class="flex-grow pt-32 md:pt-40">
 
-                    <section class="gp-water-opening gp-service-art-intro w-full max-w-max-width mx-auto px-margin-mobile md:px-gutter pb-32">
-                        <div class="gp-service-art gp-service-art--pools" aria-hidden="true" data-cms-ignore>
-                            <span class="gp-service-art__guide"></span>
-                            <span class="gp-service-art__subject">
-                                <span class="gp-service-art__piece"></span>
-                                <span class="gp-service-art__piece"></span>
-                                <span class="gp-service-art__piece"></span>
-                                <span class="gp-service-art__piece"></span>
-                                <span class="gp-service-art__piece"></span>
-                            </span>
-                            <span class="gp-service-art__symbol material-symbols-outlined">waves</span>
-                        </div>
+                    <section class="gp-water-opening w-full max-w-max-width mx-auto px-margin-mobile md:px-gutter pb-32">
                         <div class="mb-8">
-                            <span class="font-eyebrow text-eyebrow text-secondary">- SERVICES</span>
+                            <span class="font-eyebrow text-eyebrow text-secondary">SERVICES</span>
                         </div>
                         <h2 class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Water features built into the landscape</h2>
                         <h1
@@ -2357,9 +2313,12 @@ grid-column: auto;
                                     Discuss your pool or water feature <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                                 </a>
                             </div>
-                            <div class="gp-photo-frame gp-photo-frame--wide md:col-span-7">
-                                <img alt="Illuminated pool terrace edged by timber decking and planters at dusk" class="w-full object-contain" data-live-photo="night" src="assets/live-photos/pool-terrace-at-dusk-1600.webp" srcset="assets/live-photos/pool-terrace-at-dusk-480.webp 480w, assets/live-photos/pool-terrace-at-dusk-768.webp 768w, assets/live-photos/pool-terrace-at-dusk-1120.webp 1120w, assets/live-photos/pool-terrace-at-dusk-1600.webp 1600w" sizes="(min-width: 1440px) 800px, (min-width: 768px) calc(58vw - 72px), calc(100vw - 40px)" width="1600" height="904" loading="lazy" decoding="async" />
-                            </div>
+                            <figure class="gp-service-visual md:col-span-7">
+                                <div class="gp-photo-frame gp-photo-frame--wide">
+                                    <img alt="Illuminated pool terrace edged by timber decking and planters at dusk" class="w-full object-contain" data-live-photo="night" src="assets/live-photos/pool-terrace-at-dusk-1600.webp" srcset="assets/live-photos/pool-terrace-at-dusk-480.webp 480w, assets/live-photos/pool-terrace-at-dusk-768.webp 768w, assets/live-photos/pool-terrace-at-dusk-1120.webp 1120w, assets/live-photos/pool-terrace-at-dusk-1600.webp 1600w" sizes="(min-width: 1440px) 800px, (min-width: 768px) calc(58vw - 72px), calc(100vw - 40px)" width="1600" height="904" loading="lazy" decoding="async" />
+                                </div>
+                                <figcaption>The deck and planted borders frame the pool terrace at dusk.</figcaption>
+                            </figure>
                         </div>
                     </section>
 
@@ -2588,8 +2547,7 @@ grid-column: auto;
                 <div>
 
                     <section
-                        class="gp-intro gp-projects-intro bg-surface pt-32 pb-24 px-margin-mobile md:px-gutter max-w-max-width mx-auto min-h-[716px] flex flex-col justify-center gp-folio-intro">
-                        <span class="gp-portfolio-plan" aria-hidden="true" data-cms-ignore data-gp-art-reveal><span class="gp-portfolio-path"></span><span class="gp-portfolio-bed"></span><span class="gp-portfolio-measure"></span></span>
+                        class="gp-intro gp-projects-intro bg-surface pt-32 pb-24 px-margin-mobile md:px-gutter max-w-max-width mx-auto min-h-[716px] flex flex-col justify-center">
                         <div class="fade-up max-w-4xl">
                             <span class="font-eyebrow text-eyebrow uppercase text-secondary block mb-6 tracking-widest">
                                 Selected work
@@ -2608,9 +2566,8 @@ grid-column: auto;
 
                     <section
                         class="gp-project-filters bg-surface-container-low py-6 px-margin-mobile md:px-gutter sticky top-[80px] z-40 border-y border-outline-variant/20 -mt-section-overlap relative z-30 rounded-t-[5rem]">
-                        <div class="max-w-max-width mx-auto overflow-x-auto no-scrollbar">
-                            <div class="flex gap-4 min-w-max pb-2 gp-filter-rail" role="group" aria-label="Filter project case studies">
-                                <span class="material-symbols-outlined gp-filter-symbol" aria-hidden="true" data-cms-ignore>tune</span>
+                        <div class="max-w-max-width mx-auto">
+                            <div class="flex flex-wrap gap-2 gp-filter-rail" role="group" aria-label="Filter project case studies">
                                 <button type="button" data-project-filter="all" aria-pressed="true" aria-controls="projectResults"
                                     class="bg-primary text-on-primary px-6 py-2 rounded-full font-body-md text-sm whitespace-nowrap">All
                                     Projects</button>
@@ -2635,7 +2592,7 @@ grid-column: auto;
                     <section data-project-featured class="gp-project-featured bg-surface-container-low pb-24 px-margin-mobile md:px-gutter">
                         <div class="max-w-max-width mx-auto">
                             <div
-                                class="fade-up projects-featured relative w-full aspect-[4/5] sm:aspect-[5/4] md:aspect-video rounded-3xl overflow-hidden group">
+                                data-gp-art-reveal class="fade-up projects-featured relative w-full aspect-[4/5] sm:aspect-[5/4] md:aspect-video rounded-3xl overflow-hidden group">
                                 <div role="img"
                                     aria-label="An evening view of the stone terraces at Six Senses Fort Barwara"
                                     class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105"
@@ -2675,7 +2632,6 @@ grid-column: auto;
                             </h3>
                             <p class="sr-only" role="status" data-cms-ignore data-project-status></p>
                             <p class="text-center font-body-md text-on-surface-variant" data-cms-ignore data-project-empty hidden>
-                                <span class="gp-empty-art" aria-hidden="true"><span class="material-symbols-outlined gp-empty-symbol" aria-hidden="true" data-cms-ignore>search</span></span>
                                 There are no case studies in this category yet. Choose another category to see more projects.
                             </p>
                             <div id="projectResults" class="gp-project-cards">
@@ -2802,7 +2758,7 @@ grid-column: auto;
                         <div class="case-study-hero-image" style="background-image:url('assets/GIRTARA2.jpeg')"></div>
                         <div class="case-study-hero-overlay"></div>
                         <div class="case-study-hero-content">
-                            <div class="case-study-eyebrow"><span class="material-symbols-outlined gp-case-symbol" aria-hidden="true" data-cms-ignore>grid_4x4</span>- Case Study / Stone Craftsmanship</div>
+                            <div class="case-study-eyebrow">Case Study / Stone Craftsmanship</div>
                             <h1 class="case-study-title">GIRTARA</h1>
                             <div class="case-study-location">Stone Craftsmanship · Landscape Execution</div>
                             <p class="case-study-intro">Hand-cut stone, detailed inlay and water features across a demanding site.</p>
@@ -2810,7 +2766,7 @@ grid-column: auto;
                     </section>
                     <section class="case-study-section">
                         <div class="case-study-container">
-                            <div class="case-study-section-label">- Project Overview</div>
+                            <div class="case-study-section-label">Project Overview</div>
                             <h2 class="case-study-heading">Detailed stonework on difficult terrain
                             </h2>
                             <div class="case-study-copy">
@@ -2839,7 +2795,7 @@ grid-column: auto;
                     </section>
                     <section class="case-study-section case-study-challenge">
                         <div class="case-study-container">
-                            <div class="case-study-section-label">- The Challenge</div>
+                            <div class="case-study-section-label">The Challenge</div>
                             <h2 class="case-study-heading">Moving heavy stone with limited access</h2>
                             <div class="case-study-copy">
                                 <p>The team moved heavy stone by hand across difficult ground while keeping the pieces aligned to the layout.</p>
@@ -2850,7 +2806,7 @@ grid-column: auto;
                     <section class="case-study-section">
                         <div class="case-study-container case-study-execution">
                             <div>
-                                <div class="case-study-section-label">- Execution</div>
+                                <div class="case-study-section-label">Execution</div>
                                 <h2 class="case-study-heading">From site access to the final finish</h2>
                             </div>
                             <div class="case-study-timeline">
@@ -2879,25 +2835,27 @@ grid-column: auto;
                     </section>
                     <section class="case-study-section">
                         <div class="case-study-container">
-                            <div class="case-study-section-label">- The Result</div>
+                            <div class="case-study-section-label">The Result</div>
                             <h2 class="case-study-heading">Paving and fountains finished as a whole</h2>
                             <div class="case-study-copy">
                                 <p>The stone inlay, paving and fountains follow one layout across the site despite the changes in terrain and the limits on access.</p>
                             </div>
-                            <div class="case-study-highlight gp-case-highlight">
+                            <div class="case-study-highlight gp-case-evidence">
                                 <div class="case-study-highlight-text">Checked levels and careful stone placement carried the design through to the finish.</div>
-                                <div class="gp-case-drawing gp-case-drawing--inlay" aria-hidden="true" data-cms-ignore>
-                                    <div class="gp-case-drawing__field">
-                                        <span class="gp-inlay-grid"></span>
-                                        <span class="gp-inlay-centre gp-case-drawing__trace"></span>
+                                <figure class="gp-case-detail gp-case-detail--girtara" data-cms-ignore>
+                                    <div class="gp-case-detail__photo">
+                                        <img data-cms-ignore-image src="assets/GIRTARA2.jpeg"
+                                            width="1280" height="960" loading="lazy" decoding="async"
+                                            alt="Shaped stone rim around a fountain, with planting outside the basin." />
                                     </div>
-                                </div>
+                                    <figcaption>The shaped stone rim defines the edge between the fountain basin and the planting.</figcaption>
+                                </figure>
                             </div>
                         </div>
                     </section>
                     <section class="case-study-section case-study-cta">
                         <div class="case-study-container">
-                            <div class="case-study-section-label">- Continue Exploring</div>
+                            <div class="case-study-section-label">Continue Exploring</div>
                             <h2 class="case-study-heading mx-auto">Have a complex landscape to execute?</h2>
                             <div class="case-study-buttons"><a href="#projects" data-route="projects"
                                     class="case-study-btn case-study-btn-primary">Back to Projects</a><a href="#contact"
@@ -2917,7 +2875,7 @@ grid-column: auto;
                         </div>
                         <div class="case-study-hero-overlay"></div>
                         <div class="case-study-hero-content">
-                            <div class="case-study-eyebrow"><span class="material-symbols-outlined gp-case-symbol" aria-hidden="true" data-cms-ignore>terrain</span>- Case Study / Terrain &amp; Engineering</div>
+                            <div class="case-study-eyebrow">Case Study / Terrain &amp; Engineering</div>
                             <h1 class="case-study-title">SIX SENSES<br> FORT BARWARA</h1>
                             <div class="case-study-location">Rajasthan, India · Heritage Hospitality</div>
                             <p class="case-study-intro">Terraces, paving and planting built around the levels of a 14th-century fort.</p>
@@ -2925,7 +2883,7 @@ grid-column: auto;
                     </section>
                     <section class="case-study-section">
                         <div class="case-study-container">
-                            <div class="case-study-section-label">- Project Overview</div>
+                            <div class="case-study-section-label">Project Overview</div>
                             <h2 class="case-study-heading">Building across a heritage site</h2>
                             <div class="case-study-copy">
                                 <p>Six Senses Fort Barwara occupies a 14th-century fort in Rajasthan. The site’s steep changes in level shaped the landscape work.</p>
@@ -2953,7 +2911,7 @@ grid-column: auto;
                     </section>
                     <section class="case-study-section case-study-challenge">
                         <div class="case-study-container">
-                            <div class="case-study-section-label">- The Challenge</div>
+                            <div class="case-study-section-label">The Challenge</div>
                             <h2 class="case-study-heading">Setting levels before starting the landscape</h2>
                             <div class="case-study-copy">
                                 <p>Landscape work had to follow the level changes while leaving room for drainage, services and structural connections.</p>
@@ -2964,7 +2922,7 @@ grid-column: auto;
                     <section class="case-study-section">
                         <div class="case-study-container case-study-execution">
                             <div>
-                                <div class="case-study-section-label">- Execution Sequence</div>
+                                <div class="case-study-section-label">Execution Sequence</div>
                                 <h2 class="case-study-heading">From setting out to planting</h2>
                             </div>
                             <div class="case-study-timeline">
@@ -3019,29 +2977,29 @@ grid-column: auto;
                     </section>
                     <section class="case-study-section">
                         <div class="case-study-container">
-                            <div class="case-study-section-label">- The Result</div>
+                            <div class="case-study-section-label">The Result</div>
                             <h2 class="case-study-heading">Terraces, water features and planting across the site</h2>
                             <div class="case-study-copy">
                                 <p>The finished works follow the fort’s changes in level. Terraces and hardscape connect to the water features and planting, with drainage worked into the construction.
                                 </p>
                             </div>
-                            <div class="case-study-highlight gp-case-highlight">
+                            <div class="case-study-highlight gp-case-evidence">
                                 <div class="case-study-highlight-text">Level management → Civil structure → Drainage →
                                     Hardscape → Landscape.</div>
-                                <div class="gp-case-drawing gp-case-drawing--terraces" aria-hidden="true" data-cms-ignore>
-                                    <div class="gp-case-drawing__field">
-                                        <span class="gp-terrace-contours"></span>
-                                        <span class="gp-terrace-steps gp-case-drawing__trace">
-                                            <i></i><i></i><i></i><i></i>
-                                        </span>
+                                <figure class="gp-case-detail gp-case-detail--fortbarwara" data-cms-ignore>
+                                    <div class="gp-case-detail__photo">
+                                        <img data-cms-ignore-image src="assets/Ranthambore1.jpg"
+                                            width="1400" height="1050" loading="lazy" decoding="async"
+                                            alt="A series of illuminated fountain basins surrounded by planted beds." />
                                     </div>
-                                </div>
+                                    <figcaption>The fountain basins step down the slope between the planted beds.</figcaption>
+                                </figure>
                             </div>
                         </div>
                     </section>
                     <section class="case-study-section case-study-cta">
                         <div class="case-study-container">
-                            <div class="case-study-section-label">- Continue Exploring</div>
+                            <div class="case-study-section-label">Continue Exploring</div>
                             <h2 class="case-study-heading mx-auto">See more landscape construction projects</h2>
                             <div class="case-study-buttons"><a href="#projects" data-route="projects"
                                     class="case-study-btn case-study-btn-primary">Back to Projects</a><a href="#contact"
@@ -3060,7 +3018,7 @@ grid-column: auto;
                         <div class="case-study-hero-image" style="background-image:url('assets/TAJ-PALACE.jpg')"></div>
                         <div class="case-study-hero-overlay"></div>
                         <div class="case-study-hero-content">
-                            <div class="case-study-eyebrow"><span class="material-symbols-outlined gp-case-symbol" aria-hidden="true" data-cms-ignore>water</span>- Case Study / Integrated Execution</div>
+                            <div class="case-study-eyebrow">Case Study / Integrated Execution</div>
                             <h1 class="case-study-title">TAJ PALACE<br> LUCKNOW</h1>
                             <div class="case-study-location">Lucknow, India · Hospitality</div>
                             <p class="case-study-intro">Landscape construction from the ground-level arrival to an elevated pool terrace.</p>
@@ -3068,7 +3026,7 @@ grid-column: auto;
                     </section>
                     <section class="case-study-section">
                         <div class="case-study-container">
-                            <div class="case-study-section-label">- Project Overview</div>
+                            <div class="case-study-section-label">Project Overview</div>
                             <h2 class="case-study-heading">One landscape across changing levels
                             </h2>
                             <div class="case-study-copy">
@@ -3097,7 +3055,7 @@ grid-column: auto;
                     </section>
                     <section class="case-study-section case-study-challenge">
                         <div class="case-study-container">
-                            <div class="case-study-section-label">- The Challenge</div>
+                            <div class="case-study-section-label">The Challenge</div>
                             <h2 class="case-study-heading">Keeping the work connected across levels
                             </h2>
                             <div class="case-study-copy">
@@ -3108,7 +3066,7 @@ grid-column: auto;
                     <section class="case-study-section">
                         <div class="case-study-container case-study-execution">
                             <div>
-                                <div class="case-study-section-label">- Execution Sequence</div>
+                                <div class="case-study-section-label">Execution Sequence</div>
                                 <h2 class="case-study-heading">From the arrival area to the pool terrace</h2>
                             </div>
                             <div class="case-study-timeline">
@@ -3163,7 +3121,7 @@ grid-column: auto;
                     </section>
                     <section class="case-study-section">
                         <div class="case-study-container">
-                            <div class="case-study-section-label">- Five Integrated Disciplines</div>
+                            <div class="case-study-section-label">Five Integrated Disciplines</div>
                             <h2 class="case-study-heading">How the work came together</h2>
                             <div class="case-study-grid">
                                 <div class="case-study-stat">
@@ -3183,22 +3141,15 @@ grid-column: auto;
                                     <div class="case-study-stat-label">Irrigation &amp; Planting</div>
                                 </div>
                             </div>
-                            <div class="case-study-highlight gp-case-highlight">
+                            <div class="case-study-highlight">
                                 <div class="case-study-highlight-text">Ground Level → Arrival → Ramps → Podium → Banquet
                                     → Terraces → Water Features → Pool Terrace.</div>
-                                <div class="gp-case-drawing gp-case-drawing--waterline" aria-hidden="true" data-cms-ignore>
-                                    <div class="gp-case-drawing__field">
-                                        <span class="gp-taj-datum" aria-hidden="true"></span>
-                                        <span class="gp-taj-rise gp-case-drawing__trace"></span>
-                                        <span class="gp-taj-water"><i></i><i></i><i></i></span>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </section>
                     <section class="case-study-section case-study-cta">
                         <div class="case-study-container">
-                            <div class="case-study-section-label">- Continue Exploring</div>
+                            <div class="case-study-section-label">Continue Exploring</div>
                             <h2 class="case-study-heading mx-auto">Have a multi-level site to build?</h2>
                             <div class="case-study-buttons"><a href="#projects" data-route="projects"
                                     class="case-study-btn case-study-btn-primary">Back to Projects</a><a href="#contact"
@@ -3227,44 +3178,28 @@ grid-column: auto;
                         </p>
                     </div>
                 </section>
-                <section
-                    class="gp-clients-rail bg-primary text-sage py-12 -mt-section-overlap relative z-10 overflow-hidden border-y border-outline-variant/20">
-                    <div class="gp-rail-tools" data-cms-ignore>
-                        <label class="gp-rail-toggle"><input type="checkbox"> <span class="material-symbols-outlined gp-art-pause" aria-hidden="true" data-cms-ignore>pause</span><span class="material-symbols-outlined gp-art-play" aria-hidden="true" data-cms-ignore>play_arrow</span><span class="gp-art-pause" aria-hidden="true">Pause client names</span><span class="gp-art-play" aria-hidden="true">Resume client names</span><span class="sr-only">Pause client names</span></label>
-                    </div>
-                    <div class="marquee-container mb-6">
-                        <div
-                            class="marquee-content flex gap-8 items-center px-4 font-headline-lg text-headline-lg text-outline">
-                            <span>RADISSON</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
-                            <span>ALSTOM</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
-                            <span>TECH MAHINDRA</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
-                            <span>STERLING HOLIDAY</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
-                            <span>COUNTRY INN &amp; SUITES</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
-                            <span>COCA-COLA</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
-                            <div class="gp-client-repeat" aria-hidden="true"><span>RADISSON</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
-                            <span>ALSTOM</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
-                            <span>TECH MAHINDRA</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
-                            <span>STERLING HOLIDAY</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
-                            <span>COUNTRY INN &amp; SUITES</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
-                            <span>COCA-COLA</span> <span class="text-sage text-3xl" aria-hidden="true">•</span></div>
-                        </div>
-                    </div>
-                    <div class="marquee-container">
-                        <div
-                            class="marquee-content reverse flex gap-8 items-center px-4 font-headline-lg text-headline-lg text-sage">
-                            <span>RITZ RESORT</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
-                            <span>ESPIRE GROUP</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
-                            <span>SIX SENSES</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
-                            <span>WIPRO TECHNOLOGIES</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
-                            <span>JUBILANT LIFE SCIENCES</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
-                            <span>LOTUS HERBALS</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
-                            <div class="gp-client-repeat" aria-hidden="true"><span>RITZ RESORT</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
-                            <span>ESPIRE GROUP</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
-                            <span>SIX SENSES</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
-                            <span>WIPRO TECHNOLOGIES</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
-                            <span>JUBILANT LIFE SCIENCES</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
-                            <span>LOTUS HERBALS</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span></div>
-                        </div>
+                <section class="gp-clients-rail bg-primary text-sage relative z-10">
+                    <div class="max-w-max-width mx-auto">
+                        <h2 id="selected-clients" class="gp-clients-heading" data-cms-ignore>Selected clients</h2>
+                        <ul class="gp-client-index" role="list" aria-labelledby="selected-clients">
+                            <li><span data-cms-key="clients::text::3">RADISSON</span></li>
+                            <li><span data-cms-key="clients::text::5">ALSTOM</span></li>
+                            <li><span data-cms-key="clients::text::7">TECH MAHINDRA</span></li>
+                            <li><span data-cms-key="clients::text::9">STERLING HOLIDAY</span></li>
+                            <li><span data-cms-key="clients::text::11">COUNTRY INN &amp; SUITES</span></li>
+                            <li><span data-cms-key="clients::text::13">COCA-COLA</span></li>
+                            <li><span data-cms-key="clients::text::27">RITZ RESORT</span></li>
+                            <li><span data-cms-key="clients::text::29">ESPIRE GROUP</span></li>
+                            <li>
+                                <a class="gp-client-case" href="#fortbarwara" data-route="fortbarwara" aria-label="Six Senses Fort Barwara case study">
+                                    <span data-cms-key="clients::text::31">SIX SENSES</span>
+                                    <span class="material-symbols-outlined" aria-hidden="true" data-cms-ignore>arrow_outward</span>
+                                </a>
+                            </li>
+                            <li><span data-cms-key="clients::text::33">WIPRO TECHNOLOGIES</span></li>
+                            <li><span data-cms-key="clients::text::35">JUBILANT LIFE SCIENCES</span></li>
+                            <li><span data-cms-key="clients::text::37">LOTUS HERBALS</span></li>
+                        </ul>
                     </div>
                 </section>
 
@@ -3297,7 +3232,7 @@ grid-column: auto;
                             <div class="flex flex-col space-y-12">
                                 <div>
                                     <h2 class="font-editorial-italic text-editorial-italic text-primary mb-8">Contact our Noida office</h2>
-                                    <p class="font-body-md text-body-md text-on-surface-variant">For project enquiries, share the site location, scope and construction programme with our team.</p>
+                                    <p class="font-body-md text-body-md text-on-surface-variant">Find our studio in Sector 18, Noida.</p>
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
 
@@ -3309,6 +3244,13 @@ grid-column: auto;
                                             Ansals Fortune Arcade,<br />
                                             Block K, Sector 18 Noida - 201301
                                         </address>
+                                        <a class="gp-map-action" data-cms-ignore
+                                            href="https://www.google.com/maps/search/?api=1&amp;query=Ansals+Fortune+Arcade+Sector+18+Noida+201301"
+                                            target="_blank" rel="noopener noreferrer">
+                                            <span class="material-symbols-outlined " aria-hidden="true" data-cms-ignore>location_on</span>
+                                            Get directions
+                                            <span class="material-symbols-outlined " aria-hidden="true" data-cms-ignore>arrow_outward</span>
+                                        </a>
                                     </div>
 
                                     <div>
@@ -3403,13 +3345,6 @@ grid-column: auto;
                             referrerpolicy="no-referrer-when-downgrade" title="Greener Pastures location">
                         </iframe>
 
-                        <a class="gp-map-action" data-cms-ignore
-                            href="https://www.google.com/maps/search/?api=1&amp;query=Ansals+Fortune+Arcade+Sector+18+Noida+201301"
-                            target="_blank" rel="noopener noreferrer">
-                            <span class="material-symbols-outlined " aria-hidden="true" data-cms-ignore>location_on</span>
-                            Open Noida office in Maps
-                            <span class="material-symbols-outlined " aria-hidden="true" data-cms-ignore>arrow_outward</span>
-                        </a>
                     </section>
 
                     <section
@@ -3417,8 +3352,7 @@ grid-column: auto;
                         <div class="max-w-3xl mx-auto">
                             <div class="text-center mb-16">
                                 <span
-                                    class="font-eyebrow text-eyebrow text-secondary uppercase tracking-widest mb-4 block">-
-                                    Common Inquiries</span>
+                                    class="font-eyebrow text-eyebrow text-secondary uppercase tracking-widest mb-4 block">Common Inquiries</span>
                                 <h2
                                     class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">
                                     Frequently Asked Questions</h2>
@@ -3574,10 +3508,6 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 <p>© 2026 Greener Pastures. ALL RIGHTS RESERVED.</p>
 <a class="footer-name-link" data-route="home" href="#home" aria-label="Greener Pastures home"></a>
 </div>
-<div class="flex gap-4" aria-hidden="true">
-<span class="material-symbols-outlined">eco</span>
-<span class="material-symbols-outlined">nature</span>
-</div>
 </div>
 </div>
 </footer>
@@ -3641,7 +3571,6 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 const drawerBackground = [nav, app, document.querySelector('.site-footer')];
                 const heroVideo = app.querySelector('[data-page="home"] video');
                 const videoControl = document.getElementById('heroVideoToggle');
-                const clientRail = app.querySelector('.gp-clients-rail');
                 let heroInView = !('IntersectionObserver' in window);
                 let explicitlyPlaying = false;
                 const anchorRoutes = { inquiry: 'pools', 'irrigation-inquiry': 'irrigation', 'contact-inquiry': 'contact' };
@@ -3799,8 +3728,6 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                             if (entry.target === heroVideo) {
                                 heroInView = entry.isIntersecting;
                                 syncHeroPlayback();
-                            } else if (entry.target === clientRail) {
-                                clientRail.classList.toggle('gp-art-in-view', entry.isIntersecting);
                             } else if (entry.isIntersecting) {
                                 entry.target.classList.add('gp-art-in-view');
                                 observer.unobserve(entry.target);
@@ -3808,10 +3735,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                         });
                     }, { threshold: 0.12 });
                     observer.observe(heroVideo);
-                    observer.observe(clientRail);
                     app.querySelectorAll('[data-gp-art-reveal]').forEach(element => observer.observe(element));
-                } else {
-                    clientRail.classList.add('gp-art-in-view');
                 }
 
                 reducedMotion.addEventListener('change', syncHeroPlayback);
@@ -3852,7 +3776,11 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     });
                     projectStatus.textContent = matches === 1 ? '1 matching case study.' : matches + ' matching case studies.';
                 }
-                filterButtons.forEach(button => button.addEventListener('click', () => filterProjects(button.dataset.projectFilter)));
+                filterButtons.forEach(button => {
+                    const category = button.dataset.projectFilter;
+                    button.hidden = category !== 'all' && !projectCards.some(card => card.dataset.projectCategory === category);
+                    button.addEventListener('click', () => filterProjects(category));
+                });
 
                 app.querySelectorAll('.accordion-item button').forEach(button => {
                     button.addEventListener('click', () => {
@@ -3892,8 +3820,8 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 }
 
                 function loadCms() { try { cms = JSON.parse(localStorage.getItem(STORAGE) || '{}') } catch (e) { cms = {} }; document.querySelectorAll('[data-cms-key]').forEach(el => { const v = cms[el.dataset.cmsKey]; if (v != null) el.textContent = v }); document.querySelectorAll('[data-cms-image]').forEach(el => { setCmsImage(el, cms[el.dataset.cmsImage]) }); document.querySelectorAll('[data-cms-bg]').forEach(el => { const v = cms[el.dataset.cmsBg]; if (v) el.style.backgroundImage = 'url(\'' + v.replace(/'/g, "\\'") + '\')' }) }
-                function indexCms() { pages.forEach(pg => { let i = 0; pg.querySelectorAll('h1,h2,h3,h4,p,button,a,span').forEach(el => { if (el.closest('[data-cms-ignore]') || el.closest('.material-symbols-outlined') || el.querySelector('.material-symbols-outlined') || el.closest('#globalNav') || el.closest('.site-footer') || el.closest('.cms-panel')) return; if (!el.textContent.trim()) return; if (!el.dataset.cmsKey) el.dataset.cmsKey = pg.dataset.page + '::text::' + (i++) }); pg.querySelectorAll('img').forEach((img, j) => { if (!img.dataset.cmsImage) img.dataset.cmsImage = pg.dataset.page + '::image::' + j }); pg.querySelectorAll('[style*="background-image"]').forEach((el, j) => { if (!el.dataset.cmsBg) el.dataset.cmsBg = pg.dataset.page + '::bg::' + j }) }) }
-                function renderCms() { const list = document.getElementById('cmsList'); list.innerHTML = ''; const pg = document.querySelector('.spa-page[data-page="' + cmsPage + '"]'); if (!pg) return; const els = [...pg.querySelectorAll('[data-cms-key]')].filter(el => !el.closest('.gp-client-repeat') && el.getAttribute('aria-hidden') !== 'true'); els.forEach((el, i) => { const key = el.dataset.cmsKey; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>' + el.tagName + ' · ' + (el.textContent.trim().slice(0, 55) || 'Untitled') + '</label><textarea></textarea>'; field.querySelector('textarea').value = cms[key] ?? el.textContent.trim(); field.querySelector('textarea').addEventListener('input', e => { el.textContent = e.target.value }); list.appendChild(field) }); pg.querySelectorAll('[data-cms-image]').forEach((img, i) => { const key = img.dataset.cmsImage; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>IMAGE ' + (i + 1) + '</label><input type="url" placeholder="Image URL">'; const input = field.querySelector('input'); input.value = cms[key] ?? img.src; input.addEventListener('input', e => setCmsImage(img, e.target.value)); list.appendChild(field) }); pg.querySelectorAll('[data-cms-bg]').forEach((el, i) => { const key = el.dataset.cmsBg; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>BACKGROUND IMAGE ' + (i + 1) + '</label><input type="url" placeholder="Image URL">'; const input = field.querySelector('input'); const current = (el.style.backgroundImage.match(/url\([\"\']?(.*?)[\"\']?\)/) || [])[1] || ''; input.value = cms[key] ?? current; input.addEventListener('input', e => el.style.backgroundImage = 'url(\'' + e.target.value.replace(/'/g, "\\'") + '\')'); list.appendChild(field) }) }
+                function indexCms() { pages.forEach(pg => { let i = 0; pg.querySelectorAll('h1,h2,h3,h4,p,button,a,span').forEach(el => { if (el.closest('[data-cms-ignore]') || el.closest('.material-symbols-outlined') || el.querySelector('.material-symbols-outlined') || el.closest('#globalNav') || el.closest('.site-footer') || el.closest('.cms-panel')) return; if (!el.textContent.trim()) return; if (!el.dataset.cmsKey) el.dataset.cmsKey = pg.dataset.page + '::text::' + (i++) }); pg.querySelectorAll('img:not([data-cms-ignore-image])').forEach((img, j) => { if (!img.dataset.cmsImage) img.dataset.cmsImage = pg.dataset.page + '::image::' + j }); pg.querySelectorAll('[style*="background-image"]').forEach((el, j) => { if (!el.dataset.cmsBg) el.dataset.cmsBg = pg.dataset.page + '::bg::' + j }) }) }
+                function renderCms() { const list = document.getElementById('cmsList'); list.innerHTML = ''; const pg = document.querySelector('.spa-page[data-page="' + cmsPage + '"]'); if (!pg) return; const els = [...pg.querySelectorAll('[data-cms-key]')].filter(el => el.getAttribute('aria-hidden') !== 'true'); els.forEach((el, i) => { const key = el.dataset.cmsKey; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>' + el.tagName + ' · ' + (el.textContent.trim().slice(0, 55) || 'Untitled') + '</label><textarea></textarea>'; field.querySelector('textarea').value = cms[key] ?? el.textContent.trim(); field.querySelector('textarea').addEventListener('input', e => { el.textContent = e.target.value }); list.appendChild(field) }); pg.querySelectorAll('[data-cms-image]').forEach((img, i) => { const key = img.dataset.cmsImage; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>IMAGE ' + (i + 1) + '</label><input type="url" placeholder="Image URL">'; const input = field.querySelector('input'); input.value = cms[key] ?? img.src; input.addEventListener('input', e => setCmsImage(img, e.target.value)); list.appendChild(field) }); pg.querySelectorAll('[data-cms-bg]').forEach((el, i) => { const key = el.dataset.cmsBg; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>BACKGROUND IMAGE ' + (i + 1) + '</label><input type="url" placeholder="Image URL">'; const input = field.querySelector('input'); const current = (el.style.backgroundImage.match(/url\([\"\']?(.*?)[\"\']?\)/) || [])[1] || ''; input.value = cms[key] ?? current; input.addEventListener('input', e => el.style.backgroundImage = 'url(\'' + e.target.value.replace(/'/g, "\\'") + '\')'); list.appendChild(field) }) }
                 function openCms() { indexCms(); document.getElementById('cmsPanel').classList.add('open'); document.getElementById('cmsPanel').setAttribute('aria-hidden', 'false'); document.body.classList.add('cms-editing'); cmsPage = current; buildCmsPages(); renderCms() }
                 function closeCms() { document.getElementById('cmsPanel').classList.remove('open'); document.getElementById('cmsPanel').setAttribute('aria-hidden', 'true'); document.body.classList.remove('cms-editing') }
                 function buildCmsPages() { const box = document.getElementById('cmsPageList'); box.innerHTML = ''; Object.entries(pageNames).forEach(([r, n]) => { const b = document.createElement('button'); b.className = 'cms-page-btn' + (r === cmsPage ? ' active' : ''); b.textContent = n; b.onclick = () => { cmsPage = r; document.querySelectorAll('.cms-page-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); setActive(r); renderCms() }; box.appendChild(b) }) }
