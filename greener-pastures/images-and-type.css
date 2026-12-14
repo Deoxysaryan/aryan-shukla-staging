@@ -113,84 +113,80 @@ html[data-photo-quality="4k"] [data-photo-size] {
     max-inline-size: 64ch;
 }
 
-/* Photo-led descriptions of the work shown in each case study. */
-#app .case-study-page .gp-case-scope-grid:has(> .case-study-stat > .gp-scope-image) {
+
+#app .case-study-page .gp-case-hero-text {
+    min-height: auto;
+    background: var(--gp-ink, #142b24);
+}
+
+#app .gp-case-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.2rem, 2.45vw, 2.25rem);
+    margin-block-start: clamp(1.6rem, 3vw, 3rem);
+}
+
+#app .gp-case-photo-grid--single {
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: 57rem;
+}
+
+#app .gp-case-photo-grid--four {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(0.9rem, 2.1vw, 2rem);
-    align-items: start;
-    border: 0;
-    background: transparent;
 }
 
-#app .case-study-page .gp-case-scope-grid > .case-study-stat:has(> .gp-scope-image) {
+#app .gp-case-photo {
     min-inline-size: 0;
-    padding: 0;
-    background: transparent;
+    margin: 0;
 }
 
-#app .gp-scope-image {
+#app .gp-case-photo-frame {
     aspect-ratio: 3 / 2;
-    margin: 0 0 clamp(0.6rem, 1.2vw, 1rem);
     overflow: hidden;
     border-radius: clamp(0.55rem, 1vw, 0.95rem);
     background: #e3e7dc;
 }
 
-#app .gp-scope-image > img {
+#app .gp-case-photo-frame img {
     display: block;
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
-    object-position: var(--gp-scope-focus, 50% 50%);
 }
 
-#app .gp-case-scope-grid .gp-scope-image ~ .case-study-stat-number {
-    margin-block-end: 0.25rem;
-    font-size: clamp(1.52rem, 2.45vw, 2.25rem) !important;
-    line-height: 1.08 !important;
-    text-wrap: pretty;
+#app .gp-case-photo figcaption {
+    display: grid;
+    gap: .36rem;
+    padding-block-start: clamp(.6rem, 1.4vw, 1rem);
+    color: var(--gp-ink, #142b24);
 }
 
-#app .gp-case-scope-grid .gp-scope-image ~ .case-study-stat-label {
-    max-inline-size: 30ch;
-    font-size: clamp(0.83rem, 1.05vw, 0.96rem);
-    line-height: 1.46;
+#app .gp-case-photo figcaption strong {
+    font: 400 clamp(1.6rem, 2.7vw, 2.5rem) / 1.08 "Instrument Serif", Georgia, serif;
+    text-wrap: balance;
 }
 
-@media (max-width: 840px) {
-    #app .case-study-page .gp-case-scope-grid:has(> .case-study-stat > .gp-scope-image) {
+#app .gp-case-photo figcaption span {
+    font: 400 clamp(.88rem, 1.2vw, 1rem) / 1.5 Inter, sans-serif;
+    max-inline-size: 42ch;
+}
+
+#app .gp-case-card-text {
+    align-self: start;
+    padding: clamp(1.1rem, 2.1vw, 1.85rem);
+    border-radius: 1rem;
+    background: #f1f3ed;
+}
+
+@media (max-width: 980px) {
+    #app .gp-case-photo-grid--four {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        row-gap: 1.12rem;
     }
 }
 
-@media (max-width: 490px) {
-    #app .gp-scope-image {
-        aspect-ratio: 5 / 4;
-    }
-}
-
-@media (max-width: 355px) {
-    #app .case-study-page .gp-case-scope-grid:has(> .case-study-stat > .gp-scope-image) {
+@media (max-width: 600px) {
+    #app .gp-case-photo-grid,
+    #app .gp-case-photo-grid--four {
         grid-template-columns: minmax(0, 1fr);
     }
-
-    #app .gp-scope-image {
-        aspect-ratio: 3 / 2;
-    }
-}
-
-#app .gp-scope-image {
-    position: relative;
-}
-
-#app .gp-scope-image figcaption {
-    position: absolute;
-    inset: auto auto .48rem .48rem;
-    max-inline-size: calc(100% - .96rem);
-    padding: .24rem .45rem;
-    border-radius: .3rem;
-    background: #102c23;
-    color: #fff;
-    font: 500 .69rem / 1.2 Inter, sans-serif;
 }
