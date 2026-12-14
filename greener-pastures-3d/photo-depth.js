@@ -44,6 +44,27 @@ const photoFragment = `#version 300 es
     }
 `;
 
+const dissolveFragment = `#version 300 es
+    precision mediump float;
+    uniform sampler2D incomingPhoto;
+    uniform float phase;
+    in vec2 sourceUV;
+    out vec4 rgba;
+    void main() {
+        vec2 screenUV = vec2(sourceUV.x, 1. - sourceUV.y);
+        float sweep = .84 * screenUV.x + .16 * screenUV.y;
+        float position = mix(-.23, 1.23, phase);
+        float blend = smoothstep(sweep - .23, sweep + .23, position);
+        // A soft traveling shadow suppresses the double exposure where the angles overlap.
+        float shadow = .49 * 4. * blend * (1. - blend);
+        float incoming = (1. - shadow) * blend;
+        float coverage = incoming + shadow;
+        vec3 color = (texture(incomingPhoto, screenUV).rgb * incoming +
+            vec3(.028, .054, .086) * shadow) / max(coverage, .0001);
+        rgba = vec4(color, coverage);
+    }
+`;
+
 const cameraMoves = [[.16, -.06, .45], [-.18, -.035, .37], [.19, -.07, .42], [.20, -.04, .32]];
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 
@@ -57,9 +78,9 @@ function compile(gl, type, source) {
     throw new Error(error || 'The photo shader could not compile.');
 }
 
-function makeProgram(gl, vertexSource, fields) {
+function makeProgram(gl, vertexSource, fields, fragmentSource = photoFragment) {
     const vertex = compile(gl, gl.VERTEX_SHADER, vertexSource);
-    const fragment = compile(gl, gl.FRAGMENT_SHADER, photoFragment);
+    const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
     const program = gl.createProgram();
     gl.attachShader(program, vertex);
     gl.attachShader(program, fragment);
@@ -202,7 +223,7 @@ function makeTexture(gl, image) {
 /**
  * Input is { scenes: [{ image, depth, nearWhite?, fovY?, focus?, move?, aimDepth?, pins? }], anchors? }.
  * Each anchor is its corresponding scene's scroll start, as a fraction of the full story.
- * Scene angles are distinct photographs. The renderer cuts between their own cameras.
+ * Adjacent viewpoints overlap briefly so their cameras can move through a dissolve.
  */
 export async function makePhotoDepth(canvas, options = {}) {
     const specs = options.scenes;
@@ -216,17 +237,25 @@ export async function makePhotoDepth(canvas, options = {}) {
     if (!gl) throw new Error('The interactive photographs require WebGL 2.');
 
     const loaded = await Promise.all(specs.map(async spec => {
-        const [photo, depth] = await Promise.all([imageFrom(spec.image), imageFrom(spec.depth)]);
+        const [photo, depth] = await Promise.all([imageFrom(spec.image), spec.still ? undefined : imageFrom(spec.depth)]);
         return { spec, photo, depth };
     }));
     const backdrop = makeProgram(gl, backgroundVertex, ['cover', 'shift']);
     const photo = makeProgram(gl, photoVertex, ['focal', 'cover', 'shift', 'eye', 'aim']);
     const backdropVao = gl.createVertexArray();
+    const dissolve = makeProgram(gl, backgroundVertex, ['cover', 'shift', 'phase'], dissolveFragment);
+    const renderTarget = gl.createFramebuffer();
+    const targetColors = gl.createTexture();
+    const targetDepth = gl.createRenderbuffer();
+    const transitions = anchors.slice(1).map((anchor, index) => {
+        const width = options.dissolves?.[index] ?? .05;
+        return { from: index, to: index + 1, start: anchor - width / 2, end: anchor + width / 2 };
+    });
     const scenes = loaded.map(({ spec, photo: color, depth }, index) => {
         const aspect = color.naturalWidth / color.naturalHeight;
         const focal = 1 / Math.tan((spec.fovY ?? 46) * Math.PI / 360);
         return {
-            ...makeDepthMesh(gl, depth, aspect, spec),
+            mesh: spec.still ? undefined : makeDepthMesh(gl, depth, aspect, spec),
             aspect, focal, texture: makeTexture(gl, color),
             focus: spec.focus ?? [0.5, 0.5],
             move: spec.move ?? cameraMoves[index % cameraMoves.length],
@@ -236,27 +265,46 @@ export async function makePhotoDepth(canvas, options = {}) {
         };
     });
     let stopped = false;
+    let targetWidth = 0;
+    let targetHeight = 0;
+    let targetReady = false;
 
     function resize(width, height) {
         if (stopped || width < 1 || height < 1) return;
-        const ratio = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.45 : 1.8);
-        const targetWidth = Math.round(width * ratio);
-        const targetHeight = Math.round(height * ratio);
-        if (canvas.width !== targetWidth) canvas.width = targetWidth;
-        if (canvas.height !== targetHeight) canvas.height = targetHeight;
-        gl.viewport(0, 0, canvas.width, canvas.height);
+        const scale = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.45 : 1.8);
+        const ratio = Math.min(scale, Math.sqrt(3_000_000 / (width * height)));
+        const nextWidth = Math.round(width * ratio);
+        const nextHeight = Math.round(height * ratio);
+        if (targetWidth && canvas.width === nextWidth && canvas.height === nextHeight) return;
+        canvas.width = nextWidth;
+        canvas.height = nextHeight;
+        targetWidth = Math.max(1, Math.round(nextWidth * .85));
+        targetHeight = Math.max(1, Math.round(nextHeight * .85));
+
+        gl.bindTexture(gl.TEXTURE_2D, targetColors);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, targetWidth, targetHeight, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.bindRenderbuffer(gl.RENDERBUFFER, targetDepth);
+        gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, targetWidth, targetHeight);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, renderTarget);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, targetColors, 0);
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, targetDepth);
+        targetReady = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
 
-    function draw(progress, pointerX = 0, pointerY = 0) {
-        if (stopped || gl.isContextLost()) return;
-        const position = clamp(progress, 0, 1);
-        const index = anchors.findLastIndex(anchor => anchor <= position);
-        const local = (position - anchors[index]) / ((anchors[index + 1] ?? 1) - anchors[index]);
+    function renderScene(index, position, pointerX, pointerY, width, height) {
+        const first = transitions[index - 1]?.start ?? 0;
+        const last = transitions[index]?.end ?? 1;
+        const local = clamp((position - first) / (last - first), 0, 1);
         const scene = scenes[index];
         const smooth = local * local * (3 - 2 * local);
         const interaction = Math.sin(Math.PI * local);
-        const eyeX = scene.move[0] * smooth + clamp(pointerX, -1, 1) * interaction * .046;
-        const eyeY = scene.move[1] * smooth + clamp(pointerY, -1, 1) * interaction * .033;
+        const eyeX = scene.move[0] * smooth + pointerX * interaction * .046;
+        const eyeY = scene.move[1] * smooth + pointerY * interaction * .033;
         const eyeZ = scene.move[2] * smooth;
         const gaze = scene.aimDepth - eyeZ;
         const targetAspect = canvas.width / canvas.height;
@@ -267,11 +315,10 @@ export async function makePhotoDepth(canvas, options = {}) {
         const shiftX = (1 - 2 * focusX) * (coverX - 1);
         const shiftY = (2 * scene.focus[1] - 1) * (coverY - 1);
 
+        gl.viewport(0, 0, width, height);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, scene.texture);
-
-        // A centered crop of the original photo fills the subpixel gaps left by split depth edges.
         gl.disable(gl.DEPTH_TEST);
         gl.useProgram(backdrop.id);
         gl.uniform2f(backdrop.at.cover, coverX, coverY);
@@ -279,19 +326,49 @@ export async function makePhotoDepth(canvas, options = {}) {
         gl.bindVertexArray(backdropVao);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-        if (local > 0 && !scene.still) {
-            gl.enable(gl.DEPTH_TEST);
-            gl.useProgram(photo.id);
-            gl.uniform2f(photo.at.focal, scene.focal / scene.aspect, scene.focal);
-            gl.uniform2f(photo.at.cover, coverX, coverY);
-            gl.uniform2f(photo.at.shift, shiftX, shiftY);
-            gl.uniform3f(photo.at.eye, eyeX, eyeY, eyeZ);
-            gl.uniform2f(photo.at.aim, Math.atan2(-eyeX, gaze), Math.atan2(-eyeY, gaze));
-            gl.bindVertexArray(scene.vao);
-            gl.drawElements(gl.TRIANGLES, scene.count, gl.UNSIGNED_SHORT, 0);
+        if (!scene.mesh || local === 0) return;
+        gl.enable(gl.DEPTH_TEST);
+        gl.useProgram(photo.id);
+        gl.uniform2f(photo.at.focal, scene.focal / scene.aspect, scene.focal);
+        gl.uniform2f(photo.at.cover, coverX, coverY);
+        gl.uniform2f(photo.at.shift, shiftX, shiftY);
+        gl.uniform3f(photo.at.eye, eyeX, eyeY, eyeZ);
+        gl.uniform2f(photo.at.aim, Math.atan2(-eyeX, gaze), Math.atan2(-eyeY, gaze));
+        gl.bindVertexArray(scene.mesh.vao);
+        gl.drawElements(gl.TRIANGLES, scene.mesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    function draw(progress, pointerX = 0, pointerY = 0) {
+        if (stopped || gl.isContextLost()) return;
+        const position = clamp(progress, 0, 1);
+        const x = clamp(pointerX, -1, 1);
+        const y = clamp(pointerY, -1, 1);
+        const index = anchors.findLastIndex(anchor => anchor <= position);
+        const transition = targetReady && transitions.find(({ start, end }) => start < position && position < end);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        renderScene(transition ? transition.from : index, position, x, y, canvas.width, canvas.height);
+
+        if (transition) {
+            gl.bindFramebuffer(gl.FRAMEBUFFER, renderTarget);
+            renderScene(transition.to, position, x, y, targetWidth, targetHeight);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            gl.disable(gl.DEPTH_TEST);
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            gl.useProgram(dissolve.id);
+            gl.uniform2f(dissolve.at.cover, 1, 1);
+            gl.uniform2f(dissolve.at.shift, 0, 0);
+            const amount = (position - transition.start) / (transition.end - transition.start);
+            const easedPhase = amount * amount * (3 - 2 * amount);
+            gl.uniform1f(dissolve.at.phase, (amount + easedPhase) / 2);
+            gl.bindTexture(gl.TEXTURE_2D, targetColors);
+            gl.bindVertexArray(backdropVao);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+            gl.disable(gl.BLEND);
         }
+
         gl.bindVertexArray(null);
-        return index;
     }
 
     function dispose() {
@@ -299,13 +376,18 @@ export async function makePhotoDepth(canvas, options = {}) {
         stopped = true;
         for (const scene of scenes) {
             gl.deleteTexture(scene.texture);
-            gl.deleteVertexArray(scene.vao);
-            gl.deleteBuffer(scene.vertices);
-            gl.deleteBuffer(scene.elements);
+            if (!scene.mesh) continue;
+            gl.deleteVertexArray(scene.mesh.vao);
+            gl.deleteBuffer(scene.mesh.vertices);
+            gl.deleteBuffer(scene.mesh.elements);
         }
         gl.deleteVertexArray(backdropVao);
         gl.deleteProgram(backdrop.id);
         gl.deleteProgram(photo.id);
+        gl.deleteProgram(dissolve.id);
+        gl.deleteFramebuffer(renderTarget);
+        gl.deleteTexture(targetColors);
+        gl.deleteRenderbuffer(targetDepth);
     }
 
     return { resize, draw, dispose };

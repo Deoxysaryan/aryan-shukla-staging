@@ -1620,14 +1620,13 @@ grid-column: auto;
         }
     </style>
     <link rel="stylesheet" href="../greener-pastures/refinements.css?v=20261214-review">
-    <link rel="stylesheet" href="courtyard.css?v=photo-study">
-    <link rel="stylesheet" href="courtyard-photo.css?v=photo-study">
+    <link rel="stylesheet" href="courtyard.css?v=photo-flow">
     <script>
         if (new URLSearchParams(location.search).get('quality') === '4k') {
             location.replace('photos.html?quality=4k' + location.hash);
         }
     </script>
-    <script src="courtyard.js?v=photo-study" defer></script>
+    <script src="courtyard.js?v=photo-flow" defer></script>
 </head>
 
 <body class="gp-courtyard-page bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
@@ -1684,7 +1683,7 @@ grid-column: auto;
     <main id="app">
         <section class="spa-page is-active" data-page="home" id="home">
             <div class="page-source antialiased overflow-x-hidden selection:bg-moss-accent selection:text-primary">
-                <section id="courtyardExperience" aria-labelledby="courtyardTitle">
+                <section id="courtyardExperience" aria-label="Fort Barwara courtyard">
                     <div class="courtyard-sticky" data-scene="overview">
                         <div class="courtyard-fallback">
                             <picture>
@@ -1698,7 +1697,7 @@ grid-column: auto;
                             </picture>
                         </div>
                         <canvas id="courtyardCanvas" aria-hidden="true"></canvas>
-                        <div class="courtyard-copy">
+                        <div class="courtyard-copy" data-copy="overview">
                             <p class="courtyard-eyebrow">Greener Pastures · Based in Noida</p>
                             <h1 id="courtyardTitle">Landscape construction</h1>
                             <p>Stonework, planting, irrigation and water features for hotels, estates and workplaces.</p>
@@ -1708,16 +1707,31 @@ grid-column: auto;
                             </div>
                             <small class="courtyard-static-credit">AI-assisted visualization of Fort Barwara</small>
                         </div>
-                        <div class="courtyard-chapter">
-                            <p class="courtyard-eyebrow" id="courtyardChapterContext">Fort Barwara, Rajasthan</p>
-                            <h2 id="courtyardChapterTitle">Stonework</h2>
-                            <p id="courtyardChapterLead"></p>
+                        <div class="courtyard-chapter" data-copy="stonework" inert>
+                            <p class="courtyard-eyebrow">Fort Barwara, Rajasthan · AI-assisted view</p>
+                            <h2>Set in stone</h2>
+                            <p>Patterned paving and sandstone terraces define the routes through the courtyard.</p>
                         </div>
-                        <div class="courtyard-facts">
-                            <div class="courtyard-fact"><strong>2000</strong><span>Year established</span></div>
-                            <div class="courtyard-fact"><strong>4</strong><span>Landscape services</span></div>
-                            <div class="courtyard-fact"><strong>3</strong><span>Featured case studies</span></div>
+                        <div class="courtyard-chapter" data-copy="planting" inert>
+                            <p class="courtyard-eyebrow">Fort Barwara, Rajasthan · AI-assisted view</p>
+                            <h2>The planted terraces</h2>
+                            <p>Trees and layered beds soften the stone edges and frame the pool.</p>
                         </div>
+                        <div class="courtyard-chapter courtyard-chapter--scope" data-copy="scope" inert>
+                            <p class="courtyard-eyebrow">From the portfolio · AI-assisted view</p>
+                            <h2>Greener Pastures in numbers</h2>
+                            <div class="courtyard-facts">
+                                <div class="courtyard-fact"><strong>2000</strong><span>Year established</span></div>
+                                <div class="courtyard-fact"><strong>4</strong><span>Landscape services</span></div>
+                                <div class="courtyard-fact"><strong>3</strong><span>Featured case studies</span></div>
+                            </div>
+                        </div>
+                        <div class="courtyard-chapter" data-copy="water" inert>
+                            <p class="courtyard-eyebrow">Fort Barwara, Rajasthan · Project photo</p>
+                            <h2>Water after dark</h2>
+                            <p>The long pool reflects the illuminated sandstone arcades.</p>
+                        </div>
+                        <div class="courtyard-scrim" aria-hidden="true"></div>
                         <div class="courtyard-controls">
                             <p class="courtyard-cue">Scroll through Fort Barwara <span aria-hidden="true">↓</span><span class="courtyard-image-credit">AI-assisted visualization</span></p>
                             <nav class="courtyard-steps" aria-label="Courtyard views">

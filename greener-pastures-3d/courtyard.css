@@ -7,128 +7,133 @@ body:has(#courtyardExperience.is-live) {
 }
 
 #courtyardExperience {
-    --courtyard-day: #eee9d9;
-    --courtyard-night: #15211b;
-    --courtyard-forest: #183225;
-    --courtyard-paper: #faf2e0;
-    color: var(--courtyard-forest);
-    background: var(--courtyard-day);
+    --courtyard-night: #0c1523;
+    --courtyard-ink: #fffaf0;
+    --courtyard-muted: #e6e1d8;
+    color: var(--courtyard-ink);
+    background: var(--courtyard-night);
 }
 
 #courtyardExperience.is-live {
     min-block-size: 300svh;
 }
 
+#courtyardExperience + #about {
+    margin-block-start: 0;
+}
+
 .courtyard-sticky {
-    --courtyard-ink: var(--courtyard-paper);
-    --courtyard-muted: #e6dfcf;
     position: relative;
     isolation: isolate;
     display: grid;
-    align-items: center;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
     min-block-size: 100svh;
     box-sizing: border-box;
     padding: clamp(6.4rem, 13vh, 9.1rem) clamp(1.35rem, 5.8vw, 7.35rem) clamp(1.2rem, 4.1vh, 3.25rem);
-    color: var(--courtyard-ink);
     background: var(--courtyard-night);
 }
 
 .is-live .courtyard-sticky {
-    --courtyard-ink: var(--courtyard-forest);
-    --courtyard-muted: #3c5141;
-    --courtyard-reading: var(--courtyard-day);
-    --courtyard-atmosphere: var(--courtyard-day);
-    --courtyard-atmosphere: color-mix(in srgb, var(--courtyard-day), var(--courtyard-night) calc(var(--scene-dusk, 0) * 100%));
     position: sticky;
     inset-block-start: 0;
-    background: var(--courtyard-atmosphere);
-}
-
-/* Keep text contrast stable while the rendered environment gradually darkens. */
-.is-live .courtyard-sticky:is([data-scene="3"], [data-scene="water"], [data-scene="dusk"]) {
-    --courtyard-ink: var(--courtyard-paper);
-    --courtyard-muted: #e6dfcf;
-    --courtyard-reading: var(--courtyard-night);
+    block-size: 100svh;
 }
 
 #courtyardCanvas,
-.courtyard-fallback {
+.courtyard-fallback,
+.courtyard-scrim,
+.courtyard-sticky::after {
     position: absolute;
-    z-index: 0;
     inset: 0;
     inline-size: 100%;
     block-size: 100%;
-}
-
-#courtyardCanvas {
-    display: none;
     pointer-events: none;
 }
 
-.is-live #courtyardCanvas {
-    display: block;
-}
-
-.courtyard-fallback {
-    display: block;
-    margin: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.courtyard-fallback,
 .courtyard-fallback :is(picture, img) {
+    display: block;
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
-    object-position: 50% 59%;
+    object-position: 52% 66%;
 }
 
-.courtyard-fallback :is(picture, img) {
-    display: block;
-}
-
-.is-live .courtyard-fallback {
+#courtyardCanvas {
+    z-index: 1;
     visibility: hidden;
+    opacity: 0;
+    transition: opacity .23s ease-out;
+}
+
+.has-frame #courtyardCanvas {
+    visibility: visible;
+    opacity: 1;
+}
+
+.courtyard-sticky::after,
+.courtyard-scrim {
+    z-index: 2;
 }
 
 .courtyard-sticky::after {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
     content: "";
-    pointer-events: none;
     background:
-        linear-gradient(90deg, rgb(13 24 18 / 88%) 0, rgb(13 24 18 / 61%) 27%, transparent 70%),
-        linear-gradient(0deg, rgb(13 24 18 / 46%), transparent 30%);
+        linear-gradient(90deg, rgb(8 16 28 / 91%), rgb(8 16 28 / 74%) 19%, rgb(8 16 28 / 28%) 43%, transparent 69%),
+        linear-gradient(0deg, rgb(8 16 28 / 94%), rgb(8 16 28 / 52%) 13%, transparent 40%);
 }
 
-.is-live .courtyard-sticky::after {
-    background:
-        linear-gradient(90deg, var(--courtyard-reading) -4%, color-mix(in srgb, var(--courtyard-reading) 84%, transparent) 17%, transparent 63%),
-        linear-gradient(0deg, var(--courtyard-reading) -5%, transparent 29%);
+.courtyard-scrim {
+    display: none;
+    opacity: 0;
+    background: linear-gradient(0deg, rgb(8 16 28 / 94%), rgb(8 16 28 / 61%) 28%, transparent 66%);
+}
+
+.is-live .courtyard-scrim {
+    display: block;
 }
 
 .courtyard-copy,
 .courtyard-chapter,
 .courtyard-controls {
     position: relative;
-    z-index: 2;
+    z-index: 3;
 }
 
 .courtyard-copy,
 .courtyard-chapter {
-    grid-area: 1 / 1 / 2 / 2;
+    grid-area: 1 / 1;
     align-self: center;
+    text-shadow: 0 2px 12px rgb(4 10 19 / 37%);
 }
 
 .courtyard-copy {
     max-inline-size: min(100%, 33rem);
 }
 
-.courtyard-copy :is(.gp-home-proof, .courtyard-eyebrow),
+.courtyard-chapter {
+    display: none;
+    inline-size: min(100%, 28rem);
+}
+
+.is-live .courtyard-chapter {
+    display: block;
+}
+
+.is-live [data-copy]:not([data-copy="overview"]) {
+    opacity: 0;
+}
+
+.is-live [data-copy][inert] {
+    pointer-events: none;
+}
+
+.courtyard-chapter--scope {
+    align-self: end;
+    inline-size: min(100%, 72rem);
+    margin-block-end: clamp(.85rem, 3.1vh, 1.65rem);
+}
+
+.courtyard-copy .courtyard-eyebrow,
 .courtyard-chapter .courtyard-eyebrow {
     margin: 0 0 clamp(.66rem, 1.4vw, 1.05rem);
     color: var(--courtyard-muted);
@@ -138,14 +143,26 @@ body:has(#courtyardExperience.is-live) {
 }
 
 .courtyard-copy h1 {
+    max-inline-size: 13ch;
     margin: 0;
-    color: var(--courtyard-ink);
     font: 400 clamp(4.25rem, 8vw, 8.65rem) / .92 "Instrument Serif", Georgia, serif;
     text-wrap: balance;
     letter-spacing: -.03em;
 }
 
-.courtyard-copy p:not(.gp-home-proof, .courtyard-eyebrow),
+.courtyard-chapter h2 {
+    margin: 0;
+    font: 400 clamp(3.25rem, 5.8vw, 6.15rem) / .99 "Instrument Serif", Georgia, serif;
+    letter-spacing: -.022em;
+    text-wrap: balance;
+}
+
+.courtyard-chapter--scope h2 {
+    max-inline-size: 13ch;
+    font-size: clamp(2.2rem, 4.4vw, 4.6rem);
+}
+
+.courtyard-copy p:not(.courtyard-eyebrow),
 .courtyard-chapter p:not(.courtyard-eyebrow) {
     max-inline-size: 38ch;
     margin: clamp(.72rem, 1.55vw, 1.2rem) 0 0;
@@ -153,273 +170,108 @@ body:has(#courtyardExperience.is-live) {
     font: 450 clamp(.96rem, 1.22vw, 1.15rem) / 1.54 Inter, sans-serif;
 }
 
-.courtyard-copy :is(.courtyard-actions, .gp-home-actions) {
+.courtyard-actions,
+.courtyard-links,
+.courtyard-steps {
     display: flex;
     flex-wrap: wrap;
-    gap: .48rem;
-    margin: 0;
+    gap: .35rem .45rem;
+}
+
+.courtyard-actions {
+    margin-block-start: clamp(.95rem, 2vw, 1.5rem);
 }
 
 .courtyard-copy a,
-.courtyard-controls :is(a,button) {
+.courtyard-controls :is(a, button) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: .36rem;
+    gap: .32rem;
     min-block-size: 2.75rem;
     padding: .5rem .86rem;
-    border: 1px solid currentColor;
+    border: 1px solid rgb(255 250 240 / 55%);
     border-radius: 999px;
+    background: rgb(8 16 28 / 65%);
     color: var(--courtyard-ink);
     font: 650 .82rem / 1.2 Inter, sans-serif;
+    text-shadow: none;
     white-space: nowrap;
     cursor: pointer;
 }
 
-.courtyard-copy a {
-    margin-block-start: clamp(.95rem, 2vw, 1.5rem);
+#courtyardExperience .courtyard-copy a:not(.courtyard-static-link),
+#courtyardExperience :is(.courtyard-static-link, .courtyard-controls a, .courtyard-controls button):hover,
+#courtyardExperience .courtyard-steps button[aria-current="step"] {
     border-color: var(--courtyard-ink);
     background: var(--courtyard-ink);
     color: var(--courtyard-night);
 }
 
-.is-live .courtyard-copy a {
-    color: var(--courtyard-reading);
-}
-
-#app .courtyard-sticky .courtyard-copy a:hover {
-    border-color: var(--courtyard-ink);
-    background: transparent;
+#courtyardExperience .courtyard-copy a:not(.courtyard-static-link):hover {
+    background: rgb(8 16 28 / 67%);
     color: var(--courtyard-ink);
 }
 
-.courtyard-sticky :is(a, button):focus-visible {
-    outline: 2px solid var(--courtyard-ink);
-    outline-offset: 4px;
+#courtyardExperience :is(a, button):focus-visible {
+    outline: 2px solid #ffedbf;
+    outline-offset: 3px;
 }
 
-.courtyard-chapter,
-.courtyard-controls,
-.courtyard-links,
-.courtyard-cue {
+.courtyard-static-credit {
+    display: block;
+    margin-block-start: .8rem;
+    color: var(--courtyard-muted);
+    font-size: .75rem;
+}
+
+.is-live :is(.courtyard-static-credit, .courtyard-static-link) {
     display: none;
 }
 
-.is-live .courtyard-sticky[data-scene]:not([data-scene="0"], [data-scene="overview"], [data-scene="ground"]) .courtyard-copy {
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.is-live .courtyard-sticky[data-scene]:not([data-scene="0"], [data-scene="overview"], [data-scene="ground"]) .courtyard-chapter {
-    display: block;
-}
-
-.courtyard-chapter {
-    inline-size: min(100%, 27rem);
-}
-
-.courtyard-chapter :is(h2, h3) {
-    margin: 0;
-    color: var(--courtyard-ink);
-    font: 400 clamp(3.25rem, 5.8vw, 6.15rem) / .99 "Instrument Serif", Georgia, serif;
-    letter-spacing: -.022em;
-    text-wrap: balance;
+.courtyard-controls {
+    display: none;
 }
 
 .is-live .courtyard-controls {
-    grid-area: 2 / 1 / 3 / 2;
-    align-self: end;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: .5rem 1rem;
+    display: grid;
+    grid-area: 2 / 1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: .44rem 1rem;
 }
 
-.courtyard-controls :is(nav, .courtyard-steps) {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: .28rem .4rem;
-}
-
-.is-live .courtyard-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .32rem .45rem;
-}
-
-.courtyard-controls [data-courtyard-step][aria-current]:not([aria-current="false"]),
-.courtyard-controls :is(a, button):hover {
-    border-color: var(--courtyard-ink);
-    background: var(--courtyard-ink);
-    color: var(--courtyard-reading);
-}
-
-.is-live .courtyard-sticky:is(:not([data-scene]), [data-scene="0"], [data-scene="overview"], [data-scene="ground"]) .courtyard-cue {
-    display: block;
-    inline-size: 100%;
+.courtyard-cue {
+    grid-column: 1 / -1;
     margin: 0;
     color: var(--courtyard-muted);
     font: 600 .73rem / 1.37 Inter, sans-serif;
 }
 
-#services {
-    scroll-margin-top: 96px;
+.courtyard-image-credit {
+    display: inline-block;
+    margin-inline-start: .68rem;
+    font-weight: 450;
 }
 
-@media (max-width: 850px) and (orientation: portrait) {
-    .courtyard-sticky {
-        padding: 5.25rem clamp(1rem, 4.4vw, 2.25rem) max(1rem, env(safe-area-inset-bottom));
-    }
-
-    .courtyard-copy,
-    .courtyard-chapter {
-        align-self: end;
-        margin-block-end: .88rem;
-    }
-
-    .courtyard-copy h1 {
-        max-inline-size: 13ch;
-        font-size: clamp(2.94rem, 11vw, 5.8rem);
-        line-height: .91;
-        text-wrap: initial;
-    }
-
-    .courtyard-copy :is(.gp-home-proof, .courtyard-eyebrow),
-    .courtyard-chapter .courtyard-eyebrow {
-        margin-block-end: .45rem;
-        font-size: .66rem;
-    }
-
-    .courtyard-copy p:not(.gp-home-proof, .courtyard-eyebrow),
-    .courtyard-chapter p:not(.courtyard-eyebrow) {
-        max-inline-size: 44ch;
-        margin-block-start: .47rem;
-        font-size: .86rem;
-        line-height: 1.43;
-    }
-
-    .courtyard-copy a {
-        margin-block-start: .67rem;
-    }
-
-    .courtyard-chapter :is(h2, h3) {
-        font-size: clamp(2.65rem, 9vw, 4.25rem);
-    }
-
-    .is-live .courtyard-sticky::after {
-        background: linear-gradient(0deg, var(--courtyard-reading) 0%, var(--courtyard-reading) 13%, transparent 49%);
-    }
-
-    #courtyardExperience:not(.is-live) .courtyard-sticky::after {
-        background: linear-gradient(0deg, rgb(13 24 18 / 94%), rgb(13 24 18 / 78%) 21%, transparent 57%);
-    }
-
-    .courtyard-fallback,
-    .courtyard-fallback img {
-        object-position: 50% 64%;
-    }
-
-    .is-live .courtyard-controls {
-        align-items: flex-start;
-        justify-content: flex-start;
-        gap: .31rem .45rem;
-    }
-
-    .courtyard-controls :is(a,button),
-    .courtyard-copy a {
-        padding-inline: .56rem;
-        font-size: .74rem;
-    }
-
-    .is-live .courtyard-sticky:is(:not([data-scene]), [data-scene="0"], [data-scene="overview"], [data-scene="ground"]) .courtyard-cue {
-        font-size: .69rem;
-    }
-
-    #services {
-        scroll-margin-top: 80px;
-    }
-}
-
-@media (max-width: 365px) and (orientation: portrait) and (max-height: 650px) {
-    .courtyard-copy h1 {
-        font-size: clamp(2.65rem, 10.3vw, 3.42rem);
-    }
-
-    .courtyard-copy,
-    .courtyard-chapter {
-        margin-block-end: .58rem;
-    }
-
-    .courtyard-copy :is(.gp-home-proof, .courtyard-eyebrow) {
-        margin-block-end: .3rem;
-    }
-
-    .courtyard-controls :is(a,button) {
-        padding-inline: .4rem;
-        font-size: .69rem;
-    }
-}
-
-@media (orientation: landscape) and (max-height: 475px) {
-    .courtyard-sticky {
-        padding: 5.15rem 1.25rem .64rem;
-    }
-
-    .courtyard-copy h1 {
-        font-size: clamp(2.95rem, 6.15vw, 4.35rem);
-    }
-
-    .courtyard-copy :is(.gp-home-proof, .courtyard-eyebrow) {
-        margin-block-end: .34rem;
-    }
-
-    .courtyard-copy p:not(.gp-home-proof, .courtyard-eyebrow),
-    .courtyard-chapter p:not(.courtyard-eyebrow) {
-        margin-block-start: .4rem;
-        font-size: .86rem;
-    }
-
-    .courtyard-copy a {
-        margin-block-start: .5rem;
-    }
+.courtyard-links {
+    justify-content: flex-end;
 }
 
 .courtyard-facts {
-    display: none;
-}
-
-.is-live .courtyard-sticky[data-scene="scope"] {
-    grid-template-rows: minmax(0, 1fr) auto auto;
-}
-
-.is-live .courtyard-sticky[data-scene="scope"] .courtyard-facts {
-    position: relative;
-    z-index: 2;
     display: grid;
-    grid-area: 2 / 1 / 3 / 2;
-    grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, .85fr) minmax(0, 1fr);
     gap: clamp(.65rem, 3.65vw, 3.45rem);
     align-items: start;
-    inline-size: min(100%, 64rem);
-    padding-block: .45rem clamp(.85rem, 3.1vh, 1.65rem);
-}
-
-.is-live .courtyard-sticky[data-scene="scope"] .courtyard-controls {
-    grid-row: 3;
-}
-
-.courtyard-fact {
-    min-inline-size: 0;
+    margin-block-start: clamp(.9rem, 2.6vh, 1.85rem);
 }
 
 .courtyard-fact strong {
     display: block;
-    color: var(--courtyard-ink);
-    font: 400 clamp(4.3rem, 8.65vw, 8.9rem) / .85 "Instrument Serif", Georgia, serif;
+    font: 400 clamp(4.1rem, 8.9vw, 8.95rem) / .85 "Instrument Serif", Georgia, serif;
     font-variant-numeric: lining-nums;
     letter-spacing: -.05em;
+    text-shadow: 0 3px 26px rgb(4 10 19 / 50%);
 }
 
 .courtyard-fact span {
@@ -431,62 +283,159 @@ body:has(#courtyardExperience.is-live) {
     text-wrap: pretty;
 }
 
-@media (max-width: 850px) and (orientation: portrait) {
-    .is-live .courtyard-sticky[data-scene="scope"] .courtyard-facts {
-        gap: clamp(.45rem, 2.1vw, 1rem);
-        padding-block: .26rem .8rem;
-    }
-
-    .courtyard-fact strong {
-        font-size: clamp(2.5rem, 10.5vw, 5.45rem);
-    }
-
-    .courtyard-fact span {
-        margin-block-start: .4rem;
-        font-size: clamp(.68rem, 2.9vw, .95rem);
-    }
-}
-
-.is-live .courtyard-static-link {
-    display: none;
-}
-
-.courtyard-copy .courtyard-static-link {
-    background: transparent;
-    color: var(--courtyard-ink);
-}
-
-.courtyard-chapter p[hidden] {
-    display: none;
-}
-
-.is-live [data-scene="scope"] .courtyard-chapter {
-    align-self: end;
-    margin-block-end: clamp(.6rem, 2.3vw, 2.5rem);
+#services {
+    scroll-margin-top: 96px;
 }
 
 @media (max-width: 850px) and (orientation: portrait) {
+    .courtyard-sticky {
+        padding: 5.25rem clamp(1rem, 4.4vw, 2.25rem) max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .courtyard-fallback img {
+        object-position: 50% 50%;
+    }
+
+    .courtyard-copy,
+    .courtyard-chapter {
+        align-self: end;
+        margin-block-end: .88rem;
+    }
+
+    .courtyard-copy h1 {
+        font-size: clamp(2.94rem, 11vw, 5.8rem);
+        line-height: .91;
+        text-wrap: initial;
+    }
+
+    .courtyard-chapter h2 {
+        font-size: clamp(2.65rem, 9vw, 4.25rem);
+    }
+
+    .courtyard-chapter--scope h2 {
+        max-inline-size: 24ch;
+        font-size: clamp(1.95rem, 7.35vw, 3.55rem);
+    }
+
+    .courtyard-copy .courtyard-eyebrow,
+    .courtyard-chapter .courtyard-eyebrow {
+        margin-block-end: .45rem;
+        font-size: .66rem;
+    }
+
+    .courtyard-copy p:not(.courtyard-eyebrow),
+    .courtyard-chapter p:not(.courtyard-eyebrow) {
+        max-inline-size: 44ch;
+        margin-block-start: .47rem;
+        font-size: .86rem;
+        line-height: 1.43;
+    }
+
+    .courtyard-actions {
+        margin-block-start: .67rem;
+    }
+
+    .courtyard-sticky::after {
+        background: linear-gradient(0deg, rgb(8 16 28 / 97%), rgb(8 16 28 / 88%) 19%, rgb(8 16 28 / 42%) 41%, transparent 68%);
+    }
+
     .is-live .courtyard-controls {
-        display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: .36rem;
     }
 
     .courtyard-controls .courtyard-steps {
         display: grid;
-        grid-template-columns: repeat(5, auto);
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: .22rem;
-        justify-content: start;
     }
 
     .courtyard-controls .courtyard-steps button {
-        padding-inline: clamp(.27rem, 1.55vw, .64rem);
-        font-size: clamp(.62rem, 2.78vw, .76rem);
+        min-inline-size: 0;
+        padding-inline: .12rem;
+        font-size: clamp(.62rem, 2.62vw, .79rem);
+    }
+
+    .courtyard-links {
+        justify-content: flex-start;
+    }
+
+    .courtyard-copy a,
+    .courtyard-links a {
+        padding-inline: .56rem;
+        font-size: .74rem;
+    }
+
+    .courtyard-cue {
+        font-size: .69rem;
+    }
+
+    .courtyard-facts {
+        gap: clamp(.38rem, 2vw, .85rem);
+        margin-block-start: .78rem;
+    }
+
+    .courtyard-fact strong {
+        font-size: clamp(2.5rem, 10.55vw, 5.25rem);
+    }
+
+    .courtyard-fact span {
+        margin-block-start: .4rem;
+        font-size: clamp(.68rem, 2.9vw, .95rem);
+    }
+
+    #services {
+        scroll-margin-top: 80px;
     }
 }
 
 @media (max-width: 365px) and (orientation: portrait) and (max-height: 650px) {
-    #courtyardExperience.is-live .courtyard-sticky::after {
-        background: linear-gradient(0deg, var(--courtyard-reading) 0%, var(--courtyard-reading) 21%, color-mix(in srgb, var(--courtyard-reading) 92%, transparent) 47%, transparent 69%);
+    .courtyard-sticky::after {
+        background: linear-gradient(0deg, rgb(8 16 28 / 99%), rgb(8 16 28 / 91%) 26%, rgb(8 16 28 / 53%) 49%, transparent 75%);
+    }
+
+    .courtyard-copy h1 {
+        font-size: clamp(2.65rem, 10.3vw, 3.42rem);
+    }
+
+    .courtyard-copy,
+    .courtyard-chapter {
+        margin-block-end: .58rem;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 475px) {
+    .courtyard-sticky {
+        padding: 5.15rem 1.25rem .65rem;
+    }
+
+    .courtyard-copy h1,
+    .courtyard-chapter h2 {
+        font-size: clamp(2rem, 5.12vw, 3.9rem);
+    }
+
+    .courtyard-copy .courtyard-eyebrow,
+    .courtyard-chapter .courtyard-eyebrow,
+    .courtyard-facts {
+        margin-block: .35rem;
+    }
+
+    .courtyard-copy p:not(.courtyard-eyebrow),
+    .courtyard-chapter p:not(.courtyard-eyebrow) {
+        margin-block-start: .4rem;
+        font-size: .86rem;
+    }
+
+    .courtyard-actions {
+        margin-block-start: .5rem;
+    }
+
+    .courtyard-fact strong {
+        font-size: clamp(2.5rem, 7.8vw, 4rem);
+    }
+
+    .courtyard-controls :is(a, button) {
+        padding-inline: .5rem;
+        font-size: .72rem;
     }
 }
