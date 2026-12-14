@@ -505,3 +505,48 @@
         display: none;
     }
 }
+
+/* Tonal adjustments retain the geometry and fine detail of the live-site originals. */
+#app img[data-live-photo] {
+    filter: brightness(1.035) contrast(1.04) saturate(1.025);
+}
+
+#app img[data-live-photo="night"] {
+    filter: brightness(1.07) contrast(1.035) saturate(0.96);
+}
+
+#app img[data-live-photo="plants"] {
+    filter: brightness(1.03) contrast(1.045) saturate(1.015);
+}
+
+#app .gp-irrigation-with-photo {
+    aspect-ratio: auto;
+}
+
+#app .gp-irrigation-photo {
+    border-radius: clamp(0.6rem, 1.5vw, 1rem);
+}
+
+#app .gp-reflecting-photo {
+    flex-shrink: 0;
+    aspect-ratio: 3 / 2;
+}
+
+#app .gp-original-water-gallery {
+    grid-auto-rows: clamp(10rem, 17vw, 16rem);
+}
+
+#app .gp-original-water-gallery img[data-live-photo] {
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+#app .gp-original-water-gallery img[data-live-photo="night"] {
+    object-position: center 62% !important;
+}
+
+@media (max-width: 767px) {
+    #app .gp-original-water-gallery {
+        grid-auto-rows: clamp(8rem, 29vw, 12rem);
+    }
+}
