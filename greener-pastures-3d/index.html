@@ -1624,7 +1624,7 @@ grid-column: auto;
     <script src="depth.js" defer></script>
 </head>
 
-<body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
+<body class="gp-build-page bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
     <header id="siteHeader" class="site-header-wrap">
         <nav id="globalNav" class="global-nav" aria-label="Primary navigation">
             <a class="brand-nav" href="#home" data-route="home" aria-current="page" aria-label="Greener Pastures"><img src="../greener-pastures/assets/logo.png"
@@ -1678,29 +1678,45 @@ grid-column: auto;
     <main id="app">
         <section class="spa-page is-active" data-page="home" id="home">
             <div class="page-source antialiased overflow-x-hidden selection:bg-moss-accent selection:text-primary">
-                <header data-depth-state="still" class="gp-video-hero gp-depth-hero relative w-full h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
-                    <div class="gp-depth-scene">
-                        <img id="courtyardPhoto" src="../greener-pastures/assets/live-photos/night-courtyard-poster-1600.webp" width="1600" height="904"
-                            alt="Lit stone terraces and a courtyard pool at night" fetchpriority="high" decoding="async" />
-                        <canvas id="courtyardDepth" aria-hidden="true"></canvas>
-                        <div class="gp-depth-shade" aria-hidden="true"></div>
-                    </div>
-                    <div class="gp-video-caption relative">
-                        <p class="gp-home-proof" data-cms-ignore>Established 2000 <span aria-hidden="true">·</span> Based in Noida</p>
-                        <h1 data-cms-ignore>Landscape construction for hotels, estates and workplaces.</h1>
-                        <p data-cms-ignore>We build stonework, planting, irrigation, pools and water features from your project drawings.</p>
-                        <div class="gp-home-actions" data-cms-ignore>
-                            <a class="gp-home-enquiry" href="../greener-pastures/#contact/contact-inquiry" data-route="contact" data-anchor="contact-inquiry">Discuss your project</a>
-                            <a href="../greener-pastures/#projects" data-route="projects">See our work
-                                <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
-                            </a>
+                <section id="courtyardStory" aria-labelledby="courtyardTitle">
+                    <header class="gp-build-hero" data-phase="ground">
+                        <div class="gp-build-frame">
+                            <div class="gp-build-copy">
+                                <p class="gp-home-proof" data-cms-ignore>Established 2000 <span aria-hidden="true">·</span> Based in Noida</p>
+                                <h1 id="courtyardTitle" data-cms-ignore>Landscape construction for hotels, estates and workplaces.</h1>
+                                <p class="gp-build-deck" data-cms-ignore>We build stonework, planting, irrigation, pools and water features from your project drawings.</p>
+                            </div>
+                            <figure class="gp-build-figure" aria-labelledby="courtyardLabel">
+                                <div id="courtyardStage" class="gp-build-stage">
+                                    <canvas id="courtyardCanvas" aria-hidden="true"></canvas>
+                                    <img id="courtyardPhoto" src="../greener-pastures/assets/live-photos/night-courtyard-poster-1600.webp" width="1600" height="904"
+                                        alt="Lit stone terraces and a courtyard pool at night" fetchpriority="high" decoding="async" />
+                                    <p class="gp-build-scroll-cue" aria-hidden="true">Scroll to build <span>↓</span></p>
+                                </div>
+                                <figcaption class="gp-build-caption" data-cms-ignore>
+                                    <p id="courtyardLabel">Greener Pastures courtyard</p>
+                                    <p id="courtyardChapter">Set the levels that guide the paths, planting beds and water.</p>
+                                </figcaption>
+                            </figure>
+                            <div class="gp-build-navigation" data-cms-ignore>
+                                <ol class="gp-build-steps" aria-label="Courtyard construction stages">
+                                    <li><button type="button" data-build-step="ground" aria-current="step">Ground</button></li>
+                                    <li><button type="button" data-build-step="stone">Stone</button></li>
+                                    <li><button type="button" data-build-step="planting">Planting</button></li>
+                                    <li><button type="button" data-build-step="water">Water</button></li>
+                                    <li><button type="button" data-build-step="finished">Finished</button></li>
+                                </ol>
+                                <a id="moveThroughCourtyard" href="#services">Explore services <span class="gp-build-down" aria-hidden="true">↓</span></a>
+                            </div>
+                            <div class="gp-home-actions gp-build-actions" data-cms-ignore>
+                                <a class="gp-home-enquiry" href="../greener-pastures/#contact/contact-inquiry" data-route="contact" data-anchor="contact-inquiry">Discuss your project</a>
+                                <a href="../greener-pastures/#projects" data-route="projects">See our work
+                                    <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <p class="gp-depth-scroll-hint">Scroll to see the depth</p>
-                    <a class="gp-hero-scroll" href="#services" data-cms-ignore>
-                        Explore services <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
-                    </a>
-                </header>
+                    </header>
+                </section>
 
                 <section
                     class="gp-section gp-home-practice relative z-20 w-full bg-surface rounded-t-section-radius mt-section-overlap pt-32 pb-24 px-margin-mobile md:px-gutter"

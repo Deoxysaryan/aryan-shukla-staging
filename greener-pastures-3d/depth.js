@@ -74,184 +74,155 @@ document.addEventListener('keydown', event => {
     }
 });
 
-const hero = document.querySelector('.gp-depth-hero');
-const canvas = document.getElementById('courtyardDepth');
+const story = document.getElementById('courtyardStory');
+const hero = story.querySelector('.gp-build-hero');
+const stage = document.getElementById('courtyardStage');
+const canvas = document.getElementById('courtyardCanvas');
+const label = document.getElementById('courtyardLabel');
 const photo = document.getElementById('courtyardPhoto');
-const depthAllowed = window.matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
+const chapter = document.getElementById('courtyardChapter');
+const steps = [...story.querySelectorAll('[data-build-step]')];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const connection = navigator.connection;
-let scene = null;
+
+const phases = [
+    { id: 'ground', starts: 0, focus: 0, label: 'Shape the ground', detail: 'The courtyard model starts with the ground levels.' },
+    { id: 'stone', starts: .062, focus: .31, label: 'Build the terraces', detail: 'Lay the paving and build the steps and walls that hold each level.' },
+    { id: 'planting', starts: .37, focus: .565, label: 'Plant in layers', detail: 'Set trees for shade and plant the beds at each level.' },
+    { id: 'water', starts: .59, focus: .83, label: 'Bring in water', detail: 'Connect the basins so water flows down through the courtyard.' },
+    { id: 'finished', starts: .89, focus: .985, label: 'The finished courtyard', detail: 'Original Greener Pastures project photograph.' }
+];
+
+let model;
+let loading = false;
+let failed = false;
 let frame = 0;
-let rendererUnavailable = false;
+let currentPhase = '';
+let lastWidth = 0;
+let lastHeight = 0;
+let lastProgress = -1;
 
-const vertexSource = `
-    attribute vec2 aPosition;
-    varying vec2 vFrame;
+const clamp = progress => Math.min(1, Math.max(0, progress));
 
-    void main() {
-        gl_Position = vec4(aPosition, 0.0, 1.0);
-        vFrame = vec2(aPosition.x * 0.5 + 0.5, 0.5 - aPosition.y * 0.5);
-    }
-`;
-
-const fragmentSource = `
-    #ifdef GL_FRAGMENT_PRECISION_HIGH
-    precision highp float;
-    #else
-    precision mediump float;
-    #endif
-
-    varying vec2 vFrame;
-    uniform sampler2D uPhoto;
-    uniform vec2 uCover;
-    uniform float uProgress;
-
-    float canopyMask(vec2 point, vec2 center, vec2 radius) {
-        return 1.0 - smoothstep(0.37, 1.0, length((point - center) / radius));
-    }
-
-    void main() {
-        vec2 uv = vec2(0.5, 0.52) + (vFrame - 0.5) * uCover;
-
-        // The depth field traces the camera view of the courtyard, not a generic zoom.
-        float terrace = smoothstep(0.48, 0.91, uv.y);
-        float leftTrees = canopyMask(uv, vec2(0.18, 0.82), vec2(0.25, 0.20));
-        float rightTrees = canopyMask(uv, vec2(0.73, 0.86), vec2(0.19, 0.19));
-        float foreground = smoothstep(0.82, 0.98, uv.y);
-        float centralPool = canopyMask(uv, vec2(0.51, 0.75), vec2(0.11, 0.16));
-        float depth = mix(0.08, 0.68, terrace);
-        depth = max(depth, max(0.90 * leftTrees, 0.93 * rightTrees));
-        depth = mix(depth, 0.40, centralPool * 0.44);
-        depth = max(depth, foreground);
-
-        // Roof and sky move slightly, the pool moves farther, and nearby plants move fastest.
-        vec2 shift = vec2(-0.003 - 0.026 * depth, 0.005 + 0.053 * depth) * uProgress;
-        gl_FragColor = texture2D(uPhoto, clamp(uv + shift, 0.001, 0.999));
-    }
-`;
-
-function compile(gl, shaderType, code) {
-    const shader = gl.createShader(shaderType);
-    gl.shaderSource(shader, code);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-        gl.deleteShader(shader);
-        throw Error('Unable to compile the courtyard depth shader.');
-    }
-    return shader;
+function scrollSpan() {
+    return Math.max(0, story.offsetHeight - hero.offsetHeight);
 }
 
-function initializeScene() {
-    const gl = canvas.getContext('webgl', {
-        alpha: false,
-        antialias: false,
-        depth: false,
-        stencil: false,
-        powerPreference: 'low-power',
-        failIfMajorPerformanceCaveat: true
-    });
-    if (!gl) return null;
-
-    const vertex = compile(gl, gl.VERTEX_SHADER, vertexSource);
-    const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
-    const program = gl.createProgram();
-    gl.attachShader(program, vertex);
-    gl.attachShader(program, fragment);
-    gl.linkProgram(program);
-    gl.deleteShader(vertex);
-    gl.deleteShader(fragment);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        gl.deleteProgram(program);
-        return null;
+function updateChapter(phase) {
+    if (currentPhase === phase.id) return;
+    currentPhase = phase.id;
+    hero.dataset.phase = phase.id;
+    label.textContent = phase.label;
+    chapter.textContent = phase.detail;
+    photo.setAttribute('aria-hidden', String(phase.id !== 'finished'));
+    for (const step of steps) {
+        if (step.dataset.buildStep === phase.id) step.setAttribute('aria-current', 'step');
+        else step.removeAttribute('aria-current');
     }
-
-    gl.useProgram(program);
-    const mesh = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, mesh);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const position = gl.getAttribLocation(program, 'aPosition');
-    gl.enableVertexAttribArray(position);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-
-    const texture = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, photo);
-    if (gl.getError() !== gl.NO_ERROR) return null;
-    gl.uniform1i(gl.getUniformLocation(program, 'uPhoto'), 0);
-    return {
-        gl,
-        imageAspect: photo.naturalWidth / photo.naturalHeight,
-        cover: gl.getUniformLocation(program, 'uCover'),
-        progress: gl.getUniformLocation(program, 'uProgress')
-    };
 }
 
-function paint() {
+function render() {
     frame = 0;
-    nav.classList.toggle('is-scrolled', window.scrollY > 50);
+    if (!model) return;
+    const bounds = story.getBoundingClientRect();
+    const width = stage.clientWidth;
+    const height = stage.clientHeight;
+    if (bounds.bottom < 0 || bounds.top > innerHeight || !width || !height) return;
+    if (width !== lastWidth || height !== lastHeight) {
+        model.resize(width, height);
+        lastWidth = width;
+        lastHeight = height;
+        lastProgress = -1;
+    }
+    const progress = clamp(-bounds.top / Math.max(scrollSpan(), 1));
+    if (progress === lastProgress) return;
+    // Freeze the WebGL frame behind the photo once the transition has finished.
+    if (progress < .977 || lastProgress < .977) model.draw(progress);
+    lastProgress = progress;
+    const crossfade = clamp((progress - .855) / .122);
+    hero.style.setProperty('--photo-reveal', (crossfade * crossfade * (3 - 2 * crossfade)).toFixed(4));
+    hero.style.setProperty('--build-progress', progress.toFixed(4));
+    for (let index = phases.length - 1; index >= 0; index--) {
+        if (progress < phases[index].starts) continue;
+        updateChapter(phases[index]);
+        break;
+    }
+}
 
-    if (!depthAllowed.matches || connection?.saveData || rendererUnavailable) {
-        hero.dataset.depthState = 'still';
+function invalidate() {
+    if (!frame) frame = requestAnimationFrame(render);
+}
+
+function revertToPhoto() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    model?.destroy();
+    model = null;
+    lastWidth = 0;
+    lastHeight = 0;
+    lastProgress = -1;
+    story.classList.remove('is-3d');
+    hero.style.removeProperty('--photo-reveal');
+    hero.style.removeProperty('--build-progress');
+    hero.dataset.phase = phases[0].id;
+    currentPhase = '';
+    label.textContent = 'Greener Pastures courtyard';
+    photo.removeAttribute('aria-hidden');
+}
+
+async function activate() {
+    if (reducedMotion.matches || connection?.saveData) {
+        revertToPhoto();
         return;
     }
-    if (!photo.complete || !photo.naturalWidth) return;
-    const rect = hero.getBoundingClientRect();
-    if (!rect.width || !rect.height || rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+    if (model || loading || failed) return;
 
-    if (!scene) {
-        try {
-            scene = initializeScene();
-        } catch {
-            rendererUnavailable = true;
-            return;
+    loading = true;
+    try {
+        const { createCourtyard } = await import('./scene.js');
+        if (reducedMotion.matches || connection?.saveData) return;
+        // Capture anchors before inserting the sticky scroll range.
+        const anchorTop = story.getBoundingClientRect().top + scrollY;
+        const wasBelowHero = scrollY >= anchorTop + story.offsetHeight - 1;
+        const previousHeight = story.offsetHeight;
+        model = createCourtyard(canvas);
+        story.classList.add('is-3d');
+        if (wasBelowHero) {
+            window.scrollTo({ top: scrollY + story.offsetHeight - previousHeight, behavior: 'instant' });
         }
-        if (!scene) {
-            rendererUnavailable = true;
-            return;
-        }
+        render();
+    } catch (error) {
+        failed = true;
+        revertToPhoto();
+        console.info('Greener Pastures courtyard photo fallback.', error.message);
+    } finally {
+        loading = false;
     }
-
-    const { gl, imageAspect, cover, progress } = scene;
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.6, 1900 / rect.width, 1200 / rect.height);
-    const width = Math.max(1, Math.round(rect.width * ratio));
-    const height = Math.max(1, Math.round(rect.height * ratio));
-    if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width;
-        canvas.height = height;
-        gl.viewport(0, 0, width, height);
-    }
-
-    const frameAspect = rect.width / rect.height;
-    // Overscan provides real source pixels throughout the shift, including at the frame edges.
-    const overscan = 0.85;
-    gl.uniform2f(cover, Math.min(frameAspect / imageAspect, 1) * overscan,
-        Math.min(imageAspect / frameAspect, 1) * overscan);
-    const scroll = Math.max(0, Math.min(1, -rect.top / (rect.height * 0.68)));
-    const movement = scroll * (1.45 - 0.45 * scroll);
-    gl.uniform1f(progress, movement);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    hero.dataset.depthProgress = movement.toFixed(3);
-    hero.dataset.depthState = 'active';
 }
 
-function schedule() {
-    if (!frame) frame = requestAnimationFrame(paint);
+for (const step of steps) {
+    step.addEventListener('click', event => {
+        const phase = phases.find(item => item.id === step.dataset.buildStep);
+        if (!model || !phase) return;
+        event.preventDefault();
+        const top = story.getBoundingClientRect().top + scrollY;
+        window.scrollTo({ top: top + phase.focus * scrollSpan(), behavior: 'smooth' });
+    });
 }
 
-canvas.addEventListener('webglcontextlost', () => {
-    rendererUnavailable = true;
-    hero.dataset.depthState = 'still';
+canvas.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    failed = true;
+    revertToPhoto();
 });
-photo.addEventListener('load', schedule);
-window.addEventListener('scroll', schedule, { passive: true });
-window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) setDrawer(false);
-    schedule();
+canvas.addEventListener('webglcontextrestored', () => {
+    failed = false;
+    activate();
 });
-depthAllowed.addEventListener('change', schedule);
-connection?.addEventListener('change', schedule);
-schedule();
+addEventListener('scroll', invalidate, { passive: true });
+addEventListener('resize', invalidate);
+const resize = new ResizeObserver(invalidate);
+resize.observe(stage);
+reducedMotion.addEventListener('change', activate);
+connection?.addEventListener?.('change', activate);
+activate();
