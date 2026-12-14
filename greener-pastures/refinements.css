@@ -1,0 +1,507 @@
+/* Final presentation layer for the existing Greener Pastures site. */
+:root {
+    --gp-ink: #142c21;
+    --gp-leaf: #365845;
+    --gp-tonal: #d4dfbc;
+    --gp-paper: #faf8e5;
+    --gp-gutter: clamp(1.25rem, 4vw, 4.5rem);
+    --gp-rhythm: clamp(3.25rem, 6.3vw, 6.75rem);
+    --gp-hero-title: clamp(2.65rem, 7.5vw, 7rem);
+    --gp-section-title: clamp(2rem, 4.3vw, 4.1rem);
+    --gp-prose: clamp(1rem, 0.92rem + 0.32vw, 1.2rem);
+}
+
+#app .gp-section {
+    padding-block: var(--gp-rhythm);
+    scroll-margin-top: 6rem;
+}
+
+#app .gp-intro {
+    padding-inline: var(--gp-gutter);
+    padding-top: clamp(8rem, 12vw, 13rem);
+    padding-bottom: clamp(3.5rem, 6vw, 6rem);
+    min-height: 0;
+}
+
+#app .gp-intro h1,
+#app .gp-water-opening h1 {
+    font-family: Anton, sans-serif;
+    font-size: var(--gp-hero-title) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.016em;
+    text-wrap: balance;
+}
+
+#app .gp-section :is(h2, h3),
+#app .gp-intro h2,
+#app .gp-water-opening h2 {
+    text-wrap: balance;
+}
+
+#app .page-source p:not(.font-eyebrow, .case-study-intro) {
+    max-inline-size: 66ch;
+}
+
+#app .page-source :is(p.font-body-lg, .text-body-lg p) {
+    font-size: var(--gp-prose) !important;
+    line-height: 1.7 !important;
+}
+
+#app .page-source p + p {
+    margin-block-start: 0.9em;
+}
+
+#app .page-source :is(.font-eyebrow, .case-study-section-label) {
+    letter-spacing: 0.15em;
+}
+
+#app .page-source :is(.material-symbols-outlined, .form-status, .form-help) {
+    letter-spacing: normal;
+}
+
+:where(#siteHeader, #app, .site-footer) :is(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid #6b824d;
+    outline-offset: 4px;
+}
+
+#app .page-source :is(img, video) {
+    vertical-align: middle;
+}
+
+#app .page-source img:not([src$="logo.png"]) {
+    border-radius: inherit;
+}
+
+#app .gp-video-hero {
+    min-height: clamp(31rem, 76svh, 49rem);
+    height: min(84svh, 58rem);
+    max-height: 62rem;
+    align-items: end;
+}
+
+#app .gp-video-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(0deg, rgb(7 24 15 / 92%), rgb(7 24 15 / 27%) 52%, transparent 78%);
+}
+
+#app .gp-video-caption {
+    box-sizing: border-box;
+    z-index: 2;
+    width: min(100%, 87.5rem);
+    margin-inline: auto;
+    padding: 0 var(--gp-gutter) clamp(6.25rem, 11svh, 8rem);
+    color: var(--gp-paper);
+}
+
+#app .gp-video-caption h1 {
+    width: 12.5ch;
+    max-width: 100%;
+    margin: 0 0 0.85rem;
+    font-family: Anton, sans-serif;
+    font-size: clamp(2.65rem, 6.85vw, 6rem) !important;
+    line-height: 1.03 !important;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+#app .gp-video-caption p {
+    max-width: 36ch;
+    margin: 0 0 1.45rem;
+    color: #f2f4e0;
+    font-size: var(--gp-prose);
+    line-height: 1.55;
+}
+
+#app .gp-video-caption a,
+#app .gp-feature-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid rgb(250 248 229 / 45%);
+    border-radius: 100vmax;
+    font-weight: 600;
+    color: var(--gp-paper);
+    background: rgb(14 36 24 / 72%);
+    transition: color 180ms ease, background-color 180ms ease;
+}
+
+#app :is(.gp-video-caption a, .gp-feature-link):is(:hover, :focus-visible) {
+    color: var(--gp-ink);
+    background: var(--gp-paper);
+}
+
+#app .gp-hero-scroll {
+    position: absolute;
+    z-index: 2;
+    inset-block-end: 3.6rem;
+    inset-inline-start: calc(50% - 22px);
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    color: var(--gp-paper);
+    border: 1px solid rgb(250 248 229 / 40%);
+    border-radius: 50%;
+}
+
+#app #heroVideoToggle {
+    bottom: 3.6rem;
+    right: var(--gp-gutter);
+    background: rgb(14 36 24 / 84%);
+    border: 1px solid rgb(250 248 229 / 45%);
+}
+
+#app .gp-home-practice {
+    padding-block-start: clamp(3.75rem, 8vw, 8rem);
+}
+
+#app .gp-home-practice .relative.group > div:nth-child(2),
+#app .gp-about-practice .relative > div:last-child:not(:first-child) {
+    inset-inline-end: 0.8rem;
+    inset-block-end: 0.8rem;
+    inline-size: clamp(4.8rem, 9vw, 7.5rem);
+    block-size: clamp(4.8rem, 9vw, 7.5rem);
+    padding: 0.55rem;
+    border-width: 2px;
+    transform: none;
+    text-align: center;
+}
+
+#app :is(.gp-home-summary, .gp-about-summary) {
+    padding-block: clamp(2.1rem, 4.5vw, 4.5rem);
+}
+
+#app :is(.gp-home-summary, .gp-about-summary) :is(.font-headline-lg-mobile, .font-display-xl) {
+    font-size: clamp(1.55rem, 3.8vw, 3.6rem) !important;
+    line-height: 1.12 !important;
+    white-space: normal;
+    overflow-wrap: normal;
+}
+
+#app .gp-service-intro {
+    min-height: clamp(22rem, 55svh, 39rem);
+    padding-bottom: clamp(4rem, 8vw, 7.25rem);
+    isolation: isolate;
+    background-color: var(--gp-paper);
+}
+
+#app .gp-service-intro > .pointer-events-none {
+    display: none;
+}
+
+#app .gp-contours {
+    z-index: -1;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(52%, 44rem);
+    pointer-events: none;
+    opacity: 0.72;
+    background: repeating-radial-gradient(
+        ellipse at 100% 94%,
+        transparent 0 17px,
+        rgb(67 99 75 / 19%) 18px 19px,
+        transparent 20px 28px
+    );
+    mask-image: linear-gradient(90deg, transparent, #000 42%);
+}
+
+#app .gp-water-opening {
+    padding-bottom: var(--gp-rhythm);
+}
+
+#app .gp-water-opening .gp-water-image {
+    height: auto;
+    min-height: 0;
+    border-radius: clamp(1.1rem, 3vw, 2.5rem);
+    overflow: hidden;
+}
+
+#app .gp-irrigation-figure {
+    min-width: 0;
+    margin: 0;
+    padding: clamp(1.25rem, 4.5vw, 3.75rem);
+    aspect-ratio: 6 / 5;
+    display: grid;
+    align-content: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    background: #e9eed7;
+    border: 1px solid #c7d4b3;
+    color: var(--gp-ink);
+    border-radius: clamp(1.1rem, 3vw, 2.25rem);
+    container-type: inline-size;
+}
+
+#app .gp-irrigation-figure figcaption {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: clamp(1.45rem, 4.6cqi, 2.3rem);
+    line-height: 1.12;
+}
+
+#app .gp-irrigation-figure ol {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    position: relative;
+    display: grid;
+    gap: 1rem;
+}
+
+#app .gp-irrigation-figure ol::before {
+    position: absolute;
+    content: "";
+    inset-block: 1rem;
+    inset-inline-start: 1.05rem;
+    border-inline-start: 1px dashed #6e956d;
+}
+
+#app .gp-irrigation-figure li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.15rem 1fr;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: clamp(0.88rem, 3.3cqi, 1.1rem);
+    font-weight: 600;
+}
+
+#app .gp-irrigation-figure li .material-symbols-outlined {
+    display: grid;
+    place-items: center;
+    color: var(--gp-ink);
+    background: #d3dfbc;
+    width: 2.15rem;
+    height: 2.15rem;
+    font-size: 1.15rem;
+    border: 1px solid #8fa685;
+    border-radius: 50%;
+}
+
+#app .gp-projects-intro {
+    min-height: clamp(20rem, 44svh, 33rem);
+    padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+#app .gp-project-filters {
+    position: relative;
+    top: auto;
+    margin-block-start: 0;
+    padding-block: 1.15rem;
+    border-radius: 0;
+}
+
+#app .gp-project-filters button {
+    min-height: 44px;
+}
+
+#app .gp-project-featured {
+    padding-bottom: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+#app .gp-project-featured .projects-featured {
+    min-height: clamp(21rem, 55vw, 39rem);
+    height: auto;
+    max-height: 44rem;
+    isolation: isolate;
+}
+
+#app .gp-feature-link {
+    margin-top: 1rem;
+}
+
+#app .gp-project-grid {
+    margin-top: 0;
+}
+
+#app .gp-image-frame {
+    margin: 0;
+    border-radius: clamp(0.8rem, 2.25vw, 1.6rem);
+    overflow: hidden;
+}
+
+#app .gp-image-frame img {
+    height: auto;
+    object-position: center;
+}
+
+#app .gp-clients-intro {
+    min-height: clamp(23rem, 52svh, 38rem);
+}
+
+#app .gp-clients-rail {
+    padding-block: clamp(1.8rem, 4vw, 3.5rem);
+}
+
+#app .gp-clients-rail .marquee-content {
+    font-size: clamp(1.75rem, 4.8vw, 4.3rem);
+    line-height: 1.12;
+}
+
+#app .gp-rail-tools {
+    display: flex;
+    justify-content: flex-end;
+    padding-inline: var(--gp-gutter);
+    margin-block-end: 1.1rem;
+}
+
+#app .gp-rail-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgb(212 223 188 / 40%);
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+#app .gp-rail-toggle input {
+    accent-color: #9eb48a;
+    width: 1rem;
+    height: 1rem;
+}
+
+#app .gp-clients-rail:has(.gp-rail-toggle input:checked) .marquee-content,
+#app .gp-clients-rail .marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+}
+
+#app .gp-contact-map {
+    height: clamp(20rem, 42vw, 32rem);
+}
+
+#app .gp-contact-details :is(input:not([type="checkbox"]), select, textarea) {
+    min-height: 44px;
+    font-size: 1rem;
+}
+
+#app .page-source :is(.form-help, .form-status) {
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+#app .page-source :is(.form-help, .gp-contact-details) a {
+    overflow-wrap: anywhere;
+}
+
+#app :is(h1, h2, h3, section)[tabindex="-1"]:focus {
+    outline: none;
+}
+
+#app .page-source .form-status:empty {
+    display: none;
+}
+
+#app .case-study-page .case-study-hero {
+    min-height: clamp(33rem, 72svh, 46rem);
+}
+
+#app .case-study-page .case-study-hero-content {
+    padding-block: clamp(8rem, 14svh, 13rem) clamp(3rem, 7svh, 6rem);
+}
+
+#app .case-study-page .case-study-title {
+    max-inline-size: 16ch;
+    font-size: clamp(2.8rem, 8.5vw, 7.1rem);
+    line-height: 1.02;
+    text-wrap: balance;
+}
+
+#app .case-study-page .case-study-section {
+    padding-block: var(--gp-rhythm);
+}
+
+#app .case-study-page .case-study-heading {
+    max-inline-size: 19ch;
+    font-size: var(--gp-section-title);
+    line-height: 1.12;
+}
+
+#app .case-study-page :is(.case-study-copy, .case-study-step-copy) {
+    font-size: var(--gp-prose);
+    line-height: 1.68;
+}
+
+#app .case-study-page .case-study-grid {
+    margin-block-start: clamp(1.5rem, 4vw, 3.75rem);
+}
+
+#app .case-study-page .case-study-stat {
+    min-width: 0;
+}
+
+#app .case-study-page .case-study-highlight {
+    margin-block-start: clamp(1.5rem, 4vw, 3.75rem);
+    padding-block: clamp(1.4rem, 3.75vw, 3.75rem);
+}
+
+#app .case-study-page .case-study-highlight-text {
+    font-size: clamp(1.4rem, 4vw, 3rem);
+    line-height: 1.14;
+    text-wrap: balance;
+}
+
+.mobile-drawer.open {
+    transition-property: opacity;
+}
+
+.site-footer .footer-inner {
+    row-gap: clamp(1.25rem, 4vw, 3.4rem);
+}
+
+@media (max-width: 767px) {
+    #app .gp-video-hero {
+        min-height: 30rem;
+        height: min(77svh, 46rem);
+    }
+
+    #app .gp-video-caption {
+        padding-bottom: 6.25rem;
+    }
+
+    #app .gp-intro {
+        padding-top: 7.5rem;
+    }
+
+    #app .gp-service-intro {
+        min-height: 20rem;
+    }
+
+    #app .gp-contours {
+        width: 74%;
+        opacity: 0.45;
+    }
+
+    #app .gp-section .grid {
+        gap: clamp(1.15rem, 5vw, 2rem);
+    }
+
+    #app .gp-project-featured .projects-featured {
+        min-height: 22rem;
+    }
+
+    #app .case-study-page .case-study-hero {
+        min-height: clamp(25rem, 64svh, 36rem);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #app .gp-clients-rail .marquee-content {
+        animation: none;
+    }
+
+    #app .gp-clients-rail .marquee-container {
+        overflow-x: auto;
+    }
+
+    #app .gp-rail-tools {
+        display: none;
+    }
+}
