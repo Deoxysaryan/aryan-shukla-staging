@@ -87,6 +87,15 @@ const steps = [...story.querySelectorAll('[data-walk-step]')];
 const sceneTitle = document.querySelector('#courtyardSceneTitle');
 const sceneDetail = document.querySelector('#courtyardSceneDetail');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+if (new URLSearchParams(location.search).get('quality') === '4k') {
+    for (const image of story.querySelectorAll('img[data-photo-master]')) {
+        image.removeAttribute('srcset');
+        image.removeAttribute('sizes');
+        image.src = image.dataset.photoMaster;
+    }
+}
+
 const scenes = slides.map((slide) => {
     const caption = slide.querySelector('figcaption');
     const name = caption.querySelector('strong').textContent;
