@@ -5,7 +5,7 @@
     --gp-tonal: #d4dfbc;
     --gp-paper: #faf8e5;
     --gp-gutter: clamp(1.25rem, 4vw, 4.5rem);
-    --gp-rhythm: clamp(3.25rem, 6.3vw, 6.75rem);
+    --gp-rhythm: clamp(2.7rem, 4.5vw, 4.7rem);
     --gp-hero-title: clamp(2.65rem, 7.5vw, 7rem);
     --gp-section-title: clamp(2rem, 4.3vw, 4.1rem);
     --gp-prose: clamp(1rem, 0.92rem + 0.32vw, 1.2rem);
@@ -18,8 +18,8 @@
 
 #app .gp-intro {
     padding-inline: var(--gp-gutter);
-    padding-top: clamp(8rem, 12vw, 13rem);
-    padding-bottom: clamp(3.5rem, 6vw, 6rem);
+    padding-top: clamp(7.15rem, 8.8vw, 9.5rem);
+    padding-bottom: clamp(2.55rem, 4.4vw, 4.55rem);
     min-height: 0;
 }
 
@@ -158,7 +158,7 @@
 }
 
 #app .gp-home-practice {
-    padding-block-start: clamp(3.75rem, 8vw, 8rem);
+    padding-block-start: clamp(3rem, 5.15vw, 5.35rem);
 }
 
 #app :is(.gp-home-summary, .gp-about-summary) {
@@ -295,7 +295,7 @@
 }
 
 #app .gp-contact-map {
-    height: clamp(20rem, 42vw, 32rem);
+    height: clamp(16rem, 34vw, 26rem);
 }
 
 #app .gp-contact-details :is(input:not([type="checkbox"]), select, textarea) {
@@ -321,11 +321,11 @@
 }
 
 #app .case-study-page .case-study-hero {
-    min-height: clamp(33rem, 72svh, 46rem);
+    min-height: clamp(30rem, 65svh, 41rem);
 }
 
 #app .case-study-page .case-study-hero-content {
-    padding-block: clamp(8rem, 14svh, 13rem) clamp(3rem, 7svh, 6rem);
+    padding-block: clamp(7.25rem, 12svh, 10rem) clamp(2.65rem, 5.8svh, 4.5rem);
 }
 
 #app .case-study-page .case-study-title {
@@ -351,7 +351,7 @@
 }
 
 #app .case-study-page .case-study-grid {
-    margin-block-start: clamp(1.5rem, 4vw, 3.75rem);
+    margin-block-start: clamp(1.2rem, 2.8vw, 2.7rem);
 }
 
 #app .case-study-page .case-study-stat {
@@ -359,7 +359,7 @@
 }
 
 #app .case-study-page .case-study-highlight {
-    margin-block-start: clamp(1.5rem, 4vw, 3.75rem);
+    margin-block-start: clamp(1.2rem, 2.8vw, 2.7rem);
     padding-block: clamp(1.4rem, 3.75vw, 3.75rem);
 }
 
@@ -388,7 +388,7 @@
     }
 
     #app .gp-intro {
-        padding-top: 7.5rem;
+        padding-top: 6.9rem;
     }
 
     #app .gp-service-intro {
@@ -516,7 +516,7 @@
 }
 
 #app .gp-about-intro {
-    padding-bottom: clamp(3.35rem, 6vw, 5.8rem);
+    padding-bottom: clamp(2.6rem, 4.1vw, 4.25rem);
 }
 
 #app .gp-about-practice {
@@ -793,7 +793,7 @@
 #app .gp-service-photo-opening {
     min-block-size: 0;
     min-height: 0;
-    padding-bottom: clamp(3.3rem, 6.3vw, 6.75rem);
+    padding-bottom: clamp(2.8rem, 4.9vw, 4.95rem);
 }
 
 #app .gp-service-opening-grid {
@@ -864,6 +864,11 @@
     padding-inline: clamp(0.9rem, 2vw, 1.5rem);
 }
 
+#app [data-page="clients"],
+#app [data-page="clients"] .page-source {
+    min-height: 0;
+}
+
 #app [data-page="clients"] .page-source {
     display: flex;
     flex-direction: column;
@@ -871,7 +876,7 @@
 
 #app .gp-clients-rail {
     flex: 1;
-    padding: clamp(2.35rem, 5vw, 5rem) var(--gp-gutter) clamp(4.25rem, 6.5vw, 7rem);
+    padding: clamp(2.15rem, 4vw, 3.8rem) var(--gp-gutter) clamp(4.25rem, 5.3vw, 5.5rem);
 }
 
 #app .gp-clients-heading {
@@ -963,7 +968,7 @@
 #app .gp-journey {
     --journey-paper: #eceee2;
     --journey-forest: #142c21;
-    padding: clamp(3.7rem, 8vw, 8rem) var(--gp-gutter) clamp(5.25rem, 9vw, 9rem);
+    padding: clamp(2.9rem, 6.2vw, 6.5rem) var(--gp-gutter) clamp(4.65rem, 6.7vw, 6.85rem);
     border-radius: clamp(1.5rem, 4vw, 4rem) clamp(1.5rem, 4vw, 4rem) 0 0;
     background: var(--journey-paper);
 }
@@ -1054,7 +1059,7 @@
 
 #app .gp-journey-chapters {
     display: grid;
-    gap: clamp(2.45rem, 5vw, 5rem);
+    gap: clamp(2rem, 4.3vw, 4rem);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1235,8 +1240,8 @@
     #app .gp-journey.is-scroll-story .gp-journey-chapter {
         display: grid;
         align-items: center;
-        min-height: clamp(28rem, 68svh, 43rem);
-        padding-block: 3rem;
+        min-height: clamp(25rem, 63svh, 38rem);
+        padding-block: 2.15rem;
     }
 
     #app .gp-journey.is-scroll-story .gp-journey-chapter .gp-journey-figure {
@@ -1532,4 +1537,274 @@
     #app .gp-video-caption {
         padding-block-end: 7.1rem;
     }
+}
+
+
+/* Keep headings, copy and evidence grouped under a consistent section rhythm. */
+#app .gp-project-filters {
+    padding-block: clamp(0.65rem, 1.1vw, 1rem);
+}
+
+#app .gp-project-grid .mb-16,
+#app .gp-project-enquiry .mb-16,
+#app .gp-contact-faq .mb-16,
+#app .gp-water-opening + .gp-section .mb-16 {
+    margin-block-end: clamp(1.15rem, 2.7vw, 2.3rem);
+}
+
+#app .gp-project-work-summary,
+#app .gp-project-enquiry {
+    margin-block-start: 0;
+}
+
+#app .gp-project-work-summary .gp-portfolio-work {
+    gap: clamp(1.3rem, 2.8vw, 2.5rem);
+}
+
+#app .gp-project-enquiry {
+    padding-block-end: max(4.5rem, var(--gp-rhythm));
+}
+
+#app .gp-contact-details .space-y-12 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1.25rem;
+}
+
+#app .gp-water-opening > .mb-8 {
+    margin-block-end: clamp(0.9rem, 2vw, 1.4rem);
+}
+
+#app .gp-water-opening > h1 {
+    margin-block-end: clamp(1.25rem, 3.1vw, 2.5rem);
+}
+
+#app .gp-water-opening .gp-service-buyer-copy {
+    padding-block-end: 0;
+}
+
+#app .gp-water-opening .gp-service-buyer-copy .mb-6 {
+    margin-block-end: 0.85rem;
+}
+
+#app .case-study-page .case-study-heading {
+    margin-block-end: clamp(1.15rem, 2.3vw, 1.75rem);
+}
+
+#app .case-study-page .case-study-section-label {
+    margin-block-end: clamp(0.8rem, 1.6vw, 1.15rem);
+}
+
+#app .case-study-page .case-study-stat {
+    padding: clamp(1rem, 2.2vw, 1.8rem);
+}
+
+#app .case-study-page .case-study-copy p:last-child {
+    margin-block-end: 0;
+}
+
+#app > [data-page="irrigation"] .page-source > .gp-section:last-child,
+#app > [data-page="softscape"] .page-source > .gp-section:last-child,
+#app [data-page="pools"] .gp-section:last-child {
+    padding-block-end: max(4.5rem, var(--gp-rhythm));
+}
+
+.site-footer .footer-top-expanded {
+    margin-block-end: clamp(1.7rem, 4vw, 2.75rem);
+}
+
+.site-footer .footer-bottom {
+    padding-block-start: 1rem;
+}
+
+.site-footer .footer-legal {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.1rem 1rem;
+}
+
+.site-footer .footer-legal a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    color: #d8e2bf;
+    font-size: 0.81rem;
+    text-underline-offset: 0.22em;
+}
+
+.site-footer .footer-legal a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .site-footer .footer-top-expanded {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.3rem 1rem;
+    }
+
+    .site-footer .footer-brand-column {
+        grid-column: 1 / -1;
+    }
+
+    .site-footer .footer-column a {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (min-width: 768px) {
+    #app .gp-contact-details > .grid {
+        column-gap: clamp(1.5rem, 4.8vw, 4.5rem);
+    }
+}
+
+/* Animate the halo while keeping the icon itself still and fully legible. */
+#app {
+    --gp-icon-halo: rgb(72 125 81 / 68%);
+}
+
+#app .gp-video-hero,
+#app .case-study-hero,
+#app .gp-clients-rail {
+    --gp-icon-halo: rgb(226 243 178 / 92%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #app .material-symbols-outlined[data-gp-icon-glow] {
+        animation: gp-icon-arrival 940ms ease-in-out var(--gp-icon-delay, 0ms) 1;
+    }
+
+    #app .gp-service-link:nth-child(2) { --gp-icon-delay: 90ms; }
+    #app .gp-service-link:nth-child(3) { --gp-icon-delay: 180ms; }
+    #app .gp-service-link:nth-child(4) { --gp-icon-delay: 270ms; }
+
+    :is(#siteHeader, #app, .site-footer) :is(a, button):is(:hover, :focus-visible) .material-symbols-outlined {
+        animation: gp-icon-interaction 820ms ease-in-out 1;
+    }
+
+    @keyframes gp-icon-arrival {
+        0%, 100% { text-shadow: 0 0 0 transparent; }
+        48% { text-shadow: 0 0 6px var(--gp-icon-halo), 0 0 14px var(--gp-icon-halo); }
+    }
+
+    @keyframes gp-icon-interaction {
+        0%, 100% { text-shadow: 0 0 0 transparent; }
+        48% { text-shadow: 0 0 9px var(--gp-icon-halo, rgb(79 139 83 / 70%)); }
+    }
+}
+
+#app .gp-irrigation-with-photo {
+    align-content: start;
+    padding: clamp(1.1rem, 2.8vw, 2.3rem);
+    gap: clamp(0.75rem, 1.5vw, 1.2rem);
+}
+
+#app .gp-irrigation-with-photo ol {
+    gap: 0.65rem;
+}
+
+#app .gp-pool-systems h2 {
+    margin-block-end: clamp(1rem, 2.5vw, 2rem);
+}
+
+#app .gp-pool-systems > .max-w-max-width > .grid {
+    padding-block-start: clamp(1rem, 2.4vw, 1.8rem);
+}
+
+@media (min-width: 768px) {
+    #app .gp-pool-systems > .max-w-max-width > .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.gp-legal-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    color: #142c21;
+    background: #f8f8ef;
+    font: 400 clamp(1rem, 1.1vw, 1.1rem)/1.65 Inter, sans-serif;
+}
+
+.gp-legal-nav,
+.gp-legal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    padding: 0.65rem max(var(--gp-gutter), calc((100% - 75rem) / 2));
+}
+
+.gp-legal-nav img {
+    display: block;
+    width: clamp(8rem, 14vw, 12rem);
+    height: auto;
+}
+
+.gp-legal-nav a,
+.gp-legal-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+}
+
+.gp-legal-page a {
+    color: inherit;
+    text-underline-offset: 0.19em;
+    overflow-wrap: anywhere;
+}
+
+.gp-legal-main {
+    width: min(calc(100% - 2 * var(--gp-gutter)), 51rem);
+    margin-inline: auto;
+    padding-block: clamp(2.3rem, 5.8vw, 6.15rem);
+}
+
+.gp-legal-draft {
+    margin: 0 0 0.65rem;
+    color: #365845;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.gp-legal-content :is(h1, h2) {
+    color: #142c21;
+    margin: 0 0 0.55rem;
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.08;
+}
+
+.gp-legal-content h1 {
+    font-size: clamp(3rem, 7.2vw, 5.9rem);
+}
+
+.gp-legal-content h2 {
+    font-size: clamp(1.68rem, 3.4vw, 2.55rem);
+}
+
+.gp-legal-content section {
+    margin-block-start: clamp(1.45rem, 3vw, 2.5rem);
+}
+
+.gp-legal-content p {
+    margin: 0 0 0.7rem;
+}
+
+.gp-legal-footer {
+    margin-block-start: auto;
+    background: #142c21;
+    color: #faf8e5;
+}
+
+#app .case-study-page .case-study-step:last-child {
+    padding-block-end: 0;
+}
+
+#app .case-study-page .case-study-section:has(.case-study-highlight) {
+    padding-block-end: clamp(1.6rem, 3vw, 2.6rem);
+}
+
+#app .case-study-page .case-study-cta {
+    padding-block-start: clamp(1.9rem, 4vw, 3.4rem);
 }
