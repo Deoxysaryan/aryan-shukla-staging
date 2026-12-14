@@ -1,0 +1,91 @@
+/* One real courtyard photograph. The canvas and still use the same source. */
+.gp-depth-hero {
+    isolation: isolate;
+}
+
+.gp-depth-scene,
+.gp-depth-scene > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.gp-depth-scene {
+    z-index: 0;
+    overflow: hidden;
+    background: #14271e;
+}
+
+#courtyardPhoto {
+    display: block;
+    object-fit: cover;
+    object-position: 50% 52%;
+}
+
+#courtyardDepth {
+    display: block;
+    opacity: 0;
+    transition: opacity 250ms ease;
+}
+
+.gp-depth-hero[data-depth-state="active"] #courtyardDepth {
+    opacity: 1;
+}
+
+#app .gp-depth-hero::after {
+    background: linear-gradient(0deg, rgb(7 24 15 / 70%), rgb(7 24 15 / 15%) 50%, transparent 77%);
+}
+
+#courtyardPhoto,
+#courtyardDepth {
+    filter: brightness(1.14) saturate(1.055);
+}
+
+.gp-depth-shade {
+    background: linear-gradient(90deg, rgb(7 21 14 / 66%), rgb(7 21 14 / 34%) 53%, transparent 85%);
+}
+
+.gp-depth-scroll-hint {
+    display: none;
+}
+
+.gp-depth-hero[data-depth-state="active"] .gp-depth-scroll-hint {
+    position: absolute;
+    z-index: 2;
+    inset-inline-end: var(--gp-gutter);
+    inset-block-end: 3.75rem;
+    display: block;
+    margin: 0;
+    padding: 0.55rem 0.75rem;
+    border-radius: 999px;
+    background: rgb(7 24 15 / 80%);
+    color: #faf8e5;
+    font: 600 0.75rem/1.2 Inter, sans-serif;
+    pointer-events: none;
+}
+
+#services {
+    scroll-margin-top: 110px;
+}
+
+@media (max-width: 900px) {
+    .gp-depth-shade {
+        background: linear-gradient(180deg, rgba(11, 25, 17, .05) 10%, rgba(10, 24, 17, .28) 41%, rgba(10, 24, 17, .85) 100%);
+    }
+
+    #services {
+        scroll-margin-top: 78px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    #courtyardDepth {
+        display: none;
+    }
+}
