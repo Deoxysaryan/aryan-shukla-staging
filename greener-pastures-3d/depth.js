@@ -32,8 +32,13 @@ function setDrawer(open, restoreFocus = false) {
     drawer.setAttribute('aria-hidden', String(!open));
     menu.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('mobile-navigation-open', open);
-    if (open) closeButton.focus();
-    else {
+    if (open) {
+        const focusClose = () => {
+            if (!drawer.inert && !drawer.contains(document.activeElement)) closeButton.focus();
+        };
+        requestAnimationFrame(() => requestAnimationFrame(focusClose));
+        setTimeout(focusClose, 350);
+    } else {
         setMobileServices(false);
         if (restoreFocus) menu.focus();
     }
@@ -74,155 +79,140 @@ document.addEventListener('keydown', event => {
     }
 });
 
-const story = document.getElementById('courtyardStory');
-const hero = story.querySelector('.gp-build-hero');
-const stage = document.getElementById('courtyardStage');
-const canvas = document.getElementById('courtyardCanvas');
-const label = document.getElementById('courtyardLabel');
-const photo = document.getElementById('courtyardPhoto');
-const chapter = document.getElementById('courtyardChapter');
-const steps = [...story.querySelectorAll('[data-build-step]')];
+const story = document.querySelector('#courtyardStory');
+const hero = story.querySelector('.gp-photo-hero');
+const video = document.querySelector('#courtyardVideo');
+const playButton = document.querySelector('#playCourtyard');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const connection = navigator.connection;
+const compactScreen = matchMedia('(max-width: 800px)');
+const hasVideo = Boolean(video.canPlayType('video/mp4; codecs="avc1.640028"'));
 
-const phases = [
-    { id: 'ground', starts: 0, focus: 0, label: 'Shape the ground', detail: 'The courtyard model starts with the ground levels.' },
-    { id: 'stone', starts: .062, focus: .31, label: 'Build the terraces', detail: 'Lay the paving and build the steps and walls that hold each level.' },
-    { id: 'planting', starts: .37, focus: .565, label: 'Plant in layers', detail: 'Set trees for shade and plant the beds at each level.' },
-    { id: 'water', starts: .59, focus: .83, label: 'Bring in water', detail: 'Connect the basins so water flows down through the courtyard.' },
-    { id: 'finished', starts: .89, focus: .985, label: 'The finished courtyard', detail: 'Original Greener Pastures project photograph.' }
-];
-
-let model;
-let loading = false;
+let frameRequest = 0;
+let wanted = 0;
+let manual = false;
+let manualScroll = 0;
 let failed = false;
-let frame = 0;
-let currentPhase = '';
-let lastWidth = 0;
-let lastHeight = 0;
-let lastProgress = -1;
 
-const clamp = progress => Math.min(1, Math.max(0, progress));
-
-function scrollSpan() {
-    return Math.max(0, story.offsetHeight - hero.offsetHeight);
+function scrollEnabled() {
+    return !reducedMotion.matches && !connection?.saveData;
 }
 
-function updateChapter(phase) {
-    if (currentPhase === phase.id) return;
-    currentPhase = phase.id;
-    hero.dataset.phase = phase.id;
-    label.textContent = phase.label;
-    chapter.textContent = phase.detail;
-    photo.setAttribute('aria-hidden', String(phase.id !== 'finished'));
-    for (const step of steps) {
-        if (step.dataset.buildStep === phase.id) step.setAttribute('aria-current', 'step');
-        else step.removeAttribute('aria-current');
+function motionSource() {
+    return compactScreen.matches ? video.dataset.srcSmall : video.dataset.src;
+}
+
+function usePhoto() {
+    hero.classList.remove('is-video-visible');
+}
+
+function refreshPlaybackButton() {
+    playButton.textContent = manual && !video.paused ? 'Pause motion' : 'Play motion';
+}
+
+function lockHero(enabled) {
+    const wasLocked = story.classList.contains('is-motion-ready');
+    if (wasLocked === enabled) return;
+    const wasBelow = story.getBoundingClientRect().bottom <= 0;
+    const before = story.offsetHeight;
+    story.classList.toggle('is-motion-ready', enabled);
+    if (wasBelow) {
+        window.scrollTo({ top: scrollY + story.offsetHeight - before, behavior: 'instant' });
     }
 }
 
-function render() {
-    frame = 0;
-    if (!model) return;
-    const bounds = story.getBoundingClientRect();
-    const width = stage.clientWidth;
-    const height = stage.clientHeight;
-    if (bounds.bottom < 0 || bounds.top > innerHeight || !width || !height) return;
-    if (width !== lastWidth || height !== lastHeight) {
-        model.resize(width, height);
-        lastWidth = width;
-        lastHeight = height;
-        lastProgress = -1;
-    }
-    const progress = clamp(-bounds.top / Math.max(scrollSpan(), 1));
-    if (progress === lastProgress) return;
-    // Freeze the WebGL frame behind the photo once the transition has finished.
-    if (progress < .977 || lastProgress < .977) model.draw(progress);
-    lastProgress = progress;
-    const crossfade = clamp((progress - .855) / .122);
-    hero.style.setProperty('--photo-reveal', (crossfade * crossfade * (3 - 2 * crossfade)).toFixed(4));
-    hero.style.setProperty('--build-progress', progress.toFixed(4));
-    for (let index = phases.length - 1; index >= 0; index--) {
-        if (progress < phases[index].starts) continue;
-        updateChapter(phases[index]);
-        break;
+function prepareVideo() {
+    if (!hasVideo || failed) return;
+    story.classList.add('can-play-motion');
+    if (scrollEnabled()) {
+        if (!video.hasAttribute('src')) {
+            video.preload = 'auto';
+            video.src = motionSource();
+            video.load();
+        } else if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+            lockHero(true);
+            schedule();
+        }
+    } else {
+        lockHero(false);
+        if (!manual) {
+            video.pause();
+            usePhoto();
+        }
     }
 }
 
-function invalidate() {
-    if (!frame) frame = requestAnimationFrame(render);
+function scrollPosition() {
+    const rect = story.getBoundingClientRect();
+    const distance = Math.max(1, story.offsetHeight - hero.offsetHeight);
+    return Math.max(0, Math.min(1, -rect.top / distance));
 }
 
-function revertToPhoto() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    model?.destroy();
-    model = null;
-    lastWidth = 0;
-    lastHeight = 0;
-    lastProgress = -1;
-    story.classList.remove('is-3d');
-    hero.style.removeProperty('--photo-reveal');
-    hero.style.removeProperty('--build-progress');
-    hero.dataset.phase = phases[0].id;
-    currentPhase = '';
-    label.textContent = 'Greener Pastures courtyard';
-    photo.removeAttribute('aria-hidden');
+function updateFromScroll() {
+    frameRequest = 0;
+    if (!story.classList.contains('is-motion-ready') || !video.duration) return;
+    if (manual) {
+        if (Math.abs(scrollY - manualScroll) < 5) return;
+        manual = false;
+        video.pause();
+    }
+    const progress = scrollPosition();
+    wanted = Math.min(Math.round(progress * (video.duration - .05) * 24) / 24, video.duration - .05);
+    if (!progress) usePhoto();
+    if (!video.seeking && Math.abs(video.currentTime - wanted) > .02) {
+        video.currentTime = wanted;
+    }
+    if (!video.seeking && progress > 0 && video.currentTime > .035) {
+        hero.classList.add('is-video-visible');
+    }
 }
 
-async function activate() {
-    if (reducedMotion.matches || connection?.saveData) {
-        revertToPhoto();
+function schedule() {
+    if (!frameRequest) frameRequest = requestAnimationFrame(updateFromScroll);
+}
+
+video.addEventListener('loadeddata', () => {
+    lockHero(scrollEnabled());
+    schedule();
+});
+video.addEventListener('seeked', () => {
+    if (manual || (video.currentTime > .035 && wanted > 0)) hero.classList.add('is-video-visible');
+    if (!manual && Math.abs(video.currentTime - wanted) > .02) schedule();
+});
+video.addEventListener('playing', () => {
+    if (manual) hero.classList.add('is-video-visible');
+    refreshPlaybackButton();
+});
+video.addEventListener('pause', refreshPlaybackButton);
+video.addEventListener('ended', refreshPlaybackButton);
+video.addEventListener('error', () => {
+    failed = true;
+    manual = false;
+    lockHero(false);
+    usePhoto();
+    story.classList.remove('can-play-motion');
+});
+
+playButton.addEventListener('click', async () => {
+    if (manual && !video.paused) {
+        video.pause();
         return;
     }
-    if (model || loading || failed) return;
-
-    loading = true;
+    manual = true;
+    manualScroll = scrollY;
+    if (!video.hasAttribute('src')) video.src = motionSource();
+    if (video.ended || (video.duration && video.currentTime >= video.duration - .08)) video.currentTime = 0;
     try {
-        const { createCourtyard } = await import('./scene.js');
-        if (reducedMotion.matches || connection?.saveData) return;
-        // Capture anchors before inserting the sticky scroll range.
-        const anchorTop = story.getBoundingClientRect().top + scrollY;
-        const wasBelowHero = scrollY >= anchorTop + story.offsetHeight - 1;
-        const previousHeight = story.offsetHeight;
-        model = createCourtyard(canvas);
-        story.classList.add('is-3d');
-        if (wasBelowHero) {
-            window.scrollTo({ top: scrollY + story.offsetHeight - previousHeight, behavior: 'instant' });
-        }
-        render();
-    } catch (error) {
-        failed = true;
-        revertToPhoto();
-        console.info('Greener Pastures courtyard photo fallback.', error.message);
-    } finally {
-        loading = false;
+        await video.play();
+        refreshPlaybackButton();
+    } catch {
+        manual = false;
+        refreshPlaybackButton();
     }
-}
-
-for (const step of steps) {
-    step.addEventListener('click', event => {
-        const phase = phases.find(item => item.id === step.dataset.buildStep);
-        if (!model || !phase) return;
-        event.preventDefault();
-        const top = story.getBoundingClientRect().top + scrollY;
-        window.scrollTo({ top: top + phase.focus * scrollSpan(), behavior: 'smooth' });
-    });
-}
-
-canvas.addEventListener('webglcontextlost', event => {
-    event.preventDefault();
-    failed = true;
-    revertToPhoto();
 });
-canvas.addEventListener('webglcontextrestored', () => {
-    failed = false;
-    activate();
-});
-addEventListener('scroll', invalidate, { passive: true });
-addEventListener('resize', invalidate);
-const resize = new ResizeObserver(invalidate);
-resize.observe(stage);
-reducedMotion.addEventListener('change', activate);
-connection?.addEventListener?.('change', activate);
-activate();
+
+addEventListener('scroll', schedule, { passive: true });
+addEventListener('resize', schedule);
+reducedMotion.addEventListener('change', prepareVideo);
+connection?.addEventListener?.('change', prepareVideo);
+prepareVideo();
