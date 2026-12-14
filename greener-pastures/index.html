@@ -7,6 +7,20 @@
     <title>Greener Pastures | Landscape Construction</title>
     <meta name="description"
         content="Greener Pastures builds landscapes for hotels, private estates and workplaces. Explore hardscape, planting, irrigation, pools and water features.">
+    <meta name="robots" content="noindex">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Greener Pastures">
+    <meta property="og:title" content="Greener Pastures | Landscape Construction">
+    <meta property="og:description"
+        content="Greener Pastures builds landscapes for hotels, private estates and workplaces. Explore hardscape, planting, irrigation, pools and water features.">
+    <meta property="og:url" content="https://deoxysaryan.github.io/aryan-shukla-staging/greener-pastures/">
+    <meta property="og:image"
+        content="https://deoxysaryan.github.io/aryan-shukla-staging/greener-pastures/share-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="678">
+    <meta property="og:image:alt" content="An illuminated courtyard with a central reflecting pool at night">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1659,93 +1673,6 @@ grid-column: auto;
             }
         }
     
-/* =========================================================
-   RESPONSIVE FULL-IMAGE FIX
-   Prevents content images from being cropped on all screens.
-   Hero/background images are intentionally left untouched.
-   ========================================================= */
-
-.page-source img:not([src$="logo.png"]) {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto !important;
-    object-fit: contain !important;
-    object-position: center center;
-}
-
-/* Image cards that previously used fixed 4:5/3:4/16:9 aspect ratios
-   are allowed to grow naturally so the complete image remains visible. */
-.page-source .aspect-\[4\/5\]:has(> img),
-.page-source .aspect-\[3\/4\]:has(> img),
-.page-source .aspect-\[16\/9\]:has(> img) {
-    height: auto !important;
-    aspect-ratio: auto !important;
-}
-
-/* Remove the crop-producing h-full/object-cover combination from
-   content images without changing background-image sections. */
-.page-source img.object-cover:not([src$="logo.png"]) {
-    height: auto !important;
-    object-fit: contain !important;
-}
-
-/* Keep the site logos behaving like logos rather than full-width photos. */
-.page-source img[src$="logo.png"] {
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-/* Mobile / tablet: guarantee the entire image is visible. */
-@media (max-width: 1024px) {
-    .page-source img:not([src$="logo.png"]) {
-        width: 100% !important;
-        max-width: 100% !important;
-        height: auto !important;
-        object-fit: contain !important;
-    }
-
-    .page-source .aspect-\[4\/5\]:has(> img),
-    .page-source .aspect-\[3\/4\]:has(> img),
-    .page-source .aspect-\[16\/9\]:has(> img) {
-        height: auto !important;
-        aspect-ratio: auto !important;
-    }
-}
-
-@media (max-width: 600px) {
-    .page-source {
-        overflow-x: hidden !important;
-        overflow-y: visible !important;
-    }
-
-    .page-source img:not([src$="logo.png"]) {
-        width: 100% !important;
-        max-width: 100% !important;
-        height: auto !important;
-        object-fit: contain !important;
-        object-position: center center !important;
-    }
-
-    .page-source .aspect-\[4\/5\]:has(> img),
-    .page-source .aspect-\[3\/4\]:has(> img),
-    .page-source .aspect-\[16\/9\]:has(> img) {
-        width: 100% !important;
-        height: auto !important;
-        min-height: 0 !important;
-        aspect-ratio: auto !important;
-    }
-}
-
-@media (max-width: 420px) {
-    .page-source img:not([src$="logo.png"]) {
-        width: 100% !important;
-        height: auto !important;
-        object-fit: contain !important;
-    }
-}
-
 </style>
 
     <style>
@@ -1823,7 +1750,7 @@ grid-column: auto;
                 <header class="gp-video-hero relative w-full h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
                     <div class="absolute inset-0 z-0">
                         <div class="absolute inset-0 overflow-hidden">
-                            <video class="w-full h-full object-cover" id="heroVideo" muted loop playsinline preload="metadata" poster="assets/live-photos/night-courtyard-poster-1600.webp"
+                            <video class="w-full h-full object-cover" id="heroVideo" muted loop playsinline preload="none" poster="assets/live-photos/night-courtyard-poster-1600.webp"
                                 aria-label="Greener Pastures landscape video">
                                 <source src="assets/bannar.mp4" type="video/mp4">
                             </video>
@@ -1854,20 +1781,13 @@ grid-column: auto;
                     class="gp-section gp-home-practice relative z-20 w-full bg-surface rounded-t-section-radius mt-section-overlap pt-32 pb-24 px-margin-mobile md:px-gutter"
                     id="about">
                     <div class="max-w-max-width mx-auto">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
+                        <div class="gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
 
-                            <div class="relative group">
-                                <div class="aspect-[4/5] rounded-xl overflow-hidden border border-outline-variant/30">
-                                    <img alt="Circular stone paving and steps beside curved lawns and planting beds" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-live-photo="landscape" src="assets/live-photos/circular-stone-terrace-587.webp" srcset="assets/live-photos/circular-stone-terrace-360.webp 360w, assets/live-photos/circular-stone-terrace-587.webp 587w" sizes="(min-width: 1440px) 660px, (min-width: 768px) calc(50vw - 68px), calc(100vw - 40px)" width="587" height="392" loading="lazy" decoding="async" />
-                                </div>
-
-                                <div
-                                    class="absolute -bottom-6 -right-6 bg-primary text-on-primary w-32 h-32 rounded-full flex items-center justify-center border-4 border-surface shadow-sm">
-                                    <span
-                                        class="font-eyebrow text-eyebrow uppercase text-center leading-tight">EST.<br /><span
-                                            class="text-lg font-bold">2000</span></span>
-                                </div>
-                            </div>
+                            <figure class="gp-photo-frame gp-photo-frame--landscape">
+                                <img alt="Circular stone paving and steps beside curved lawns and planting beds" class="gp-photo" data-live-photo="landscape" src="assets/live-photos/circular-stone-terrace-587.webp" srcset="assets/live-photos/circular-stone-terrace-360.webp 360w, assets/live-photos/circular-stone-terrace-587.webp 587w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" width="587" height="392" loading="lazy" decoding="async" />
+                                <span
+                                        class="gp-photo-note">Established <span>2000</span></span>
+                            </figure>
 
                             <div class="flex flex-col gap-4">
                                 <span class="font-eyebrow text-eyebrow uppercase text-on-surface-variant">About Greener Pastures</span>
@@ -1881,8 +1801,8 @@ grid-column: auto;
                                 </p>
                                 <div class="pt-6">
                                     <a class="inline-flex items-center gap-2 bg-primary text-on-primary font-body-md text-body-md px-8 py-4 rounded-full hover:bg-forest-darker transition-colors"
-                                        href="#projects" data-route="projects">
-                                        Explore Our Approach <span class="material-symbols-outlined text-sm"></span>
+                                        href="#about" data-route="about">
+                                        How we work
                                     </a>
                                 </div>
                             </div>
@@ -1891,29 +1811,27 @@ grid-column: auto;
                 </section>
                 <section
                     class="gp-home-summary w-full bg-surface-container-low py-20 px-margin-mobile md:px-gutter border-y border-outline-variant/20">
-                    <div class="max-w-max-width mx-auto">
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-                            <div class="flex flex-col gap-2">
-                                <span
-                                    class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-surface-tint">25+</span>
-                                <span class="font-eyebrow text-eyebrow uppercase text-on-surface-variant">Years in landscape construction</span>
-                            </div>
-                            <div class="flex flex-col gap-2 border-l-0 md:border-l border-outline-variant/30 md:pl-8">
-                                <span
-                                    class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-surface-tint">4</span>
-                                <span class="font-eyebrow text-eyebrow uppercase text-on-surface-variant">Core services</span>
-                            </div>
-                            <div class="flex flex-col gap-2 border-l-0 md:border-l border-outline-variant/30 md:pl-8">
-                                <span
-                                    class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-surface-tint">3</span>
-                                <span class="font-eyebrow text-eyebrow uppercase text-on-surface-variant">Featured case studies</span>
-                            </div>
-                            <div class="flex flex-col gap-2 border-l-0 md:border-l border-outline-variant/30 md:pl-8">
-                                <span
-                                    class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-surface-tint">3</span>
-                                <span class="font-eyebrow text-eyebrow uppercase text-on-surface-variant">Project sectors</span>
-                            </div>
-                        </div>
+                    <div class="max-w-max-width mx-auto gp-service-strip" aria-label="Landscape construction services">
+                            <a class="gp-service-link" href="#hardscape" data-route="hardscape" data-cms-ignore>
+                                <span class="gp-service-name">Hardscape</span>
+                                <span class="gp-service-description">Stonework, terraces and paving</span>
+                                <span class="material-symbols-outlined gp-card-arrow" aria-hidden="true">arrow_outward</span>
+                            </a>
+                            <a class="gp-service-link" href="#softscape" data-route="softscape" data-cms-ignore>
+                                <span class="gp-service-name">Softscape</span>
+                                <span class="gp-service-description">Planting, lawns and soil preparation</span>
+                                <span class="material-symbols-outlined gp-card-arrow" aria-hidden="true">arrow_outward</span>
+                            </a>
+                            <a class="gp-service-link" href="#irrigation" data-route="irrigation" data-cms-ignore>
+                                <span class="gp-service-name">Irrigation</span>
+                                <span class="gp-service-description">Water supply and zone control</span>
+                                <span class="material-symbols-outlined gp-card-arrow" aria-hidden="true">arrow_outward</span>
+                            </a>
+                            <a class="gp-service-link" href="#pools" data-route="pools" data-cms-ignore>
+                                <span class="gp-service-name">Pools &amp; water</span>
+                                <span class="gp-service-description">Pools, fountains and reflecting water</span>
+                                <span class="material-symbols-outlined gp-card-arrow" aria-hidden="true">arrow_outward</span>
+                            </a>
                     </div>
                 </section>
 
@@ -1936,14 +1854,11 @@ grid-column: auto;
 
                 <section
                     class="gp-section gp-about-practice bg-surface pt-20 pb-32 px-margin-mobile md:px-gutter rounded-t-section-radius relative z-20 mt-section-overlap shadow-[0_-10px_30px_rgba(0,0,0,0.02)]">
-                    <div class="max-w-max-width mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-                        <div class="relative">
-                            <img alt="Stone seating and lanterns across a terraced courtyard at night" class="w-full aspect-[4/5] object-cover rounded-lg shadow-sm" data-live-photo="night" src="assets/live-photos/terraced-stone-courtyard-1600.webp" srcset="assets/live-photos/terraced-stone-courtyard-480.webp 480w, assets/live-photos/terraced-stone-courtyard-768.webp 768w, assets/live-photos/terraced-stone-courtyard-1120.webp 1120w, assets/live-photos/terraced-stone-courtyard-1600.webp 1600w" sizes="(min-width: 1440px) 660px, (min-width: 768px) calc(50vw - 68px), calc(100vw - 40px)" width="1600" height="904" loading="lazy" decoding="async" />
-                            <div
-                                class="absolute -bottom-8 -right-8 bg-sage text-primary font-headline-lg text-headline-lg-mobile md:text-headline-lg p-8 rounded-full shadow-md flex items-center justify-center w-40 h-40 transform rotate-12">
-                                EST.<br />2000
-                            </div>
-                        </div>
+                    <div class="max-w-max-width mx-auto gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                        <figure class="gp-photo-frame gp-photo-frame--wide">
+                            <img alt="Stone seating and lanterns across a terraced courtyard at night" class="gp-photo" data-live-photo="night" src="assets/live-photos/terraced-stone-courtyard-1600.webp" srcset="assets/live-photos/terraced-stone-courtyard-480.webp 480w, assets/live-photos/terraced-stone-courtyard-768.webp 768w, assets/live-photos/terraced-stone-courtyard-1120.webp 1120w, assets/live-photos/terraced-stone-courtyard-1600.webp 1600w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" width="1600" height="904" loading="lazy" decoding="async" />
+                            <figcaption class="gp-photo-note" data-cms-ignore>Established 2000</figcaption>
+                        </figure>
                         <div class="space-y-8 max-w-xl">
                             <h2 class="font-editorial-italic text-editorial-italic text-primary">From drawings to finished landscapes</h2>
                             <div class="space-y-6 font-body-lg text-body-lg text-on-surface-variant">
@@ -1958,22 +1873,22 @@ grid-column: auto;
 
                 <section
                     class="gp-about-summary bg-surface-container-low py-24 px-margin-mobile md:px-gutter rounded-t-section-radius relative z-30 mt-section-overlap border-t border-outline-variant/20">
-                    <div class="max-w-max-width mx-auto grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
-                        <div>
-                            <div class="font-display-xl text-display-xl text-primary mb-2">25+</div>
-                            <div class="font-eyebrow text-eyebrow text-secondary uppercase">Years in landscape construction</div>
+                    <div class="max-w-max-width mx-auto gp-process-strip">
+                        <div class="gp-project-step">
+                            <h3>Scope</h3>
+                            <p>Review the plans and agree on the work to be built.</p>
                         </div>
-                        <div>
-                            <div class="font-display-xl text-display-xl text-primary mb-2">4</div>
-                            <div class="font-eyebrow text-eyebrow text-secondary uppercase">Core services</div>
+                        <div class="gp-project-step">
+                            <h3>Site</h3>
+                            <p>Coordinate access, levels and the sequence of trades.</p>
                         </div>
-                        <div>
-                            <div class="font-display-xl text-display-xl text-primary mb-2">3</div>
-                            <div class="font-eyebrow text-eyebrow text-secondary uppercase">Featured case studies</div>
+                        <div class="gp-project-step">
+                            <h3>Build</h3>
+                            <p>Bring together stonework, services and planting.</p>
                         </div>
-                        <div>
-                            <div class="font-display-xl text-display-xl text-primary mb-2">3</div>
-                            <div class="font-eyebrow text-eyebrow text-secondary uppercase">Project sectors</div>
+                        <div class="gp-project-step">
+                            <h3>Handover</h3>
+                            <p>Walk through the work and agree on next steps.</p>
                         </div>
                     </div>
                 </section>
@@ -2001,10 +1916,10 @@ grid-column: auto;
                 </section>
                 <section
                     class="gp-section bg-background rounded-t-[5rem] mt-section-overlap relative z-20 py-24 px-margin-mobile md:px-gutter">
-                    <div class="max-w-max-width mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                        <div class="rounded-3xl overflow-hidden aspect-[4/5] border border-outline-variant/30">
-                            <img alt="Layered shrubs and flowering plants at the edge of a lawn" class="w-full h-full object-cover" data-live-photo="plants" src="assets/live-photos/layered-garden-planting-587.webp" srcset="assets/live-photos/layered-garden-planting-360.webp 360w, assets/live-photos/layered-garden-planting-587.webp 587w" sizes="(min-width: 1440px) 660px, (min-width: 768px) calc(50vw - 68px), calc(100vw - 40px)" width="587" height="392" loading="lazy" decoding="async" />
-                        </div>
+                    <div class="max-w-max-width mx-auto gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                        <figure class="gp-photo-frame gp-photo-frame--landscape">
+                            <img alt="Layered shrubs and flowering plants at the edge of a lawn" class="gp-photo" data-live-photo="plants" src="assets/live-photos/layered-garden-planting-587.webp" srcset="assets/live-photos/layered-garden-planting-360.webp 360w, assets/live-photos/layered-garden-planting-587.webp 587w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" width="587" height="392" loading="lazy" decoding="async" />
+                        </figure>
                         <div class="flex flex-col gap-6 max-w-xl">
                             <h3 class="font-editorial-italic text-editorial-italic text-primary">Build from the soil up
                             </h3>
@@ -2143,10 +2058,10 @@ grid-column: auto;
 
                     <section
                         class="gp-section bg-surface-bright py-32 px-margin-mobile md:px-gutter rounded-t-section-radius mt-section-overlap relative z-20">
-                        <div class="max-w-max-width mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-                            <div class="aspect-[4/5] rounded-lg overflow-hidden relative shadow-sm">
-                                <img alt="Curving bands of pale stone paving across an open courtyard" class="w-full object-contain" data-live-photo="landscape" src="assets/live-photos/curved-stone-paving-587.webp" srcset="assets/live-photos/curved-stone-paving-360.webp 360w, assets/live-photos/curved-stone-paving-587.webp 587w" sizes="(min-width: 1440px) 660px, (min-width: 768px) calc(50vw - 68px), calc(100vw - 40px)" width="587" height="392" loading="lazy" decoding="async" />
-                            </div>
+                        <div class="max-w-max-width mx-auto gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                            <figure class="gp-photo-frame gp-photo-frame--landscape">
+                                <img alt="Curving bands of pale stone paving across an open courtyard" class="gp-photo" data-live-photo="landscape" src="assets/live-photos/curved-stone-paving-587.webp" srcset="assets/live-photos/curved-stone-paving-360.webp 360w, assets/live-photos/curved-stone-paving-587.webp 587w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" width="587" height="392" loading="lazy" decoding="async" />
+                            </figure>
                             <div class="flex flex-col justify-center">
                                 <h2
                                     class="font-headline-lg text-headline-lg text-primary mb-8 md:text-headline-lg text-headline-lg-mobile">
@@ -2192,10 +2107,10 @@ grid-column: auto;
 
                 <section
                     class="gp-section bg-background rounded-t-[5rem] mt-section-overlap relative z-20 py-24 px-margin-mobile md:px-gutter">
-                    <div class="max-w-max-width mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="max-w-max-width mx-auto gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                         <figure class="gp-irrigation-figure gp-irrigation-with-photo" data-cms-ignore>
                             <figcaption>How water reaches the landscape</figcaption>
-                            <img alt="Sprinklers watering a green lawn" class="gp-irrigation-photo" data-live-photo="plants" src="assets/live-photos/lawn-sprinklers-587.webp" srcset="assets/live-photos/lawn-sprinklers-360.webp 360w, assets/live-photos/lawn-sprinklers-587.webp 587w" sizes="(min-width: 1440px) 660px, (min-width: 768px) calc(50vw - 68px), calc(100vw - 40px)" width="587" height="392" loading="lazy" decoding="async" />
+                            <img alt="Sprinklers watering a green lawn" class="gp-irrigation-photo" data-live-photo="plants" src="assets/live-photos/lawn-sprinklers-587.webp" srcset="assets/live-photos/lawn-sprinklers-360.webp 360w, assets/live-photos/lawn-sprinklers-587.webp 587w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" width="587" height="392" loading="lazy" decoding="async" />
                             <ol>
                                 <li><span class="material-symbols-outlined" aria-hidden="true">water_drop</span> Water supply</li>
                                 <li><span class="material-symbols-outlined" aria-hidden="true">tune</span> Zone control</li>
@@ -2419,7 +2334,7 @@ grid-column: auto;
                                     Discuss your pool or water feature <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                                 </a>
                             </div>
-                            <div class="gp-water-image md:col-span-7">
+                            <div class="gp-photo-frame gp-photo-frame--wide md:col-span-7">
                                 <img alt="Illuminated pool terrace edged by timber decking and planters at dusk" class="w-full object-contain" data-live-photo="night" src="assets/live-photos/pool-terrace-at-dusk-1600.webp" srcset="assets/live-photos/pool-terrace-at-dusk-480.webp 480w, assets/live-photos/pool-terrace-at-dusk-768.webp 768w, assets/live-photos/pool-terrace-at-dusk-1120.webp 1120w, assets/live-photos/pool-terrace-at-dusk-1600.webp 1600w" sizes="(min-width: 1440px) 800px, (min-width: 768px) calc(58vw - 72px), calc(100vw - 40px)" width="1600" height="904" loading="lazy" decoding="async" />
                             </div>
                         </div>
@@ -2481,7 +2396,7 @@ grid-column: auto;
                                             Pools</h3>
                                         <p class="font-body-md text-body-md text-on-surface-variant">Shallow pools with carefully set levels and edges to create a still surface.</p>
                                     </div>
-                                    <div class="gp-reflecting-photo w-full md:w-1/3 rounded overflow-hidden">
+                                    <div class="gp-photo-frame gp-photo-frame--landscape gp-reflecting-photo w-full md:w-1/3">
                                         <img alt="Blue pool reflecting a sandstone colonnade and open sky" class="w-full h-full object-cover" data-live-photo="water" src="assets/live-photos/sandstone-reflecting-pool-587.webp" srcset="assets/live-photos/sandstone-reflecting-pool-360.webp 360w, assets/live-photos/sandstone-reflecting-pool-587.webp 587w" sizes="(min-width: 1440px) 325px, (min-width: 768px) calc(25vw - 44px), calc(50vw - 28px)" width="587" height="392" loading="lazy" decoding="async" />
                                     </div>
                                 </div>
@@ -2737,10 +2652,10 @@ grid-column: auto;
                             <p class="text-center font-body-md text-on-surface-variant" data-cms-ignore data-project-empty hidden>
                                 There are no case studies in this category yet. Choose another category to see more projects.
                             </p>
-                            <div id="projectResults" class="masonry-grid">
+                            <div id="projectResults" class="gp-project-cards">
                                 <a href="#girtara" data-route="girtara" data-project-category="private-estates"
                                     class="masonry-item case-study-card group cursor-pointer no-underline">
-                                    <div class="relative overflow-hidden rounded-2xl mb-4">
+                                    <div class="gp-project-card-photo relative overflow-hidden rounded-2xl mb-4">
                                         <div role="img" aria-label="Girtara stone craftsmanship and landscape execution"
                                             class="w-full aspect-[4/5] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                                             style="background-image:url('assets/GIRTARA1.jpeg')"></div>
@@ -2749,11 +2664,11 @@ grid-column: auto;
                                         class="font-eyebrow text-xs text-secondary tracking-widest uppercase block mb-2">Private
                                         Estates</span>
                                     <h4 class="font-headline-lg-mobile text-2xl text-primary mb-1">Girtara</h4>
-                                    <p class="font-body-md text-on-surface-variant/80 text-sm">Stone carving, inlay and paving on difficult terrain.</p>
+                                    <p class="font-body-md text-on-surface-variant text-sm">Stone carving, inlay and paving on difficult terrain.</p>
                                 </a>
                                 <a href="#fortbarwara" data-route="fortbarwara" data-project-category="hospitality"
                                     class="masonry-item case-study-card group cursor-pointer no-underline">
-                                    <div class="relative overflow-hidden rounded-2xl mb-4">
+                                    <div class="gp-project-card-photo relative overflow-hidden rounded-2xl mb-4">
                                         <div role="img"
                                             aria-label="Six Senses Fort Barwara terrain and landscape execution"
                                             class="w-full aspect-square bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
@@ -2764,11 +2679,11 @@ grid-column: auto;
                                         &amp; Resorts</span>
                                     <h4 class="font-headline-lg-mobile text-2xl text-primary mb-1">Six Senses Fort
                                         Barwara</h4>
-                                    <p class="font-body-md text-on-surface-variant/80 text-sm">Terraces, paths and planting at a 14th-century fort in Rajasthan.</p>
+                                    <p class="font-body-md text-on-surface-variant text-sm">Terraces, paths and planting at a 14th-century fort in Rajasthan.</p>
                                 </a>
                                 <a href="#tajpalace" data-route="tajpalace" data-project-category="hospitality"
                                     class="masonry-item case-study-card group cursor-pointer no-underline">
-                                    <div class="relative overflow-hidden rounded-2xl mb-4">
+                                    <div class="gp-project-card-photo relative overflow-hidden rounded-2xl mb-4">
                                         <div role="img" aria-label="Taj Palace Lucknow integrated landscape execution"
                                             class="w-full aspect-[3/4] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                                             style="background-image:url('assets/TAJ-LUCKNOW.jpg')"></div>
@@ -2778,7 +2693,7 @@ grid-column: auto;
                                         &amp; Resorts</span>
                                     <h4 class="font-headline-lg-mobile text-2xl text-primary mb-1">Taj Palace Lucknow
                                     </h4>
-                                    <p class="font-body-md text-on-surface-variant/80 text-sm">Landscape construction from the arrival areas to the pool terrace.</p>
+                                    <p class="font-body-md text-on-surface-variant text-sm">Landscape construction from the arrival areas to the pool terrace.</p>
                                 </a>
 
                             </div>
@@ -3273,35 +3188,35 @@ grid-column: auto;
                     <div class="marquee-container mb-6">
                         <div
                             class="marquee-content flex gap-8 items-center px-4 font-headline-lg text-headline-lg text-outline">
-                            <span>RADISSON</span> <span class="text-sage text-3xl">•</span>
-                            <span>ALSTOM</span> <span class="text-sage text-3xl">•</span>
-                            <span>TECH MAHINDRA</span> <span class="text-sage text-3xl">•</span>
-                            <span>STERLING HOLIDAY</span> <span class="text-sage text-3xl">•</span>
-                            <span>COUNTRY INN &amp; SUITES</span> <span class="text-sage text-3xl">•</span>
-                            <span>COCA-COLA</span> <span class="text-sage text-3xl">•</span>
-                            <span>RADISSON</span> <span class="text-sage text-3xl">•</span>
-                            <span>ALSTOM</span> <span class="text-sage text-3xl">•</span>
-                            <span>TECH MAHINDRA</span> <span class="text-sage text-3xl">•</span>
-                            <span>STERLING HOLIDAY</span> <span class="text-sage text-3xl">•</span>
-                            <span>COUNTRY INN &amp; SUITES</span> <span class="text-sage text-3xl">•</span>
-                            <span>COCA-COLA</span> <span class="text-sage text-3xl">•</span>
+                            <span>RADISSON</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
+                            <span>ALSTOM</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
+                            <span>TECH MAHINDRA</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
+                            <span>STERLING HOLIDAY</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
+                            <span>COUNTRY INN &amp; SUITES</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
+                            <span>COCA-COLA</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
+                            <div class="gp-client-repeat" aria-hidden="true"><span>RADISSON</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
+                            <span>ALSTOM</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
+                            <span>TECH MAHINDRA</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
+                            <span>STERLING HOLIDAY</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
+                            <span>COUNTRY INN &amp; SUITES</span> <span class="text-sage text-3xl" aria-hidden="true">•</span>
+                            <span>COCA-COLA</span> <span class="text-sage text-3xl" aria-hidden="true">•</span></div>
                         </div>
                     </div>
                     <div class="marquee-container">
                         <div
                             class="marquee-content reverse flex gap-8 items-center px-4 font-headline-lg text-headline-lg text-sage">
-                            <span>RITZ RESORT</span> <span class="text-outline-variant text-3xl">•</span>
-                            <span>ESPIRE GROUP</span> <span class="text-outline-variant text-3xl">•</span>
-                            <span>SIX SENSES</span> <span class="text-outline-variant text-3xl">•</span>
-                            <span>WIPRO TECHNOLOGIES</span> <span class="text-outline-variant text-3xl">•</span>
-                            <span>JUBILANT LIFE SCIENCES</span> <span class="text-outline-variant text-3xl">•</span>
-                            <span>LOTUS HERBALS</span> <span class="text-outline-variant text-3xl">•</span>
-                            <span>RITZ RESORT</span> <span class="text-outline-variant text-3xl">•</span>
-                            <span>ESPIRE GROUP</span> <span class="text-outline-variant text-3xl">•</span>
-                            <span>SIX SENSES</span> <span class="text-outline-variant text-3xl">•</span>
-                            <span>WIPRO TECHNOLOGIES</span> <span class="text-outline-variant text-3xl">•</span>
-                            <span>JUBILANT LIFE SCIENCES</span> <span class="text-outline-variant text-3xl">•</span>
-                            <span>LOTUS HERBALS</span> <span class="text-outline-variant text-3xl">•</span>
+                            <span>RITZ RESORT</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
+                            <span>ESPIRE GROUP</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
+                            <span>SIX SENSES</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
+                            <span>WIPRO TECHNOLOGIES</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
+                            <span>JUBILANT LIFE SCIENCES</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
+                            <span>LOTUS HERBALS</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
+                            <div class="gp-client-repeat" aria-hidden="true"><span>RITZ RESORT</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
+                            <span>ESPIRE GROUP</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
+                            <span>SIX SENSES</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
+                            <span>WIPRO TECHNOLOGIES</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
+                            <span>JUBILANT LIFE SCIENCES</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span>
+                            <span>LOTUS HERBALS</span> <span class="text-outline-variant text-3xl" aria-hidden="true">•</span></div>
                         </div>
                     </div>
                 </section>
@@ -3650,6 +3565,22 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 'use strict';
                 const routes = { home: 'home', about: 'about', hardscape: 'hardscape', softscape: 'softscape', irrigation: 'irrigation', pools: 'pools', projects: 'projects', girtara: 'girtara', fortbarwara: 'fortbarwara', tajpalace: 'tajpalace', clients: 'clients', contact: 'contact' };
                 const pageNames = { home: 'Home', about: 'About Us', hardscape: 'Hardscape', softscape: 'Softscape', irrigation: 'Irrigation', pools: 'Pools & Water Features', projects: 'Projects', girtara: 'Girtara', fortbarwara: 'Six Senses Fort Barwara', tajpalace: 'Taj Palace Lucknow', clients: 'Clients', contact: 'Contact' };
+                const homeTitle = document.title;
+                const description = document.querySelector('meta[name="description"]');
+                const pageDescriptions = {
+                    home: description.content,
+                    about: 'Learn how Greener Pastures coordinates landscape construction with owners, architects and project teams.',
+                    hardscape: 'Explore stone paving, terraces, pathways and outdoor structures built by Greener Pastures.',
+                    softscape: 'Explore planting, soil preparation, lawns and green walls by Greener Pastures.',
+                    irrigation: 'Explore landscape irrigation, water distribution and installation by Greener Pastures.',
+                    pools: 'Explore swimming pools, fountains, reflecting pools and water features by Greener Pastures.',
+                    projects: 'Browse selected Greener Pastures projects in landscape construction, hardscape and hospitality.',
+                    girtara: 'See how Greener Pastures approached hand-cut stone, detailed inlay and water features at Girtara.',
+                    fortbarwara: 'Explore the Greener Pastures landscape construction case study at Six Senses Fort Barwara in Rajasthan.',
+                    tajpalace: 'Explore the Greener Pastures landscape construction case study at Taj Palace Lucknow.',
+                    clients: 'See selected Greener Pastures clients across hospitality, private estates and workplaces.',
+                    contact: 'Contact Greener Pastures in Noida by phone or email to discuss your landscape construction requirements.',
+                };
                 const servicesRoutes = ['hardscape', 'softscape', 'irrigation', 'pools'];
                 const pages = [...document.querySelectorAll('.spa-page')];
                 let current = 'home';
@@ -3717,7 +3648,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 function syncHeroPlayback() {
                     if (current !== 'home' || reducedMotion.matches) {
                         heroVideo.pause();
-                    } else if (!heroVideo.dataset.userPaused) {
+                    } else if (!heroVideo.dataset.userPaused && !navigator.connection?.saveData) {
                         heroVideo.play().catch(() => {});
                     }
                 }
@@ -3748,6 +3679,8 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     desktopServicesTrigger.classList.toggle('active', servicesRoutes.includes(route));
                     closeMobile();
                     page.querySelectorAll('.fade-up').forEach(element => element.classList.add('visible'));
+                    const leadPhoto = route !== 'home' && page.querySelector('.gp-photo-frame > img[loading="lazy"]');
+                    if (leadPhoto) leadPhoto.loading = 'eager';
                     const target = anchor && document.getElementById(anchor);
                     const anchorTarget = target && page.contains(target) ? target : null;
                     if (focus) {
@@ -3758,7 +3691,8 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     const behavior = smooth && !reducedMotion.matches ? 'smooth' : 'instant';
                     if (anchorTarget) anchorTarget.scrollIntoView({ block: 'start', behavior });
                     else window.scrollTo({ top: 0, behavior });
-                    document.title = 'Greener Pastures - ' + pageNames[route];
+                    document.title = route === 'home' ? homeTitle : pageNames[route] + ' | Greener Pastures';
+                    description.content = pageDescriptions[route];
                     syncHeroPlayback();
                 }
 
@@ -3891,7 +3825,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 
                 function loadCms() { try { cms = JSON.parse(localStorage.getItem(STORAGE) || '{}') } catch (e) { cms = {} }; document.querySelectorAll('[data-cms-key]').forEach(el => { const v = cms[el.dataset.cmsKey]; if (v != null) el.textContent = v }); document.querySelectorAll('[data-cms-image]').forEach(el => { setCmsImage(el, cms[el.dataset.cmsImage]) }); document.querySelectorAll('[data-cms-bg]').forEach(el => { const v = cms[el.dataset.cmsBg]; if (v) el.style.backgroundImage = 'url(\'' + v.replace(/'/g, "\\'") + '\')' }) }
                 function indexCms() { pages.forEach(pg => { let i = 0; pg.querySelectorAll('h1,h2,h3,h4,p,button,a,span').forEach(el => { if (el.closest('[data-cms-ignore]') || el.closest('.material-symbols-outlined') || el.querySelector('.material-symbols-outlined') || el.closest('#globalNav') || el.closest('.site-footer') || el.closest('.cms-panel')) return; if (!el.textContent.trim()) return; if (!el.dataset.cmsKey) el.dataset.cmsKey = pg.dataset.page + '::text::' + (i++) }); pg.querySelectorAll('img').forEach((img, j) => { if (!img.dataset.cmsImage) img.dataset.cmsImage = pg.dataset.page + '::image::' + j }); pg.querySelectorAll('[style*="background-image"]').forEach((el, j) => { if (!el.dataset.cmsBg) el.dataset.cmsBg = pg.dataset.page + '::bg::' + j }) }) }
-                function renderCms() { const list = document.getElementById('cmsList'); list.innerHTML = ''; const pg = document.querySelector('.spa-page[data-page="' + cmsPage + '"]'); if (!pg) return; const els = [...pg.querySelectorAll('[data-cms-key]')]; els.forEach((el, i) => { const key = el.dataset.cmsKey; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>' + el.tagName + ' · ' + (el.textContent.trim().slice(0, 55) || 'Untitled') + '</label><textarea></textarea>'; field.querySelector('textarea').value = cms[key] ?? el.textContent.trim(); field.querySelector('textarea').addEventListener('input', e => { el.textContent = e.target.value }); list.appendChild(field) }); pg.querySelectorAll('[data-cms-image]').forEach((img, i) => { const key = img.dataset.cmsImage; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>IMAGE ' + (i + 1) + '</label><input type="url" placeholder="Image URL">'; const input = field.querySelector('input'); input.value = cms[key] ?? img.src; input.addEventListener('input', e => setCmsImage(img, e.target.value)); list.appendChild(field) }); pg.querySelectorAll('[data-cms-bg]').forEach((el, i) => { const key = el.dataset.cmsBg; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>BACKGROUND IMAGE ' + (i + 1) + '</label><input type="url" placeholder="Image URL">'; const input = field.querySelector('input'); const current = (el.style.backgroundImage.match(/url\([\"\']?(.*?)[\"\']?\)/) || [])[1] || ''; input.value = cms[key] ?? current; input.addEventListener('input', e => el.style.backgroundImage = 'url(\'' + e.target.value.replace(/'/g, "\\'") + '\')'); list.appendChild(field) }) }
+                function renderCms() { const list = document.getElementById('cmsList'); list.innerHTML = ''; const pg = document.querySelector('.spa-page[data-page="' + cmsPage + '"]'); if (!pg) return; const els = [...pg.querySelectorAll('[data-cms-key]')].filter(el => !el.closest('.gp-client-repeat') && el.getAttribute('aria-hidden') !== 'true'); els.forEach((el, i) => { const key = el.dataset.cmsKey; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>' + el.tagName + ' · ' + (el.textContent.trim().slice(0, 55) || 'Untitled') + '</label><textarea></textarea>'; field.querySelector('textarea').value = cms[key] ?? el.textContent.trim(); field.querySelector('textarea').addEventListener('input', e => { el.textContent = e.target.value }); list.appendChild(field) }); pg.querySelectorAll('[data-cms-image]').forEach((img, i) => { const key = img.dataset.cmsImage; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>IMAGE ' + (i + 1) + '</label><input type="url" placeholder="Image URL">'; const input = field.querySelector('input'); input.value = cms[key] ?? img.src; input.addEventListener('input', e => setCmsImage(img, e.target.value)); list.appendChild(field) }); pg.querySelectorAll('[data-cms-bg]').forEach((el, i) => { const key = el.dataset.cmsBg; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>BACKGROUND IMAGE ' + (i + 1) + '</label><input type="url" placeholder="Image URL">'; const input = field.querySelector('input'); const current = (el.style.backgroundImage.match(/url\([\"\']?(.*?)[\"\']?\)/) || [])[1] || ''; input.value = cms[key] ?? current; input.addEventListener('input', e => el.style.backgroundImage = 'url(\'' + e.target.value.replace(/'/g, "\\'") + '\')'); list.appendChild(field) }) }
                 function openCms() { indexCms(); document.getElementById('cmsPanel').classList.add('open'); document.getElementById('cmsPanel').setAttribute('aria-hidden', 'false'); document.body.classList.add('cms-editing'); cmsPage = current; buildCmsPages(); renderCms() }
                 function closeCms() { document.getElementById('cmsPanel').classList.remove('open'); document.getElementById('cmsPanel').setAttribute('aria-hidden', 'true'); document.body.classList.remove('cms-editing') }
                 function buildCmsPages() { const box = document.getElementById('cmsPageList'); box.innerHTML = ''; Object.entries(pageNames).forEach(([r, n]) => { const b = document.createElement('button'); b.className = 'cms-page-btn' + (r === cmsPage ? ' active' : ''); b.textContent = n; b.onclick = () => { cmsPage = r; document.querySelectorAll('.cms-page-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); setActive(r); renderCms() }; box.appendChild(b) }) }
