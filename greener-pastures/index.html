@@ -3709,9 +3709,11 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     mobileMenu.setAttribute('aria-expanded', 'true');
                     drawerBackground.forEach(element => { if (element) element.inert = true; });
                     document.body.classList.add('mobile-navigation-open');
-                    requestAnimationFrame(() => {
+                    const focusClose = () => {
                         if (drawer.classList.contains('open') && !drawer.contains(document.activeElement)) mobileClose.focus();
-                    });
+                    };
+                    requestAnimationFrame(() => requestAnimationFrame(focusClose));
+                    window.setTimeout(focusClose, 350);
                 }
 
                 function closeMobile(restoreFocus = false) {

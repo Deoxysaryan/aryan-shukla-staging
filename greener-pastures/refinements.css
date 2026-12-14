@@ -447,7 +447,7 @@
     text-wrap: balance;
 }
 
-.mobile-drawer.open {
+.mobile-drawer {
     transition-property: opacity;
 }
 
