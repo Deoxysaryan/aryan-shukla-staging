@@ -1,0 +1,511 @@
+/* The scroll sequence uses three complete photographs of the courtyard. */
+body:has(#courtyardStory.is-walking) {
+    overflow-x: clip !important;
+}
+
+#app .page-source:has(#courtyardStory.is-walking) {
+    overflow: visible;
+}
+
+#courtyardStory {
+    --walk-paper: #faf3e6;
+    --walk-muted: #e7ddce;
+    --walk-dark: #111b16;
+    background: var(--walk-dark);
+    color: var(--walk-paper);
+}
+
+.gp-walk-hero {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+}
+
+.gp-walk-intro {
+    max-inline-size: min(100%, 39rem);
+}
+
+.gp-walk-intro .gp-home-proof {
+    margin: 0 0 .85rem;
+    color: var(--walk-muted);
+    font: 650 clamp(.68rem, 1vw, .84rem) / 1.43 Inter, sans-serif;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.gp-walk-intro h1 {
+    color: var(--walk-paper);
+    margin: 0;
+    font: 400 clamp(3.6rem, 7vw, 7.75rem) / .95 "Instrument Serif", Georgia, serif;
+    letter-spacing: -.024em;
+    text-wrap: balance;
+}
+
+.gp-walk-deck {
+    max-inline-size: 36ch;
+    margin: clamp(.8rem, 1.6vw, 1.3rem) 0 0;
+    color: var(--walk-muted);
+    font: 400 clamp(.96rem, 1.36vw, 1.2rem) / 1.53 Inter, sans-serif;
+}
+
+#app .gp-walk-actions {
+    margin: clamp(1rem, 2.1vw, 1.6rem) 0 0;
+    gap: .48rem;
+}
+
+#app .gp-walk-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-block-size: 2.75rem;
+    padding: .5rem .92rem;
+    border: 1px solid rgb(250 243 230 / 65%);
+    border-radius: 100vw;
+    color: var(--walk-paper);
+    font: 650 .85rem / 1.15 Inter, sans-serif;
+    white-space: nowrap;
+}
+
+#app .gp-walk-actions .material-symbols-outlined {
+    font-size: 1rem;
+}
+
+#app .gp-walk-actions .gp-home-enquiry,
+#app .gp-walk-actions a:hover {
+    border-color: var(--walk-paper);
+    background: var(--walk-paper);
+    color: var(--walk-dark);
+}
+
+.gp-walk-slide {
+    margin: 0;
+}
+
+.gp-walk-slide picture {
+    display: block;
+    overflow: hidden;
+    background: #172623;
+}
+
+.gp-walk-slide picture img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    object-fit: cover;
+    object-position: var(--walk-focal, 50% 58%);
+}
+
+.gp-walk-slide[data-walk-slide="1"] {
+    --walk-focal: 52% 63%;
+}
+
+.gp-walk-slide[data-walk-slide="2"] {
+    --walk-focal: 67% 62%;
+}
+
+.gp-walk-static-caption {
+    padding-block-start: .56rem;
+    color: var(--walk-muted);
+    font: 450 .89rem / 1.45 Inter, sans-serif;
+}
+
+.gp-walk-caption,
+.gp-walk-chapters,
+.gp-walk-cue {
+    display: none;
+}
+
+.gp-walk-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+}
+
+#moveThroughCourtyard,
+.gp-walk-chapters button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .32rem;
+    min-block-size: 2.75rem;
+    padding: .4rem .8rem;
+    border: 1px solid rgb(250 243 230 / 46%);
+    border-radius: 999px;
+    color: var(--walk-paper);
+    font: 650 .81rem / 1.16 Inter, sans-serif;
+}
+
+#moveThroughCourtyard,
+.gp-walk-chapters button:not([disabled]) {
+    cursor: pointer;
+}
+
+.gp-walk-hero :is(a, button):focus-visible {
+    outline: 2px solid #fff2da;
+    outline-offset: 3px;
+}
+
+.gp-walk-chapters button[aria-current]:not([aria-current="false"]),
+.gp-walk-chapters button:hover,
+#moveThroughCourtyard:hover {
+    border-color: var(--walk-paper);
+    background: var(--walk-paper);
+    color: var(--walk-dark);
+}
+
+#services {
+    scroll-margin-top: 97px;
+}
+
+/* All photographs and captions remain available in a normal page flow. */
+#courtyardStory:not(.is-walking) .gp-walk-hero {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(6.8rem, 13vh, 9.2rem) clamp(1rem, 5vw, 5rem) 2.6rem;
+}
+
+#courtyardStory:not(.is-walking) .gp-walk-stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+#courtyardStory:not(.is-walking) .gp-walk-slide:first-child {
+    grid-column: 1 / -1;
+}
+
+#courtyardStory:not(.is-walking) .gp-walk-slide picture {
+    border-radius: .85rem;
+}
+
+#courtyardStory:not(.is-walking) .gp-walk-slide picture img {
+    aspect-ratio: 16 / 10;
+}
+
+#courtyardStory:not(.is-walking) .gp-walk-intro {
+    margin-block-end: clamp(1.3rem, 3vw, 2.4rem);
+}
+
+#courtyardStory:not(.is-walking) .gp-walk-panel {
+    margin-block-start: .9rem;
+}
+
+#courtyardStory.is-walking {
+    min-block-size: 300svh;
+}
+
+.is-walking .gp-walk-hero {
+    position: sticky;
+    inset-block-start: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-block-size: 100svh;
+    padding: clamp(6.25rem, 12vh, 8.75rem) clamp(1.35rem, 5.5vw, 7rem) clamp(1.2rem, 4vh, 3.25rem);
+}
+
+.is-walking .gp-walk-stage {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    background: #172623;
+}
+
+.is-walking .gp-walk-stage::after {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    content: "";
+    background: linear-gradient(0deg, rgb(9 17 14 / 86%), rgb(9 17 14 / 22%) 22%, transparent 43%);
+    pointer-events: none;
+}
+
+.is-walking .gp-walk-hero[data-scene="0"] .gp-walk-stage::after {
+    background:
+        linear-gradient(90deg, rgb(9 17 14 / 84%), rgb(9 17 14 / 66%) 23%, rgb(9 17 14 / 24%) 47%, transparent 71%),
+        linear-gradient(0deg, rgb(9 17 14 / 80%), rgb(9 17 14 / 25%) 21%, transparent 39%);
+}
+
+.is-walking .gp-walk-slide {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    opacity: var(--walk-opacity, 0);
+    pointer-events: none;
+}
+
+.is-walking .gp-walk-slide[data-walk-slide="1"] {
+    z-index: 1;
+}
+
+.is-walking .gp-walk-slide[data-walk-slide="2"] {
+    z-index: 2;
+}
+
+.is-walking .gp-walk-slide.is-active {
+    opacity: var(--walk-opacity, 1);
+}
+
+.is-walking .gp-walk-slide picture,
+.is-walking .gp-walk-slide picture img {
+    inline-size: 100%;
+    block-size: 100%;
+}
+
+.is-walking .gp-walk-slide picture img {
+    transform: translateX(var(--walk-pan, 0%)) scale(var(--walk-zoom, 1));
+}
+
+.is-walking .gp-walk-static-caption {
+    display: none;
+}
+
+.is-walking .gp-walk-intro {
+    grid-row: 1;
+    align-self: center;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease-out;
+}
+
+.is-walking .gp-walk-hero[data-scene="0"] .gp-walk-intro {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.is-walking .gp-walk-panel {
+    display: grid;
+    grid-row: 2;
+    grid-template-columns: minmax(11rem, 1fr) auto;
+    grid-template-areas: "caption controls" "cue controls";
+    align-items: end;
+    gap: .35rem 1.2rem;
+}
+
+.is-walking .gp-walk-controls {
+    grid-area: controls;
+}
+
+.is-walking .gp-walk-caption {
+    grid-area: caption;
+    display: grid;
+    gap: .23rem;
+    max-inline-size: 52ch;
+    color: var(--walk-muted);
+    font: 450 clamp(.78rem, 1.22vw, .98rem) / 1.4 Inter, sans-serif;
+}
+
+.gp-walk-caption strong {
+    color: var(--walk-paper);
+    font: 400 clamp(1.45rem, 2.25vw, 2rem) / 1.07 "Instrument Serif", Georgia, serif;
+}
+
+.is-walking .gp-walk-chapters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .32rem .45rem;
+}
+
+.is-walking .gp-walk-hero[data-scene="0"] .gp-walk-cue {
+    display: block;
+    grid-area: cue;
+    margin: 0;
+    color: var(--walk-muted);
+    font: 600 .75rem / 1.4 Inter, sans-serif;
+}
+
+@media (max-width: 850px) and (orientation: portrait) {
+    #courtyardStory:not(.is-walking) .gp-walk-stage {
+        grid-template-columns: 1fr;
+    }
+
+    .is-walking .gp-walk-hero {
+        --walk-first-image: clamp(14rem, 43svh, 34rem);
+        grid-template-rows: minmax(var(--walk-first-image), 1fr) auto auto;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0;
+    }
+
+    .is-walking .gp-walk-stage {
+        position: relative;
+        z-index: 0;
+        grid-area: 1 / 1 / 2 / 2;
+        min-block-size: 0;
+    }
+
+    .is-walking .gp-walk-hero:not([data-scene="0"]) .gp-walk-stage {
+        grid-row-end: 3;
+    }
+
+    .is-walking .gp-walk-stage::after,
+    .is-walking .gp-walk-hero[data-scene="0"] .gp-walk-stage::after {
+        background: linear-gradient(0deg, var(--walk-dark), rgb(17 27 22 / 28%) 6%, transparent 19%);
+    }
+
+    .gp-walk-slide[data-walk-slide="0"] {
+        --walk-focal: 50% 66%;
+    }
+
+    .gp-walk-slide[data-walk-slide="1"] {
+        --walk-focal: 53% 62%;
+    }
+
+    .gp-walk-slide[data-walk-slide="2"] {
+        --walk-focal: 73% 60%;
+    }
+
+    .is-walking .gp-walk-intro {
+        grid-area: 2 / 1 / 3 / 2;
+        align-self: start;
+        padding: .45rem clamp(1rem, 5vw, 2.6rem) .65rem;
+    }
+
+    .gp-walk-intro .gp-home-proof {
+        margin-block-end: .44rem;
+        font-size: .67rem;
+    }
+
+    .gp-walk-intro h1 {
+        font-size: clamp(2.6rem, 11.3vw, 4.4rem);
+        line-height: .98;
+        text-wrap: initial;
+    }
+
+    .gp-walk-deck {
+        margin-block-start: .47rem;
+        max-inline-size: 49ch;
+        font-size: .86rem;
+        line-height: 1.45;
+    }
+
+    #app .gp-walk-actions {
+        margin-block-start: .7rem;
+    }
+
+    #app .gp-walk-actions a {
+        padding-inline: .69rem;
+        font-size: .76rem;
+    }
+
+    .is-walking .gp-walk-panel {
+        grid-area: 3 / 1 / 4 / 2;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "caption" "controls" "cue";
+        gap: .35rem;
+        padding: .53rem clamp(1rem, 5vw, 2.6rem) max(.7rem, env(safe-area-inset-bottom));
+        background: var(--walk-dark);
+    }
+
+    .is-walking .gp-walk-caption {
+        gap: 0;
+        font-size: .74rem;
+    }
+
+    .gp-walk-caption strong {
+        font-size: 1.45rem;
+    }
+
+    .gp-walk-controls {
+        gap: .23rem .45rem;
+    }
+
+    .is-walking .gp-walk-chapters {
+        display: flex;
+        gap: .25rem;
+    }
+
+    #moveThroughCourtyard,
+    .gp-walk-chapters button {
+        padding-inline: .56rem;
+        font-size: .72rem;
+    }
+
+    .is-walking .gp-walk-hero[data-scene="0"] .gp-walk-cue {
+        margin-block-start: .2rem;
+        font-size: .69rem;
+    }
+
+    #services {
+        scroll-margin-top: 83px;
+    }
+}
+
+@media (max-width: 390px) and (orientation: portrait) and (max-height: 680px) {
+    .is-walking .gp-walk-hero {
+        --walk-first-image: clamp(11.2rem, 37svh, 15rem);
+    }
+
+    .gp-walk-intro h1 {
+        font-size: clamp(2.4rem, 10.3vw, 3.2rem);
+    }
+
+    .is-walking .gp-walk-intro {
+        padding-block-end: .38rem;
+    }
+
+    .gp-walk-controls {
+        column-gap: .35rem;
+    }
+
+    #moveThroughCourtyard,
+    .gp-walk-chapters button {
+        padding-inline: .46rem;
+        font-size: .69rem;
+    }
+}
+
+@media (max-width: 355px) and (orientation: portrait) and (max-height: 600px) {
+    .is-walking .gp-walk-hero {
+        --walk-first-image: clamp(10.75rem, 35svh, 13rem);
+    }
+
+    .is-walking .gp-walk-panel {
+        row-gap: .22rem;
+        padding-block: .32rem max(.46rem, env(safe-area-inset-bottom));
+    }
+
+    .is-walking .gp-walk-hero[data-scene="0"] .gp-walk-cue {
+        margin-block-start: 0;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 490px) {
+    .is-walking .gp-walk-hero {
+        padding: 5.45rem 1.35rem .62rem;
+    }
+
+    .gp-walk-intro .gp-home-proof {
+        margin-block-end: .39rem;
+    }
+
+    .gp-walk-intro h1 {
+        font-size: clamp(2.85rem, 6.25vw, 4.1rem);
+    }
+
+    .gp-walk-deck {
+        margin-block-start: .45rem;
+        font-size: .88rem;
+    }
+
+    #app .gp-walk-actions {
+        margin-block-start: .62rem;
+    }
+
+    .is-walking .gp-walk-panel {
+        gap: .3rem .75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gp-walk-intro,
+    .gp-walk-slide {
+        transition: none;
+    }
+
+    .gp-walk-slide picture img {
+        transform: none !important;
+    }
+}
