@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="assets/type/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="type.css?v=dm1">
+    <link rel="stylesheet" href="type.css?v=folio22">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -1694,6 +1694,9 @@ grid-column: auto;
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">
       <defs>
+        <filter id="gp-film-detail" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 11 -1 0 -1 0" divisor="7" edgeMode="duplicate" preserveAlpha="true"/>
+        </filter>
         <filter id="gp-photo-detail" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
           <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 16 -1 0 -1 0" divisor="12" edgeMode="duplicate" preserveAlpha="true"/>
         </filter>
@@ -1768,10 +1771,10 @@ grid-column: auto;
                     <div class="gp-video-caption relative">
                         <p class="gp-home-proof" data-cms-ignore>Established 2000 <span aria-hidden="true">·</span> Based in Noida</p>
                         <h1 data-cms-ignore>Landscape construction</h1>
-                        <p data-cms-ignore>We build gardens, paving and pools for hotels, estates and workplaces.</p>
+                        <p data-cms-ignore>We build <strong class="gp-emphasis">gardens, paving and pools</strong> for hotels, estates and workplaces.</p>
                         <div class="gp-home-actions" data-cms-ignore>
                             <a class="gp-home-enquiry" href="#contact/contact-inquiry" data-route="contact" data-anchor="contact-inquiry">Discuss your project</a>
-                            <a href="#projects" data-route="projects">See our work
+                            <a href="#projects" data-route="projects">Case studies
                                 <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
                             </a>
                         </div>
@@ -1830,7 +1833,7 @@ grid-column: auto;
                     </div>
                 </section>
                 <section class="gp-home-numbers" aria-labelledby="home-numbers-title" data-cms-ignore>
-                    <img class="gp-home-numbers-photo" src="assets/portfolio/courtyard-reflections.jpg" width="1600" height="904" alt="" loading="lazy" decoding="async">
+                    <img class="gp-home-numbers-photo" src="assets/4k/fort-barwara-numbers-3840.webp" width="1600" height="904" alt="" loading="lazy" decoding="async">
                     <div class="gp-home-evidence-inner">
                         <h2 id="home-numbers-title">Greener Pastures<br>in numbers</h2>
                         <dl class="gp-home-numbers-list">
@@ -1868,7 +1871,7 @@ grid-column: auto;
                     <div class="gp-journey-wrap">
                         <div class="gp-journey-lead">
                             <h2 id="home-services-heading">Landscape construction <em>services</em></h2>
-                            <p>Stonework, planting and water systems, coordinated on one site.</p>
+                            <p>Stonework, planting and water systems, <strong class="gp-emphasis">coordinated on one site</strong>.</p>
                         </div>
                         <div class="gp-journey-body">
                             <div class="gp-journey-aside">
@@ -1967,7 +1970,7 @@ grid-column: auto;
                             class="font-display-xl text-display-xl text-primary mb-8 md:text-[140px] md:leading-[120px]">
                             From drawings <em>to site</em></h1>
                         <p class="font-editorial-italic text-editorial-italic text-on-surface-variant max-w-2xl">
-                            We work with your architect and project team to build the landscape you’ve planned.
+                            We work with your <strong class="gp-emphasis">architect and project team</strong> to build the landscape you’ve planned.
                         </p>
                     </div>
                 </header>
@@ -1984,7 +1987,7 @@ grid-column: auto;
                             <div class="space-y-6 font-body-lg text-body-lg text-on-surface-variant">
                                 <p>Before work starts, we check where materials can enter, how the ground slopes and which trades need access first.</p>
                                 <p>Our teams coordinate stonework, soil preparation, planting, irrigation and water features as part of the same construction programme.</p>
-                                <p> We check levels, materials and finishes as the work progresses, when it is still practical to put details right.</p>
+                                <p> We check <strong class="gp-emphasis">levels, materials and finishes</strong> as the work progresses, when it is still practical to put details right.</p>
 
                             </div>
                         </div>
@@ -2030,7 +2033,7 @@ grid-column: auto;
                                     <div class="gp-journey-copy">
                                         <p class="gp-journey-stage" data-cms-ignore>Scope</p>
                                         <h3>Start with your plans</h3>
-                                        <p>We review the drawings with you and your design team and agree what needs to be built.</p>
+                                        <p>We <strong class="gp-emphasis">review the drawings</strong> with you and your design team and agree what needs to be built.</p>
                                     </div>
                                     <figure class="gp-journey-figure" data-cms-ignore>
                                         <div class="gp-journey-image">
@@ -2043,7 +2046,7 @@ grid-column: auto;
                                     <div class="gp-journey-copy">
                                         <p class="gp-journey-stage" data-cms-ignore>Site</p>
                                         <h3>Walk the site together</h3>
-                                        <p>We check how equipment and materials can get in, where levels change and what work needs to happen first.</p>
+                                        <p>We check how equipment and materials can get in, <strong class="gp-emphasis">where levels change</strong> and what work needs to happen first.</p>
                                     </div>
                                     <figure class="gp-journey-figure" data-cms-ignore>
                                         <div class="gp-journey-image">
@@ -2056,7 +2059,7 @@ grid-column: auto;
                                     <div class="gp-journey-copy">
                                         <p class="gp-journey-stage" data-cms-ignore>Build</p>
                                         <h3>Make the details fit</h3>
-                                        <p>We coordinate the crews laying stone, planting and installing water systems, checking levels and finishes as the work comes together.</p>
+                                        <p>We coordinate the crews laying stone, planting and installing water systems, <strong class="gp-emphasis">checking levels and finishes</strong> as the work comes together.</p>
                                     </div>
                                     <figure class="gp-journey-figure" data-cms-ignore>
                                         <div class="gp-journey-image">
@@ -2069,7 +2072,7 @@ grid-column: auto;
                                     <div class="gp-journey-copy">
                                         <p class="gp-journey-stage" data-cms-ignore>Handover</p>
                                         <h3>Walk the finished landscape</h3>
-                                        <p>We walk the finished site with you, look at the details together and agree what happens next.</p>
+                                        <p>We <strong class="gp-emphasis">walk the finished site</strong> with you, look at the details together and agree what happens next.</p>
                                     </div>
                                     <figure class="gp-journey-figure" data-cms-ignore>
                                         <div class="gp-journey-image">
@@ -2082,7 +2085,7 @@ grid-column: auto;
                         </div>
                         <div class="gp-journey-next" data-cms-ignore>
                             <a class="gp-buyer-primary" href="#contact/contact-inquiry" data-route="contact" data-anchor="contact-inquiry">Share your project brief</a>
-                            <a class="gp-buyer-text-link" href="#projects" data-route="projects">See the construction case studies</a>
+                            <a class="gp-buyer-text-link" href="#projects" data-route="projects">View construction case studies <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
                         </div>
                     </div>
                 </section>
@@ -2125,10 +2128,10 @@ grid-column: auto;
                         <div class="flex flex-col gap-6 max-w-xl">
                             <h2 class="font-editorial-italic text-editorial-italic text-primary">Build from the soil up
                             </h2>
-                            <p class="font-body-lg text-body-lg text-on-surface-variant">We prepare the ground and install trees, shrubs, turf and groundcover from your planting plans.</p>
+                            <p class="font-body-lg text-body-lg text-on-surface-variant">We prepare the ground and install <strong class="gp-emphasis">trees, shrubs, turf and groundcover</strong> from your planting plans.</p>
                             <p class="font-body-lg  text-body-lg text-on-surface-variant">We coordinate soil preparation and planting around drainage, irrigation and paving so each area is ready for the plants it will support.</p>
                             <div class="gp-service-brief"><span>Share the site location and any planting plans you have.</span> <span>Include soil or drainage concerns, if known.</span></div>
-                            <a class="gp-service-proof" href="#fortbarwara" data-route="fortbarwara" data-cms-ignore>See planting at Fort Barwara <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                            <a class="gp-service-proof" href="#fortbarwara" data-route="fortbarwara" data-cms-ignore>View Fort Barwara case study <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                         </div>
                     </div>
                 </section>
@@ -2264,14 +2267,14 @@ grid-column: auto;
                                     class="font-headline-lg text-headline-lg text-primary mb-8 md:text-headline-lg text-headline-lg-mobile">
                                     Paving and stonework</h2>
                                 <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
-                                    We build driveways, paths, courtyards and decks from your drawings, including paving, levels, joints and edges.
+                                    We build <strong class="gp-emphasis">driveways, paths, courtyards and decks</strong> from your drawings, including paving, levels, joints and edges.
 
                                 </p>
                                 <p class="font-body-md text-body-md text-on-surface-variant mb-12">
                                     We coordinate stonework, inlay, pavilions and pergolas with drainage, planting and water features. Share the site location and any drawings or finish details you have so we can discuss the construction scope.
 
                                 </p>
-                                <a class="gp-service-proof" href="#girtara" data-route="girtara" data-cms-ignore>See Girtara’s stonework <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                                <a class="gp-service-proof" href="#girtara" data-route="girtara" data-cms-ignore>View Girtara case study <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                             </div>
                         </div>
                     </section>
@@ -2321,9 +2324,9 @@ grid-column: auto;
                         <div class="flex flex-col gap-6 max-w-xl">
                             <h2 class="font-editorial-italic text-editorial-italic text-primary">Landscape irrigation installation</h2>
 
-                            <p class="font-body-lg text-body-lg text-on-surface-variant">We install drip lines and sprinklers to suit your planting, site levels and water supply.</p>
-                            <p class="font-body-lg text-body-lg text-on-surface-variant">Systems can include separate watering zones, timers and compatible sensors. Annual maintenance contracts are available for complete irrigation systems.</p>
-                            <a class="gp-service-proof" data-cms-ignore href="#tajpalace" data-route="tajpalace">See how irrigation and planting fit together at Taj Palace Lucknow <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                            <p class="font-body-lg text-body-lg text-on-surface-variant">We install <strong class="gp-emphasis">drip lines and sprinklers</strong> to suit your planting, site levels and water supply.</p>
+                            <p class="font-body-lg text-body-lg text-on-surface-variant">Systems can include <strong class="gp-emphasis">separate watering zones</strong>, timers and compatible sensors. Annual maintenance contracts are available for complete irrigation systems.</p>
+                            <a class="gp-service-proof" data-cms-ignore href="#tajpalace" data-route="tajpalace">View Taj Palace case study <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                             <div class="gp-service-brief"><span>Share the site location and areas to water.</span> <span>Include the water source or drawings if available.</span></div>
                             <div class="pt-4">
                                 <a class="inline-flex items-center gap-2 text-primary font-bold hover:opacity-80 transition-opacity w-max border-b border-primary pb-1"
@@ -2404,7 +2407,7 @@ grid-column: auto;
                                 <span class="material-symbols-outlined text-4xl text-primary mb-6"
                                     style="font-variation-settings: 'FILL' 0;" aria-hidden="true">potted_plant</span>
                                 <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Water Supply</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Coordinate the layout with the water supply available at the site.</p>
+                                <p class="font-body-md text-body-md text-on-surface-variant">Coordinate the layout with the <strong class="gp-emphasis">water supply available at the site</strong>.</p>
                             </div>
                             <div
                                 class="bg-surface-container/50 p-8 rounded-3xl border border-outline-variant/20 hover:bg-surface-container transition-colors duration-300">
@@ -2520,10 +2523,11 @@ grid-column: auto;
                                     Pool construction
                                 </p>
                                 <p class="font-body-lg text-body-lg text-on-surface-variant">
-                                    We build pools, fountains and water features from your drawings and specifications.</p>
+                                    We build <strong class="gp-emphasis">pools, fountains and water features</strong> from your drawings and specifications.</p>
                                     <p class="font-body-lg text-body-lg text-on-surface-variant">
-                                    We coordinate the pool edges, deck and drainage so the paving meets the water cleanly.</p>
+                                    We coordinate the <strong class="gp-emphasis">pool edges, deck and drainage</strong> so the paving meets the water cleanly.</p>
                                 <a class="gp-service-buyer-action" href="#pools/inquiry" data-route="pools" data-anchor="inquiry" data-cms-ignore>Discuss a pool or water feature <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                                <a class="gp-service-proof" data-cms-ignore href="#tajpalace" data-route="tajpalace">View Taj Palace case study <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
                             </div>
                             <figure class="gp-service-visual md:col-span-7">
                                 <div class="gp-photo-frame gp-photo-frame--wide">
@@ -2773,7 +2777,7 @@ grid-column: auto;
                                 Hotels, resorts and private estates
                             </h2>
                             <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-                                Compare how our crews handled steep slopes, limited access and work across multiple levels.
+                                Compare how our crews handled <strong class="gp-emphasis">steep slopes, limited access</strong> and work across multiple levels.
                             </p>
                         </div>
                     </section>
@@ -2903,17 +2907,17 @@ grid-column: auto;
                         <div
                             class="max-w-max-width mx-auto flex flex-col md:flex-row justify-around items-center gap-12 text-center gp-portfolio-work">
                             <div class="fade-up">
-                                <div class="font-display-xl text-display-xl text-primary mb-2">Challenging sites</div>
+                                <svg class="field-plate" viewBox="0 0 154 96" fill="none" stroke="#1b483a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="102" cy="26" r="13" fill="#dfb579" stroke="none"/><path d="M9 52Q32 14 61 37Q76 53 94 44T146 26" stroke-width="1" opacity=".6"/><g transform="translate(32 59) scale(0.88)"><path fill="#95b287" d="M-2-8C-19-9-18-21-12-25C-15-36-6-40-1-39C5-46 15-38 13-30C22-24 18-14 11-12Q9-6-2-8Z"/><path d="M0 1V-29M0-16L8-23M0-20L-6-26"/></g><g transform="translate(53 56) scale(1.17)"><path fill="#95b287" d="M-2-8C-19-9-18-21-12-25C-15-36-6-40-1-39C5-46 15-38 13-30C22-24 18-14 11-12Q9-6-2-8Z"/><path d="M0 1V-29M0-16L8-23M0-20L-6-26"/></g><path d="M8 72Q36 49 75 50L92 36H140V51H111L94 64H71L48 80H8Z" fill="#a9bd87"/><path d="M48 80L71 64H94L111 51H140V80Z" fill="#f5edce"/><path d="M68 80L89 64M95 80L132 51M110 80L140 57M126 80L140 69" opacity=".4" stroke-width="1"/><path d="M53 80H77V74H85V68H93V62H101V56H109V50H117V44H125V38H140" stroke-width="2.6"/><path d="M10 81H146"/></svg><h3>Challenging sites</h3>
                                 <div class="font-eyebrow text-eyebrow text-secondary tracking-widest uppercase">Slopes, restricted access and heritage settings</div>
                             </div>
                             <div class="w-px h-24 bg-primary/20 hidden md:block"></div>
                             <div class="fade-up" style="transition-delay: 100ms;">
-                                <div class="font-display-xl text-display-xl text-primary mb-2">Landscape packages</div>
+                                <svg class="field-plate" viewBox="0 0 154 96" fill="none" stroke="#1b483a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="73" cy="43" r="35" fill="#e8dfbb" stroke="none"/><g transform="translate(51 62) scale(1.25)"><path fill="#95b287" d="M-2-8C-19-9-18-21-12-25C-15-36-6-40-1-39C5-46 15-38 13-30C22-24 18-14 11-12Q9-6-2-8Z"/><path d="M0 1V-29M0-16L8-23M0-20L-6-26"/></g><g transform="translate(103 62) scale(0.85)"><path fill="#95b287" d="M-2-8C-19-9-18-21-12-25C-15-36-6-40-1-39C5-46 15-38 13-30C22-24 18-14 11-12Q9-6-2-8Z"/><path d="M0 1V-29M0-16L8-23M0-20L-6-26"/></g><g transform="translate(79 57) scale(0.94)"><path fill="#95b287" d="M-2-8C-19-9-18-21-12-25C-15-36-6-40-1-39C5-46 15-38 13-30C22-24 18-14 11-12Q9-6-2-8Z"/><path d="M0 1V-29M0-16L8-23M0-20L-6-26"/></g><path d="M12 62L41 49H122L143 62Z" fill="#76986d"/><path d="M11 62H143V71H11Z" fill="#f4ecd6"/><path d="M23 62V71M46 62V71M69 62V71M92 62V71M115 62V71M135 62V71"/><path d="M20 71L7 84H147L132 71Z" fill="#a2c5b5"/><path d="M30 76H48M43 80H73M81 75H104M102 79H130M61 75H66" stroke-width="1.2"/><path d="M24 56Q21 47 16 46Q26 46 29 56Q31 47 37 45L34 56M116 55Q117 41 111 37Q122 41 122 54Q126 41 136 44Q127 50 128 56" fill="#678c5c"/></svg><h3>Landscape packages</h3>
                                 <div class="font-eyebrow text-eyebrow text-secondary tracking-widest uppercase">Stonework, paving, water features and planting</div>
                             </div>
                             <div class="w-px h-24 bg-primary/20 hidden md:block"></div>
                             <div class="fade-up" style="transition-delay: 200ms;">
-                                <div class="font-display-xl text-display-xl text-primary mb-2">Trade coordination</div>
+                                <svg class="field-plate" viewBox="0 0 154 96" fill="none" stroke="#1b483a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 63L76 43L140 63L78 86Z" fill="#b2bba1"/><path d="M14 63V68L78 91L140 68V63M78 86V91"/><path d="M14 46L76 26L140 46L78 68Z" fill="#a4cabb"/><path d="M36 52L67 42L87 48L111 40M54 59L78 51L96 57" stroke-width="3"/><path d="M14 28L76 8L140 28L78 50Z" fill="#faf0ce"/><path d="M34 21L99 42M55 15L120 35M97 15L35 35M119 21L57 43"/><path d="M14 28V33L78 55L140 33V28M78 50V55"/><path d="M14 37V42M140 37V42M14 51V58M140 51V58M78 59V64M78 72V80" opacity=".65"/></svg><h3>Trade coordination</h3>
                                 <div class="font-eyebrow text-eyebrow text-secondary tracking-widest uppercase">Landscape works alongside civil, services and waterproofing teams</div>
                             </div>
                         </div>
@@ -3008,7 +3012,7 @@ grid-column: auto;
                                     <div class="gp-case-photo-frame">
                                         <img data-cms-ignore-image src="assets/4k/girtara2-800.webp"
                                             srcset="assets/4k/girtara2-1600.webp 1600w, assets/4k/girtara2-3840.webp 3840w"
-                                            sizes="(min-width: 1440px) 675px, (min-width: 601px) 46vw, calc(100vw - 48px)" width="800" height="600"
+                                            sizes="(min-width: 1440px) 900px, (min-width: 601px) 46vw, calc(100vw - 48px)" width="800" height="600"
                                             alt="An illuminated fountain basin with a shaped stone surround and low planting." loading="lazy" decoding="async"
                                             data-photo-master="assets/4k/girtara2-3840.webp" />
                                     </div>
@@ -3026,7 +3030,7 @@ grid-column: auto;
                             <h2 class="case-study-heading">Moving heavy stone with limited access</h2>
                             <div class="case-study-copy">
                                 <p>The team moved heavy stone by hand across difficult ground while keeping the pieces aligned to the layout.</p>
-                                <p>Temporary platforms improved access. Level and gradient checks helped keep the paving and water features aligned.</p>
+                                <p><strong class="gp-emphasis">Temporary platforms improved access.</strong> Level and gradient checks helped keep the paving and water features aligned.</p>
                             </div>
                         </div>
                     </section>
@@ -3034,7 +3038,7 @@ grid-column: auto;
                         <div class="case-study-container case-study-execution">
                             <div>
                                 <div class="case-study-section-label">Execution</div>
-                                <h2 class="case-study-heading">From moving stone to fitting the inlay</h2>
+                                <h2 class="case-study-heading">From moving stone to fitting the inlay</h2><svg class="field-plate" viewBox="0 0 154 96" fill="none" stroke="#1b483a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 63L76 43L140 63L78 86Z" fill="#b2bba1"/><path d="M14 63V68L78 91L140 68V63M78 86V91"/><path d="M14 46L76 26L140 46L78 68Z" fill="#a4cabb"/><path d="M36 52L67 42L87 48L111 40M54 59L78 51L96 57" stroke-width="3"/><path d="M14 28L76 8L140 28L78 50Z" fill="#faf0ce"/><path d="M34 21L99 42M55 15L120 35M97 15L35 35M119 21L57 43"/><path d="M14 28V33L78 55L140 33V28M78 50V55"/><path d="M14 37V42M140 37V42M14 51V58M140 51V58M78 59V64M78 72V80" opacity=".65"/></svg>
                             </div>
                             <div class="case-study-timeline">
                                 <div class="case-study-step">
@@ -3104,7 +3108,7 @@ grid-column: auto;
                             <div class="case-study-section-label">Project Overview</div>
                             <h2 class="case-study-heading">Building around the fort’s existing levels</h2>
                             <div class="case-study-copy">
-                                <p>Six Senses Fort Barwara occupies a 14th-century fort in Rajasthan. The landscape work had to follow the existing changes in level.</p>
+                                <p>Six Senses Fort Barwara occupies a <strong class="gp-emphasis">14th-century fort</strong> in Rajasthan. The landscape work had to follow the existing changes in level.</p>
                                 <p>Our landscape crew coordinated its work with the teams responsible for structures, services, the pool and waterproofing.</p>
                             </div>
                             <div class="gp-case-photo-grid gp-case-photo-grid--four" role="group" aria-label="Six Senses Fort Barwara project photographs" data-cms-ignore>
@@ -3177,7 +3181,7 @@ grid-column: auto;
                         <div class="case-study-container case-study-execution">
                             <div>
                                 <div class="case-study-section-label">Execution Sequence</div>
-                                <h2 class="case-study-heading">How the terraces, drainage and planting came together</h2>
+                                <h2 class="case-study-heading">How the terraces, drainage and planting came together</h2><svg class="field-plate" viewBox="0 0 154 96" fill="none" stroke="#1b483a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="102" cy="26" r="13" fill="#dfb579" stroke="none"/><path d="M9 52Q32 14 61 37Q76 53 94 44T146 26" stroke-width="1" opacity=".6"/><g transform="translate(32 59) scale(0.88)"><path fill="#95b287" d="M-2-8C-19-9-18-21-12-25C-15-36-6-40-1-39C5-46 15-38 13-30C22-24 18-14 11-12Q9-6-2-8Z"/><path d="M0 1V-29M0-16L8-23M0-20L-6-26"/></g><g transform="translate(53 56) scale(1.17)"><path fill="#95b287" d="M-2-8C-19-9-18-21-12-25C-15-36-6-40-1-39C5-46 15-38 13-30C22-24 18-14 11-12Q9-6-2-8Z"/><path d="M0 1V-29M0-16L8-23M0-20L-6-26"/></g><path d="M8 72Q36 49 75 50L92 36H140V51H111L94 64H71L48 80H8Z" fill="#a9bd87"/><path d="M48 80L71 64H94L111 51H140V80Z" fill="#f5edce"/><path d="M68 80L89 64M95 80L132 51M110 80L140 57M126 80L140 69" opacity=".4" stroke-width="1"/><path d="M53 80H77V74H85V68H93V62H101V56H109V50H117V44H125V38H140" stroke-width="2.6"/><path d="M10 81H146"/></svg>
                             </div>
                             <div class="case-study-timeline">
                                 <div class="case-study-step">
@@ -3277,7 +3281,7 @@ grid-column: auto;
                             <h2 class="case-study-heading">What Greener Pastures coordinated
                             </h2>
                             <div class="case-study-copy">
-                                <p>At Taj Palace Lucknow, the landscape package covered the arrival areas, ramps, podium, terraces and pool level.</p>
+                                <p>At Taj Palace Lucknow, the landscape package covered the <strong class="gp-emphasis">arrival areas, ramps, podium, terraces and pool level</strong>.</p>
                                 <p>Our role was to coordinate civil work, paving, finishes, irrigation and planting for the landscape across those areas.</p>
                             </div>
                             <div class="case-study-grid gp-case-scope-grid">
@@ -3329,7 +3333,7 @@ grid-column: auto;
                         <div class="case-study-container case-study-execution">
                             <div>
                                 <div class="case-study-section-label">Work by site area</div>
-                                <h2 class="case-study-heading">From ground-level access to the pool deck</h2>
+                                <h2 class="case-study-heading">From ground-level access to the pool deck</h2><svg class="field-plate" viewBox="0 0 154 96" fill="none" stroke="#1b483a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="73" cy="43" r="35" fill="#e8dfbb" stroke="none"/><g transform="translate(51 62) scale(1.25)"><path fill="#95b287" d="M-2-8C-19-9-18-21-12-25C-15-36-6-40-1-39C5-46 15-38 13-30C22-24 18-14 11-12Q9-6-2-8Z"/><path d="M0 1V-29M0-16L8-23M0-20L-6-26"/></g><g transform="translate(103 62) scale(0.85)"><path fill="#95b287" d="M-2-8C-19-9-18-21-12-25C-15-36-6-40-1-39C5-46 15-38 13-30C22-24 18-14 11-12Q9-6-2-8Z"/><path d="M0 1V-29M0-16L8-23M0-20L-6-26"/></g><g transform="translate(79 57) scale(0.94)"><path fill="#95b287" d="M-2-8C-19-9-18-21-12-25C-15-36-6-40-1-39C5-46 15-38 13-30C22-24 18-14 11-12Q9-6-2-8Z"/><path d="M0 1V-29M0-16L8-23M0-20L-6-26"/></g><path d="M12 62L41 49H122L143 62Z" fill="#76986d"/><path d="M11 62H143V71H11Z" fill="#f4ecd6"/><path d="M23 62V71M46 62V71M69 62V71M92 62V71M115 62V71M135 62V71"/><path d="M20 71L7 84H147L132 71Z" fill="#a2c5b5"/><path d="M30 76H48M43 80H73M81 75H104M102 79H130M61 75H66" stroke-width="1.2"/><path d="M24 56Q21 47 16 46Q26 46 29 56Q31 47 37 45L34 56M116 55Q117 41 111 37Q122 41 122 54Q126 41 136 44Q127 50 128 56" fill="#678c5c"/></svg>
                             </div>
                             <div class="case-study-timeline">
                                 <div class="case-study-step">
@@ -3422,20 +3426,23 @@ grid-column: auto;
         <section class="spa-page" data-page="clients" aria-hidden="true">
             <div
                 class="page-source bg-background text-on-background antialiased selection:bg-sage selection:text-primary">
-                <section
-                    class="gp-intro gp-clients-intro min-h-[819px] bg-surface pt-40 pb-24 px-margin-mobile md:px-gutter flex flex-col justify-center items-center text-center relative z-0">
-                    <div class="max-w-max-width mx-auto">
-                        <p class="font-eyebrow text-eyebrow uppercase text-primary mb-6 tracking-widest font-medium">
-                            Client portfolio
-                        </p>
-                        <h1 class="font-display-xl text-display-xl text-primary mb-8 break-words hyphens-auto">Our clients
-                        </h1>
-                        <p
-                            class="font-editorial-italic text-editorial-italic text-on-surface-variant max-w-3xl mx-auto">
-                            Hotels, resorts and companies we’ve worked with.
-                        </p>
-                    </div>
+                <section class="client-lead" data-cms-ignore>
+                    <img src="assets/4k/ranthambore1-1600.webp" srcset="assets/4k/ranthambore1-1600.webp 1600w, assets/4k/ranthambore1-3840.webp 3840w" sizes="(max-width: 900px) 1150px, 100vw" loading="lazy" decoding="async" alt="A stepped water feature framed by the gardens of Fort Barwara">
+                    <div><span class="client-kicker">Client portfolio &nbsp; / &nbsp; Rajasthan</span>
+                    <h1>Six Senses Fort Barwara</h1>
+                    <p>On the steep grounds of a <strong class="gp-emphasis">14th-century fort</strong>, we built terraces and paths that follow the slope, linking planted gardens with water features.</p>
+                    <a class="client-link" href="#fortbarwara" data-route="fortbarwara">View Fort Barwara case study <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div>
                 </section>
+                <section class="client-collection" aria-label="More case studies" data-cms-ignore><div class="client-pair">
+                <article><figure><img src="assets/4k/girtara1-1600.webp" srcset="assets/4k/girtara1-1600.webp 1600w, assets/4k/girtara1-3840.webp 3840w" sizes="(min-width:760px) 48vw, 100vw" loading="lazy" decoding="async" alt="Patterned stone paving on the approach to Girtara"></figure>
+                <span class="client-kicker">Private estate &nbsp; / &nbsp; Stonework</span>
+                <h2>Girtara</h2><p>With limited access, our crew moved heavy stone by hand and used temporary platforms to align the inlay, paving and fountains across uneven ground.</p>
+                <a class="client-link" href="#girtara" data-route="girtara">View Girtara case study <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></a></article>
+                <article><figure><img src="assets/4k/taj-lucknow-1600.webp" srcset="assets/4k/taj-lucknow-1600.webp 1600w, assets/4k/taj-lucknow-3840.webp 3840w" sizes="(min-width:760px) 46vw, 100vw" loading="lazy" decoding="async" alt="Taj Palace Lucknow and its planted grounds at dusk"></figure>
+                <span class="client-kicker">Hospitality &nbsp; / &nbsp; Landscape works</span>
+                <h2>Taj Palace Lucknow</h2><p>From the arrival ramps to the upper pool terrace, we coordinated paving, irrigation and planting to keep the route through the hotel grounds continuous.</p>
+                <a class="client-link" href="#tajpalace" data-route="tajpalace">View Taj Palace case study <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></a></article>
+                </div></section>
                 <section class="gp-clients-rail bg-primary text-sage relative z-10">
                     <div class="max-w-max-width mx-auto">
                         <h2 id="selected-clients" class="gp-clients-heading" data-cms-ignore>Selected clients</h2>
@@ -3458,7 +3465,7 @@ grid-column: auto;
                             <li><span data-cms-key="clients::text::35">JUBILANT LIFE SCIENCES</span></li>
                             <li><span data-cms-key="clients::text::37">LOTUS HERBALS</span></li>
                         </ul>
-                        <p class="gp-clients-proof" data-cms-ignore>See how we built terraces, paths and water features on the steep grounds of <a href="#fortbarwara" data-route="fortbarwara">Six Senses Fort Barwara</a>.</p>
+                        <a class="client-link" href="#contact" data-route="contact">Discuss your project <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
                     </div>
                 </section>
 
@@ -3479,7 +3486,7 @@ grid-column: auto;
                                 Discuss <em>your project</em>
                             </h1>
                             <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
-                                Tell our Noida team where the site is, what you need built and when.
+                                Tell our Noida team where the site is, <strong class="gp-emphasis">what you need built and when</strong>.
                             </p>
                         </div>
                     </section>
@@ -3599,6 +3606,7 @@ grid-column: auto;
 
                     <section
                         class="gp-contact-map h-[614px] w-full mt-section-overlap relative z-10 rounded-t-section-radius rounded-b-section-radius overflow-hidden">
+                        <a class="location-fallback" href="https://www.google.com/maps/search/?api=1&amp;query=Ansal+Fortune+Arcade+Sector+18+Noida+201301" target="_blank" rel="noopener">Open Sector 18, Noida in Google Maps</a>
                         <iframe
                             src="https://www.google.com/maps?q=Ansal+Fortune+Arcade+Sector+18+Noida+201301&amp;output=embed"
                             class="w-full h-full border-0" loading="lazy" allowfullscreen
@@ -4390,6 +4398,69 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 })();
 </script>
 <script src="project-view.js?v=2"></script>
+<script>
+(()=>{
+ const box=document.querySelector('.gp-about-practice .gp-photo-frame');
+ if(!box)return;
+ const first=box.querySelector('img'),slides=[first];
+ box.setAttribute('aria-label','Greener Pastures landscape photographs');
+ box.setAttribute('aria-roledescription','carousel');
+ first.classList.add('showing');
+ box.classList.add('practice-reel');
+ const tools=document.createElement('div');
+ tools.className='practice-tools';
+ tools.dataset.cmsIgnore='';
+ box.append(tools);
+ const images=[
+ ['curved-stone-paving','Concentric bands of paving along curved stone steps'],
+ ['planted-courtyard','Layered planting and lawn under slender palms'],
+ ['fort-barwara-courtyard-pool','Stonework and planting around the courtyard pool at Fort Barwara']
+ ];
+ const count=document.createElement('span');
+ count.textContent='01 / 04';
+ tools.append(count);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let index=0,paused=reduced.matches,visible=false,timer,serial=0;
+ function schedule(){
+   clearTimeout(timer);
+   if(visible&&!paused&&!document.hidden) timer=setTimeout(()=>move(1),5300);
+ }
+ function button(label,path,fn){
+   const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',label);
+   b.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+   b.onclick=fn;tools.append(b);return b;
+ }
+ async function move(by){
+   const ticket=++serial,n=(index+by+4)%4;
+   if(!slides[n]){
+     const [file,alt]=images[n-1],img=new Image();
+     img.alt=alt;img.setAttribute('aria-hidden','true');
+     img.src='assets/4k/'+file+(box.clientWidth*devicePixelRatio>1600?'-3840':'-1600')+'.webp';
+     slides[n]=img;box.insertBefore(img,tools);
+   }
+   try{await slides[n].decode()}catch{schedule();return}
+   if(ticket!==serial)return;
+   slides.forEach((im,i)=>{im.classList.toggle('showing',i===n);im.setAttribute('aria-hidden',String(i!==n))});
+   index=n;count.textContent='0'+(n+1)+' / 04';schedule();
+ }
+ function pause(value){
+   paused=value;toggle.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');
+   toggle.querySelector('path').setAttribute('d',paused?'M7 4L19 12L7 20Z':'M8 5V19M16 5V19');schedule();
+ }
+ const manual=d=>{pause(true);move(d)};
+ button('Previous photograph','M15 5L8 12L15 19',()=>manual(-1));
+ const toggle=button('Pause slideshow','',()=>pause(!paused));
+ button('Next photograph','M9 5L16 12L9 19',()=>manual(1));
+ pause(paused);
+ let start;
+ box.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))start=e.clientX});
+ box.addEventListener('pointercancel',()=>start=null);
+ box.addEventListener('pointerup',e=>{if(start!=null&&Math.abs(e.clientX-start)>38)manual(e.clientX<start?1:-1);start=null});
+ document.addEventListener('visibilitychange',schedule);
+ reduced.addEventListener('change',()=>pause(reduced.matches));
+ new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.3;schedule()},{threshold:.3}).observe(box);
+})();
+</script>
 </body>
 
 </html>
