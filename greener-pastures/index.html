@@ -1699,6 +1699,17 @@ grid-column: auto;
  #app.gp-v1 .gp-video-hero .gp-video-caption h1{margin:.21em 0}
 }
 @media(min-width:681px) and (max-width:1050px){#app.gp-v1 .spa-page .page-source .gp-video-hero{padding-block:105px 140px}}
+/* Photo notes sit one step below the copy. Diagram titles and form instructions retain their hierarchy. */
+#app.gp-v1 .spa-page .page-source :is(.gp-journey-frame,.gp-journey-figure,.gp-service-visual,.gp-case-detail)>figcaption,
+#app.gp-v1 .spa-page .page-source .gp-case-photo figcaption>span,
+#app.gp-v1 .spa-page .page-source .gp-journey-photo-note{
+ font-size:clamp(.78125rem,.75rem + .12vw,.84375rem)!important;
+ line-height:1.42!important;font-weight:450!important;letter-spacing:normal!important;
+ color:#465b50;text-wrap:pretty
+}
+#app.gp-v1 .spa-page .page-source :is(.gp-journey-frame,.gp-journey-figure)>figcaption{padding-block:.38rem .1rem}
+#app.gp-v1 .spa-page .page-source h1 small{font-size:clamp(.75rem,.65rem + .35vw,.9375rem);margin-top:.34em;letter-spacing:.04em}
+#app.gp-v1 .gp-film small{font-size:clamp(.65625rem,.6rem + .15vw,.75rem);letter-spacing:.065em}
 </style></head>
 
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
