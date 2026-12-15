@@ -1740,6 +1740,8 @@ grid-column: auto;
 @media(prefers-reduced-motion:reduce){#globalNav{transition:none}}
 #app :is(a,button,input,textarea,select):focus-visible{scroll-margin-top:var(--header-space,112px)}
 #app .gp-journey.is-scroll-story .gp-journey-chapter{scroll-margin-block-start:30svh}
+/* The last service limits sticky travel. Leave room for the photo controls on short desktops. */
+#services.is-scroll-story #service-pools{scroll-margin-block-start:max(30svh,min(14rem,40svh))}
 #app .gp-journey:is(.is-mobile-story,.is-scroll-story){--story-top:var(--header-space,112px)}
 </style></head>
 
