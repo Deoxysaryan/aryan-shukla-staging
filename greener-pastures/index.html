@@ -1633,7 +1633,7 @@ grid-column: auto;
         .mobile-navigation-open { overflow: hidden; }
         .mobile-services-list[hidden], .accordion-content[hidden], [data-project-featured][hidden],
         [data-project-category][hidden], [data-project-empty][hidden], .form-status:empty { display: none !important; }
-        #irrigation-inquiry, #inquiry, #contact-inquiry { scroll-margin-top: 112px; }
+        #projects-enquiry-form, #irrigation-inquiry, #inquiry, #contact-inquiry { scroll-margin-top: 112px; }
         .global-nav :focus-visible, .mobile-drawer :focus-visible, [data-project-filter]:focus-visible,
         .accordion-item button:focus-visible {
             outline: 2px solid currentColor;
@@ -1728,8 +1728,7 @@ grid-column: auto;
 /* Preserve the systems section's bottom padding above the gallery. */
 #app .gp-pool-systems + .gp-section {margin-top:0}
 #globalNav.nav-over-action{transition-duration:0s}
-#globalNav.nav-over-action,
-#globalNav.nav-away:not(:focus-within):not(:has(.services-menu.open)){translate:0 calc(-100% - 3rem)}
+#globalNav.nav-over-action{translate:0 calc(-100% - 3rem)}
 @media(prefers-reduced-motion:reduce){#globalNav{transition:none}}
 #app :is(a,button,input,textarea,select):focus-visible{scroll-margin-top:var(--header-space,112px)}
 #app .gp-journey.is-scroll-story .gp-journey-chapter{scroll-margin-block-start:30svh}
@@ -1784,6 +1783,37 @@ footer .review-notice p{max-width:92ch;margin:.32rem 0 0;font:inherit;color:inhe
     #app.gp-v1 .spa-page .page-source .gp-video-hero{padding-top:calc(var(--phone-top) + var(--phone-bar))}
 }
 </style>
+<style>
+#globalNav .visit-cta,.gp-legal-nav .visit-cta{
+ display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+ font:600 14px/1.2 "DM Sans",sans-serif;letter-spacing:-.015em;text-decoration:none;
+ color:#fffbe8!important;background:#102f23!important;border-radius:99px;min-height:44px;padding:0 17px
+}
+#globalNav .visit-cta:hover,.gp-legal-nav .visit-cta:hover,.brief-shortcut:hover{background:#255540!important}
+@media(min-width:901px) and (max-width:1100px){
+ #globalNav{gap:10px}#globalNav .desktop-nav-links{gap:12px}
+ #globalNav .visit-cta{padding:0 12px;font-size:13px}
+}
+@media(max-width:900px){
+ #globalNav{gap:6px;padding-right:calc(6px + var(--phone-right))}
+ #globalNav .visit-cta,.gp-legal-nav .visit-cta{font-size:13px;padding:0 13px;margin-left:auto;min-height:38px}
+}
+@media(max-width:370px){
+ #globalNav{padding-left:calc(10px + var(--phone-left));gap:3px}
+ #siteHeader .brand-nav img,.gp-legal-nav img{width:34vw}
+ #globalNav .visit-cta,.gp-legal-nav .visit-cta{font-size:12px;padding:0 9px}
+}
+.gp-legal-page>header{position:sticky;top:0;z-index:5;background:#fefae0;padding-top:env(safe-area-inset-top,0px)}
+.gp-legal-page .gp-legal-nav{gap:4px}
+.brief-shortcut{
+ position:fixed;z-index:90;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:calc(18px + env(safe-area-inset-right,0px));
+ display:grid;place-items:center;width:48px;height:48px;border:1px solid #fffbe8;border-radius:50%;
+ background:#102f23;color:#fffbe8;box-shadow:0 3px 14px #031e152e
+}
+.brief-shortcut:focus-visible,.visit-cta:focus-visible{outline:3px solid #90b640;outline-offset:2px}
+.brief-shortcut.is-resting:not(:focus-visible),body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortcut{visibility:hidden;pointer-events:none}
+@media(max-width:900px){.brief-shortcut{width:44px;height:44px;right:calc(10px + env(safe-area-inset-right,0px))}}
+</style>
 </head>
 
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
@@ -1820,7 +1850,7 @@ footer .review-notice p{max-width:92ch;margin:.32rem 0 0;font:inherit;color:inhe
                 <a data-route="projects" href="#projects">PROJECTS</a>
                 <a data-route="contact" href="#contact">CONTACT</a>
             </div>
-            <a data-route="contact" class="visit-cta" href="#contact">Discuss a Project</a>
+            <a data-route="contact" class="visit-cta" href="#contact/contact-inquiry" data-anchor="contact-inquiry">Discuss your project</a>
             <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Open navigation"
                 aria-expanded="false" aria-controls="mobileDrawer"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
         </nav>
@@ -3613,7 +3643,9 @@ footer .review-notice p{max-width:92ch;margin:.32rem 0 0;font:inherit;color:inhe
                                             class="w-full bg-transparent border-0 border-b border-outline text-on-surface font-body-md focus:ring-0 focus:border-primary px-0 py-2 transition-colors"
                                             id="contact-inquiry_type" name="inquiry_type">
                                             <option value="new_project">New project enquiry</option>
-                                            <option value="consultation">Consultation Request</option>
+                                            <option value="consultation">Consultation request</option>
+                                            <option value="hardscape">Hardscape and paving</option>
+                                            <option value="softscape">Planting and lawns</option>
                                             <option value="press">Press &amp; Media</option>
                                             <option value="other">Other</option>
                                         </select>
@@ -3912,6 +3944,63 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 </div>
 </div>
 </footer>
+<a class="brief-shortcut is-resting" href="#contact/contact-inquiry" data-route="contact" data-anchor="contact-inquiry" aria-label="Enquire about a project" title="Enquire about a project">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M8 16l1-4L18 3a2.12 2.12 0 0 1 3 3l-9 9-4 1ZM16.5 4.5l3 3"/></svg></a>
+<script>
+(()=>{
+ const shortcut=document.querySelector('.brief-shortcut');
+ const footer=document.querySelector('footer');
+ let pending=false;
+ function sync(){
+   pending=false;
+   const rect=shortcut.getBoundingClientRect();
+   const origin=rect.top+(Number(shortcut.dataset.lift)||0);
+   const r={left:rect.left,right:rect.right,top:origin,bottom:origin+rect.height};
+   const busy=scrollY<150 || footer.getBoundingClientRect().top<r.bottom+8 ||
+     document.querySelector('form:focus-within') ||
+     [...document.querySelectorAll('.spa-page.is-active form')].some(form=>{
+       const box=form.getBoundingClientRect();
+       return box.bottom>0 && box.top<innerHeight;
+     });
+   // Reserve the corner for text and links whenever the shortcut would obscure them.
+   const seen=new Set();
+   const overlaps=rect=>rect.right>r.left-3 && rect.left<r.right+3 && rect.bottom>r.top-3 && rect.top<r.bottom+3;
+   function obstructs(el){
+     if(shortcut.contains(el))return false;
+     const item=el.closest('a,button,input,select,textarea,summary,[role="button"],p,li,figcaption,h1,h2,h3,h4,dt,dd,label,small');
+     if(!item || seen.has(item))return false;
+     seen.add(item);
+     if(item.matches('a,button,input,select,textarea,summary,[role="button"]'))return true;
+     const range=document.createRange();
+     range.selectNodeContents(item);
+     return [...range.getClientRects()].some(overlaps);
+   }
+   let lift=0;
+   function occupied(){
+     seen.clear();
+     r.top=origin-lift;
+     r.bottom=r.top+rect.height;
+     return [r.top+1,r.top+rect.height/2,r.bottom-1].some(y=>
+       document.elementsFromPoint(r.left+4,y).some(obstructs));
+   }
+   let covered=!busy && occupied();
+   if(covered && document.querySelector('#globalNav.nav-over-action')){
+     for(lift of [56,112]){
+       if(!occupied()){covered=false;break}
+     }
+   }
+   if(shortcut.dataset.lift!==String(lift)){
+     shortcut.dataset.lift=String(lift);
+     shortcut.style.transform='translateY(-'+lift+'px)';
+   }
+   shortcut.classList.toggle('is-resting',Boolean(busy||covered));
+ }
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(sync)}}
+ for(const event of ['scroll','resize','pageshow','focusin','focusout','hashchange','click'])window.addEventListener(event,schedule,{passive:true});
+ schedule();
+})();
+</script>
 
     <script>
         if (document.documentElement.dataset.photoQuality === '4k') {
@@ -3971,7 +4060,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 const desktopServices = nav.querySelector('.services-menu');
                 const desktopServicesTrigger = desktopServices.querySelector('.services-trigger');
                 const desktopServicesLinks = document.getElementById('desktopServices');
-                const drawerBackground = [nav, app, document.querySelector('.site-footer')];
+                const drawerBackground = [nav, app, document.querySelector(".brief-shortcut"), document.querySelector('.site-footer')];
                 const heroVideo = app.querySelector('[data-page="home"] video');
                 let heroInView = !('IntersectionObserver' in window);
                 let bufferingUHD = false;
@@ -4217,8 +4306,6 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     if (aside) {
                         const pinTop = Number.parseFloat(getComputedStyle(story.aside).top);
                         story.section.classList.toggle('is-story-pinned', aside.top <= pinTop + 1);
-                        // Only the stacked phone layout reserves a full-width strip above the photo.
-                        if (Math.abs(aside.top - pinTop) < 2) nav.classList.remove('nav-away');
                     }
                     if (story.pending === activeChapter) return;
                     story.pending = activeChapter;
@@ -4278,10 +4365,45 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     scheduleStoryUpdate();
                 }
 
+                const briefTargets = {
+                    irrigation: ['irrigation-inquiry','Discuss irrigation'],
+                    pools: ['inquiry','Discuss pools and water features'],
+                    projects: ['projects-enquiry-form','Share a project brief']
+                };
+                function updateBriefLinks(route) {
+                    const [anchor,label] = briefTargets[route] || ['contact-inquiry','Enquire about a project'];
+                    const destination = briefTargets[route] ? route : 'contact';
+                    for(const link of document.querySelectorAll('.visit-cta,.brief-shortcut')){
+                        link.dataset.route = destination;
+                        link.dataset.anchor = anchor;
+                        link.href = '#' + destination + '/' + anchor;
+                        if(link.classList.contains('brief-shortcut')){
+                            link.title=label;
+                            link.setAttribute('aria-label',label);
+                        }
+                    }
+                }
+                const enquiryType=document.getElementById('contact-inquiry_type');
+                const message=document.getElementById('contact-message');
+                const defaultPrompt=message.placeholder;
+                let chosenType=false;
+                enquiryType.addEventListener('change',()=>{chosenType=true;message.placeholder=defaultPrompt});
                 function setActive(route, { anchor, focus = false, smooth = false } = {}) {
                     if (!Object.hasOwn(routes, route)) route = 'home';
+                    if(route==='contact' && current!=='contact' && !message.value && !chosenType){
+                        const prompts={
+                            hardscape:'Site location, paving or stonework required and approximate area',
+                            softscape:'Site location, planting or lawn area and target dates',
+                            fortbarwara:'Tell us about your site, access and any heritage requirements',
+                            girtara:'Tell us about your property, stonework and water features',
+                            tajpalace:'Tell us about your site, water features and construction stage'
+                        };
+                        enquiryType.value=['hardscape','softscape'].includes(current)?current:'new_project';
+                        message.placeholder=prompts[current]||defaultPrompt;
+                    }
+                    updateBriefLinks(route);
                     current = route;
-                    nav.classList.remove('nav-away', 'nav-over-action');
+                    nav.classList.remove('nav-over-action');
                     for (const story of stories) {
                         story.pending = null;
                         story.ticket = (story.ticket || 0) + 1;
@@ -4347,7 +4469,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 document.addEventListener('focusin', event => {
                     if (!desktopServices.contains(event.target)) setDesktopServices(false);
                 });
-                let navLast = scrollY;
+
                 let headerSpace = 0;
                 // Check the resting header position even while the header is translated offscreen.
                 function overlappingServiceAction() {
@@ -4378,7 +4500,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                         const action = overlappingServiceAction();
                         if (action) window.scrollBy({top:Math.floor(action.getBoundingClientRect().top - headerSpace) - 1, behavior:'instant'});
                     }
-                    nav.classList.remove('nav-away', 'nav-over-action');
+                    nav.classList.remove('nav-over-action');
                 }
                 nav.addEventListener('focusin', revealFocusedNav);
                 nav.addEventListener('keydown', event => {
@@ -4403,14 +4525,6 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 window.addEventListener('scroll', () => {
                     protectServiceAction();
                     nav.classList.toggle('is-scrolled', scrollY > 50);
-                    const y = Math.max(0, scrollY);
-                    if (y < 110 || y < navLast - 8 || drawer.classList.contains('open')) {
-                        nav.classList.remove('nav-away');
-                        navLast = y;
-                    } else if (y > navLast + 18) {
-                        nav.classList.add('nav-away');
-                        navLast = y;
-                    }
                     if (current === 'home') {
                         if (storyRequest) cancelAnimationFrame(storyRequest);
                         updateStory();
