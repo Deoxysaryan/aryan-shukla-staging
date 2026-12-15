@@ -1736,6 +1736,11 @@ grid-column: auto;
 }
 #app.gp-v1 .gp-journey-frame>img{transition:none!important;animation:none!important}
 #app .gp-project-filters button::before{display:none}
+/* Allow 3rem for the next rounded panel and 2rem for content clearance. */
+#app.gp-v1 :is(.gp-service-photo-opening,.gp-water-opening,[data-page="contact"] .gp-intro,.gp-contact-faq,.gp-section:has(.gp-original-water-gallery)){
+    padding-block-end:max(5rem,var(--gp-rhythm));
+}
+#app.gp-v1 .gp-journey{padding-block-end:clamp(5rem,6vw,6.25rem)}
 /* Preserve the systems section's bottom padding above the gallery. */
 #app .gp-pool-systems + .gp-section {margin-top:0}
 #globalNav.nav-over-action{transition-duration:0s}
@@ -4317,11 +4322,16 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 let navLast = scrollY;
                 let headerSpace = 0;
                 // Check the resting header position even while the header is translated offscreen.
-                function protectServiceAction() {
+                function overlappingServiceAction() {
                     if (!servicesRoutes.includes(current)) return;
-                    const action = app.querySelector('.spa-page.is-active .gp-service-buyer-action');
-                    const bounds = action?.getBoundingClientRect();
-                    const overlap = !!bounds && bounds.bottom > 0 && bounds.top < headerSpace;
+                    const actions = app.querySelectorAll('.spa-page.is-active :is(.gp-service-buyer-action,.gp-service-proof)');
+                    for (const action of actions) {
+                        const bounds = action.getBoundingClientRect();
+                        if (bounds.bottom > 0 && bounds.top < headerSpace) return action;
+                    }
+                }
+                function protectServiceAction() {
+                    const overlap = !!overlappingServiceAction();
                     if (overlap && desktopServices.classList.contains('open')) setDesktopServices(false);
                     nav.classList.toggle('nav-over-action', overlap);
                 }
@@ -4337,7 +4347,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 // When keyboard navigation resumes, make room for both the header and the CTA.
                 function revealFocusedNav() {
                     if (nav.classList.contains('nav-over-action')) {
-                        const action = app.querySelector('.spa-page.is-active .gp-service-buyer-action');
+                        const action = overlappingServiceAction();
                         if (action) window.scrollBy({top:Math.floor(action.getBoundingClientRect().top - headerSpace) - 1, behavior:'instant'});
                     }
                     nav.classList.remove('nav-away', 'nav-over-action');
