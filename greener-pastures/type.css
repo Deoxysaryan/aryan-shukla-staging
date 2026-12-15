@@ -1,2 +1,40 @@
-@font-face{font-family:"Instrument Serif";src:url(assets/type/instrumentserif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Inter;src:url(assets/type/inter.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face {
+ font-family:"DM Sans";
+ src:url(assets/type/dm-sans.ttf) format("truetype");
+ font-style:normal;
+ font-weight:100 1000;
+ font-display:swap;
+}
+/* Keep the original template utilities from switching faces between sections. */
+@layer portfolioType {
+ body,body :where(*:not([class*="material-symbols"],[class*="material-icons"],svg,svg *)) {
+  font-family:"DM Sans",Arial,sans-serif!important;
+  font-optical-sizing:auto;
+  font-style:normal!important;
+ }
+ :root{
+  --gp-title:clamp(2.15rem,1.54rem + 2.5vw,3.85rem)!important;
+  --gp-section:clamp(1.8rem,1.34rem + 1.72vw,2.9rem)!important;
+  --gp-subhead:clamp(1.29rem,1.02rem + 1vw,1.95rem)!important;
+ }
+ h1,h2,h3,h4,.case-study-step-title,.gp-film a,.gp-case-photo figcaption strong,div.font-display-xl,.case-study-stat-number{
+  text-wrap:balance;word-break:normal!important;hyphens:none!important;
+  letter-spacing:-.028em!important;font-weight:550!important;line-height:1.19!important;
+ }
+ h1,h2 {letter-spacing:-.039em!important;line-height:1.1!important;text-transform:none!important}
+ h1 {font-size:var(--gp-title)!important}
+ h2 {font-size:var(--gp-section)!important}
+ :is(h1,h2,h3) :is(em,span:not([class*="material"])) {font:inherit!important;letter-spacing:inherit!important}
+ .gp-video-caption h1,#courtyardTitle {width:12ch!important;max-width:100%!important;font-size:clamp(2.8rem,4.4vw,3.85rem)!important}
+ .gp-film a:not([hidden]){font-size:clamp(1rem,1.35vw,1.2rem)!important;letter-spacing:-.01em!important}
+ .gp-film small{font-weight:550!important}
+ .gp-home-numbers-list dd,.courtyard-fact strong {font-weight:500!important;font-size:clamp(2.7rem,5.6vw,5rem)!important;letter-spacing:-.05em!important;line-height:1.05!important}
+ .case-study-step-title,.gp-case-photo figcaption strong,div.font-display-xl {font-size:var(--gp-subhead)!important}
+ .gp-journey-copy h3{font-size:var(--gp-subhead)!important}
+ .gp-video-caption p:not(.gp-home-proof), .courtyard-copy>p:not(.courtyard-eyebrow){line-height:1.5!important}
+ @media(max-width:680px){
+  .gp-video-caption h1,#courtyardTitle{font-size:clamp(2.04rem,9.65vw,2.8rem)!important}
+  .gp-film a:not([hidden]){font-size:clamp(.85rem,3.95vw,1rem)!important}
+  .gp-home-numbers-list dd,.courtyard-fact strong{font-size:clamp(2rem,9vw,2.7rem)!important}
+ }
+}
