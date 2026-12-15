@@ -1736,7 +1736,8 @@ grid-column: auto;
 }
 #app.gp-v1 .gp-journey-frame>img{transition:none!important;animation:none!important}
 #app .gp-project-filters button::before{display:none}
-#globalNav.nav-away:not(:focus-within):not(:has(.services-menu.open)){translate:0 calc(-100% - 3rem)}
+#globalNav.nav-over-action:not(:focus-within):not(:has(.services-menu.open)){transition-duration:0s}
+#globalNav:is(.nav-away,.nav-over-action):not(:focus-within):not(:has(.services-menu.open)){translate:0 calc(-100% - 3rem)}
 @media(prefers-reduced-motion:reduce){#globalNav{transition:none}}
 #app :is(a,button,input,textarea,select):focus-visible{scroll-margin-top:var(--header-space,112px)}
 #app .gp-journey.is-scroll-story .gp-journey-chapter{scroll-margin-block-start:30svh}
@@ -4244,7 +4245,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 function setActive(route, { anchor, focus = false, smooth = false } = {}) {
                     if (!Object.hasOwn(routes, route)) route = 'home';
                     current = route;
-                    nav.classList.remove('nav-away');
+                    nav.classList.remove('nav-away', 'nav-over-action');
                     for (const story of stories) {
                         story.pending = null;
                         story.ticket = (story.ticket || 0) + 1;
@@ -4279,6 +4280,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     const behavior = smooth && !reducedMotion.matches ? 'smooth' : 'instant';
                     if (anchorTarget) anchorTarget.scrollIntoView({ block: 'start', behavior });
                     else window.scrollTo({ top: 0, behavior });
+                    protectServiceAction();
                     document.title = pageTitles[route];
                     description.content = pageDescriptions[route];
                     syncHeroPlayback();
@@ -4310,12 +4312,22 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     if (!desktopServices.contains(event.target)) setDesktopServices(false);
                 });
                 let navLast = scrollY;
+                let headerSpace = 0;
+                // Check the resting header position even while the header is translated offscreen.
+                function protectServiceAction() {
+                    if (!servicesRoutes.includes(current)) return;
+                    const action = app.querySelector('.spa-page.is-active .gp-service-buyer-action');
+                    const bounds = action?.getBoundingClientRect();
+                    nav.classList.toggle('nav-over-action', !!bounds && bounds.bottom > 0 && bounds.top < headerSpace);
+                }
                 const measureHeader = () => {
-                    const space = nav.offsetTop + nav.offsetHeight + 10;
-                    document.documentElement.style.setProperty('--header-space', space + 'px');
+                    headerSpace = nav.offsetTop + nav.offsetHeight + 10;
+                    document.documentElement.style.setProperty('--header-space', headerSpace + 'px');
+                    protectServiceAction();
                 };
                 measureHeader();
                 new ResizeObserver(measureHeader).observe(nav);
+                window.addEventListener('resize', protectServiceAction);
                 nav.addEventListener('focusin', () => nav.classList.remove('nav-away'));
                 if ('IntersectionObserver' in window) {
                     const warmup = new IntersectionObserver(entries => {
@@ -4334,6 +4346,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 }
                 window.addEventListener('hashchange', () => routeFromHash(true));
                 window.addEventListener('scroll', () => {
+                    protectServiceAction();
                     nav.classList.toggle('is-scrolled', scrollY > 50);
                     const y = Math.max(0, scrollY);
                     if (y < 110 || y < navLast - 8 || drawer.classList.contains('open')) {
