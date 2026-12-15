@@ -1635,7 +1635,7 @@ grid-column: auto;
             location.replace('photos.html?quality=4k' + location.hash);
         }
     </script>
-    <script src="courtyard.js?v=photo-flow" defer></script>
+    <script src="scroll-film.js?v=1" defer></script>
 <script>
     // Staging display restriction. Public assets remain readable.
     (() => {
@@ -1655,7 +1655,11 @@ grid-column: auto;
     })();
     </script>
     <link rel="stylesheet" href="../greener-pastures/photo-finish.css?v=2">
-</head>
+<style>
+#courtyardExperience.is-live{min-block-size:420svh}
+#courtyardCanvas{object-fit:cover;object-position:50% 50%}
+@media(max-width:680px){#courtyardExperience.is-live{min-block-size:370svh}}
+</style></head>
 
 <body class="gp-courtyard-page bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">
@@ -1722,17 +1726,9 @@ grid-column: auto;
                 <section id="courtyardExperience" aria-label="Fort Barwara courtyard">
                     <div class="courtyard-sticky" data-scene="overview">
                         <div class="courtyard-fallback">
-                            <picture>
-                                <source media="(max-width: 680px) and (orientation: portrait)"
-                                    srcset="assets/immersive/balcony-portrait-1600.webp">
-                                <img src="assets/immersive/balcony-1920.webp"
-                                    srcset="assets/immersive/balcony-1000.webp 1000w, assets/immersive/balcony-1920.webp 1920w, assets/immersive/balcony-3840.webp 3840w"
-                                    sizes="100vw" width="1672" height="941"
-                                    alt="Photo-based visualization of the long courtyard pool and sandstone terraces at Fort Barwara."
-                                    fetchpriority="high" decoding="async">
-                            </picture>
+                            <img src="../greener-pastures/assets/4k/sandstone-reflecting-pool-1600.webp" alt="Sandstone arcade reflected in the courtyard pool" fetchpriority="high">
                         </div>
-                        <canvas id="courtyardCanvas" aria-hidden="true"></canvas>
+                        <video id="courtyardCanvas" muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
                         <div class="courtyard-copy" data-copy="overview">
                             <p class="courtyard-eyebrow">Established 2000 · Based in Noida</p>
                             <h1 id="courtyardTitle">Landscape construction</h1>
@@ -1747,11 +1743,11 @@ grid-column: auto;
                         <div class="courtyard-chapter" data-copy="stonework" inert>
                             <p class="courtyard-eyebrow">Fort Barwara, Rajasthan</p>
                             <h2>Set in stone</h2>
-                            <p>Patterned paving and sandstone terraces define the routes through the courtyard.</p>
+                            <p>The sandstone arcade meets the pool at a narrow stone edge.</p>
                         </div>
                         <div class="courtyard-chapter" data-copy="planting" inert>
                             <p class="courtyard-eyebrow">Fort Barwara, Rajasthan</p>
-                            <h2>The planted terraces</h2>
+                            <h2>A garden by the pool</h2>
                             <p>Trees and layered beds soften the stone edges and frame the pool.</p>
                         </div>
                         <div class="courtyard-chapter courtyard-chapter--scope" data-copy="scope" inert>
@@ -1764,13 +1760,13 @@ grid-column: auto;
                             </div>
                         </div>
                         <div class="courtyard-chapter" data-copy="water" inert>
-                            <p class="courtyard-eyebrow">Fort Barwara, Rajasthan · Project photo</p>
+                            <p class="courtyard-eyebrow">Fort Barwara · Courtyard visualisation</p>
                             <h2>Water after dark</h2>
-                            <p>The long pool reflects the illuminated sandstone arcades.</p>
+                            <p>Light catches each cascade as water steps down through the garden.</p>
                         </div>
                         <div class="courtyard-scrim" aria-hidden="true"></div>
                         <div class="courtyard-controls">
-                            <p class="courtyard-cue">Scroll through Fort Barwara <span aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></span><span class="courtyard-image-credit">Courtyard visualisation</span></p>
+                            <p class="courtyard-cue">Scroll through the courtyard <span aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></span><span class="courtyard-image-credit">Courtyard visualisation</span></p>
                             <nav class="courtyard-steps" aria-label="Courtyard views">
                                 <button type="button" data-courtyard-step="overview" aria-current="step">Overview</button>
                                 <button type="button" data-courtyard-step="stonework">Stonework</button>
