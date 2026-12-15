@@ -1669,7 +1669,12 @@ grid-column: auto;
     </script>
     <link rel="stylesheet" href="portfolio.css?v=1">
 <link rel="stylesheet" href="photo-finish.css?v=2">
-</head>
+<style>
+#app .gp-journey-index [data-anchor^="journey-"]{flex-direction:column;gap:.38rem;padding-block:.5rem .68rem;text-decoration:none}
+#app .gp-journey-index [data-anchor^="journey-"]:is(:hover,[aria-current]) span{text-decoration:underline;text-underline-offset:.38em}
+#app .case-study-step-number{display:flex;align-items:center;gap:.65rem}
+@media(max-width:759px) and (min-height:710px){#app .gp-journey.is-mobile-story .gp-journey-chapter[id^="journey-"]{scroll-margin-block-start:calc(var(--story-top) + var(--story-photo-height) + 8.1rem)}}
+</style></head>
 
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">
@@ -1998,10 +2003,10 @@ grid-column: auto;
                                     </figure>
                                 </div>
                                 <nav class="gp-journey-index" aria-label="Project journey stages">
-                                    <a href="#about/journey-scope" data-route="about" data-anchor="journey-scope" aria-current="step">Scope</a>
-                                    <a href="#about/journey-site" data-route="about" data-anchor="journey-site">Site</a>
-                                    <a href="#about/journey-build" data-route="about" data-anchor="journey-build">Build</a>
-                                    <a href="#about/journey-handover" data-route="about" data-anchor="journey-handover">Handover</a>
+                                    <a href="#about/journey-scope" data-route="about" data-anchor="journey-scope" aria-current="step"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l9-4 10 4 9-4v22l-9 4-10-4-9 4z M13 5v22M23 9v22M7 17l3-1m6-4 4 2v6l-4-2z M26 22l3-2"/></svg><span>Scope</span></a>
+                                    <a href="#about/journey-site" data-route="about" data-anchor="journey-site"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6M10 31l8-12 8 12M18 19v12M5 8h24v5H5z M29 6v9M8 8V6M3 25l6-2m18 0 6 2"/></svg><span>Site</span></a>
+                                    <a href="#about/journey-build" data-route="about" data-anchor="journey-build"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l15-8 15 8-15 8z M3 21v4l15 8 15-8v-4 M18 29v4M8 12l8-5 8 4-8 5zM16 7l4-3 5 2 5-3"/></svg><span>Build</span></a>
+                                    <a href="#about/journey-handover" data-route="about" data-anchor="journey-handover"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 28h28M8 28V15a10 10 0 0 1 20 0v13M13 18l4 4 7-9"/></svg><span>Handover</span></a>
                                 </nav>
                             <p class="gp-journey-photo-note">Photos show examples from different Greener Pastures projects.</p>
                             </div>
@@ -2588,7 +2593,7 @@ grid-column: auto;
 
                                 <div>
                                     <div class="flex items-center gap-3 mb-4">
-                                        <div class="w-2 h-2 bg-forest-darker rounded-full"></div>
+                                        <svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a14 14 0 0 1 25-4l-1-6m1 6h-6M32 22a14 14 0 0 1-25 4l1 6m-1-6h6 M18 10q-10 14 0 14 10 0 0-14z"/></svg>
                                         <h3 class="font-eyebrow text-eyebrow text-forest-darker">Filtration &amp; Circulation
                                         </h3>
                                     </div>
@@ -2597,7 +2602,7 @@ grid-column: auto;
 
                                 <div>
                                     <div class="flex items-center gap-3 mb-4">
-                                        <div class="w-2 h-2 bg-forest-darker rounded-full"></div>
+                                        <svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21h12l-2 6h-8zM18 27v5M5 32h26M18 4v10M6 8l6 8M30 8l-6 8"/></svg>
                                         <h3 class="font-eyebrow text-eyebrow text-forest-darker">Lighting
                                         </h3>
                                     </div>
@@ -3018,22 +3023,22 @@ grid-column: auto;
                             </div>
                             <div class="case-study-timeline">
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">01</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6M10 31l8-12 8 12M18 19v12M5 8h24v5H5z M29 6v9M8 8V6M3 25l6-2m18 0 6 2"/></svg>01</div>
                                     <div class="case-study-step-title">Site Preparation</div>
                                     <div class="case-study-step-copy">We set up temporary platforms on uneven ground.</div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">02</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 28h28M9 28v-8h18v8M14 20v-6h8v6M18 14V4m-4 4 4-4 4 4"/></svg>02</div>
                                     <div class="case-study-step-title">Stone Movement</div>
                                     <div class="case-study-step-copy">The crew moved the heavy stone into position by hand.</div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">03</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l14-12 14 12-14 12zM4 17v4l14 12 14-12v-4M12 17l6-5 6 5-6 5z"/></svg>03</div>
                                     <div class="case-study-step-title">Stone Inlay &amp; Carving</div>
                                     <div class="case-study-step-copy">We marked out the pattern before fitting the inlay and carved stone.</div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">04</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 28h28M8 28V15a10 10 0 0 1 20 0v13M13 18l4 4 7-9"/></svg>04</div>
                                     <div class="case-study-step-title">Final Integration</div>
                                     <div class="case-study-step-copy">We aligned the paving with the edges of the marble fountains.</div>
                                 </div>
@@ -3161,45 +3166,45 @@ grid-column: auto;
                             </div>
                             <div class="case-study-timeline">
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">01</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6M10 31l8-12 8 12M18 19v12M5 8h24v5H5z M29 6v9M8 8V6M3 25l6-2m18 0 6 2"/></svg>01</div>
                                     <div class="case-study-step-title">Site Preparation</div>
                                     <div class="case-study-step-copy">We checked site access and the existing ground levels.</div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">02</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6M10 31l8-12 8 12M18 19v12M5 8h24v5H5z M29 6v9M8 8V6M3 25l6-2m18 0 6 2"/></svg>02</div>
                                     <div class="case-study-step-title">Level &amp; Setting Out</div>
                                     <div class="case-study-step-copy">We marked out terrace heights and slopes.
                                     </div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">03</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 28h30M5 25V9h26v16M10 9v16M26 9v16M5 14h26M5 20h26"/></svg>03</div>
                                     <div class="case-study-step-title">Civil Works</div>
                                     <div class="case-study-step-copy">We prepared the base for the terraces and paths.
                                     </div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">04</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a14 14 0 0 1 25-4l-1-6m1 6h-6M32 22a14 14 0 0 1-25 4l1 6m-1-6h6 M18 10q-10 14 0 14 10 0 0-14z"/></svg>04</div>
                                     <div class="case-study-step-title">Drainage &amp; Services</div>
                                     <div class="case-study-step-copy">We coordinated drainage routes with the other site services.
                                     </div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">05</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 27h10v-7h10v-7h10M3 32h30M6 20v-8h10V5h14"/></svg>05</div>
                                     <div class="case-study-step-title">Terraces</div>
                                     <div class="case-study-step-copy">We built the terraces at different heights.</div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">06</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l15-8 15 8-15 8z M3 21v4l15 8 15-8v-4 M18 29v4M8 12l8-5 8 4-8 5zM16 7l4-3 5 2 5-3"/></svg>06</div>
                                     <div class="case-study-step-title">Hardscape</div>
                                     <div class="case-study-step-copy">We laid paths and paving between terraces.</div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">07</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 25h30l-3 5H6zM18 25V10M6 20q2-16 12 1 10-17 12-1M11 11q7-13 14 0"/></svg>07</div>
                                     <div class="case-study-step-title">Water Features</div>
                                     <div class="case-study-step-copy">We coordinated the water features with adjacent stonework.</div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">08</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 30V16Q4 16 4 5q14-1 14 11M18 23Q18 9 32 9q0 14-14 14M6 31q12-4 24 0"/></svg>08</div>
                                     <div class="case-study-step-title">Soil &amp; Planting</div>
                                     <div class="case-study-step-copy">We prepared the soil and planted the terraces.</div>
                                 </div>
@@ -3313,46 +3318,46 @@ grid-column: auto;
                             </div>
                             <div class="case-study-timeline">
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">01</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l15-8 15 8-15 8zM3 19l15 8 15-8M3 25l15 8 15-8"/></svg>01</div>
                                     <div class="case-study-step-title">Ground Level</div>
                                     <div class="case-study-step-copy">We coordinated ground-level planting and paths.
                                     </div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">02</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 30V6h20v24M10 30V17a4 4 0 0 1 8 0v13M2 30h31M27 16h5v14"/></svg>02</div>
                                     <div class="case-study-step-title">Arrival</div>
                                     <div class="case-study-step-copy">We brought paving and planting together at the hotel entrance.
                                     </div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">03</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 26L32 10v16zM4 20L32 4M10 17v6M25 8v6"/></svg>03</div>
                                     <div class="case-study-step-title">Ramps</div>
                                     <div class="case-study-step-copy">Ramps link the planted and paved areas on different levels.</div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">04</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h28v6H4zM9 22v-8h18v8M14 14V7h8v7M3 32h30"/></svg>04</div>
                                     <div class="case-study-step-title">Podium</div>
                                     <div class="case-study-step-copy">We coordinated paving and planting on the raised podium.</div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">05</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 25h28M7 25a11 11 0 0 1 22 0M18 14v-4m-2 0h4M6 29h24"/></svg>05</div>
                                     <div class="case-study-step-title">Banquet</div>
                                     <div class="case-study-step-copy">We continued the landscape around the banquet spaces.
                                     </div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">06</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 27h10v-7h10v-7h10M3 32h30M6 20v-8h10V5h14"/></svg>06</div>
                                     <div class="case-study-step-title">Terraces</div>
                                     <div class="case-study-step-copy">We coordinated finishes between the upper terraces.
                                     </div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">07</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 25h30l-3 5H6zM18 25V10M6 20q2-16 12 1 10-17 12-1M11 11q7-13 14 0"/></svg>07</div>
                                     <div class="case-study-step-title">Water Features</div>
                                     <div class="case-study-step-copy">We coordinated the water features with the surrounding landscape.</div>
                                 </div>
                                 <div class="case-study-step">
-                                    <div class="case-study-step-number">08</div>
+                                    <div class="case-study-step-number"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 27q4-3 8 0t8 0 8 0 8 0M11 24V8a3 3 0 0 1 6 0M21 24V8a3 3 0 0 1 6 0M11 14h10M11 20h10"/></svg>08</div>
                                     <div class="case-study-step-title">Pool Terrace</div>
                                     <div class="case-study-step-copy">The work extended to the pool deck on the upper terrace.</div>
                                 </div>
