@@ -1710,6 +1710,31 @@ grid-column: auto;
 #app.gp-v1 .spa-page .page-source :is(.gp-journey-frame,.gp-journey-figure)>figcaption{padding-block:.38rem .1rem}
 #app.gp-v1 .spa-page .page-source h1 small{font-size:clamp(.75rem,.65rem + .35vw,.9375rem);margin-top:.34em;letter-spacing:.04em}
 #app.gp-v1 .gp-film small{font-size:clamp(.65625rem,.6rem + .15vw,.75rem);letter-spacing:.065em}
+/* Filtered case studies use the available width without stretching a lone photograph. */
+#app #projectResults[data-count="1"]{grid-template-columns:1fr;max-width:62rem;margin-inline:auto}
+@media(min-width:768px){
+ #app #projectResults[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:66rem;margin-inline:auto}
+ #app #projectResults[data-count="1"] .case-study-card:not([hidden]){
+  display:grid!important;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr auto auto 1fr;
+  column-gap:clamp(2rem,4vw,4rem);align-content:center;justify-items:start;padding:0
+ }
+ #app #projectResults[data-count="1"] .gp-project-card-photo{grid-row:1/5;width:100%;margin:0;align-self:center}
+ #app #projectResults[data-count="1"] .gp-project-card-photo+span{align-self:end}
+ #app #projectResults[data-count="1"] .gp-case-card-action{align-self:start}
+}
+#app.gp-v1 .spa-page .page-source :is(.gp-feature-pair p.font-body-md,.gp-service-brief,.gp-service-brief span,.form-help,.form-status){
+ font-size:var(--gp-text,1rem)!important;line-height:1.58!important
+}
+#app.gp-v1 :is([data-page="softscape"],[data-page="pools"],[data-page="irrigation"],[data-page="hardscape"]) :is(p.font-body-md,.gp-irrigation-figure li,.gp-service-proof){
+ font-size:var(--gp-text,1rem)!important;line-height:1.55!important
+}
+#app.gp-v1 .gp-journey-frame>img{transition:none!important;animation:none!important}
+#app .gp-project-filters button::before{display:none}
+#globalNav.nav-away:not(:focus-within):not(:has(.services-menu.open)){translate:0 calc(-100% - 3rem)}
+@media(prefers-reduced-motion:reduce){#globalNav{transition:none}}
+#app :is(a,button,input,textarea,select):focus-visible{scroll-margin-top:var(--header-space,112px)}
+#app .gp-journey.is-scroll-story .gp-journey-chapter{scroll-margin-block-start:30svh}
+#app .gp-journey:is(.is-mobile-story,.is-scroll-story){--story-top:var(--header-space,112px)}
 </style></head>
 
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
@@ -4124,7 +4149,37 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                         const pinTop = Number.parseFloat(getComputedStyle(story.aside).top);
                         story.section.classList.toggle('is-story-pinned', aside.top <= pinTop + 1);
                     }
+                    if (desktop || mobile) {
+                        const top = (aside || story.aside.getBoundingClientRect()).top;
+                        const pinned = Math.abs(top - parseFloat(getComputedStyle(story.aside).top)) < 2;
+                        if (pinned) nav.classList.remove('nav-away');
+                    }
+                    if (story.pending === activeChapter) return;
+                    story.pending = activeChapter;
+                    const ticket = story.ticket = (story.ticket || 0) + 1;
                     if (story.active === activeChapter) return;
+                    const image = story.frames[activeChapter].querySelector('img');
+                    const commit = () => {
+                        if (story.ticket !== ticket || story.route !== current) return;
+                        displayChapter(story, activeChapter);
+                    };
+                    if (!mobile && !desktop) return commit();
+                    // The previous image, caption and step stay together until the next image is decoded.
+                    image.loading = 'eager';
+                    if (!image.decode) {
+                        if (image.complete && image.naturalWidth) return commit();
+                        image.addEventListener('load', commit, {once:true});
+                        return;
+                    }
+                    image.decode().then(commit, () => {
+                        if (story.ticket !== ticket) return;
+                        if (image.complete && image.naturalWidth) return commit();
+                        story.pending = null;
+                        if (!image.complete) image.addEventListener('load', scheduleStoryUpdate, {once:true});
+                    });
+                }
+
+                function displayChapter(story, activeChapter) {
 
                     story.chapters[story.active].classList.remove('is-current');
                     story.frames[story.active].classList.remove('is-current');
@@ -4153,6 +4208,11 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 function setActive(route, { anchor, focus = false, smooth = false } = {}) {
                     if (!Object.hasOwn(routes, route)) route = 'home';
                     current = route;
+                    nav.classList.remove('nav-away');
+                    for (const story of stories) {
+                        story.pending = null;
+                        story.ticket = (story.ticket || 0) + 1;
+                    }
                     const page = pages.find(item => item.dataset.page === route);
                     pages.forEach(item => {
                         const active = item === page;
@@ -4213,9 +4273,37 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 document.addEventListener('focusin', event => {
                     if (!desktopServices.contains(event.target)) setDesktopServices(false);
                 });
+                let navLast = scrollY;
+                const measureHeader = () => {
+                    const space = nav.offsetTop + nav.offsetHeight + 10;
+                    document.documentElement.style.setProperty('--header-space', space + 'px');
+                };
+                measureHeader();
+                new ResizeObserver(measureHeader).observe(nav);
+                nav.addEventListener('focusin', () => nav.classList.remove('nav-away'));
+                if ('IntersectionObserver' in window) {
+                    const warmup = new IntersectionObserver(entries => {
+                        for (const entry of entries) {
+                            if (!entry.isIntersecting) continue;
+                            const story = stories.find(item => item.section === entry.target);
+                            if (!story || !story.section.matches('.is-scroll-story,.is-mobile-story')) continue;
+                            for (const frame of story.frames) frame.querySelector('img').loading = 'eager';
+                            warmup.unobserve(entry.target);
+                        }
+                    }, {rootMargin:'400px'});
+                    for (const story of stories) warmup.observe(story.section);
+                }
                 window.addEventListener('hashchange', () => routeFromHash(true));
                 window.addEventListener('scroll', () => {
                     nav.classList.toggle('is-scrolled', scrollY > 50);
+                    const y = Math.max(0, scrollY);
+                    if (y < 110 || y < navLast - 8 || drawer.classList.contains('open')) {
+                        nav.classList.remove('nav-away');
+                        navLast = y;
+                    } else if (y > navLast + 18) {
+                        nav.classList.add('nav-away');
+                        navLast = y;
+                    }
                     scheduleStoryUpdate();
                 }, { passive: true });
                 window.addEventListener('resize', scheduleStoryUpdate);
@@ -4296,6 +4384,9 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 const featuredProject = projectPage.querySelector('[data-project-featured]');
                 const projectStatus = projectPage.querySelector('[data-project-status]');
                 const emptyProjects = projectPage.querySelector('[data-project-empty]');
+                const results = projectPage.querySelector('#projectResults');
+                const resultsTitle = projectPage.querySelector('.gp-project-grid h3');
+                const comparisonTitle = resultsTitle.textContent.trim();
                 function filterProjects(filter) {
                     let matches = 0;
                     projectCards.forEach(card => {
@@ -4304,6 +4395,9 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                         if (show) matches++;
                     });
                     featuredProject.hidden = filter !== 'all' && filter !== 'hospitality';
+                    results.dataset.count = matches;
+                    resultsTitle.textContent = matches === 1 ? 'Featured case study' : comparisonTitle;
+                    resultsTitle.hidden = matches === 0;
                     emptyProjects.hidden = matches !== 0;
                     filterButtons.forEach(button => {
                         const active = button.dataset.projectFilter === filter;
