@@ -1845,3 +1845,13 @@
 #app .case-study-page .case-study-cta {
     padding-block-start: clamp(1.9rem, 4vw, 3.4rem);
 }
+
+/* Version 1.0 buyer review. Keep overrides local to the reviewed homepage shell. */
+.gp-skip {position:fixed;z-index:99999;left:1rem;top:1rem;transform:translateY(-180%);padding:.8rem 1rem;background:#fff;color:#102d20}
+.gp-skip:focus {transform:none}
+#app.gp-v1 ~ .site-footer :is(.footer-column-title,.footer-bottom p) {color:#b5c4a5!important;opacity:1!important;font-size:12px!important}
+#app.gp-v1 ~ .site-footer .footer-column a {font-size:14px;min-height:24px}
+#app.gp-v1 :is(.case-study-cta .case-study-section-label,[data-page="irrigation"] div.text-eyebrow.text-secondary.uppercase,.gp-water-opening .text-outline-variant) {color:#284939!important;opacity:1}
+#app.gp-v1 .page-source :is(:is([data-page="softscape"],[data-page="irrigation"]) h2.font-editorial-italic.text-editorial-italic.text-primary,h2.font-display-sm,.gp-water-opening > p.font-editorial-italic) {font-size:var(--gp-support-heading)!important;line-height:1.12!important;text-wrap:balance}
+#app.gp-v1 form :is(input,textarea)::placeholder {color:#516459;opacity:1}
+#app.gp-v1 form :is(input,select,textarea) {font-size:max(16px,1rem);scroll-margin-top:7rem}

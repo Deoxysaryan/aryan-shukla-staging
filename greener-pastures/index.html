@@ -1624,13 +1624,14 @@ grid-column: auto;
             .spa-page .fade-up { opacity: 1; transform: none; }
         }
     </style>
-    <link rel="stylesheet" href="refinements.css?v=20261215-stories">
+    <link rel="stylesheet" href="refinements.css?v=20261215-buyer">
     <link rel="stylesheet" href="images-and-type.css?v=20261214-case-photos">
     <link rel="stylesheet" href="home-evidence.css?v=1">
     <script src="home-client-logos.js?v=1" defer></script>
 </head>
 
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
+    <button class="gp-skip" type="button" onclick="document.getElementById('app').focus()">Skip to main content</button>
 
     <header id="siteHeader" class="site-header-wrap">
         <nav id="globalNav" class="global-nav" aria-label="Primary navigation">
@@ -1680,7 +1681,7 @@ grid-column: auto;
         </div>
     </header>
 
-    <main id="app">
+    <main id="app" tabindex="-1" class="gp-v1">
         <section class="spa-page" data-page="home" aria-hidden="true">
             <div class="page-source antialiased overflow-x-hidden selection:bg-moss-accent selection:text-primary">
                 <header class="gp-video-hero relative w-full h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
@@ -1699,7 +1700,7 @@ grid-column: auto;
                     <div class="gp-video-caption relative">
                         <p class="gp-home-proof" data-cms-ignore>Established 2000 <span aria-hidden="true">·</span> Based in Noida</p>
                         <h1 data-cms-ignore>Landscape construction</h1>
-                        <p data-cms-ignore>We build landscapes for hotels, estates and workplaces.</p>
+                        <p data-cms-ignore>We build gardens, paving and pools for hotels, estates and workplaces.</p>
                         <div class="gp-home-actions" data-cms-ignore>
                             <a class="gp-home-enquiry" href="#contact/contact-inquiry" data-route="contact" data-anchor="contact-inquiry">Discuss your project</a>
                             <a href="#projects" data-route="projects">See our work
@@ -1887,9 +1888,9 @@ grid-column: auto;
                         <span class="font-eyebrow text-eyebrow text-secondary uppercase tracking-widest mb-6 block">Our practice</span>
                         <h1
                             class="font-display-xl text-display-xl text-primary mb-8 md:text-[140px] md:leading-[120px]">
-                            Built with care, on site</h1>
+                            From drawings to site</h1>
                         <p class="font-editorial-italic text-editorial-italic text-on-surface-variant max-w-2xl">
-                            We build alongside landscape architects, project managers and owners.
+                            We work with your architect and project team to build the landscape you’ve planned.
                         </p>
                     </div>
                 </header>
@@ -1904,7 +1905,7 @@ grid-column: auto;
                         <div class="space-y-8 max-w-xl">
                             <h2 class="font-editorial-italic text-editorial-italic text-primary">How we build</h2>
                             <div class="space-y-6 font-body-lg text-body-lg text-on-surface-variant">
-                                <p>We work with architects, owners and project teams to build the landscape they have planned. Our work starts with the realities of the site, including access, levels and the way the different trades fit together.</p>
+                                <p>Before work starts, we check where materials can enter, how the ground slopes and which trades need access first.</p>
                                 <p>Our teams coordinate stonework, soil preparation, planting, irrigation and water features as part of the same construction programme.</p>
                                 <p> We check levels, materials and finishes as the work progresses, when it is still practical to put details right.</p>
 
@@ -2020,7 +2021,7 @@ grid-column: auto;
                     <div class="gp-service-opening-grid">
                         <div class="gp-service-opening-copy z-10 relative">
                             <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-8">SERVICES</p>
-                            <h2 class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Planting for your site</h2>
+                            <p class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Trees, lawns and planting beds</p>
                             <h1
                                 class="font-display-xl text-display-xl text-primary uppercase tracking-tighter break-words max-w-5xl">
                                 SOFTSCAPE / 02</h1>
@@ -2045,12 +2046,12 @@ grid-column: auto;
                             <img class="gp-photo" alt="Trees and layered shrubs around a path in a planted courtyard" data-live-photo="plants" src="assets/4k/planted-courtyard-1600.webp" width="500" height="375" loading="lazy" decoding="async" srcset="assets/4k/planted-courtyard-800.webp 800w, assets/4k/planted-courtyard-1600.webp 1600w, assets/4k/planted-courtyard-3840.webp 3840w" sizes="(min-width: 1440px) 735px, (min-width: 960px) 52vw, calc(100vw - 40px)" data-photo-master="assets/4k/planted-courtyard-3840.webp" />
                         </figure>
                         <div class="flex flex-col gap-6 max-w-xl">
-                            <h3 class="font-editorial-italic text-editorial-italic text-primary">Build from the soil up
-                            </h3>
+                            <h2 class="font-editorial-italic text-editorial-italic text-primary">Build from the soil up
+                            </h2>
                             <p class="font-body-lg text-body-lg text-on-surface-variant">We prepare the ground and install trees, shrubs, turf and groundcover from your planting plans.</p>
                             <p class="font-body-lg  text-body-lg text-on-surface-variant">We coordinate soil preparation and planting around drainage, irrigation and paving so each area is ready for the plants it will support.</p>
                             <div class="gp-service-brief"><span>Share the site location and any planting plans you have.</span> <span>Include soil or drainage concerns, if known.</span></div>
-                            <a class="gp-service-proof" href="#projects" data-route="projects" data-cms-ignore>See project examples <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                            <a class="gp-service-proof" href="#fortbarwara" data-route="fortbarwara" data-cms-ignore>See planting at Fort Barwara <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                         </div>
                     </div>
                 </section>
@@ -2193,7 +2194,7 @@ grid-column: auto;
                                     We coordinate stonework, inlay, pavilions and pergolas with drainage, planting and water features. Share the site location and any drawings or finish details you have so we can discuss the construction scope.
 
                                 </p>
-                                <a class="gp-service-proof" href="#projects" data-route="projects" data-cms-ignore>See project examples <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                                <a class="gp-service-proof" href="#girtara" data-route="girtara" data-cms-ignore>See Girtara’s stonework <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                             </div>
                         </div>
                     </section>
@@ -2210,7 +2211,7 @@ grid-column: auto;
                     <div class="gp-service-opening-grid">
                         <div class="gp-service-opening-copy z-10 relative">
                             <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-8">SERVICES</p>
-                            <h2 class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Water for your landscape</h2>
+                            <p class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Drip lines and sprinklers</p>
                             <h1
                                 class="font-display-xl text-display-xl text-primary uppercase tracking-tighter break-words max-w-5xl">
                                 IRRIGATION / 03</h1>
@@ -2241,7 +2242,7 @@ grid-column: auto;
                             </ol>
                         </figure>
                         <div class="flex flex-col gap-6 max-w-xl">
-                            <h3 class="font-editorial-italic text-editorial-italic text-primary">Landscape irrigation installation</h3>
+                            <h2 class="font-editorial-italic text-editorial-italic text-primary">Landscape irrigation installation</h2>
 
                             <p class="font-body-lg text-body-lg text-on-surface-variant">We install drip lines and sprinklers to suit your planting, site levels and water supply.</p>
                             <p class="font-body-lg text-body-lg text-on-surface-variant">Systems can include separate watering zones, timers and compatible sensors. Annual maintenance contracts are available for complete irrigation systems.</p>
@@ -2366,7 +2367,7 @@ grid-column: auto;
                         </div>
                         <form id="irrigation-enquiry-form" data-enquiry-subject="Irrigation enquiry" aria-describedby="irrigation-enquiry-help" action="mailto:contact@greenerpastures.co.in" method="post" enctype="text/plain"
                             class="space-y-8 bg-surface-container-low p-8 md:p-12 rounded-[3rem] border border-outline-variant/30 shadow-sm">
-                                    <p id="irrigation-enquiry-help" class="form-help text-sm text-on-surface-variant" data-cms-ignore>Open an email draft to review and send, or copy your enquiry to use in webmail. You can attach drawings in your email. <a href="privacy.html">Privacy Policy</a></p>
+                                    <p id="irrigation-enquiry-help" class="form-help text-sm text-on-surface-variant" data-cms-ignore>Send the draft from your email app. You can attach drawings there. Using webmail? Choose “Copy enquiry” below. <a href="privacy.html">Privacy Policy</a></p>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                                 <div class="space-y-2">
                                     <label
@@ -2374,15 +2375,15 @@ grid-column: auto;
                                         for="irr-firstName">First Name</label>
                                     <input
                                         class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 font-body-md text-primary transition-colors placeholder:text-outline-variant/50"
-                                        id="irr-firstName" name="first_name" autocomplete="given-name" required placeholder="Jane" type="text" />
+                                        id="irr-firstName" name="first_name" autocomplete="given-name" required placeholder="First name" type="text" />
                                 </div>
                                 <div class="space-y-2">
                                     <label
                                         class="font-eyebrow text-eyebrow text-on-surface-variant uppercase tracking-wider"
-                                        for="irr-lastName">Last Name</label>
+                                        for="irr-lastName">Last Name (optional)</label>
                                     <input
                                         class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 font-body-md text-primary transition-colors placeholder:text-outline-variant/50"
-                                        id="irr-lastName" name="last_name" autocomplete="family-name" placeholder="Doe" type="text" />
+                                        id="irr-lastName" name="last_name" autocomplete="family-name" placeholder="Last name" type="text" />
                                 </div>
                             </div>
                             <div class="space-y-2">
@@ -2391,7 +2392,7 @@ grid-column: auto;
                                     for="irr-email">Email Address</label>
                                 <input
                                     class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 font-body-md text-primary transition-colors placeholder:text-outline-variant/50"
-                                    id="irr-email" name="email" autocomplete="email" required placeholder="jane@example.com" type="email" />
+                                    id="irr-email" name="email" autocomplete="email" required placeholder="name@company.com" type="email" />
                             </div>
                             <div class="space-y-2">
                                 <label
@@ -2430,7 +2431,7 @@ grid-column: auto;
                         <div class="mb-8">
                             <span class="font-eyebrow text-eyebrow text-secondary">SERVICES</span>
                         </div>
-                        <h2 class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Built into the landscape</h2>
+                        <p class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">Pools, fountains and cascades</p>
                         <h1
                             class="font-display-xl text-display-xl text-primary mb-12 uppercase break-words hyphens-auto">
                             POOLS &amp; WATER FEATURES <br class="hidden md:block" /> <span
@@ -2531,8 +2532,8 @@ grid-column: auto;
                                 <div>
                                     <div class="flex items-center gap-3 mb-4">
                                         <div class="w-2 h-2 bg-forest-darker rounded-full"></div>
-                                        <h4 class="font-eyebrow text-eyebrow text-forest-darker">Filtration &amp; Circulation
-                                        </h4>
+                                        <h3 class="font-eyebrow text-eyebrow text-forest-darker">Filtration &amp; Circulation
+                                        </h3>
                                     </div>
                                     <p class="font-body-md text-body-md text-on-surface-variant">Coordinate pumps, filtration and servicing access with the requirements of the approved pool or water feature.</p>
                                 </div>
@@ -2540,8 +2541,8 @@ grid-column: auto;
                                 <div>
                                     <div class="flex items-center gap-3 mb-4">
                                         <div class="w-2 h-2 bg-forest-darker rounded-full"></div>
-                                        <h4 class="font-eyebrow text-eyebrow text-forest-darker">Lighting
-                                        </h4>
+                                        <h3 class="font-eyebrow text-eyebrow text-forest-darker">Lighting
+                                        </h3>
                                     </div>
                                     <p class="font-body-md text-body-md text-on-surface-variant">Coordinate underwater and adjacent lighting with stone finishes, waterproofing and electrical services.</p>
                                 </div>
@@ -2603,21 +2604,21 @@ grid-column: auto;
                             </div>
                             <form id="pools-enquiry-form" data-enquiry-subject="Pools and water features enquiry" aria-describedby="pools-enquiry-help" action="mailto:contact@greenerpastures.co.in" method="post" enctype="text/plain"
                                 class="space-y-8 bg-surface-container-low/50 backdrop-blur-sm p-8 md:p-12 rounded-2xl border border-outline-variant/30 shadow-sm">
-                                    <p id="pools-enquiry-help" class="form-help text-sm text-on-surface-variant" data-cms-ignore>Open an email draft to review and send, or copy your enquiry to use in webmail. You can attach drawings in your email. <a href="privacy.html">Privacy Policy</a></p>
+                                    <p id="pools-enquiry-help" class="form-help text-sm text-on-surface-variant" data-cms-ignore>Send the draft from your email app. You can attach drawings there. Using webmail? Choose “Copy enquiry” below. <a href="privacy.html">Privacy Policy</a></p>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                                     <div>
                                         <label class="block font-eyebrow text-eyebrow text-secondary mb-2"
                                             for="pools-firstName">FIRST NAME</label>
                                         <input
                                             class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 font-body-md text-primary placeholder:text-outline-variant transition-colors"
-                                            id="pools-firstName" name="first_name" autocomplete="given-name" required placeholder="Jane" type="text" />
+                                            id="pools-firstName" name="first_name" autocomplete="given-name" required placeholder="First name" type="text" />
                                     </div>
                                     <div>
                                         <label class="block font-eyebrow text-eyebrow text-secondary mb-2"
-                                            for="pools-lastName">LAST NAME</label>
+                                            for="pools-lastName">LAST NAME (optional)</label>
                                         <input
                                             class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 font-body-md text-primary placeholder:text-outline-variant transition-colors"
-                                            id="pools-lastName" name="last_name" autocomplete="family-name" placeholder="Doe" type="text" />
+                                            id="pools-lastName" name="last_name" autocomplete="family-name" placeholder="Last name" type="text" />
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -2626,11 +2627,11 @@ grid-column: auto;
                                             for="pools-email">EMAIL ADDRESS</label>
                                         <input
                                             class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 font-body-md text-primary placeholder:text-outline-variant transition-colors"
-                                            id="pools-email" name="email" autocomplete="email" required placeholder="jane@example.com" type="email" />
+                                            id="pools-email" name="email" autocomplete="email" required placeholder="name@company.com" type="email" />
                                     </div>
                                     <div>
                                         <label class="block font-eyebrow text-eyebrow text-secondary mb-2"
-                                            for="pools-phone">PHONE NUMBER</label>
+                                            for="pools-phone">PHONE NUMBER (optional)</label>
                                         <input
                                             class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 font-body-md text-primary placeholder:text-outline-variant transition-colors"
                                             id="pools-phone" name="phone" autocomplete="tel" placeholder="+91" type="tel" />
@@ -2638,11 +2639,11 @@ grid-column: auto;
                                 </div>
                                 <div>
                                     <label class="block font-eyebrow text-eyebrow text-secondary mb-2"
-                                        for="pools-subject">INQUIRY SUBJECT</label>
+                                        for="pools-subject">ENQUIRY SUBJECT</label>
                                     <select
                                         class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 font-body-md text-primary transition-colors appearance-none"
                                         id="pools-subject" name="topic">
-                                        <option selected="" value="pool_water_feature">Pool / Water feature inquiry
+                                        <option selected="" value="pool_water_feature">Pool / Water feature enquiry
                                         </option>
                                         <option value="landscape_design">Landscape construction</option>
                                         <option value="maintenance">Existing pool or water feature</option>
@@ -2691,11 +2692,11 @@ grid-column: auto;
                             <h1 class="font-display-xl text-display-xl text-primary mb-8 tracking-tighter">
                                 PROJECTS.
                             </h1>
-                            <h3 class="font-display-sm font-bold text-display-sm text-primary mb-2 tracking-tighter">
+                            <h2 class="font-display-sm font-bold text-display-sm text-primary mb-2 tracking-tighter">
                                 Landscape construction case studies
-                            </h3>
+                            </h2>
                             <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-                                See what we built for hotels, resorts and private estates.
+                                Compare how our crews handled steep slopes, limited access and work across multiple levels.
                             </p>
                         </div>
                     </section>
@@ -2850,7 +2851,7 @@ grid-column: auto;
                         <div
                             class="max-w-2xl mx-auto bg-surface p-8 md:p-12 rounded-3xl shadow-sm border border-outline-variant/30 fade-up">
                             <form id="projects-enquiry-form" data-enquiry-subject="Landscape project enquiry" aria-describedby="projects-enquiry-help" action="mailto:contact@greenerpastures.co.in" method="post" enctype="text/plain" class="space-y-6">
-                                    <p id="projects-enquiry-help" class="form-help text-sm text-on-surface-variant" data-cms-ignore>Open an email draft to review and send, or copy your enquiry to use in webmail. You can attach drawings in your email. <a href="privacy.html">Privacy Policy</a></p>
+                                    <p id="projects-enquiry-help" class="form-help text-sm text-on-surface-variant" data-cms-ignore>Send the draft from your email app. You can attach drawings there. Using webmail? Choose “Copy enquiry” below. <a href="privacy.html">Privacy Policy</a></p>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div>
                                         <label for="projects-enquiry-name"
@@ -2962,22 +2963,22 @@ grid-column: auto;
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">01</div>
                                     <div class="case-study-step-title">Site Preparation</div>
-                                    <div class="case-study-step-copy">Prepare access and working platforms across the site.</div>
+                                    <div class="case-study-step-copy">We set up temporary platforms on uneven ground.</div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">02</div>
                                     <div class="case-study-step-title">Stone Movement</div>
-                                    <div class="case-study-step-copy">Move and position heavy pieces by hand.</div>
+                                    <div class="case-study-step-copy">The crew moved the heavy stone into position by hand.</div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">03</div>
                                     <div class="case-study-step-title">Stone Inlay &amp; Carving</div>
-                                    <div class="case-study-step-copy">Set out the geometry, then fit the stone inlay and carved pieces.</div>
+                                    <div class="case-study-step-copy">We marked out the pattern before fitting the inlay and carved stone.</div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">04</div>
                                     <div class="case-study-step-title">Final Integration</div>
-                                    <div class="case-study-step-copy">Finish the paving and marble fountains alongside the surrounding landscape.</div>
+                                    <div class="case-study-step-copy">We aligned the paving with the edges of the marble fountains.</div>
                                 </div>
                             </div>
                         </div>
@@ -3024,7 +3025,7 @@ grid-column: auto;
                     <section class="case-study-section">
                         <div class="case-study-container">
                             <div class="case-study-section-label">Project Overview</div>
-                            <h2 class="case-study-heading">How the landscape works fit the fort</h2>
+                            <h2 class="case-study-heading">Building around the fort’s existing levels</h2>
                             <div class="case-study-copy">
                                 <p>Six Senses Fort Barwara occupies a 14th-century fort in Rajasthan. The landscape work had to follow the existing changes in level.</p>
                                 <p>Our landscape crew coordinated its work with the teams responsible for structures, services, the pool and waterproofing.</p>
@@ -3105,48 +3106,45 @@ grid-column: auto;
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">01</div>
                                     <div class="case-study-step-title">Site Preparation</div>
-                                    <div class="case-study-step-copy">Establishing site conditions and access.</div>
+                                    <div class="case-study-step-copy">We checked site access and the existing ground levels.</div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">02</div>
                                     <div class="case-study-step-title">Level &amp; Setting Out</div>
-                                    <div class="case-study-step-copy">Controlling levels and gradients across the site.
+                                    <div class="case-study-step-copy">We marked out terrace heights and slopes.
                                     </div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">03</div>
                                     <div class="case-study-step-title">Civil Works</div>
-                                    <div class="case-study-step-copy">Establishing the structural landscape foundation.
+                                    <div class="case-study-step-copy">We prepared the base for the terraces and paths.
                                     </div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">04</div>
                                     <div class="case-study-step-title">Drainage &amp; Services</div>
-                                    <div class="case-study-step-copy">Coordinating drainage and service interfaces.
+                                    <div class="case-study-step-copy">We coordinated drainage routes with the other site services.
                                     </div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">05</div>
                                     <div class="case-study-step-title">Terraces</div>
-                                    <div class="case-study-step-copy">Building the landscape's multiple levels.</div>
+                                    <div class="case-study-step-copy">We built the terraces at different heights.</div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">06</div>
                                     <div class="case-study-step-title">Hardscape</div>
-                                    <div class="case-study-step-copy">Executing paths, surfaces and architectural
-                                        landscape elements.</div>
+                                    <div class="case-study-step-copy">We laid paths and paving between terraces.</div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">07</div>
                                     <div class="case-study-step-title">Water Features</div>
-                                    <div class="case-study-step-copy">Coordinating water elements with surrounding
-                                        construction.</div>
+                                    <div class="case-study-step-copy">We coordinated the water features with adjacent stonework.</div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">08</div>
                                     <div class="case-study-step-title">Soil &amp; Planting</div>
-                                    <div class="case-study-step-copy">Completing the landscape through soil preparation
-                                        and planting.</div>
+                                    <div class="case-study-step-copy">We prepared the soil and planted the terraces.</div>
                                 </div>
                             </div>
                         </div>
@@ -3260,46 +3258,46 @@ grid-column: auto;
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">01</div>
                                     <div class="case-study-step-title">Ground Level</div>
-                                    <div class="case-study-step-copy">Establishing the base landscape and circulation.
+                                    <div class="case-study-step-copy">We coordinated ground-level planting and paths.
                                     </div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">02</div>
                                     <div class="case-study-step-title">Arrival</div>
-                                    <div class="case-study-step-copy">Integrating landscape with the arrival experience.
+                                    <div class="case-study-step-copy">We brought paving and planting together at the hotel entrance.
                                     </div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">03</div>
                                     <div class="case-study-step-title">Ramps</div>
-                                    <div class="case-study-step-copy">Connect the planted and paved areas between levels.</div>
+                                    <div class="case-study-step-copy">Ramps link the planted and paved areas on different levels.</div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">04</div>
                                     <div class="case-study-step-title">Podium</div>
-                                    <div class="case-study-step-copy">Fit the landscape works around the raised podium.</div>
+                                    <div class="case-study-step-copy">We coordinated paving and planting on the raised podium.</div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">05</div>
                                     <div class="case-study-step-title">Banquet</div>
-                                    <div class="case-study-step-copy">Carry landscape work around the banquet areas.
+                                    <div class="case-study-step-copy">We continued the landscape around the banquet spaces.
                                     </div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">06</div>
                                     <div class="case-study-step-title">Terraces</div>
-                                    <div class="case-study-step-copy">Executing landscape across elevated terraces.
+                                    <div class="case-study-step-copy">We coordinated finishes between the upper terraces.
                                     </div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">07</div>
                                     <div class="case-study-step-title">Water Features</div>
-                                    <div class="case-study-step-copy">Coordinating landscape with water elements.</div>
+                                    <div class="case-study-step-copy">We coordinated the water features with the surrounding landscape.</div>
                                 </div>
                                 <div class="case-study-step">
                                     <div class="case-study-step-number">08</div>
                                     <div class="case-study-step-title">Pool Terrace</div>
-                                    <div class="case-study-step-copy">Complete the landscape works around the upper pool terrace.</div>
+                                    <div class="case-study-step-copy">The work extended to the pool deck on the upper terrace.</div>
                                 </div>
                             </div>
                         </div>
@@ -3357,7 +3355,7 @@ grid-column: auto;
                         </h1>
                         <p
                             class="font-editorial-italic text-editorial-italic text-on-surface-variant max-w-3xl mx-auto">
-                            Selected hotel, resort and corporate clients, plus private estate projects.
+                            Hotels, resorts and companies we’ve worked with.
                         </p>
                     </div>
                 </section>
@@ -3383,7 +3381,7 @@ grid-column: auto;
                             <li><span data-cms-key="clients::text::35">JUBILANT LIFE SCIENCES</span></li>
                             <li><span data-cms-key="clients::text::37">LOTUS HERBALS</span></li>
                         </ul>
-                        <p class="gp-clients-proof" data-cms-ignore>For a closer look at a completed hospitality project, see the <a href="#fortbarwara" data-route="fortbarwara">Six Senses Fort Barwara case study</a>.</p>
+                        <p class="gp-clients-proof" data-cms-ignore>See how we built terraces, paths and water features on the steep grounds of <a href="#fortbarwara" data-route="fortbarwara">Six Senses Fort Barwara</a>.</p>
                     </div>
                 </section>
 
@@ -3418,14 +3416,14 @@ grid-column: auto;
 
                                 <form id="contact-inquiry" data-enquiry-subject="Landscape construction project enquiry" aria-describedby="contact-enquiry-help" action="mailto:contact@greenerpastures.co.in" method="post" enctype="text/plain" class="flex flex-col space-y-6 relative z-10">
                                     <h2 class="gp-buyer-section-title" data-cms-ignore>Share your project brief</h2>
-                                    <p id="contact-enquiry-help" class="form-help text-sm text-on-surface-variant" data-cms-ignore>Open an email draft to review and send, or copy your enquiry to use in webmail. You can attach drawings in your email. <a href="privacy.html">Privacy Policy</a></p>
+                                    <p id="contact-enquiry-help" class="form-help text-sm text-on-surface-variant" data-cms-ignore>Send the draft from your email app. You can attach drawings there. Using webmail? Choose “Copy enquiry” below. <a href="privacy.html">Privacy Policy</a></p>
                                     <div>
                                         <label
                                             class="font-eyebrow text-eyebrow text-on-surface-variant uppercase tracking-widest mb-2 block"
                                             for="contact-name">Name</label>
                                         <input
                                             class="w-full bg-transparent border-0 border-b border-outline text-on-surface font-body-md focus:ring-0 focus:border-primary px-0 py-2 transition-colors placeholder-on-surface-variant/50"
-                                            id="contact-name" name="name" autocomplete="name" required placeholder="Jane Doe" type="text" />
+                                            id="contact-name" name="name" autocomplete="name" required placeholder="Your name" type="text" />
                                     </div>
                                     <div>
                                         <label
@@ -3433,17 +3431,17 @@ grid-column: auto;
                                             for="contact-email">Email</label>
                                         <input
                                             class="w-full bg-transparent border-0 border-b border-outline text-on-surface font-body-md focus:ring-0 focus:border-primary px-0 py-2 transition-colors placeholder-on-surface-variant/50"
-                                            id="contact-email" name="email" autocomplete="email" required placeholder="jane@example.com"
+                                            id="contact-email" name="email" autocomplete="email" required placeholder="name@company.com"
                                             type="email" />
                                     </div>
                                     <div>
                                         <label
                                             class="font-eyebrow text-eyebrow text-on-surface-variant uppercase tracking-widest mb-2 block"
-                                            for="contact-inquiry_type">Inquiry Type</label>
+                                            for="contact-inquiry_type">Enquiry type</label>
                                         <select
                                             class="w-full bg-transparent border-0 border-b border-outline text-on-surface font-body-md focus:ring-0 focus:border-primary px-0 py-2 transition-colors"
                                             id="contact-inquiry_type" name="inquiry_type">
-                                            <option value="new_project">New Project Inquiry</option>
+                                            <option value="new_project">New project enquiry</option>
                                             <option value="consultation">Consultation Request</option>
                                             <option value="press">Press &amp; Media</option>
                                             <option value="other">Other</option>
@@ -3722,13 +3720,13 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 <span class="footer-column-title">CONNECT</span>
 <a data-route="contact" href="#contact">Contact</a>
 <a href="mailto:contact@greenerpastures.co.in">Email Us</a>
-<a href="#contact" data-route="contact">Project enquiries</a>
+<a href="#contact/contact-inquiry" data-route="contact" data-anchor="contact-inquiry">Project enquiries</a>
 </div>
 </div>
 <div class="footer-bottom">
 <div class="footer-name-wrap">
 <p>© 2026 Greener Pastures. ALL RIGHTS RESERVED.</p>
-<a class="footer-name-link" data-route="home" href="#home" aria-label="Greener Pastures home"></a>
+
 </div>
 <nav class="footer-legal" aria-label="Website policies">
 <a href="privacy.html">Privacy Policy</a>
@@ -4137,17 +4135,37 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     const copy = form.querySelector('[data-copy-enquiry]');
                     const output = form.querySelector('[data-copy-enquiry-output]');
 
+                    function validBrief() {
+                        for (const field of form.querySelectorAll('input[required], textarea[required]')) {
+                            field.setCustomValidity(field.value.trim() ? '' : 'Please fill in this field.');
+                        }
+                        return form.reportValidity();
+                    }
+                    form.addEventListener('input', event => {
+                        event.target.setCustomValidity('');
+                        output.hidden = true;
+                        output.value = '';
+                        status.textContent = '';
+                    });
                     form.addEventListener('submit', event => {
                         event.preventDefault();
+                        if (!validBrief()) return;
                         const subject = encodeURIComponent(form.dataset.enquirySubject);
                         const body = encodeURIComponent(enquiryBody(form));
                         const draft = 'mailto:' + emailAddress + '?subject=' + subject + '&body=' + body;
-                        status.textContent = 'Opening your email app. Review the draft and send it there.';
+                        if (draft.length > 1900) {
+                            output.hidden = false;
+                            output.value = enquiryBody(form);
+                            output.select();
+                            status.textContent = 'Your brief may be too long for an email link. Copy the full text below into an email to ' + emailAddress + '.';
+                            return;
+                        }
+                        status.textContent = 'Complete the enquiry by sending the draft in your email app. If it didn’t open, choose “Copy enquiry” and paste it into webmail.';
                         window.location.href = draft;
                     });
 
                     copy.addEventListener('click', async () => {
-                        if (!form.reportValidity()) return;
+                        if (!validBrief()) return;
                         const text = 'To: ' + emailAddress + '\r\nSubject: ' + form.dataset.enquirySubject + '\r\n\r\n' + enquiryBody(form);
                         try {
                             await navigator.clipboard.writeText(text);
