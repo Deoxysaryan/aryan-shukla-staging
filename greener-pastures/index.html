@@ -1676,6 +1676,20 @@ grid-column: auto;
 @media(max-width:759px) and (min-height:710px){#app .gp-journey.is-mobile-story .gp-journey-chapter[id^="journey-"]{scroll-margin-block-start:calc(var(--story-top) + var(--story-photo-height) + 8.1rem)}}
 </style><style>
 #app.gp-v1 .gp-film-window #heroVideo {width:100%;height:100%;object-fit:cover;object-position:center;filter:none}
+</style><style>
+@media (max-width:1024px) and (orientation:portrait){
+ #app.gp-v1 .spa-page .page-source .gp-video-hero{height:auto;min-height:min(96svh,1120px);background:#071e16;display:grid;grid-template-columns:100%;grid-template-rows:minmax(clamp(235px,69vw,620px),1fr) auto;align-content:end;padding-bottom:6.1rem}
+ #app.gp-v1 .gp-video-hero>div:first-child{grid-row:1;position:relative;align-self:stretch;width:100%;height:100%;overflow:visible}
+ #app.gp-v1 .gp-film-window{top:54px;bottom:-54px}
+ #app.gp-v1 .gp-video-hero::after{background:none}
+ #app.gp-v1 .gp-film-window::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#071e16 0%,transparent 13%,transparent 69%,#071e16 100%);pointer-events:none}
+ #app.gp-v1 .gp-video-hero .gp-video-caption{grid-row:2;align-self:start;justify-self:center;padding:1rem 0 0;margin:0}
+ #app.gp-v1 .gp-video-hero .gp-video-caption h1{margin:.21em 0}
+}
+@media (min-width:681px) and (max-width:1024px) and (orientation:portrait){
+ #app.gp-v1 .spa-page .page-source .gp-video-hero{padding-bottom:7.5rem}
+ #app.gp-v1 .gp-film-window{top:70px;bottom:-70px}
+}
 </style></head>
 
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
