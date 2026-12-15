@@ -14,7 +14,7 @@
         }
     </script>
     <script>
-        // Match the opening still to physical pixels. Playback always uses the UHD master.
+        // Match the opening still to physical pixels. Keep the opening image independent of the video decoder.
         const bannerPixels = innerWidth * (devicePixelRatio || 1);
         const posterWidth = document.documentElement.dataset.photoQuality === '4k' ||
             bannerPixels > 1600 ? 3840 : bannerPixels > 800 ? 1600 : 800;
@@ -1696,6 +1696,7 @@ grid-column: auto;
 @media(max-width:759px) and (min-height:710px){#app .gp-journey.is-mobile-story .gp-journey-chapter[id^="journey-"]{scroll-margin-block-start:calc(var(--story-top) + var(--story-photo-height) + 8.1rem)}}
 </style><style>
 #app.gp-v1 .spa-page .page-source .gp-video-hero{height:auto;min-height:0;max-height:none;aspect-ratio:16/9;background:#071e16}
+#filmStill[hidden]{display:none!important}
 #app.gp-v1 .gp-film-window video#heroVideo{width:100%;height:100%;object-fit:contain!important;object-position:center;filter:none!important;transform:none!important}
 @media(max-width:1050px),(orientation:portrait){
  #app.gp-v1 .spa-page .page-source .gp-video-hero{aspect-ratio:auto;display:grid;grid-template-columns:100%;grid-template-rows:auto auto;padding:92px 0 112px}
@@ -1832,7 +1833,8 @@ grid-column: auto;
                                 aria-label="Reflecting pool, garden courtyard and illuminated water steps" data-photo-master="assets/4k/sandstone-reflecting-pool-3840.webp" data-photo-small="assets/4k/sandstone-reflecting-pool-800.webp">
 
                             </video>
-                            <script>document.getElementById('heroVideo').poster = openingStill;</script>
+                            <img id="filmStill" class="absolute inset-0 w-full h-full object-contain" fetchpriority="high" alt="" aria-hidden="true" data-cms-ignore>
+                            <script>document.getElementById('filmStill').src = openingStill;</script>
                             <div class="absolute inset-0 bg-primary/30"></div>
                             <div
                                 class="absolute inset-0 bg-gradient-to-t from-primary/55 via-primary/10 to-transparent">
@@ -4047,8 +4049,48 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     }
                 }
 
-                // Single UHD rendition. Safari plays HLS, other browsers append the same packets.
+                // Phones can start a progressive MP4 directly, including from a user gesture.
+                const filmStill = document.getElementById('filmStill');
+                let startupTimer;
+                function playMobileSource(hd) {
+                    clearTimeout(startupTimer);
+                    const src = 'assets/film-uhd/mobile-' + (hd ? 'hd' : '4k') + '.mp4';
+                    const fallback = () => {
+                        clearTimeout(startupTimer);
+                        if (hd) {
+                            heroVideo.onerror = null;
+                            heroVideo.removeAttribute('src');
+                            heroVideo.load();
+                            filmStill.hidden = false;
+                            showPlaybackState();
+                            return;
+                        }
+                        playMobileSource(true);
+                        syncHeroPlayback();
+                    };
+                    heroVideo.onerror = fallback;
+                    heroVideo.preload = 'auto';
+                    heroVideo.src = src;
+                    if (!hd && document.documentElement.dataset.photoQuality !== '4k') {
+                        startupTimer = setTimeout(() => {
+                            if (!heroVideo.paused && heroVideo.readyState < 3 && !heroVideo.currentTime) fallback();
+                        }, 5500);
+                    }
+                }
+                heroVideo.addEventListener('playing', () => {
+                    clearTimeout(startupTimer);
+                    filmStill.hidden = true;
+                });
+
+                // Desktop UHD rendition. Safari plays HLS, other browsers append the same packets.
                 function loadBanner() {
+                    if (navigator.maxTouchPoints || matchMedia('(max-width: 1050px)').matches) {
+                        const network = navigator.connection;
+                        const slow = network?.saveData || /2g|3g/.test(network?.effectiveType) ||
+                            (network?.downlink > 0 && network.downlink < 7);
+                        playMobileSource(slow && document.documentElement.dataset.photoQuality !== '4k');
+                        return true;
+                    }
                     const base = 'assets/film-uhd/';
                     const parts = ['init.mp4', ...Array.from({length:8},(_,i)=>'shot'+i+'.m4s')];
                     const mime = 'video/mp4; codecs="avc1.640033, mp4a.40.2"';
@@ -4145,7 +4187,10 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     if (bufferingUHD && !userStarted) return;
                     if (!heroVideo.paused) return;
                     heroVideo.muted = true;
-                    heroVideo.play().catch(showPlaybackState);
+                    heroVideo.play().catch(error => {
+                        if (error.name === 'NotAllowedError') clearTimeout(startupTimer);
+                        showPlaybackState();
+                    });
                 }
 
                 function showPlaybackState() {
