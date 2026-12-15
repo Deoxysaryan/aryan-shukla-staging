@@ -4,11 +4,10 @@
   viewer.className = 'gp-viewer';
   viewer.setAttribute('aria-label', 'Project photography');
   viewer.innerHTML = `<header><span></span><button type="button" aria-label="Close photograph" autofocus><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
-    <img alt=""><footer><button type="button" aria-label="Previous photograph"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
-    <p aria-live="polite"></p><button type="button" aria-label="Next photograph"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button></footer>`;
+    <img alt=""><footer><p aria-live="polite"></p></footer>`;
   document.body.append(viewer);
   const photo = viewer.querySelector('img');
-  const [close, prev, next] = viewer.querySelectorAll('button');
+  const close = viewer.querySelector('button');
   let list, index, start;
   function show(i) {
     index = (i + list.length) % list.length;
@@ -23,7 +22,6 @@
     }
     viewer.querySelector('p').textContent = caption;
     viewer.querySelector('header span').textContent = img.closest('[data-page]').querySelector('h1').innerText.replace(/\s+/g,' ').split(' /')[0] + '   ·   ' + (index+1) + ' / ' + list.length;
-    prev.hidden = next.hidden = list.length < 2;
   }
   for (const group of document.querySelectorAll('.gp-case-photo-grid,.gp-original-water-gallery')) {
     const images = [...group.querySelectorAll('img')];
@@ -47,24 +45,17 @@
       button.onclick = () => { list=images; show(i); viewer.showModal() };
     });
   }
-  prev.onclick = () => show(index-1);
-  next.onclick = () => show(index+1);
   close.onclick = () => viewer.close();
   viewer.onkeydown = e => {
     // Native modal dialogs can let Tab reach the browser toolbar at either end.
     // Keep Escape and browser shortcuts native, including focus return on close.
     if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.defaultPrevented) {
-      const controls = [close, prev, next].filter(button => !button.hidden && !button.disabled);
-      const current = controls.indexOf(document.activeElement);
-      const step = e.shiftKey ? -1 : 1;
-      const target = current < 0 ? (e.shiftKey ? controls.length - 1 : 0)
-        : (current + step + controls.length) % controls.length;
       e.preventDefault();
-      controls[target].focus({preventScroll:true});
+      close.focus({preventScroll:true});
       return;
     }
-    if(e.key==='ArrowLeft') prev.click();
-    if(e.key==='ArrowRight') next.click();
+    if(e.key==='ArrowLeft') show(index-1);
+    if(e.key==='ArrowRight') show(index+1);
   };
   photo.ontouchstart = e => {start=e.touches.length===1?e.touches[0].clientX:null};
   photo.ontouchend = e => {

@@ -1634,30 +1634,9 @@ grid-column: auto;
         [data-project-category][hidden], [data-project-empty][hidden], .form-status:empty { display: none !important; }
         #irrigation-inquiry, #inquiry, #contact-inquiry { scroll-margin-top: 112px; }
         .global-nav :focus-visible, .mobile-drawer :focus-visible, [data-project-filter]:focus-visible,
-        .accordion-item button:focus-visible, #heroVideoToggle:focus-visible {
+        .accordion-item button:focus-visible {
             outline: 2px solid currentColor;
             outline-offset: 4px;
-        }
-        #app.gp-v1 .gp-video-hero #heroVideoToggle {
-            inline-size: 44px;
-            block-size: 44px;
-            padding: 0;
-            border: 0;
-            background: transparent;
-        }
-        .gp-video-control-mark {
-            display: grid;
-            place-items: center;
-            inline-size: 27px;
-            block-size: 27px;
-            border: 1px solid rgb(250 248 229 / 65%);
-            border-radius: 50%;
-            background: rgb(14 36 24 / 84%);
-        }
-        .gp-video-control-mark svg { inline-size: 13px; block-size: 13px; }
-        .gp-video-control-mark svg[hidden] { display: none; }
-        #heroVideoToggle:is(:hover, :focus-visible) .gp-video-control-mark {
-            border-color: currentColor;
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto !important; }
@@ -1668,7 +1647,7 @@ grid-column: auto;
     <link rel="stylesheet" href="refinements.css?v=gp-proof-2">
     <link rel="stylesheet" href="images-and-type.css?v=20261214-case-photos">
     <link rel="stylesheet" href="home-evidence.css?v=1">
-    <script src="home-client-logos.js?v=1" defer></script>
+    <script src="home-client-logos.js?v=2" defer></script>
 <script>
     // Staging display restriction. Public assets remain readable.
     (() => {
@@ -1696,6 +1675,9 @@ grid-column: auto;
 @media(max-width:759px) and (min-height:710px){#app .gp-journey.is-mobile-story .gp-journey-chapter[id^="journey-"]{scroll-margin-block-start:calc(var(--story-top) + var(--story-photo-height) + 8.1rem)}}
 </style><style>
 #app.gp-v1 .spa-page .page-source .gp-video-hero{height:auto;min-height:0;max-height:none;aspect-ratio:16/9;background:#071e16}
+#app.gp-v1 .gp-film{right:7%}
+@media(max-width:767px){#app.gp-v1 .gp-film{right:5.5%}}
+#app .gp-home-clients.has-logo-motion.is-logo-visible .gp-home-client-track{animation-play-state:running}
 #filmStill[hidden]{display:none!important}
 #app.gp-v1 .gp-film-window video#heroVideo{width:100%;height:100%;object-fit:contain!important;object-position:center;filter:none!important;transform:none!important}
 @media(max-width:1050px),(orientation:portrait){
@@ -1852,23 +1834,15 @@ grid-column: auto;
                             </a>
                         </div>
                     </div>
-                    <button id="heroVideoToggle" aria-controls="heroVideo" aria-label="Play landscape video" data-cms-ignore type="button"
-                        class="absolute bottom-8 right-6 z-20 grid h-11 w-11 place-items-center rounded-full text-on-primary">
-                        <span class="gp-video-control-mark" aria-hidden="true">
-                            <svg data-video-play viewBox="0 0 16 16" fill="currentColor"><path d="M5 3v10l8-5z"/></svg>
-                            <svg data-video-pause viewBox="0 0 16 16" fill="currentColor" hidden><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>
-                        </span>
-                    </button>
                     <a class="gp-hero-scroll" href="#home/services" data-route="home" data-anchor="services" data-cms-ignore>
                         Explore services <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
                     </a>
                     <aside class="gp-film" aria-label="Featured projects" data-cms-ignore>
-                        <div aria-live="polite" aria-atomic="true">
+                        <div aria-live="off">
                             <a href="#fortbarwara" data-route="fortbarwara"><img src="assets/4k/fort-barwara-garden-terraces-800.webp" alt=""><span><small>Featured project　01 / 03</small>Six Senses Fort Barwara <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
                             <a href="#girtara" data-route="girtara" hidden><img src="assets/4k/girtara1-800.webp" alt=""><span><small>Featured project　02 / 03</small>Girtara <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
                             <a href="#tajpalace" data-route="tajpalace" hidden><img src="assets/4k/taj-lucknow-800.webp" alt=""><span><small>Featured project　03 / 03</small>Taj Palace Lucknow <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
                         </div>
-                        <button type="button" aria-label="Next featured project"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
                     </aside>
                 </header>
 
@@ -1922,7 +1896,6 @@ grid-column: auto;
                         <h2 id="home-clients-title">Selected clients</h2>
                         <div class="gp-home-clients-controls">
                             <a href="#clients" data-route="clients">See all clients <span aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
-                            <button class="gp-home-client-toggle" type="button" aria-controls="home-client-logo-track" hidden>Pause logos</button>
                         </div>
                     </div>
                     <div class="gp-home-client-window">
@@ -2099,7 +2072,6 @@ grid-column: auto;
                                     <a href="#about/journey-build" data-route="about" data-anchor="journey-build"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l15-8 15 8-15 8z M3 21v4l15 8 15-8v-4 M18 29v4M8 12l8-5 8 4-8 5zM16 7l4-3 5 2 5-3"/></svg><span>Build</span></a>
                                     <a href="#about/journey-handover" data-route="about" data-anchor="journey-handover"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 28h28M8 28V15a10 10 0 0 1 20 0v13M13 18l4 4 7-9"/></svg><span>Handover</span></a>
                                 </nav>
-                            <p class="gp-journey-photo-note">Photos show examples from different Greener Pastures projects.</p>
                             </div>
                             <ol class="gp-journey-chapters" role="list" aria-labelledby="project-journey">
                                 <li id="journey-scope" class="gp-journey-chapter is-current" data-journey-stage="scope">
@@ -3883,7 +3855,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 </div>
 <div class="footer-bottom">
 <div class="footer-name-wrap">
-<p>© 2026 Greener Pastures. Preview only. No copying or republication without permission.</p>
+<p>© 2026 Greener Pastures. All rights reserved.</p>
 
 </div>
 <nav class="footer-legal" aria-label="Website policies">
@@ -3894,26 +3866,6 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 </div>
 </footer>
 
-    <div id="cmsPanel" class="cms-panel" aria-hidden="true">
-        <div class="cms-window">
-            <aside class="cms-sidebar">
-                <h3>CMS</h3>
-                <div id="cmsPageList"></div>
-            </aside>
-            <section class="cms-main">
-                <div class="cms-toolbar"><strong id="cmsTitle">Content Manager</strong>
-                    <div class="cms-actions"><button class="secondary" id="cmsReset">Reset</button><button
-                            class="secondary" id="cmsExport">Export</button><button class="primary"
-                            id="cmsSave">Save</button><button class="cms-close" id="cmsClose"
-                            aria-label="Close"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-                </div>
-                <div class="cms-help">This single-file CMS stores edits in browser localStorage. Use Export to produce a
-                    JSON backup. For a true multi-user/server CMS, connect the same data model to WordPress REST API,
-                    Supabase, or another backend.</div>
-                <div class="cms-list" id="cmsList"></div>
-            </section>
-        </div>
-    </div>
     <script>
         if (document.documentElement.dataset.photoQuality === '4k') {
             for (const image of document.querySelectorAll('img[data-photo-master]')) {
@@ -3974,12 +3926,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 const desktopServicesLinks = document.getElementById('desktopServices');
                 const drawerBackground = [nav, app, document.querySelector('.site-footer')];
                 const heroVideo = app.querySelector('[data-page="home"] video');
-                const videoControl = document.getElementById('heroVideoToggle');
-                const playIcon = videoControl.querySelector('[data-video-play]');
-                const pauseIcon = videoControl.querySelector('[data-video-pause]');
                 let heroInView = !('IntersectionObserver' in window);
-                let userPaused = false;
-                let userStarted = false;
                 let bufferingUHD = false;
                 let pendingBanner = false;
                 const stories = [...app.querySelectorAll('[data-scroll-story]')].map(section => ({
@@ -4041,8 +3988,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 }
 
                 function syncHeroPlayback() {
-                    if (current !== 'home' || !heroInView || document.hidden || userPaused ||
-                        ((reducedMotion.matches || navigator.connection?.saveData) && !userStarted)) {
+                    if (current !== 'home' || !heroInView || document.hidden || reducedMotion.matches) {
                         heroVideo.pause();
                     } else {
                         startHeroVideo();
@@ -4062,7 +4008,6 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                             heroVideo.removeAttribute('src');
                             heroVideo.load();
                             filmStill.hidden = false;
-                            showPlaybackState();
                             return;
                         }
                         playMobileSource(true);
@@ -4124,7 +4069,6 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                             pendingBanner=false;
                             heroVideo.removeAttribute('src');
                             heroVideo.load();
-                            showPlaybackState();
                         }
                     }
                     const supportsBuffer = window.MediaSource && MediaSource.isTypeSupported(mime);
@@ -4184,20 +4128,12 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 
                 function startHeroVideo() {
                     if (pendingBanner || (!heroVideo.hasAttribute('src') && !loadBanner())) return;
-                    if (bufferingUHD && !userStarted) return;
+                    if (bufferingUHD) return;
                     if (!heroVideo.paused) return;
                     heroVideo.muted = true;
                     heroVideo.play().catch(error => {
                         if (error.name === 'NotAllowedError') clearTimeout(startupTimer);
-                        showPlaybackState();
                     });
-                }
-
-                function showPlaybackState() {
-                    const paused = heroVideo.paused;
-                    playIcon.toggleAttribute('hidden', !paused);
-                    pauseIcon.toggleAttribute('hidden', paused);
-                    videoControl.setAttribute('aria-label', paused ? 'Play landscape video' : 'Pause landscape video');
                 }
 
                 function prepareServicePhoto(frame) {
@@ -4492,18 +4428,12 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 reducedMotion.addEventListener('change', syncHeroPlayback);
                 document.addEventListener('visibilitychange', syncHeroPlayback);
                 window.addEventListener('pageshow', syncHeroPlayback);
-                heroVideo.addEventListener('play', showPlaybackState);
-                heroVideo.addEventListener('pause', showPlaybackState);
-                videoControl.addEventListener('click', () => {
-                    if (heroVideo.paused) {
-                        userPaused = false;
-                        userStarted = true;
-                        startHeroVideo();
-                    } else {
-                        userPaused = true;
-                        heroVideo.pause();
-                    }
-                });
+                // Retry muted playback on a gesture when the browser denied autoplay.
+                function resumeIfBlocked() {
+                    if (heroVideo.paused && heroVideo.hasAttribute('src')) syncHeroPlayback();
+                }
+                document.addEventListener('click', resumeIfBlocked, true);
+                document.addEventListener('keydown', resumeIfBlocked, true);
 
                 const projectPage = app.querySelector('[data-page="projects"]');
                 const filterButtons = [...projectPage.querySelectorAll('[data-project-filter]')];
@@ -4611,102 +4541,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     });
                 });
 
-                const STORAGE = 'gp-cms-v2'; let cms = {}; let cmsPage = 'home';
-                function setCmsImage(img, url) {
-                    if (!url || url === img.src) return;
-                    img.removeAttribute('srcset');
-                    img.removeAttribute('sizes');
-                    img.src = url;
-                }
-
-                // Older saves contain every field, including copies of the former defaults.
-                // Keep authored values in those saves while letting unchanged fields use the refreshed content.
-                const previousCmsDefaults = {
-                    "home::text::3": "A landscape contractor for the whole site",
-                    "about::text::2": "We work as a landscape contractor alongside the architects, project managers and owners of hotels, estates and workplaces.",
-                    "about::text::3": "How we build from your drawings",
-                    "softscape::text::1": "Planting that suits the site",
-                    "softscape::text::4": "As a landscape planting contractor, we prepare the ground and install trees, shrubs, turf and groundcover from your project team’s planting plans.",
-                    "hardscape::text::2": "Stonework that shapes the site",
-                    "hardscape::text::3": "As a hardscape contractor, we build driveways, paths, courtyards and decks from your project team’s drawings. Our work includes stone paving, setting levels, and detailing joints and edges.",
-                    "irrigation::text::1": "Water where the landscape needs it",
-                    "irrigation::text::4": "We install drip lines and sprinklers to suit the planting, site levels and available water supply. We can coordinate installation with your wider landscape work.",
-                    "pools::text::1": "Water features built into the landscape",
-                    "pools::text::4": "Swimming pool construction",
-                    "pools::text::5": "We build swimming pools, fountains and water features to your project team’s drawings and specifications.",
-                    "projects::text::3": "See what we built and how each site shaped the work, from private estate landscaping to hotel and resort projects.",
-                    "girtara::text::1": "Greener Pastures built stone inlay, paving and fountains on a site with difficult ground and limited access.",
-                    "fortbarwara::text::1": "Greener Pastures built terraces, paths and water features, and installed planting across the steep site of this Rajasthan fort.",
-                    "tajpalace::text::1": "Greener Pastures coordinated landscape works from the hotel entrance to its upper pool terrace.",
-                    "clients::text::2": "See selected hotel, resort and corporate campus landscaping clients, alongside our private estate work.",
-                    "contact::text::1": "Discuss your landscape project",
-                    "contact::text::2": "Speak to our landscape construction team in Noida about a site in Delhi NCR or elsewhere in India. Share the location, what you need built and when.",
-                    "home::image::0": "assets/4k/ranthambore1-1600.webp",
-                    "about::image::0": "assets/live-photos/terraced-stone-courtyard-1600.webp",
-                    "softscape::image::0": "assets/live-photos/planted-courtyard-500.webp",
-                    "hardscape::image::0": "assets/live-photos/circular-stone-terrace-587.webp",
-                    "irrigation::image::0": "assets/live-photos/lawn-sprinklers-587.webp",
-                    "pools::image::0": "assets/live-photos/pool-terrace-at-dusk-1600.webp",
-                    "pools::image::1": "assets/live-photos/sandstone-reflecting-pool-587.webp",
-                    "pools::image::2": "assets/live-photos/courtyard-pool-at-night-587.webp",
-                    "pools::image::3": "assets/live-photos/stone-wall-cascades-587.webp",
-                    "pools::image::4": "assets/live-photos/curved-mosaic-pool-587.webp",
-                    "pools::image::5": "assets/live-photos/pool-and-planting-islands-587.webp",
-                    "pools::image::6": "assets/live-photos/carved-stone-spouts-587.webp",
-                    "pools::image::7": "assets/live-photos/linear-water-jets-587.webp",
-                    "projects::bg::0": "assets/Ranthambore.jpg",
-                    "projects::bg::1": "assets/GIRTARA1.jpeg",
-                    "projects::bg::2": "assets/Ranthambore1.jpg",
-                    "projects::bg::3": "assets/TAJ-LUCKNOW.jpg",
-                    "girtara::bg::0": "assets/GIRTARA2.jpeg",
-                    "fortbarwara::bg::0": "assets/Ranthambore1.jpg",
-                    "tajpalace::bg::0": "assets/TAJ-PALACE.jpg"
-                };
-
-                function loadCms() {
-                    try {
-                        const saved = JSON.parse(localStorage.getItem(STORAGE) || '{}');
-                        cms = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
-                    } catch {
-                        cms = {};
-                    }
-
-                    for (const [key, previous] of Object.entries(previousCmsDefaults)) {
-                        const saved = cms[key];
-                        if (saved === previous ||
-                            (key === "fortbarwara::bg::0" && saved === "assets/4k/ranthambore1-1600.webp") ||
-                            (key.includes('::image::') && saved === new URL(previous, document.baseURI).href)) {
-                            delete cms[key];
-                        }
-                    }
-
-                    document.querySelectorAll('[data-cms-key]').forEach(el => {
-                        const value = cms[el.dataset.cmsKey];
-                        if (value != null && value !== el.textContent.trim()) el.textContent = value;
-                    });
-                    document.querySelectorAll('[data-cms-image]').forEach(el => {
-                        setCmsImage(el, cms[el.dataset.cmsImage]);
-                    });
-                    document.querySelectorAll('[data-cms-bg]').forEach(el => {
-                        const value = cms[el.dataset.cmsBg];
-                        const current = (el.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/) || [])[1];
-                        if (value && value !== current) el.style.backgroundImage = 'url("' + value.replace(/"/g, '\\"') + '")';
-                    });
-                }
-                function indexCms() { pages.forEach(pg => { let i = 0; pg.querySelectorAll('h1,h2,h3,h4,p,button,a,span').forEach(el => { if (el.closest('[data-cms-ignore]') || el.closest('.material-symbols-outlined') || el.querySelector('.material-symbols-outlined') || el.closest('#globalNav') || el.closest('.site-footer') || el.closest('.cms-panel')) return; if (!el.textContent.trim()) return; if (!el.dataset.cmsKey) el.dataset.cmsKey = pg.dataset.page + '::text::' + (i++) }); pg.querySelectorAll('img:not([data-cms-ignore-image])').forEach((img, j) => { if (!img.dataset.cmsImage) img.dataset.cmsImage = pg.dataset.page + '::image::' + j }); pg.querySelectorAll('[style*="background-image"]').forEach((el, j) => { if (!el.dataset.cmsBg) el.dataset.cmsBg = pg.dataset.page + '::bg::' + j }) }) }
-                function renderCms() { const list = document.getElementById('cmsList'); list.innerHTML = ''; const pg = document.querySelector('.spa-page[data-page="' + cmsPage + '"]'); if (!pg) return; const els = [...pg.querySelectorAll('[data-cms-key]')].filter(el => el.getAttribute('aria-hidden') !== 'true'); els.forEach((el, i) => { const key = el.dataset.cmsKey; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>' + el.tagName + ' · ' + (el.textContent.trim().slice(0, 55) || 'Untitled') + '</label><textarea></textarea>'; field.querySelector('textarea').value = cms[key] ?? el.textContent.trim(); field.querySelector('textarea').addEventListener('input', e => { el.textContent = e.target.value }); list.appendChild(field) }); pg.querySelectorAll('[data-cms-image]').forEach((img, i) => { const key = img.dataset.cmsImage; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>IMAGE ' + (i + 1) + '</label><input type="url" placeholder="Image URL">'; const input = field.querySelector('input'); input.value = cms[key] ?? img.src; input.addEventListener('input', e => setCmsImage(img, e.target.value)); list.appendChild(field) }); pg.querySelectorAll('[data-cms-bg]').forEach((el, i) => { const key = el.dataset.cmsBg; const field = document.createElement('div'); field.className = 'cms-field'; field.innerHTML = '<label>BACKGROUND IMAGE ' + (i + 1) + '</label><input type="url" placeholder="Image URL">'; const input = field.querySelector('input'); const current = (el.style.backgroundImage.match(/url\([\"\']?(.*?)[\"\']?\)/) || [])[1] || ''; input.value = cms[key] ?? current; input.addEventListener('input', e => el.style.backgroundImage = 'url(\'' + e.target.value.replace(/'/g, "\\'") + '\')'); list.appendChild(field) }) }
-                function openCms() { indexCms(); document.getElementById('cmsPanel').classList.add('open'); document.getElementById('cmsPanel').setAttribute('aria-hidden', 'false'); document.body.classList.add('cms-editing'); cmsPage = current; buildCmsPages(); renderCms() }
-                function closeCms() { document.getElementById('cmsPanel').classList.remove('open'); document.getElementById('cmsPanel').setAttribute('aria-hidden', 'true'); document.body.classList.remove('cms-editing') }
-                function buildCmsPages() { const box = document.getElementById('cmsPageList'); box.innerHTML = ''; Object.entries(pageNames).forEach(([r, n]) => { const b = document.createElement('button'); b.className = 'cms-page-btn' + (r === cmsPage ? ' active' : ''); b.textContent = n; b.onclick = () => { cmsPage = r; document.querySelectorAll('.cms-page-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); setActive(r); renderCms() }; box.appendChild(b) }) }
-                document.getElementById('cmsSave').onclick = () => { document.querySelectorAll('[data-cms-key]').forEach(el => cms[el.dataset.cmsKey] = el.textContent.trim()); document.querySelectorAll('[data-cms-image]').forEach(el => cms[el.dataset.cmsImage] = el.src); document.querySelectorAll('[data-cms-bg]').forEach(el => { const m = el.style.backgroundImage.match(/url\([\"\']?(.*?)[\"\']?\)/); if (m) cms[el.dataset.cmsBg] = m[1] }); localStorage.setItem(STORAGE, JSON.stringify(cms)); alert('CMS changes saved in this browser.'); renderCms() };
-                document.getElementById('cmsReset').onclick = () => { if (confirm('Reset all saved CMS changes?')) { localStorage.removeItem(STORAGE); cms = {}; location.reload() } };
-                document.getElementById('cmsExport').onclick = () => { const blob = new Blob([JSON.stringify(cms, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'greener-pastures-cms.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000) };
-                document.getElementById('cmsClose').onclick = closeCms;
-                document.addEventListener('keydown', e => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') { e.preventDefault(); document.getElementById('cmsPanel').classList.contains('open') ? closeCms() : openCms() } if (e.key === 'Escape') closeCms() });
-                indexCms();
-                loadCms();
                 document.addEventListener('DOMContentLoaded', () => routeFromHash(), { once: true });
-                if (new URLSearchParams(location.search).get('cms') === '1') setTimeout(openCms, 300);
             })();
     </script>
 <script>
@@ -4714,11 +4549,26 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
  const film=document.querySelector('.gp-film');
  const entries=[...film.querySelectorAll('a')];
  let selected=0;
- film.querySelector('button').onclick=()=>{
-   entries[selected].hidden=true;
-   selected=(selected+1)%entries.length;
-   entries[selected].hidden=false;
- };
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let shown=false,rotation;
+ function scheduleProject(){
+   clearTimeout(rotation);
+   if(!shown || motion.matches || document.hidden)return;
+   rotation=setTimeout(()=>{
+     if(!film.contains(document.activeElement) && !film.matches(':active')){
+       entries[selected].hidden=true;
+       selected=(selected+1)%entries.length;
+       entries[selected].hidden=false;
+     }
+     scheduleProject();
+   },5500);
+ }
+ new IntersectionObserver(([entry])=>{
+   shown=entry.isIntersecting;
+   scheduleProject();
+ }).observe(film);
+ document.addEventListener('visibilitychange',scheduleProject);
+ motion.addEventListener('change',scheduleProject);
  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.IntersectionObserver) {
    // Keep sequence instructions visible even when a fast scroll skips the observer threshold.
  const reveal=new IntersectionObserver(items=>{
@@ -4731,7 +4581,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
  }
 })();
 </script>
-<script src="project-view.js?v=3"></script>
+<script src="project-view.js?v=4"></script>
 <script>
 (()=>{
  const box=document.querySelector('.gp-about-practice .gp-photo-frame');
@@ -4741,57 +4591,33 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
  box.setAttribute('aria-roledescription','carousel');
  first.classList.add('showing');
  box.classList.add('practice-reel');
- const tools=document.createElement('div');
- tools.className='practice-tools';
- tools.dataset.cmsIgnore='';
- box.append(tools);
  const images=[
  ['curved-stone-paving','Concentric bands of paving along curved stone steps'],
  ['planted-courtyard','Layered planting and lawn under slender palms'],
  ['fort-barwara-courtyard-pool','Stonework and planting around the courtyard pool at Fort Barwara']
  ];
- const count=document.createElement('span');
- count.textContent='01 / 04';
- tools.append(count);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let index=0,paused=reduced.matches,visible=false,timer,serial=0;
+ let index=0,visible=false,timer,serial=0;
  function schedule(){
    clearTimeout(timer);
-   if(visible&&!paused&&!document.hidden) timer=setTimeout(()=>move(1),5300);
+   ++serial;
+   if(visible&&!reduced.matches&&!document.hidden) timer=setTimeout(move,5300);
  }
- function button(label,path,fn){
-   const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',label);
-   b.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
-   b.onclick=fn;tools.append(b);return b;
- }
- async function move(by){
-   const ticket=++serial,n=(index+by+4)%4;
+ async function move(){
+   const ticket=serial,n=(index+1)%4;
    if(!slides[n]){
      const [file,alt]=images[n-1],img=new Image();
      img.alt=alt;img.setAttribute('aria-hidden','true');
      img.src='assets/4k/'+file+(box.clientWidth*devicePixelRatio>1600?'-3840':'-1600')+'.webp';
-     slides[n]=img;box.insertBefore(img,tools);
+     slides[n]=img;box.append(img);
    }
-   try{await slides[n].decode()}catch{schedule();return}
+   try{await slides[n].decode()}catch{if(ticket===serial){index=n;schedule()}return}
    if(ticket!==serial)return;
    slides.forEach((im,i)=>{im.classList.toggle('showing',i===n);im.setAttribute('aria-hidden',String(i!==n))});
-   index=n;count.textContent='0'+(n+1)+' / 04';schedule();
+   index=n;schedule();
  }
- function pause(value){
-   paused=value;toggle.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');
-   toggle.querySelector('path').setAttribute('d',paused?'M7 4L19 12L7 20Z':'M8 5V19M16 5V19');schedule();
- }
- const manual=d=>{pause(true);move(d)};
- button('Previous photograph','M15 5L8 12L15 19',()=>manual(-1));
- const toggle=button('Pause slideshow','',()=>pause(!paused));
- button('Next photograph','M9 5L16 12L9 19',()=>manual(1));
- pause(paused);
- let start;
- box.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))start=e.clientX});
- box.addEventListener('pointercancel',()=>start=null);
- box.addEventListener('pointerup',e=>{if(start!=null&&Math.abs(e.clientX-start)>38)manual(e.clientX<start?1:-1);start=null});
  document.addEventListener('visibilitychange',schedule);
- reduced.addEventListener('change',()=>pause(reduced.matches));
+ reduced.addEventListener('change',schedule);
  new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.3;schedule()},{threshold:.3}).observe(box);
 })();
 </script>

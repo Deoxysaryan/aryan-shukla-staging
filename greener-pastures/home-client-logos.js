@@ -3,7 +3,6 @@
     if (!strip) return;
 
     const group = strip.querySelector('.gp-home-client-list');
-    const toggle = strip.querySelector('.gp-home-client-toggle');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const duplicate = group.cloneNode(true);
     duplicate.setAttribute('aria-hidden', 'true');
@@ -12,13 +11,8 @@
     function setMotion() {
         const enabled = !reducedMotion.matches;
         strip.classList.toggle('has-logo-motion', enabled);
-        toggle.hidden = !enabled;
     }
 
-    toggle.addEventListener('click', () => {
-        const paused = strip.classList.toggle('logos-paused');
-        toggle.textContent = paused ? 'Resume logos' : 'Pause logos';
-    });
     reducedMotion.addEventListener('change', setMotion);
 
     if ('IntersectionObserver' in window) {
