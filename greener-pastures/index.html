@@ -1674,21 +1674,16 @@ grid-column: auto;
 #app .case-study-step-number{display:flex;align-items:center;gap:.65rem}
 @media(max-width:759px) and (min-height:710px){#app .gp-journey.is-mobile-story .gp-journey-chapter[id^="journey-"]{scroll-margin-block-start:calc(var(--story-top) + var(--story-photo-height) + 8.1rem)}}
 </style><style>
-#app.gp-v1 .gp-film-window #heroVideo {width:100%;height:100%;object-fit:cover;object-position:center;filter:none}
-</style><style>
-@media (max-width:1024px) and (orientation:portrait){
- #app.gp-v1 .spa-page .page-source .gp-video-hero{height:auto;min-height:min(96svh,1120px);background:#071e16;display:grid;grid-template-columns:100%;grid-template-rows:minmax(clamp(235px,69vw,620px),1fr) auto;align-content:end;padding-bottom:6.1rem}
- #app.gp-v1 .gp-video-hero>div:first-child{grid-row:1;position:relative;align-self:stretch;width:100%;height:100%;overflow:visible}
- #app.gp-v1 .gp-film-window{top:54px;bottom:-54px}
+#app.gp-v1 .spa-page .page-source .gp-video-hero{height:auto;min-height:0;max-height:none;aspect-ratio:16/9;background:#071e16}
+#app.gp-v1 .gp-film-window video#heroVideo{width:100%;height:100%;object-fit:contain!important;object-position:center;filter:none!important;transform:none!important}
+@media(max-width:1050px),(orientation:portrait){
+ #app.gp-v1 .spa-page .page-source .gp-video-hero{aspect-ratio:auto;display:grid;grid-template-columns:100%;grid-template-rows:auto auto;padding:92px 0 112px}
+ #app.gp-v1 .gp-video-hero>div:first-child{grid-row:1;position:relative;align-self:start;width:100%;height:auto;aspect-ratio:16/9}
  #app.gp-v1 .gp-video-hero::after{background:none}
- #app.gp-v1 .gp-film-window::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#071e16 0%,transparent 13%,transparent 69%,#071e16 100%);pointer-events:none}
- #app.gp-v1 .gp-video-hero .gp-video-caption{grid-row:2;align-self:start;justify-self:center;padding:1rem 0 0;margin:0}
+ #app.gp-v1 .gp-video-hero .gp-video-caption{grid-row:2;align-self:start;justify-self:center;padding:clamp(24px,6vw,42px) 0 0;margin:0}
  #app.gp-v1 .gp-video-hero .gp-video-caption h1{margin:.21em 0}
 }
-@media (min-width:681px) and (max-width:1024px) and (orientation:portrait){
- #app.gp-v1 .spa-page .page-source .gp-video-hero{padding-bottom:7.5rem}
- #app.gp-v1 .gp-film-window{top:70px;bottom:-70px}
-}
+@media(min-width:681px) and (max-width:1050px){#app.gp-v1 .spa-page .page-source .gp-video-hero{padding-block:105px 140px}}
 </style></head>
 
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
@@ -1758,9 +1753,9 @@ grid-column: auto;
                 <header class="gp-video-hero relative w-full h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
                     <div class="absolute inset-0 z-0">
                         <div class="absolute inset-0 overflow-hidden gp-film-window">
-                            <video class="w-full h-full object-cover" id="heroVideo" muted loop playsinline preload="none" poster="assets/4k/sandstone-reflecting-pool-3840.webp"
+                            <video class="w-full h-full object-contain" id="heroVideo" muted loop playsinline preload="none" poster="assets/4k/sandstone-reflecting-pool-3840.webp"
                                 aria-label="Reflecting pool, garden courtyard and illuminated water steps" data-photo-master="assets/4k/sandstone-reflecting-pool-3840.webp" data-photo-small="assets/4k/sandstone-reflecting-pool-800.webp">
-                                <source src="assets/courtyard-flow.mp4" type="video/mp4">
+
                             </video>
                             <div class="absolute inset-0 bg-primary/30"></div>
                             <div
@@ -3981,7 +3976,65 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     }
                 }
 
+                // Single UHD rendition. Safari plays HLS, other browsers append the same packets.
+                function loadBanner() {
+                    const base = 'assets/film-uhd/';
+                    const parts = ['init.mp4', ...Array.from({length:8},(_,i)=>'shot'+i+'.m4s')];
+                    const mime = 'video/mp4; codecs="avc1.640033, mp4a.40.2"';
+                    const read = async file => {
+                        for (let i=0; i<3; i++) {
+                            try {
+                                const res = await fetch(base+file);
+                                if (!res.ok) throw Error(res.statusText);
+                                return await res.arrayBuffer();
+                            } catch (error) {
+                                if (i===2) throw error;
+                                await new Promise(resolve=>setTimeout(resolve,800*(i+1)));
+                            }
+                        }
+                    };
+                    let fallback=false;
+                    async function assemble() {
+                        if (fallback) return;
+                        fallback=true;
+                        try {
+                            const buffers=[];
+                            for (const part of parts) buffers.push(await read(part));
+                            heroVideo.src=URL.createObjectURL(new Blob(buffers,{type:'video/mp4'}));
+                            syncHeroPlayback();
+                        } catch {
+                            heroVideo.removeAttribute('src');
+                            heroVideo.load();
+                            showPlaybackState();
+                        }
+                    }
+                    if (heroVideo.canPlayType('application/vnd.apple.mpegurl')) {
+                        heroVideo.addEventListener('error',assemble,{once:true});
+                        heroVideo.src=base+'banner.m3u8';
+                    } else if (window.MediaSource && MediaSource.isTypeSupported(mime)) {
+                        const media=new MediaSource();
+                        media.addEventListener('sourceopen',async()=>{
+                            try {
+                                const buffer=media.addSourceBuffer(mime);
+                                for (const part of parts) {
+                                    const bytes=await read(part);
+                                    await new Promise((resolve,reject)=>{
+                                        buffer.onupdateend=resolve;
+                                        buffer.onerror=reject;
+                                        buffer.appendBuffer(bytes);
+                                    });
+                                }
+                                media.endOfStream();
+                                if (buffer.buffered.length && buffer.buffered.start(0)>.2) assemble();
+                            } catch { assemble(); }
+                        },{once:true});
+                        heroVideo.src=URL.createObjectURL(media);
+                    } else { assemble(); return false; }
+                    return true;
+                }
+
                 function startHeroVideo() {
+                    if (!heroVideo.hasAttribute('src') && !loadBanner()) return;
                     if (!heroVideo.paused) return;
                     heroVideo.muted = true;
                     heroVideo.play().catch(showPlaybackState);
