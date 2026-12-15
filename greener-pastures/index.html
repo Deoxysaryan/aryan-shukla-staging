@@ -202,17 +202,23 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        .accordion-content {
-            transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out, opacity 0.3s ease-in-out;
-            max-height: 0;
-            overflow: hidden;
-            opacity: 0;
+        #app .gp-contact-faq .accordion-item button {
+            font-size: clamp(1.0625rem, 1.32vw, 1.25rem);
+            font-weight: 600;
+            line-height: 1.35;
         }
 
-        .accordion-item.active .accordion-content {
-            max-height: 500px;
-            opacity: 1;
-            padding-bottom: 1.5rem;
+        #app.gp-v1 .gp-contact-faq .accordion-content {
+            font-size: var(--gp-text, 1rem) !important;
+            font-weight: 450;
+            line-height: 1.6 !important;
+            color: #253e32;
+            padding-block-end: 1.5rem;
+            text-wrap: pretty;
+        }
+
+        #app .gp-contact-faq .accordion-item.active button {
+            padding-block-end: .625rem;
         }
 
         .accordion-item.active .accordion-icon {
@@ -4590,13 +4596,14 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
    entries[selected].hidden=false;
  };
  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.IntersectionObserver) {
-   const reveal=new IntersectionObserver(items=>{
+   // Keep sequence instructions visible even when a fast scroll skips the observer threshold.
+ const reveal=new IntersectionObserver(items=>{
      for(const item of items)if(item.isIntersecting){
        item.target.classList.add('gp-in-view');
        reveal.unobserve(item.target);
      }
    },{threshold:.12});
-   document.querySelectorAll('.gp-home-practice .gp-photo-frame, .gp-home-numbers-list, .gp-case-photo, .gp-service-visual, .case-study-step, .gp-project-cards > *, .gp-client-index > li, .gp-contact-form-card').forEach(e=>reveal.observe(e));
+   document.querySelectorAll('.gp-home-practice .gp-photo-frame, .gp-home-numbers-list, .gp-case-photo, .gp-service-visual, .gp-project-cards > *, .gp-client-index > li, .gp-contact-form-card').forEach(e=>reveal.observe(e));
  }
 })();
 </script>
