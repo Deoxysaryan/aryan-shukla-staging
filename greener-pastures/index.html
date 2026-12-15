@@ -1674,6 +1674,8 @@ grid-column: auto;
 #app .gp-journey-index [data-anchor^="journey-"]:is(:hover,[aria-current]) span{text-decoration:underline;text-underline-offset:.38em}
 #app .case-study-step-number{display:flex;align-items:center;gap:.65rem}
 @media(max-width:759px) and (min-height:710px){#app .gp-journey.is-mobile-story .gp-journey-chapter[id^="journey-"]{scroll-margin-block-start:calc(var(--story-top) + var(--story-photo-height) + 8.1rem)}}
+</style><style>
+#app.gp-v1 .gp-film-window #heroVideo {width:100%;height:100%;object-fit:cover;object-position:center;filter:none}
 </style></head>
 
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
@@ -1739,10 +1741,10 @@ grid-column: auto;
             <div class="page-source antialiased overflow-x-hidden selection:bg-moss-accent selection:text-primary">
                 <header class="gp-video-hero relative w-full h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
                     <div class="absolute inset-0 z-0">
-                        <div class="absolute inset-0 overflow-hidden">
-                            <video class="w-full h-full object-cover" id="heroVideo" muted loop playsinline preload="none" poster="assets/4k/night-courtyard-poster-3840.webp"
-                                aria-label="Greener Pastures landscape video" data-photo-master="assets/4k/night-courtyard-poster-3840.webp" data-photo-small="assets/4k/night-courtyard-poster-800.webp">
-                                <source src="assets/bannar.mp4" type="video/mp4">
+                        <div class="absolute inset-0 overflow-hidden gp-film-window">
+                            <video class="w-full h-full object-cover" id="heroVideo" muted loop playsinline preload="none" poster="assets/4k/sandstone-reflecting-pool-3840.webp"
+                                aria-label="Reflecting pool, garden courtyard and illuminated water steps" data-photo-master="assets/4k/sandstone-reflecting-pool-3840.webp" data-photo-small="assets/4k/sandstone-reflecting-pool-800.webp">
+                                <source src="assets/courtyard-flow.mp4" type="video/mp4">
                             </video>
                             <div class="absolute inset-0 bg-primary/30"></div>
                             <div
