@@ -248,6 +248,14 @@ function usePhoto() {
 async function enableModel() {
     if (reducedMotion.matches || model) return;
     const revision = ++loadRevision;
+    const front=document.getElementById('arcadeView');
+    const depthReady=import('./photo-depth.js').then(({makePhotoDepth})=>
+        makePhotoDepth(front,{scenes:[{
+            image:'assets/4k/arcade-3840.webp',depth:'assets/immersive/arcade-depth.png',
+            focus:[.35,.52],move:[.09,-.025,.22],nearDepth:7,edgeRatio:1.5
+        }]})
+    ).catch(()=>null);
+    canvas.style.opacity='0';
     canvas.muted = true;
     const ready = new Promise((resolve,reject)=>{
         canvas.onloadeddata=resolve;
@@ -256,25 +264,33 @@ async function enableModel() {
     canvas.preload='auto';
     canvas.src='travel.mp4';
     try { await ready; } catch { if(revision===loadRevision) usePhoto(); return; }
-    if (revision!==loadRevision || reducedMotion.matches) return;
+    const depth=await depthReady;
+    if (revision!==loadRevision || reducedMotion.matches) {depth?.dispose();return;}
+    front.hidden=!depth;
+    let last=-1, reveal=0;
     let wanted=0;
     const seek=()=>{
         if (!canvas.seeking && Math.abs(canvas.currentTime-wanted)>.018) canvas.currentTime=wanted;
     };
     canvas.onseeked=()=>{
         const t=canvas.currentTime;
+        canvas.style.opacity=String(reveal);
         canvas.style.objectPosition=(t<4?50:t<10?31:58)+'% 50%';
         seek();
     };
     canvas.onerror=usePhoto;
     model={
-        resize(){},
+        resize(w,h){depth?.resize(w,h);last=-1;},
         draw(p){
-            wanted=Math.round(p*(Math.round(canvas.duration*24)-1))/24;
+            const position=Math.min(1,p/.28);
+            if(depth && last!==position){depth.draw(position);last=position}
+            reveal=ease((p-.245)/.035);
+            canvas.style.opacity=String(canvas.currentTime>=4?reveal:0);
+            wanted=Math.max(4,Math.round(p*(Math.round(canvas.duration*24)-1))/24);
 
             seek();
         },
-        dispose(){canvas.onseeked=canvas.onerror=canvas.onloadeddata=null;canvas.removeAttribute('src');canvas.load()}
+        dispose(){depth?.dispose();front.hidden=true;canvas.style.opacity="0";canvas.onseeked=canvas.onerror=canvas.onloadeddata=null;canvas.removeAttribute('src');canvas.load()}
     };
     setLive(true);
     progress=target;
