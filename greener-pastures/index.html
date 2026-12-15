@@ -1618,6 +1618,27 @@ grid-column: auto;
             outline: 2px solid currentColor;
             outline-offset: 4px;
         }
+        #app.gp-v1 .gp-video-hero #heroVideoToggle {
+            inline-size: 44px;
+            block-size: 44px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+        }
+        .gp-video-control-mark {
+            display: grid;
+            place-items: center;
+            inline-size: 27px;
+            block-size: 27px;
+            border: 1px solid rgb(250 248 229 / 65%);
+            border-radius: 50%;
+            background: rgb(14 36 24 / 84%);
+        }
+        .gp-video-control-mark svg { inline-size: 13px; block-size: 13px; }
+        .gp-video-control-mark svg[hidden] { display: none; }
+        #heroVideoToggle:is(:hover, :focus-visible) .gp-video-control-mark {
+            border-color: currentColor;
+        }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto !important; }
             .spa-page *, .site-header-wrap * { animation: none !important; transition: none !important; }
@@ -1736,8 +1757,11 @@ grid-column: auto;
                         </div>
                     </div>
                     <button id="heroVideoToggle" aria-controls="heroVideo" aria-label="Play landscape video" data-cms-ignore type="button"
-                        class="absolute bottom-8 right-6 z-20 grid h-11 w-11 place-items-center rounded-full bg-primary/80 text-on-primary">
-                        <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+                        class="absolute bottom-8 right-6 z-20 grid h-11 w-11 place-items-center rounded-full text-on-primary">
+                        <span class="gp-video-control-mark" aria-hidden="true">
+                            <svg data-video-play viewBox="0 0 16 16" fill="currentColor"><path d="M5 3v10l8-5z"/></svg>
+                            <svg data-video-pause viewBox="0 0 16 16" fill="currentColor" hidden><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>
+                        </span>
                     </button>
                     <a class="gp-hero-scroll" href="#home/services" data-route="home" data-anchor="services" data-cms-ignore>
                         Explore services <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
@@ -3857,8 +3881,11 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 const drawerBackground = [nav, app, document.querySelector('.site-footer')];
                 const heroVideo = app.querySelector('[data-page="home"] video');
                 const videoControl = document.getElementById('heroVideoToggle');
+                const playIcon = videoControl.querySelector('[data-video-play]');
+                const pauseIcon = videoControl.querySelector('[data-video-pause]');
                 let heroInView = !('IntersectionObserver' in window);
-                let explicitlyPlaying = false;
+                let userPaused = false;
+                let userStarted = false;
                 const stories = [...app.querySelectorAll('[data-scroll-story]')].map(section => ({
                     section,
                     route: section.closest('[data-page]').dataset.page,
@@ -3918,16 +3945,25 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 }
 
                 function syncHeroPlayback() {
-                    if (current !== 'home' || !heroInView || (reducedMotion.matches && !explicitlyPlaying)) {
+                    if (current !== 'home' || !heroInView || document.hidden || userPaused ||
+                        (reducedMotion.matches && !userStarted)) {
                         heroVideo.pause();
-                    } else if (!heroVideo.dataset.userPaused && explicitlyPlaying) {
-                        heroVideo.play().catch(() => {});
+                    } else {
+                        startHeroVideo();
                     }
                 }
 
+                function startHeroVideo() {
+                    if (!heroVideo.paused) return;
+                    heroVideo.muted = true;
+                    heroVideo.play().catch(showPlaybackState);
+                }
+
                 function showPlaybackState() {
-                    videoControl.querySelector('.material-symbols-outlined').textContent = heroVideo.paused ? 'play_arrow' : 'pause';
-                    videoControl.setAttribute('aria-label', heroVideo.paused ? 'Play landscape video' : 'Pause landscape video');
+                    const paused = heroVideo.paused;
+                    playIcon.toggleAttribute('hidden', !paused);
+                    pauseIcon.toggleAttribute('hidden', paused);
+                    videoControl.setAttribute('aria-label', paused ? 'Play landscape video' : 'Pause landscape video');
                 }
 
                 function updateStory() {
@@ -4077,7 +4113,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     const observer = new IntersectionObserver(entries => {
                         entries.forEach(entry => {
                             if (entry.target === heroVideo) {
-                                heroInView = entry.isIntersecting;
+                                heroInView = entry.intersectionRatio >= 0.12;
                                 syncHeroPlayback();
                             } else if (entry.isIntersecting) {
                                 entry.target.classList.add('gp-art-in-view');
@@ -4099,16 +4135,17 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 }
 
                 reducedMotion.addEventListener('change', syncHeroPlayback);
+                document.addEventListener('visibilitychange', syncHeroPlayback);
+                window.addEventListener('pageshow', syncHeroPlayback);
                 heroVideo.addEventListener('play', showPlaybackState);
                 heroVideo.addEventListener('pause', showPlaybackState);
                 videoControl.addEventListener('click', () => {
                     if (heroVideo.paused) {
-                        explicitlyPlaying = true;
-                        delete heroVideo.dataset.userPaused;
-                        heroVideo.play().catch(() => {});
+                        userPaused = false;
+                        userStarted = true;
+                        startHeroVideo();
                     } else {
-                        explicitlyPlaying = false;
-                        heroVideo.dataset.userPaused = 'true';
+                        userPaused = true;
                         heroVideo.pause();
                     }
                 });
