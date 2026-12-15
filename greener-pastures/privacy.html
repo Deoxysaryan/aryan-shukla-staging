@@ -10,9 +10,27 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;600&amp;display=swap">
-    <link rel="stylesheet" href="refinements.css?v=20261214-review">
+    <link rel="stylesheet" href="refinements.css?v=gp-proof-2">
     <link rel="stylesheet" href="images-and-type.css?v=20261214">
-</head>
+<script>
+    // Staging display restriction. Public assets remain readable.
+    (() => {
+        const official = 'https://deoxysaryan.github.io/aryan-shukla-staging/greener-pastures/';
+        if (location.href.startsWith(official)) return;
+        const restriction = document.createElement('style');
+        restriction.textContent = 'body > :not(#gp-offsite-notice){display:none!important}';
+        document.head.appendChild(restriction);
+        document.addEventListener('DOMContentLoaded', () => {
+            const link = document.createElement('a');
+            link.href = official;
+            link.textContent = 'View the Greener Pastures preview';
+            link.id = 'gp-offsite-notice';
+            document.body.prepend(link);
+            document.body.style.cssText = 'padding:3rem;background:#fffbe7;color:#173d2d;text-decoration:underline';
+        });
+    })();
+    </script>
+    </head>
 <body class="gp-legal-page">
     <header>
         <nav class="gp-legal-nav" aria-label="Primary navigation">

@@ -1619,10 +1619,28 @@ grid-column: auto;
             .spa-page .fade-up { opacity: 1; transform: none; }
         }
     </style>
-    <link rel="stylesheet" href="../greener-pastures/refinements.css?v=20261214-review">
+    <link rel="stylesheet" href="../greener-pastures/refinements.css?v=gp-proof-2">
     <link rel="stylesheet" href="walk.css?v=courtyard-views">
     <script src="walk.js?v=courtyard-4k" defer></script>
-</head>
+<script>
+    // Staging display restriction. Public assets remain readable.
+    (() => {
+        const official = 'https://deoxysaryan.github.io/aryan-shukla-staging/greener-pastures-3d/';
+        if (location.href.startsWith(official)) return;
+        const restriction = document.createElement('style');
+        restriction.textContent = 'body > :not(#gp-offsite-notice){display:none!important}';
+        document.head.appendChild(restriction);
+        document.addEventListener('DOMContentLoaded', () => {
+            const link = document.createElement('a');
+            link.href = official;
+            link.textContent = 'View the Greener Pastures preview';
+            link.id = 'gp-offsite-notice';
+            document.body.prepend(link);
+            document.body.style.cssText = 'padding:3rem;background:#fffbe7;color:#173d2d;text-decoration:underline';
+        });
+    })();
+    </script>
+    </head>
 
 <body class="gp-walk-page bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
     <header id="siteHeader" class="site-header-wrap">
@@ -1765,12 +1783,12 @@ grid-column: auto;
                                     We build from your project plans and coordinate stonework, planting, irrigation and water features on site.
 
                                 </p>
-                                <div class="pt-6">
+                                <div class="pt-6 gp-proof-actions">
+                                                     <a class="gp-home-proof-link" aria-label="View Fort Barwara case study at Six Senses" href="../greener-pastures/#fortbarwara" data-route="fortbarwara" data-cms-ignore>View Fort Barwara case study <span aria-hidden="true">↗</span></a>
                                     <a class="inline-flex items-center gap-2 bg-primary text-on-primary font-body-md text-body-md px-8 py-4 rounded-full hover:bg-forest-darker transition-colors"
                                         href="../greener-pastures/#about" data-route="about">
                                         How we work
                                     </a>
-                                    <a class="gp-home-proof-link" href="../greener-pastures/#fortbarwara" data-route="fortbarwara" data-cms-ignore>See the Six Senses Fort Barwara case study</a>
                                 </div>
                             </div>
                         </div>
@@ -1848,7 +1866,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 </div>
 <div class="footer-bottom">
 <div class="footer-name-wrap">
-<p>© 2026 Greener Pastures. ALL RIGHTS RESERVED.</p>
+<p>© 2026 Greener Pastures. Preview only. No copying or republication without permission.</p>
 <a class="footer-name-link" data-route="home" href="#home" aria-label="Greener Pastures home"></a>
 </div>
 <nav class="footer-legal" aria-label="Website policies">

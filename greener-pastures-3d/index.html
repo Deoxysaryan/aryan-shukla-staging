@@ -1619,7 +1619,16 @@ grid-column: auto;
             .spa-page .fade-up { opacity: 1; transform: none; }
         }
     </style>
-    <link rel="stylesheet" href="../greener-pastures/refinements.css?v=20261214-review">
+    <link rel="stylesheet" href="../greener-pastures/refinements.css?v=gp-proof-2">
+    <link rel="stylesheet" href="../greener-pastures/home-evidence.css?v=1">
+    <script defer src="../greener-pastures/home-client-logos.js?v=1"></script>
+    <style>
+    #courtyardExperience.is-live ~ .gp-home-numbers {display:none}
+    #courtyardExperience .courtyard-copy a.court-work:not(.courtyard-static-link) {color:#fffaf0;background:#091913aa;border-color:#fff9}
+    #app .page-source:has(#courtyardExperience) {overflow:visible}
+    body:has(#courtyardExperience) {overflow-x:clip!important}
+    @media(max-width:500px){#courtyardExperience .courtyard-actions a{padding-inline:.68rem;font-size:.78rem}}
+    </style>
     <link rel="stylesheet" href="courtyard.css?v=photo-flow">
     <script>
         if (new URLSearchParams(location.search).get('quality') === '4k') {
@@ -1627,9 +1636,28 @@ grid-column: auto;
         }
     </script>
     <script src="courtyard.js?v=photo-flow" defer></script>
-</head>
+<script>
+    // Staging display restriction. Public assets remain readable.
+    (() => {
+        const official = 'https://deoxysaryan.github.io/aryan-shukla-staging/greener-pastures-3d/';
+        if (location.href.startsWith(official)) return;
+        const restriction = document.createElement('style');
+        restriction.textContent = 'body > :not(#gp-offsite-notice){display:none!important}';
+        document.head.appendChild(restriction);
+        document.addEventListener('DOMContentLoaded', () => {
+            const link = document.createElement('a');
+            link.href = official;
+            link.textContent = 'View the Greener Pastures preview';
+            link.id = 'gp-offsite-notice';
+            document.body.prepend(link);
+            document.body.style.cssText = 'padding:3rem;background:#fffbe7;color:#173d2d;text-decoration:underline';
+        });
+    })();
+    </script>
+    </head>
 
 <body class="gp-courtyard-page bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
+    <button class="gp-skip" type="button" onclick="document.getElementById('app').focus()">Skip to main content</button>
     <header id="siteHeader" class="site-header-wrap">
         <nav id="globalNav" class="global-nav" aria-label="Primary navigation">
             <a class="brand-nav" href="#home" data-route="home" aria-current="page" aria-label="Greener Pastures"><img src="../greener-pastures/assets/logo.png"
@@ -1680,7 +1708,7 @@ grid-column: auto;
     <noscript>
         <style>.site-header-wrap #mobileMenuBtn { display: none; }</style>
     </noscript>
-    <main id="app">
+    <main id="app" tabindex="-1" class="gp-v1">
         <section class="spa-page is-active" data-page="home" id="home">
             <div class="page-source antialiased overflow-x-hidden selection:bg-moss-accent selection:text-primary">
                 <section id="courtyardExperience" aria-label="Fort Barwara courtyard">
@@ -1698,11 +1726,12 @@ grid-column: auto;
                         </div>
                         <canvas id="courtyardCanvas" aria-hidden="true"></canvas>
                         <div class="courtyard-copy" data-copy="overview">
-                            <p class="courtyard-eyebrow">Greener Pastures · Based in Noida</p>
+                            <p class="courtyard-eyebrow">Established 2000 · Based in Noida</p>
                             <h1 id="courtyardTitle">Landscape construction</h1>
-                            <p>Stonework, planting, irrigation and water features for hotels, estates and workplaces.</p>
+                            <p>We build gardens, paving and pools for hotels, estates and workplaces.</p>
                             <div class="courtyard-actions">
                                 <a href="../greener-pastures/#contact/contact-inquiry">Discuss your project</a>
+                                <a class="court-work" href="../greener-pastures/#projects">See our work ↗</a>
                                 <a class="courtyard-static-link" href="photos.html?quality=4k">View original photos</a>
                             </div>
                             <small class="courtyard-static-credit">AI-assisted visualization of Fort Barwara</small>
@@ -1756,9 +1785,7 @@ grid-column: auto;
                         <div class="gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
 
                             <figure class="gp-photo-frame gp-photo-frame--landscape">
-                                <img alt="Circular stone paving and steps beside curved lawns and planting beds" class="gp-photo" data-live-photo="landscape" src="../greener-pastures-4k/assets/4k/circular-stone-terrace-1600.webp"
-                                     srcset="../greener-pastures-4k/assets/4k/circular-stone-terrace-800.webp 800w, ../greener-pastures-4k/assets/4k/circular-stone-terrace-1600.webp 1600w, ../greener-pastures-4k/assets/4k/circular-stone-terrace-3840.webp 3840w"
-                                     sizes="(min-width: 1440px) 735px, (min-width: 950px) 48vw, calc(100vw - 48px)" width="587" height="392" loading="lazy" decoding="async" />
+                                <img alt="Circular stone paving and steps beside curved lawns and planting beds" class="gp-photo" data-live-photo="landscape" src="../greener-pastures/assets/4k/circular-stone-terrace-1600.webp" srcset="../greener-pastures/assets/live-photos/circular-stone-terrace-360.webp 360w, ../greener-pastures/assets/live-photos/circular-stone-terrace-587.webp 587w, ../greener-pastures/assets/4k/circular-stone-terrace-800.webp 800w, ../greener-pastures/assets/4k/circular-stone-terrace-1600.webp 1600w, ../greener-pastures/assets/4k/circular-stone-terrace-3840.webp 3840w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" width="587" height="392" loading="lazy" decoding="async" data-photo-master="../greener-pastures/assets/4k/circular-stone-terrace-3840.webp" />
                                 <span
                                         class="gp-photo-note">Established <span>2000</span></span>
                             </figure>
@@ -1767,56 +1794,154 @@ grid-column: auto;
                                 <span class="font-eyebrow text-eyebrow uppercase text-on-surface-variant">About Greener Pastures</span>
                                 <h2
                                     class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase leading-tight">
-                                    One contractor for the whole landscape
+                                    Built from your plans
                                 </h2>
                                 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
-                                    We build from your project plans and coordinate stonework, planting, irrigation and water features on site.
+                                    Your architect sets the design. We coordinate the crews who lay the stone, prepare the soil, install irrigation and plant the garden. At Six Senses Fort Barwara, that meant connecting terraces across a steep hillside.
 
                                 </p>
-                                <div class="pt-6">
+                                <div class="pt-6 gp-proof-actions">
+                                                     <a class="gp-home-proof-link" aria-label="View Fort Barwara case study at Six Senses" href="../greener-pastures/#fortbarwara" data-route="fortbarwara" data-cms-ignore>View Fort Barwara case study <span aria-hidden="true">↗</span></a>
                                     <a class="inline-flex items-center gap-2 bg-primary text-on-primary font-body-md text-body-md px-8 py-4 rounded-full hover:bg-forest-darker transition-colors"
                                         href="../greener-pastures/#about" data-route="about">
                                         How we work
                                     </a>
-                                    <a class="gp-home-proof-link" href="../greener-pastures/#fortbarwara" data-route="fortbarwara" data-cms-ignore>See the Six Senses Fort Barwara case study</a>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </section>
-                <section id="services" class="gp-home-summary w-full bg-surface-container-low py-20 px-margin-mobile md:px-gutter" aria-labelledby="home-services-heading">
-                    <h2 id="home-services-heading" class="gp-buyer-section-title max-w-max-width mx-auto" data-cms-ignore>Landscape construction services</h2>
-                    <div class="max-w-max-width mx-auto gp-service-strip">
-                            <a class="gp-service-link" href="../greener-pastures/#hardscape" data-route="hardscape" data-cms-ignore>
-                                <span class="material-symbols-outlined gp-service-symbol" aria-hidden="true" data-cms-ignore>grid_view</span>
-                                <span class="gp-service-name">Hardscape</span>
-                                <span class="gp-service-description">Stonework, terraces and paving</span>
-                                <span class="material-symbols-outlined gp-card-arrow" aria-hidden="true">arrow_outward</span>
-                            </a>
-                            <a class="gp-service-link" href="../greener-pastures/#softscape" data-route="softscape" data-cms-ignore>
-                                <span class="material-symbols-outlined gp-service-symbol" aria-hidden="true" data-cms-ignore>eco</span>
-                                <span class="gp-service-name">Softscape</span>
-                                <span class="gp-service-description">Planting, lawns and soil preparation</span>
-                                <span class="material-symbols-outlined gp-card-arrow" aria-hidden="true">arrow_outward</span>
-                            </a>
-                            <a class="gp-service-link" href="../greener-pastures/#irrigation" data-route="irrigation" data-cms-ignore>
-                                <span class="material-symbols-outlined gp-service-symbol" aria-hidden="true" data-cms-ignore>water_drop</span>
-                                <span class="gp-service-name">Irrigation</span>
-                                <span class="gp-service-description">Water supply and zone control</span>
-                                <span class="material-symbols-outlined gp-card-arrow" aria-hidden="true">arrow_outward</span>
-                            </a>
-                            <a class="gp-service-link" href="../greener-pastures/#pools" data-route="pools" data-cms-ignore>
-                                <span class="material-symbols-outlined gp-service-symbol" aria-hidden="true" data-cms-ignore>pool</span>
-                                <span class="gp-service-name">Pools &amp; water</span>
-                                <span class="gp-service-description">Pools, fountains and reflecting water</span>
-                                <span class="material-symbols-outlined gp-card-arrow" aria-hidden="true">arrow_outward</span>
-                            </a>
+                <section class="gp-home-numbers" aria-labelledby="home-numbers-title" data-cms-ignore>
+                    <img class="gp-home-numbers-photo" src="../greener-pastures/assets/4k/fort-barwara-numbers-1920.webp"
+                        srcset="../greener-pastures/assets/4k/fort-barwara-numbers-1000.webp 1000w, ../greener-pastures/assets/4k/fort-barwara-numbers-1920.webp 1920w, ../greener-pastures/assets/4k/fort-barwara-numbers-3840.webp 3840w"
+                        sizes="100vw" width="1920" height="1282" alt="" loading="lazy" decoding="async">
+                    <div class="gp-home-evidence-inner">
+                        <h2 id="home-numbers-title">Greener Pastures<br>in numbers</h2>
+                        <dl class="gp-home-numbers-list">
+                            <div><dt>Year established</dt><dd>2000</dd></div>
+                            <div><dt>Landscape services</dt><dd>4</dd></div>
+                            <div><dt>Featured case studies</dt><dd>3</dd></div>
+                        </dl>
+                        <p class="gp-home-numbers-credit">Fort Barwara · AI-enhanced project photo</p>
+                    </div>
+                </section>
+                <section class="gp-home-clients" aria-labelledby="home-clients-title" data-cms-ignore>
+                    <div class="gp-home-evidence-inner gp-home-clients-heading">
+                        <h2 id="home-clients-title">Selected clients</h2>
+                        <div class="gp-home-clients-controls">
+                            <a href="../greener-pastures/#clients" data-route="clients">See all clients <span aria-hidden="true">↗</span></a>
+                            <button class="gp-home-client-toggle" type="button" aria-controls="home-client-logo-track" hidden>Pause logos</button>
+                        </div>
+                    </div>
+                    <div class="gp-home-client-window">
+                        <div class="gp-home-client-track" id="home-client-logo-track">
+                            <ul class="gp-home-client-list" role="list">
+                                <li><img alt="Six Senses" src="../greener-pastures/assets/clients/six-senses.svg" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Radisson" src="../greener-pastures/assets/clients/radisson.svg" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Tech Mahindra" src="../greener-pastures/assets/clients/tech-mahindra.svg" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Coca-Cola" src="../greener-pastures/assets/clients/coca-cola.svg" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Alstom" src="../greener-pastures/assets/clients/alstom.svg" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Country Inn &amp; Suites" src="../greener-pastures/assets/clients/country-inn-suites.svg" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Sterling Holidays" src="../greener-pastures/assets/clients/sterling-holidays.png" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Wipro Technologies" src="../greener-pastures/assets/clients/wipro.svg" width="200" height="150" loading="lazy" decoding="async"></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                <section id="services" class="gp-journey gp-service-story" data-scroll-story aria-labelledby="home-services-heading" data-cms-ignore>
+                    <div class="gp-journey-wrap">
+                        <div class="gp-journey-lead">
+                            <h2 id="home-services-heading">Landscape construction services</h2>
+                            <p>Stonework, planting and water systems, coordinated on one site.</p>
+                        </div>
+                        <div class="gp-journey-body">
+                            <div class="gp-journey-aside">
+                                <div class="gp-journey-preview" aria-hidden="true">
+                                    <figure class="gp-journey-frame is-current" data-journey-frame="hardscape">
+                                        <img src="../greener-pastures/assets/4k/curved-stone-paving-1600.webp" srcset="../greener-pastures/assets/4k/curved-stone-paving-800.webp 800w, ../greener-pastures/assets/4k/curved-stone-paving-1600.webp 1600w, ../greener-pastures/assets/4k/curved-stone-paving-3840.webp 3840w" sizes="(min-width: 1520px) 780px, (min-width: 980px) 54vw, (min-width: 760px) 48vw, calc(100vw - 40px)" width="1600" height="1068" alt="" loading="lazy" decoding="async" data-cms-ignore-image data-photo-master="../greener-pastures/assets/4k/curved-stone-paving-3840.webp">
+                                        <figcaption>Low, curved steps separate two areas of stone paving.</figcaption>
+                                    </figure>
+                                    <figure class="gp-journey-frame" data-journey-frame="softscape">
+                                        <img src="../greener-pastures/assets/4k/layered-garden-planting-1600.webp" srcset="../greener-pastures/assets/4k/layered-garden-planting-800.webp 800w, ../greener-pastures/assets/4k/layered-garden-planting-1600.webp 1600w, ../greener-pastures/assets/4k/layered-garden-planting-3840.webp 3840w" sizes="(min-width: 1520px) 780px, (min-width: 980px) 54vw, (min-width: 760px) 48vw, calc(100vw - 40px)" width="1600" height="1068" alt="" loading="lazy" decoding="async" data-cms-ignore-image data-photo-master="../greener-pastures/assets/4k/layered-garden-planting-3840.webp">
+                                        <figcaption>Flowering groundcover, shrubs and taller trees give the planting depth.</figcaption>
+                                    </figure>
+                                    <figure class="gp-journey-frame" data-journey-frame="irrigation">
+                                        <img src="../greener-pastures/assets/4k/lawn-sprinklers-1600.webp" srcset="../greener-pastures/assets/4k/lawn-sprinklers-800.webp 800w, ../greener-pastures/assets/4k/lawn-sprinklers-1600.webp 1600w, ../greener-pastures/assets/4k/lawn-sprinklers-3840.webp 3840w" sizes="(min-width: 1520px) 780px, (min-width: 980px) 54vw, (min-width: 760px) 48vw, calc(100vw - 40px)" width="1600" height="1068" alt="" loading="lazy" decoding="async" data-cms-ignore-image data-photo-master="../greener-pastures/assets/4k/lawn-sprinklers-3840.webp">
+                                        <figcaption>Sprinklers in use across a lawn.</figcaption>
+                                    </figure>
+                                    <figure class="gp-journey-frame" data-journey-frame="pools">
+                                        <img src="../greener-pastures/assets/4k/stone-wall-cascades-1600.webp" srcset="../greener-pastures/assets/4k/stone-wall-cascades-800.webp 800w, ../greener-pastures/assets/4k/stone-wall-cascades-1600.webp 1600w, ../greener-pastures/assets/4k/stone-wall-cascades-3840.webp 3840w" sizes="(min-width: 1520px) 780px, (min-width: 980px) 54vw, (min-width: 760px) 48vw, calc(100vw - 40px)" width="1600" height="1068" alt="" loading="lazy" decoding="async" data-cms-ignore-image data-photo-master="../greener-pastures/assets/4k/stone-wall-cascades-3840.webp">
+                                        <figcaption>Sheets of water spill from a stone wall into the pool.</figcaption>
+                                    </figure>
+                                </div>
+                                <nav class="gp-journey-index" aria-label="Landscape services">
+                                    <a href="#service-hardscape" data-route="home" data-anchor="service-hardscape" aria-current="step"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14 18 5l16 9-16 9z M2 14v6l16 10 16-10v-6 M18 23v7 M10 10l16 9v6 M10 19l16-9 M18 14v4"/></svg><span>Hardscape</span></a>
+                                    <a href="#service-softscape" data-route="home" data-anchor="service-softscape"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 31Q14 17 28 8 M10 25C5 14 15 6 31 4c-1 14-6 25-21 21Z M17 18l1-7 M21 15l7-1 M13 22l9-1"/></svg><span>Softscape</span></a>
+                                    <a href="#service-irrigation" data-route="home" data-anchor="service-irrigation"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 30h6l-1-9h-4z M13 21h10v-3H13z M18 15V6 M15 15Q10 5 3 13 M21 15Q26 5 33 13 M3 16v2m5-4v2m20-2v2m5 0v2 M9 30h18"/></svg><span>Irrigation</span></a>
+                                    <a href="#service-pools" data-route="home" data-anchor="service-pools"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21V7a3 3 0 0 1 6 0 M21 21V7a3 3 0 0 1 6 0 M9 12h12M9 17h12 M2 24q4-4 8 0t8 0 8 0 8 0 M2 30q4-4 8 0t8 0 8 0 8 0"/></svg><span>Pools &amp; water</span></a>
+                                </nav>
+                            </div>
+                            <ol class="gp-journey-chapters" role="list" aria-labelledby="home-services-heading">
+                                <li id="service-hardscape" class="gp-journey-chapter is-current" data-journey-stage="hardscape">
+                                    <div class="gp-journey-copy">
+                                        <h3>Hardscape</h3>
+                                        <p>We build stone paving, steps, walls and terraces around the way people move through a site.</p>
+                                        <a class="gp-journey-service-link" href="../greener-pastures/#hardscape" data-route="hardscape">Explore hardscape <span aria-hidden="true">↗</span></a>
+                                    </div>
+                                    <figure class="gp-journey-figure">
+                                        <div class="gp-journey-image">
+                                            <img src="../greener-pastures/assets/4k/curved-stone-paving-1600.webp" srcset="../greener-pastures/assets/4k/curved-stone-paving-800.webp 800w, ../greener-pastures/assets/4k/curved-stone-paving-1600.webp 1600w, ../greener-pastures/assets/4k/curved-stone-paving-3840.webp 3840w" sizes="(min-width: 1520px) 780px, (min-width: 980px) 54vw, (min-width: 760px) 48vw, calc(100vw - 40px)" width="1600" height="1068" alt="Low curved steps between two stone-paved areas." loading="lazy" decoding="async" data-cms-ignore-image data-photo-master="../greener-pastures/assets/4k/curved-stone-paving-3840.webp">
+                                        </div>
+                                        <figcaption>Low, curved steps separate two areas of stone paving.</figcaption>
+                                    </figure>
+                                </li>
+                                <li id="service-softscape" class="gp-journey-chapter" data-journey-stage="softscape">
+                                    <div class="gp-journey-copy">
+                                        <h3>Softscape</h3>
+                                        <p>We prepare the soil and install trees, planting beds and lawns suited to the site.</p>
+                                        <a class="gp-journey-service-link" href="../greener-pastures/#softscape" data-route="softscape">Explore softscape <span aria-hidden="true">↗</span></a>
+                                    </div>
+                                    <figure class="gp-journey-figure">
+                                        <div class="gp-journey-image">
+                                            <img src="../greener-pastures/assets/4k/layered-garden-planting-1600.webp" srcset="../greener-pastures/assets/4k/layered-garden-planting-800.webp 800w, ../greener-pastures/assets/4k/layered-garden-planting-1600.webp 1600w, ../greener-pastures/assets/4k/layered-garden-planting-3840.webp 3840w" sizes="(min-width: 1520px) 780px, (min-width: 980px) 54vw, (min-width: 760px) 48vw, calc(100vw - 40px)" width="1600" height="1068" alt="Flowering groundcover and shrubs layered below taller trees." loading="lazy" decoding="async" data-cms-ignore-image data-photo-master="../greener-pastures/assets/4k/layered-garden-planting-3840.webp">
+                                        </div>
+                                        <figcaption>Flowering groundcover, shrubs and taller trees give the planting depth.</figcaption>
+                                    </figure>
+                                </li>
+                                <li id="service-irrigation" class="gp-journey-chapter" data-journey-stage="irrigation">
+                                    <div class="gp-journey-copy">
+                                        <h3>Irrigation</h3>
+                                        <p>We install sprinklers and drip lines and group them into zones so lawns and planting get the water they need.</p>
+                                        <a class="gp-journey-service-link" href="../greener-pastures/#irrigation" data-route="irrigation">Explore irrigation <span aria-hidden="true">↗</span></a>
+                                    </div>
+                                    <figure class="gp-journey-figure">
+                                        <div class="gp-journey-image">
+                                            <img src="../greener-pastures/assets/4k/lawn-sprinklers-1600.webp" srcset="../greener-pastures/assets/4k/lawn-sprinklers-800.webp 800w, ../greener-pastures/assets/4k/lawn-sprinklers-1600.webp 1600w, ../greener-pastures/assets/4k/lawn-sprinklers-3840.webp 3840w" sizes="(min-width: 1520px) 780px, (min-width: 980px) 54vw, (min-width: 760px) 48vw, calc(100vw - 40px)" width="1600" height="1068" alt="Sprinklers spraying across a lawn." loading="lazy" decoding="async" data-cms-ignore-image data-photo-master="../greener-pastures/assets/4k/lawn-sprinklers-3840.webp">
+                                        </div>
+                                        <figcaption>Sprinklers in use across a lawn.</figcaption>
+                                    </figure>
+                                </li>
+                                <li id="service-pools" class="gp-journey-chapter" data-journey-stage="pools">
+                                    <div class="gp-journey-copy">
+                                        <h3>Pools &amp; water</h3>
+                                        <p>We build pools, fountains and reflecting water features alongside the surrounding paving and planting.</p>
+                                        <a class="gp-journey-service-link" href="../greener-pastures/#pools" data-route="pools">Explore pools &amp; water <span aria-hidden="true">↗</span></a>
+                                    </div>
+                                    <figure class="gp-journey-figure">
+                                        <div class="gp-journey-image">
+                                            <img src="../greener-pastures/assets/4k/stone-wall-cascades-1600.webp" srcset="../greener-pastures/assets/4k/stone-wall-cascades-800.webp 800w, ../greener-pastures/assets/4k/stone-wall-cascades-1600.webp 1600w, ../greener-pastures/assets/4k/stone-wall-cascades-3840.webp 3840w" sizes="(min-width: 1520px) 780px, (min-width: 980px) 54vw, (min-width: 760px) 48vw, calc(100vw - 40px)" width="1600" height="1068" alt="Water flowing from stone openings into a blue pool." loading="lazy" decoding="async" data-cms-ignore-image data-photo-master="../greener-pastures/assets/4k/stone-wall-cascades-3840.webp">
+                                        </div>
+                                        <figcaption>Sheets of water spill from a stone wall into the pool.</figcaption>
+                                    </figure>
+                                </li>
+                            </ol>
+                        </div>
                     </div>
                 </section>
 
             </div>
         </section>
-    </main>
+            </main>
     <footer
 class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-body-md w-full rounded-t-[5rem] mt-section-overlap relative z-50">
 <div class="footer-inner">
@@ -1851,13 +1976,13 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 <span class="footer-column-title">CONNECT</span>
 <a data-route="contact" href="../greener-pastures/#contact">Contact</a>
 <a href="mailto:contact@greenerpastures.co.in">Email Us</a>
-<a href="../greener-pastures/#contact" data-route="contact">Project enquiries</a>
+<a href="../greener-pastures/#contact/contact-inquiry" data-route="contact" data-anchor="contact-inquiry">Project enquiries</a>
 </div>
 </div>
 <div class="footer-bottom">
 <div class="footer-name-wrap">
-<p>© 2026 Greener Pastures. ALL RIGHTS RESERVED.</p>
-<a class="footer-name-link" data-route="home" href="#home" aria-label="Greener Pastures home"></a>
+<p>© 2026 Greener Pastures. Preview only. No copying or republication without permission.</p>
+
 </div>
 <nav class="footer-legal" aria-label="Website policies">
 <a href="../greener-pastures/privacy.html">Privacy Policy</a>
@@ -1866,5 +1991,75 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 </div>
 </div>
 </footer>
-</body>
-</html>
+<script>
+(() => {
+const app=document.getElementById('app'), current='home';
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const stories = [...app.querySelectorAll('[data-scroll-story]')].map(section => ({
+                    section,
+                    route: section.closest('[data-page]').dataset.page,
+                    aside: section.querySelector('.gp-journey-aside'),
+                    chapters: [...section.querySelectorAll('[data-journey-stage]')],
+                    frames: [...section.querySelectorAll('[data-journey-frame]')],
+                    links: [...section.querySelectorAll('.gp-journey-index a')],
+                    active: 0
+                }));
+                const desktopStory = window.matchMedia('(min-width: 980px) and (min-height: 680px)');
+                const mobileStory = window.matchMedia('(max-width: 759px) and (min-height: 710px)');
+                let storyRequest = 0;
+                function updateStory() {
+                    storyRequest = 0;
+                    const story = stories.find(item => item.route === current);
+                    if (!story) return;
+
+                    const mobile = story.section.classList.contains('is-mobile-story');
+                    const desktop = story.section.classList.contains('is-scroll-story');
+                    const aside = mobile ? story.aside.getBoundingClientRect() : null;
+                    const line = aside ? Math.min(innerHeight - 100, aside.bottom + 58)
+                        : desktop ? Math.max(168, innerHeight * .46) : 164;
+                    let activeChapter = 0;
+                    for (const [index, chapter] of story.chapters.entries()) {
+                        if (chapter.getBoundingClientRect().top <= line) activeChapter = index;
+                    }
+                    if (aside) {
+                        const pinTop = Number.parseFloat(getComputedStyle(story.aside).top);
+                        story.section.classList.toggle('is-story-pinned', aside.top <= pinTop + 1);
+                    }
+                    if (story.active === activeChapter) return;
+
+                    story.chapters[story.active].classList.remove('is-current');
+                    story.frames[story.active].classList.remove('is-current');
+                    story.links[story.active].removeAttribute('aria-current');
+                    story.active = activeChapter;
+                    story.chapters[activeChapter].classList.add('is-current');
+                    story.frames[activeChapter].classList.add('is-current');
+                    story.links[activeChapter].setAttribute('aria-current', 'step');
+                }
+
+                function scheduleStoryUpdate() {
+                    if (!storyRequest && stories.some(story => story.route === current)) {
+                        storyRequest = requestAnimationFrame(updateStory);
+                    }
+                }
+
+                function setStoryLayout() {
+                    const useSticky = !reducedMotion.matches && CSS.supports('position', 'sticky');
+                    for (const { section } of stories) {
+                        section.classList.toggle('is-scroll-story', useSticky && desktopStory.matches);
+                        section.classList.toggle('is-mobile-story', useSticky && mobileStory.matches);
+                    }
+                    scheduleStoryUpdate();
+                }
+
+
+for(const query of [mobileStory,desktopStory,reducedMotion])query.addEventListener('change',setStoryLayout);
+window.addEventListener('scroll',scheduleStoryUpdate,{passive:true});
+window.addEventListener('resize',scheduleStoryUpdate);
+window.addEventListener('load',scheduleStoryUpdate);
+setStoryLayout();
+if(new URLSearchParams(location.search).get('detail')==='4k'){
+ app.querySelectorAll('img[data-photo-master]').forEach(img=>{img.removeAttribute('srcset');img.src=img.dataset.photoMaster});
+}
+})();
+</script>
+</body></html>

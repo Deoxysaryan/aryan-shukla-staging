@@ -1624,11 +1624,29 @@ grid-column: auto;
             .spa-page .fade-up { opacity: 1; transform: none; }
         }
     </style>
-    <link rel="stylesheet" href="refinements.css?v=20261215-buyer">
+    <link rel="stylesheet" href="refinements.css?v=gp-proof-2">
     <link rel="stylesheet" href="images-and-type.css?v=20261214-case-photos">
     <link rel="stylesheet" href="home-evidence.css?v=1">
     <script src="home-client-logos.js?v=1" defer></script>
-</head>
+<script>
+    // Staging display restriction. Public assets remain readable.
+    (() => {
+        const official = 'https://deoxysaryan.github.io/aryan-shukla-staging/greener-pastures/';
+        if (location.href.startsWith(official)) return;
+        const restriction = document.createElement('style');
+        restriction.textContent = 'body > :not(#gp-offsite-notice){display:none!important}';
+        document.head.appendChild(restriction);
+        document.addEventListener('DOMContentLoaded', () => {
+            const link = document.createElement('a');
+            link.href = official;
+            link.textContent = 'View the Greener Pastures preview';
+            link.id = 'gp-offsite-notice';
+            document.body.prepend(link);
+            document.body.style.cssText = 'padding:3rem;background:#fffbe7;color:#173d2d;text-decoration:underline';
+        });
+    })();
+    </script>
+    </head>
 
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
     <button class="gp-skip" type="button" onclick="document.getElementById('app').focus()">Skip to main content</button>
@@ -1736,15 +1754,15 @@ grid-column: auto;
                                     Built from your plans
                                 </h2>
                                 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
-                                    We work with landscape architects, project managers and owners to build from their plans. On commercial landscaping projects and private estates, we coordinate stonework with planting, irrigation and water features so the work fits together on site.
+                                    Your architect sets the design. We coordinate the crews who lay the stone, prepare the soil, install irrigation and plant the garden. At Six Senses Fort Barwara, that meant connecting terraces across a steep hillside.
 
                                 </p>
-                                <div class="pt-6">
+                                <div class="pt-6 gp-proof-actions">
+                                                     <a class="gp-home-proof-link" aria-label="View Fort Barwara case study at Six Senses" href="#fortbarwara" data-route="fortbarwara" data-cms-ignore>View Fort Barwara case study <span aria-hidden="true">↗</span></a>
                                     <a class="inline-flex items-center gap-2 bg-primary text-on-primary font-body-md text-body-md px-8 py-4 rounded-full hover:bg-forest-darker transition-colors"
                                         href="#about" data-route="about">
                                         How we work
                                     </a>
-                                    <a class="gp-home-proof-link" href="#fortbarwara" data-route="fortbarwara" data-cms-ignore>See the Six Senses Fort Barwara case study</a>
                                 </div>
                             </div>
                         </div>
@@ -1775,14 +1793,14 @@ grid-column: auto;
                     <div class="gp-home-client-window">
                         <div class="gp-home-client-track" id="home-client-logo-track">
                             <ul class="gp-home-client-list" role="list">
-                                <li><img alt="Six Senses" src="assets/clients/six-senses.jpg" width="200" height="150" loading="lazy" decoding="async"></li>
-                                <li><img alt="Radisson" src="assets/clients/radisson.jpg" width="200" height="150" loading="lazy" decoding="async"></li>
-                                <li><img alt="Tech Mahindra" src="assets/clients/tech-mahindra.jpg" width="200" height="150" loading="lazy" decoding="async"></li>
-                                <li><img alt="Coca-Cola" src="assets/clients/coca-cola.jpg" width="200" height="150" loading="lazy" decoding="async"></li>
-                                <li><img alt="Alstom" src="assets/clients/alstom.jpg" width="200" height="150" loading="lazy" decoding="async"></li>
-                                <li><img alt="Country Inn &amp; Suites" src="assets/clients/country-inn-suites.jpg" width="200" height="150" loading="lazy" decoding="async"></li>
-                                <li><img alt="Sterling Holidays" src="assets/clients/sterling-holidays.jpg" width="200" height="150" loading="lazy" decoding="async"></li>
-                                <li><img alt="Wipro Technologies" src="assets/clients/wipro.jpg" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Six Senses" src="assets/clients/six-senses.svg" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Radisson" src="assets/clients/radisson.svg" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Tech Mahindra" src="assets/clients/tech-mahindra.svg" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Coca-Cola" src="assets/clients/coca-cola.svg" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Alstom" src="assets/clients/alstom.svg" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Country Inn &amp; Suites" src="assets/clients/country-inn-suites.svg" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Sterling Holidays" src="assets/clients/sterling-holidays.png" width="200" height="150" loading="lazy" decoding="async"></li>
+                                <li><img alt="Wipro Technologies" src="assets/clients/wipro.svg" width="200" height="150" loading="lazy" decoding="async"></li>
                             </ul>
                         </div>
                     </div>
@@ -1814,10 +1832,10 @@ grid-column: auto;
                                     </figure>
                                 </div>
                                 <nav class="gp-journey-index" aria-label="Landscape services">
-                                    <a href="#home/service-hardscape" data-route="home" data-anchor="service-hardscape" aria-current="step">Hardscape</a>
-                                    <a href="#home/service-softscape" data-route="home" data-anchor="service-softscape">Softscape</a>
-                                    <a href="#home/service-irrigation" data-route="home" data-anchor="service-irrigation">Irrigation</a>
-                                    <a href="#home/service-pools" data-route="home" data-anchor="service-pools">Pools &amp; water</a>
+                                    <a href="#home/service-hardscape" data-route="home" data-anchor="service-hardscape" aria-current="step"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14 18 5l16 9-16 9z M2 14v6l16 10 16-10v-6 M18 23v7 M10 10l16 9v6 M10 19l16-9 M18 14v4"/></svg><span>Hardscape</span></a>
+                                    <a href="#home/service-softscape" data-route="home" data-anchor="service-softscape"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 31Q14 17 28 8 M10 25C5 14 15 6 31 4c-1 14-6 25-21 21Z M17 18l1-7 M21 15l7-1 M13 22l9-1"/></svg><span>Softscape</span></a>
+                                    <a href="#home/service-irrigation" data-route="home" data-anchor="service-irrigation"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 30h6l-1-9h-4z M13 21h10v-3H13z M18 15V6 M15 15Q10 5 3 13 M21 15Q26 5 33 13 M3 16v2m5-4v2m20-2v2m5 0v2 M9 30h18"/></svg><span>Irrigation</span></a>
+                                    <a href="#home/service-pools" data-route="home" data-anchor="service-pools"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21V7a3 3 0 0 1 6 0 M21 21V7a3 3 0 0 1 6 0 M9 12h12M9 17h12 M2 24q4-4 8 0t8 0 8 0 8 0 M2 30q4-4 8 0t8 0 8 0 8 0"/></svg><span>Pools &amp; water</span></a>
                                 </nav>
                             </div>
                             <ol class="gp-journey-chapters" role="list" aria-labelledby="home-services-heading">
@@ -2246,6 +2264,7 @@ grid-column: auto;
 
                             <p class="font-body-lg text-body-lg text-on-surface-variant">We install drip lines and sprinklers to suit your planting, site levels and water supply.</p>
                             <p class="font-body-lg text-body-lg text-on-surface-variant">Systems can include separate watering zones, timers and compatible sensors. Annual maintenance contracts are available for complete irrigation systems.</p>
+                            <a class="gp-service-proof" data-cms-ignore href="#tajpalace" data-route="tajpalace">See how irrigation and planting fit together at Taj Palace Lucknow ↗</a>
                             <div class="gp-service-brief"><span>Share the site location and areas to water.</span> <span>Include the water source or drawings if available.</span></div>
                             <div class="pt-4">
                                 <a class="inline-flex items-center gap-2 text-primary font-bold hover:opacity-80 transition-opacity w-max border-b border-primary pb-1"
@@ -2445,7 +2464,7 @@ grid-column: auto;
                                 <p class="font-body-lg text-body-lg text-on-surface-variant">
                                     We build pools, fountains and water features from your drawings and specifications.</p>
                                     <p class="font-body-lg text-body-lg text-on-surface-variant">
-                                    Our work as a pool and water feature contractor includes coordinating decks, finishes and services with the surrounding paving, planting and drainage.</p>
+                                    We coordinate the pool edges, deck and drainage so the paving meets the water cleanly.</p>
                                 <a class="gp-service-buyer-action" href="#pools/inquiry" data-route="pools" data-anchor="inquiry" data-cms-ignore>Discuss a pool or water feature <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                             </div>
                             <figure class="gp-service-visual md:col-span-7">
@@ -3000,8 +3019,8 @@ grid-column: auto;
                             <div class="case-study-section-label">Continue Exploring</div>
                             <h2 class="case-study-heading mx-auto">Planning detailed stonework on a difficult site?</h2>
                             <div class="case-study-buttons"><a href="#projects" data-route="projects"
-                                    class="case-study-btn case-study-btn-primary">Back to Projects</a><a href="#contact/contact-inquiry" data-anchor="contact-inquiry"
-                                    data-route="contact" class="case-study-btn case-study-btn-secondary">Discuss your project</a></div>
+                                    class="case-study-btn case-study-btn-secondary">Back to Projects</a><a href="#contact/contact-inquiry" data-anchor="contact-inquiry"
+                                    data-route="contact" class="case-study-btn case-study-btn-primary">Discuss your project</a></div>
                         </div>
                     </section>
                 </div>
@@ -3175,8 +3194,8 @@ grid-column: auto;
                             <div class="case-study-section-label">Continue Exploring</div>
                             <h2 class="case-study-heading mx-auto">Planning landscape works on a site with changing levels?</h2>
                             <div class="case-study-buttons"><a href="#projects" data-route="projects"
-                                    class="case-study-btn case-study-btn-primary">Back to Projects</a><a href="#contact/contact-inquiry" data-anchor="contact-inquiry"
-                                    data-route="contact" class="case-study-btn case-study-btn-secondary">Discuss your project</a></div>
+                                    class="case-study-btn case-study-btn-secondary">Back to Projects</a><a href="#contact/contact-inquiry" data-anchor="contact-inquiry"
+                                    data-route="contact" class="case-study-btn case-study-btn-primary">Discuss your project</a></div>
                         </div>
                     </section>
                 </div>
@@ -3334,8 +3353,8 @@ grid-column: auto;
                             <div class="case-study-section-label">Continue Exploring</div>
                             <h2 class="case-study-heading mx-auto">Planning landscape works across several levels?</h2>
                             <div class="case-study-buttons"><a href="#projects" data-route="projects"
-                                    class="case-study-btn case-study-btn-primary">Back to Projects</a><a href="#contact/contact-inquiry" data-anchor="contact-inquiry"
-                                    data-route="contact" class="case-study-btn case-study-btn-secondary">Discuss your project</a></div>
+                                    class="case-study-btn case-study-btn-secondary">Back to Projects</a><a href="#contact/contact-inquiry" data-anchor="contact-inquiry"
+                                    data-route="contact" class="case-study-btn case-study-btn-primary">Discuss your project</a></div>
                         </div>
                     </section>
                 </div>
@@ -3725,7 +3744,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 </div>
 <div class="footer-bottom">
 <div class="footer-name-wrap">
-<p>© 2026 Greener Pastures. ALL RIGHTS RESERVED.</p>
+<p>© 2026 Greener Pastures. Preview only. No copying or republication without permission.</p>
 
 </div>
 <nav class="footer-legal" aria-label="Website policies">
@@ -4278,6 +4297,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 if (new URLSearchParams(location.search).get('cms') === '1') setTimeout(openCms, 300);
             })();
     </script>
+<script src="project-view.js?v=1"></script>
 </body>
 
 </html>
