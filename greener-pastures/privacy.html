@@ -59,14 +59,27 @@ footer .review-notice p{max-width:92ch;margin:.32rem 0 0;font:inherit;color:inhe
 }
 .gp-legal-page>header{position:sticky;top:0;z-index:5;background:#fefae0;padding-top:env(safe-area-inset-top,0px)}
 .gp-legal-page .gp-legal-nav{gap:4px}
+/* Anchor the enquiry shortcut in the page gutter. No scroll-driven state changes. */
 .brief-shortcut{
- position:fixed;z-index:90;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:calc(18px + env(safe-area-inset-right,0px));
- display:grid;place-items:center;width:48px;height:48px;border:1px solid #fffbe8;border-radius:50%;
- background:#102f23;color:#fffbe8;box-shadow:0 3px 14px #031e152e
+ position:fixed;z-index:90;box-sizing:border-box;
+ bottom:calc(20px + env(safe-area-inset-bottom,0px));
+ right:calc(8px + env(safe-area-inset-right,0px));
+ display:grid;place-items:center;width:44px;height:44px;
+ border:1px solid #fffbe8;border-radius:50%;background:#102f23;color:#fffbe8;
+ box-shadow:0 2px 8px #031e151f
 }
 .brief-shortcut:focus-visible,.visit-cta:focus-visible{outline:3px solid #90b640;outline-offset:2px}
-.brief-shortcut.is-resting:not(:focus-visible),body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortcut{visibility:hidden;pointer-events:none}
-@media(max-width:900px){.brief-shortcut{width:44px;height:44px;right:calc(10px + env(safe-area-inset-right,0px))}}
+body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortcut{visibility:hidden;pointer-events:none}
+@media(max-width:1599px){
+ .brief-shortcut{
+  bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  right:env(safe-area-inset-right,0px);
+  width:clamp(20px,3.5vw,24px);height:52px;
+  border-radius:12px 0 0 12px;border-right:0
+ }
+ .brief-shortcut::before{content:"";position:absolute;inset:0 0 0 auto;width:24px}
+ .brief-shortcut svg{width:clamp(15px,2.4vw,18px);height:auto}
+}
 </style>
 </head>
 <body class="gp-legal-page">
@@ -113,62 +126,9 @@ footer .review-notice p{max-width:92ch;margin:.32rem 0 0;font:inherit;color:inhe
             <a href="terms.html">Terms &amp; Conditions</a>
         </nav>
     </footer>
-<a class="brief-shortcut is-resting" href="./#contact/contact-inquiry" aria-label="Enquire about a project" title="Enquire about a project">
+<a class="brief-shortcut" href="./#contact/contact-inquiry" aria-label="Enquire about a project" title="Enquire about a project">
 <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M8 16l1-4L18 3a2.12 2.12 0 0 1 3 3l-9 9-4 1ZM16.5 4.5l3 3"/></svg></a>
-<script>
-(()=>{
- const shortcut=document.querySelector('.brief-shortcut');
- const footer=document.querySelector('footer');
- let pending=false;
- function sync(){
-   pending=false;
-   const rect=shortcut.getBoundingClientRect();
-   const origin=rect.top+(Number(shortcut.dataset.lift)||0);
-   const r={left:rect.left,right:rect.right,top:origin,bottom:origin+rect.height};
-   const busy=scrollY<150 || footer.getBoundingClientRect().top<r.bottom+8 ||
-     document.querySelector('form:focus-within') ||
-     [...document.querySelectorAll('.spa-page.is-active form')].some(form=>{
-       const box=form.getBoundingClientRect();
-       return box.bottom>0 && box.top<innerHeight;
-     });
-   // Reserve the corner for text and links whenever the shortcut would obscure them.
-   const seen=new Set();
-   const overlaps=rect=>rect.right>r.left-3 && rect.left<r.right+3 && rect.bottom>r.top-3 && rect.top<r.bottom+3;
-   function obstructs(el){
-     if(shortcut.contains(el))return false;
-     const item=el.closest('a,button,input,select,textarea,summary,[role="button"],p,li,figcaption,h1,h2,h3,h4,dt,dd,label,small');
-     if(!item || seen.has(item))return false;
-     seen.add(item);
-     if(item.matches('a,button,input,select,textarea,summary,[role="button"]'))return true;
-     const range=document.createRange();
-     range.selectNodeContents(item);
-     return [...range.getClientRects()].some(overlaps);
-   }
-   let lift=0;
-   function occupied(){
-     seen.clear();
-     r.top=origin-lift;
-     r.bottom=r.top+rect.height;
-     return [r.top+1,r.top+rect.height/2,r.bottom-1].some(y=>
-       document.elementsFromPoint(r.left+4,y).some(obstructs));
-   }
-   let covered=!busy && occupied();
-   if(covered && document.querySelector('#globalNav.nav-over-action')){
-     for(lift of [56,112]){
-       if(!occupied()){covered=false;break}
-     }
-   }
-   if(shortcut.dataset.lift!==String(lift)){
-     shortcut.dataset.lift=String(lift);
-     shortcut.style.transform='translateY(-'+lift+'px)';
-   }
-   shortcut.classList.toggle('is-resting',Boolean(busy||covered));
- }
- function schedule(){if(!pending){pending=true;requestAnimationFrame(sync)}}
- for(const event of ['scroll','resize','pageshow','focusin','focusout','hashchange','click'])window.addEventListener(event,schedule,{passive:true});
- schedule();
-})();
-</script>
+
 </body>
 </html>
