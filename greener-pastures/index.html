@@ -1743,6 +1743,13 @@ grid-column: auto;
 /* The last service limits sticky travel. Leave room for the photo controls on short desktops. */
 #services.is-scroll-story #service-pools{scroll-margin-block-start:max(30svh,min(14rem,40svh))}
 #app .gp-journey:is(.is-mobile-story,.is-scroll-story){--story-top:var(--header-space,112px)}
+/* Show the same project at preview size while its full image is in transit. */
+#services .gp-journey-frame.is-current.awaiting-photo::before{
+ content:"";grid-area:1/1;background:#d4dfce var(--service-preview,none) center/cover;
+ border-radius:.4rem;z-index:1
+}
+#services .gp-journey-frame.awaiting-photo>img{visibility:hidden}
+#services [data-journey-frame="irrigation"].awaiting-photo::before{background-position:50% 61%}
 </style></head>
 
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
@@ -4139,6 +4146,23 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     videoControl.setAttribute('aria-label', paused ? 'Play landscape video' : 'Pause landscape video');
                 }
 
+                function prepareServicePhoto(frame) {
+                    const image = frame.querySelector('img');
+                    if (frame.dataset.prepared) return;
+                    frame.dataset.prepared = 'true';
+                    image.loading = 'eager';
+                    image.decoding = 'sync';
+                    if (image.complete && image.naturalWidth) return;
+                    const master = image.dataset.photoMaster;
+                    if (master) {
+                        const preview = master.replace('-3840.webp','-800.webp');
+                        frame.style.setProperty('--service-preview', 'url("' + preview + '")');
+                    }
+                    frame.classList.add('awaiting-photo');
+                    const ready = () => frame.classList.remove('awaiting-photo');
+                    image.addEventListener('load', ready, {once:true});
+                }
+
                 function updateStory() {
                     storyRequest = 0;
                     const story = stories.find(item => item.route === current);
@@ -4161,6 +4185,13 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     }
                     if (story.pending === activeChapter) return;
                     story.pending = activeChapter;
+                    // Service copy moves with the page. Never let network timing pick its active step.
+                    if (story.route === 'home') {
+                        if (story.active === activeChapter) return;
+                        if (desktop || mobile) prepareServicePhoto(story.frames[activeChapter]);
+                        displayChapter(story, activeChapter);
+                        return;
+                    }
                     const ticket = story.ticket = (story.ticket || 0) + 1;
                     if (story.active === activeChapter) return;
                     const image = story.frames[activeChapter].querySelector('img');
@@ -4292,7 +4323,10 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                             if (!entry.isIntersecting) continue;
                             const story = stories.find(item => item.section === entry.target);
                             if (!story || !story.section.matches('.is-scroll-story,.is-mobile-story')) continue;
-                            for (const frame of story.frames) frame.querySelector('img').loading = 'eager';
+                            for (const frame of story.frames) {
+                                if (story.route === 'home') prepareServicePhoto(frame);
+                                else frame.querySelector('img').loading = 'eager';
+                            }
                             warmup.unobserve(entry.target);
                         }
                     }, {rootMargin:'400px'});
@@ -4309,7 +4343,10 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                         nav.classList.add('nav-away');
                         navLast = y;
                     }
-                    scheduleStoryUpdate();
+                    if (current === 'home') {
+                        if (storyRequest) cancelAnimationFrame(storyRequest);
+                        updateStory();
+                    } else scheduleStoryUpdate();
                 }, { passive: true });
                 window.addEventListener('resize', scheduleStoryUpdate);
                 desktopStory.addEventListener('change', setStoryLayout);
