@@ -93,7 +93,7 @@ const portraitDisplay = window.matchMedia('(max-width: 680px) and (orientation: 
 const chapters = [
     { id: 'overview', start: 0, stop: 0 },
     { id: 'stonework', start: .15, stop: .19 },
-    { id: 'planting', start: .28, stop: .46 },
+    { id: 'planting', start: .30, stop: .46 },
     { id: 'scope', start: .55, stop: .68 },
     { id: 'water', start: .76, stop: .95 }
 ];
@@ -163,7 +163,7 @@ function drawCopy() {
     displayedProgress = progress;
     const current = chapters.findLastIndex(chapter => progress >= chapter.start);
     selectChapter(current);
-    const fade = .019;
+    const fade = .032;
     let introOpacity = 0;
     let numbersOpacity = 0;
     panels.forEach((panel, index) => {
@@ -190,10 +190,10 @@ function draw(time) {
     if (!model || !onScreen) return;
     const elapsed = previousTime ? Math.min(50, time - previousTime) : 16.67;
     previousTime = time;
-    const cameraStep = 1 - Math.exp(-elapsed / 95);
+    const cameraStep = 1 - Math.exp(-elapsed / 90);
     const pointerStep = 1 - Math.exp(-elapsed / 83);
     const remaining = target - progress;
-    const stepLimit = .033 * elapsed / 16.67;
+    const stepLimit = Math.min(.025,elapsed / 1450);
     progress += Math.max(-stepLimit, Math.min(stepLimit, remaining * cameraStep));
     pointer.x += (pointerTarget.x - pointer.x) * pointerStep;
     pointer.y += (pointerTarget.y - pointer.y) * pointerStep;
@@ -206,7 +206,10 @@ function draw(time) {
     }
 
     try {
-        model.draw(progress, pointer.x, pointer.y);
+        if (!model.draw(progress)) {
+            progress = displayedProgress < 0 ? 0 : displayedProgress;
+            return;
+        }
         experience.classList.add('has-frame');
         drawCopy();
         if (moving) requestDraw();
@@ -244,7 +247,7 @@ function usePhoto() {
     model = undefined;
 }
 
-// Keep only one seek in flight. Fast scroll events replace the pending destination.
+// Decode independent frames ahead of the scroll position in both directions.
 async function enableModel() {
     if (reducedMotion.matches || model) return;
     const revision = ++loadRevision;
@@ -256,41 +259,108 @@ async function enableModel() {
         }]})
     ).catch(()=>null);
     canvas.style.opacity='0';
-    canvas.muted = true;
-    const ready = new Promise((resolve,reject)=>{
-        canvas.onloadeddata=resolve;
-        canvas.onerror=reject;
-    });
-    canvas.preload='auto';
-    canvas.src='travel.mp4';
-    try { await ready; } catch { if(revision===loadRevision) usePhoto(); return; }
+    const ctx=canvas.getContext('2d',{alpha:false});
+    const cache=new Map(), loading=new Set(), sources=[];
+    let last=-1, disposed=false, wanted=[], primary=[], waiting=false;
+    function paint(image,alpha,focus){
+        const w=canvas.width,h=canvas.height;
+        const scale=Math.max(w/image.width,h/image.height);
+        const x=(w-image.width*scale)*focus,y=(h-image.height*scale)*.5;
+        ctx.globalAlpha=alpha;
+        ctx.drawImage(image,x,y,image.width*scale,image.height*scale);
+    }
+    // Each layer contributes its exact weight, even inside a two-shot dissolve.
+    function render(layers){
+        let total=0;
+        for (const [index,weight] of layers) {
+            total+=weight;
+            paint(cache.get(index),weight/total,index<72?.31:.58);
+        }
+    }
+    function pump(){
+        if(disposed || !sources.length)return;
+        for(const i of wanted){
+            if(loading.size>=3)break;
+            if(!sources[i]||cache.has(i)||loading.has(i))continue;
+            loading.add(i);
+            createImageBitmap(sources[i]).then(img=>{
+                if(disposed || !wanted.includes(i)){img.close();return;}
+                cache.set(i,img);
+                if(waiting && primary.every(k=>cache.has(k)))requestDraw();
+            }).catch(()=>{if(!disposed)usePhoto()}).finally(()=>{loading.delete(i);pump()});
+        }
+    }
+    function prepare(layers){
+        primary=layers.map(pair=>pair[0]);
+        const near=new Set(primary);
+        for(let offset=1;offset<=5;offset++)for(const k of primary){
+            if(k+offset<144)near.add(k+offset);
+            if(k>=offset)near.add(k-offset);
+        }
+        wanted=[...near].slice(0,16);
+        for(const [i,b] of cache)if(!near.has(i)){cache.delete(i);b.close()}
+        waiting=primary.some(i=>!cache.has(i));
+        pump();
+        return !waiting;
+    }
+    const controller=new AbortController();
+    // Consume each length-prefixed JPEG as soon as its bytes arrive.
+    fetch('court-frames.bin',{signal:controller.signal}).then(async r=>{
+        if(!r.ok)throw Error('Missing frames');
+        const reader=r.body.getReader();
+        let pending=new Uint8Array();
+        while(!disposed){
+            const {value,done}=await reader.read();
+            if(done)break;
+            const bytes=new Uint8Array(pending.length+value.length);
+            bytes.set(pending);bytes.set(value,pending.length);
+            const view=new DataView(bytes.buffer);
+            let pos=0;
+            while(pos+4<=bytes.length){
+                const length=view.getUint32(pos,true);
+                if(!length || length>2000000)throw Error('Invalid frame');
+                if(pos+4+length>bytes.length)break;
+                pos+=4;
+                sources.push(new Blob([bytes.subarray(pos,pos+length)],{type:'image/jpeg'}));
+                pos+=length;
+            }
+            pending=bytes.slice(pos);
+            pump();
+        }
+        if(sources.length!==144)throw Error('Incomplete sequence');
+    }).catch(()=>{if(!disposed && revision===loadRevision)usePhoto()});
     const depth=await depthReady;
-    if (revision!==loadRevision || reducedMotion.matches) {depth?.dispose();return;}
+    if (revision!==loadRevision || reducedMotion.matches) {controller.abort();depth?.dispose();return;}
     front.hidden=!depth;
-    let last=-1, reveal=0;
-    let wanted=0;
-    const seek=()=>{
-        if (!canvas.seeking && Math.abs(canvas.currentTime-wanted)>.018) canvas.currentTime=wanted;
-    };
-    canvas.onseeked=()=>{
-        const t=canvas.currentTime;
-        canvas.style.opacity=String(reveal);
-        canvas.style.objectPosition=(t<4?50:t<10?31:58)+'% 50%';
-        seek();
-    };
-    canvas.onerror=usePhoto;
     model={
-        resize(w,h){depth?.resize(w,h);last=-1;},
-        draw(p){
-            const position=Math.min(1,p/.28);
-            if(depth && last!==position){depth.draw(position);last=position}
-            reveal=ease((p-.245)/.035);
-            canvas.style.opacity=String(canvas.currentTime>=4?reveal:0);
-            wanted=Math.max(4,Math.round(p*(Math.round(canvas.duration*24)-1))/24);
-
-            seek();
+        resize(w,h){
+            depth?.resize(w,h);last=-1;
+            const scale=Math.min(devicePixelRatio||1,Math.max(1280/w,720/h),1.8);
+            canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
         },
-        dispose(){depth?.dispose();front.hidden=true;canvas.style.opacity="0";canvas.onseeked=canvas.onerror=canvas.onloadeddata=null;canvas.removeAttribute('src');canvas.load()}
+        draw(p){
+            const reveal=ease((p-.245)/.11),night=ease((p-.55)/.105);
+            const layers=[];
+            function sample(start,t,alpha){
+                if(alpha<=0)return;
+                const n=start+clamp(t)*71,i=Math.floor(n),u=n-i;
+                layers.push([i,alpha*(1-u)]);
+                if(u>0)layers.push([i+1,alpha*u]);
+            }
+            sample(0,(p-.245)/.41,1-night);
+            sample(72,(p-.55)/.45,night);
+            const ready=prepare(layers);
+            if(reveal>0 && !ready)return false;
+            const position=Math.min(1,p/.355);
+            if(depth && last!==position){depth.draw(position);last=position}
+            if(reveal>0)render(layers);
+            canvas.style.opacity=String(reveal);
+            return true;
+        },
+        dispose(){
+            disposed=true;controller.abort();depth?.dispose();front.hidden=true;
+            canvas.style.opacity='0';for(const img of cache.values())img.close();
+        }
     };
     setLive(true);
     progress=target;
@@ -313,7 +383,6 @@ new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
     if (onScreen) {
         readTarget();
-        progress = target;
         requestDraw();
     } else {
         previousTime = 0;
