@@ -51,6 +51,18 @@
   next.onclick = () => show(index+1);
   close.onclick = () => viewer.close();
   viewer.onkeydown = e => {
+    // Native modal dialogs can let Tab reach the browser toolbar at either end.
+    // Keep Escape and browser shortcuts native, including focus return on close.
+    if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.defaultPrevented) {
+      const controls = [close, prev, next].filter(button => !button.hidden && !button.disabled);
+      const current = controls.indexOf(document.activeElement);
+      const step = e.shiftKey ? -1 : 1;
+      const target = current < 0 ? (e.shiftKey ? controls.length - 1 : 0)
+        : (current + step + controls.length) % controls.length;
+      e.preventDefault();
+      controls[target].focus({preventScroll:true});
+      return;
+    }
     if(e.key==='ArrowLeft') prev.click();
     if(e.key==='ArrowRight') next.click();
   };
