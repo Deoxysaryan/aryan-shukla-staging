@@ -1736,8 +1736,11 @@ grid-column: auto;
 }
 #app.gp-v1 .gp-journey-frame>img{transition:none!important;animation:none!important}
 #app .gp-project-filters button::before{display:none}
-#globalNav.nav-over-action:not(:focus-within):not(:has(.services-menu.open)){transition-duration:0s}
-#globalNav:is(.nav-away,.nav-over-action):not(:focus-within):not(:has(.services-menu.open)){translate:0 calc(-100% - 3rem)}
+/* Preserve the systems section's bottom padding above the gallery. */
+#app .gp-pool-systems + .gp-section {margin-top:0}
+#globalNav.nav-over-action{transition-duration:0s}
+#globalNav.nav-over-action,
+#globalNav.nav-away:not(:focus-within):not(:has(.services-menu.open)){translate:0 calc(-100% - 3rem)}
 @media(prefers-reduced-motion:reduce){#globalNav{transition:none}}
 #app :is(a,button,input,textarea,select):focus-visible{scroll-margin-top:var(--header-space,112px)}
 #app .gp-journey.is-scroll-story .gp-journey-chapter{scroll-margin-block-start:30svh}
@@ -4318,7 +4321,9 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     if (!servicesRoutes.includes(current)) return;
                     const action = app.querySelector('.spa-page.is-active .gp-service-buyer-action');
                     const bounds = action?.getBoundingClientRect();
-                    nav.classList.toggle('nav-over-action', !!bounds && bounds.bottom > 0 && bounds.top < headerSpace);
+                    const overlap = !!bounds && bounds.bottom > 0 && bounds.top < headerSpace;
+                    if (overlap && desktopServices.classList.contains('open')) setDesktopServices(false);
+                    nav.classList.toggle('nav-over-action', overlap);
                 }
                 const measureHeader = () => {
                     headerSpace = nav.offsetTop + nav.offsetHeight + 10;
@@ -4328,7 +4333,19 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 measureHeader();
                 new ResizeObserver(measureHeader).observe(nav);
                 window.addEventListener('resize', protectServiceAction);
-                nav.addEventListener('focusin', () => nav.classList.remove('nav-away'));
+                // A previous menu click can leave focus in the header during wheel scrolling.
+                // When keyboard navigation resumes, make room for both the header and the CTA.
+                function revealFocusedNav() {
+                    if (nav.classList.contains('nav-over-action')) {
+                        const action = app.querySelector('.spa-page.is-active .gp-service-buyer-action');
+                        if (action) window.scrollBy({top:Math.floor(action.getBoundingClientRect().top - headerSpace) - 1, behavior:'instant'});
+                    }
+                    nav.classList.remove('nav-away', 'nav-over-action');
+                }
+                nav.addEventListener('focusin', revealFocusedNav);
+                nav.addEventListener('keydown', event => {
+                    if (event.key === 'Enter' || event.key === ' ') revealFocusedNav();
+                });
                 if ('IntersectionObserver' in window) {
                     const warmup = new IntersectionObserver(entries => {
                         for (const entry of entries) {
