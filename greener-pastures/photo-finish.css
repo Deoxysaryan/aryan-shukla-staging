@@ -1,0 +1,70 @@
+/* Keep the underlying photograph intact. Use a small high-pass correction
+   on the final rendered image, not on lettering, logos or the WebGL canvas. */
+#app img[data-photo-master],#app img.gp-home-numbers-photo,.gp-viewer img {
+ filter:contrast(1.045) saturate(1.035);
+}
+@supports (filter:url("#gp-photo-detail")){
+ #app img[data-photo-master]:not(.gp-home-numbers-photo),.gp-viewer img {
+  filter:url("#gp-photo-detail") contrast(1.04) saturate(1.035);
+ }
+}
+#app .gp-home-practice .gp-photo-frame img {object-position:50% 48%}
+#app [data-photo-size="card"] {--gp-photo-selected:var(--gp-photo-medium)}
+#app [data-photo-size="wide"] {--gp-photo-selected:var(--gp-photo-full)}
+@media(min-resolution:2dppx){
+ #app [data-photo-size="card"] {--gp-photo-selected:var(--gp-photo-full)}
+}
+#app .gp-home-practice .gp-photo-frame img {filter:brightness(1.09) contrast(1.03)}
+#app .gp-home-numbers img.gp-home-numbers-photo {height:100%;width:100%;object-fit:cover}
+#app .gp-home-practice .gp-photo-frame img {filter:brightness(1.12) saturate(.94)}
+
+/* One upright display face and one supporting text face. */
+:root{
+ --gp-title:clamp(2.95rem,5.35vw,4.75rem);
+ --gp-section:clamp(2.3rem,3.82vw,3.5rem);
+ --gp-subhead:clamp(1.8rem,2.56vw,2.45rem);
+ --gp-text:clamp(1rem,1.18vw,1.125rem);
+ --gp-heading-font:"Instrument Serif",Georgia,serif;
+}
+#app.gp-v1 .spa-page .page-source h1,
+#app.gp-v1 .spa-page .page-source .gp-video-caption h1,
+#app .gp-home-practice h2,#app .gp-journey-lead h2 {
+ font:400 var(--gp-title)/1.03 var(--gp-heading-font)!important;letter-spacing:-.024em!important
+}
+#app.gp-v1 .spa-page .page-source .gp-video-caption h1 {width:14ch;max-width:100%;margin:.25em 0 .32em}
+#app.gp-v1 .spa-page .page-source :is(h2,.gp-home-practice h2,.gp-journey-lead h2,.case-study-heading,.gp-clients-heading),
+#app #courtyardExperience ~ .gp-home-practice h2,#app #courtyardExperience ~ .gp-service-story .gp-journey-lead h2 {
+ font:400 var(--gp-section)/1.08 var(--gp-heading-font)!important;letter-spacing:-.018em!important;text-transform:none!important
+}
+#app.gp-v1 .spa-page .page-source :is(h1,h2) em {font:inherit!important;color:inherit;letter-spacing:inherit}
+#app.gp-v1 .spa-page .page-source :is(.gp-journey-copy h3,.case-study-step-title,.case-study-stat-number,.gp-project-cards h4,.gp-case-photo figcaption strong,div.font-display-xl,.gp-projects-intro h2,.gp-contact-form-card h2,.gp-contact-details h2,.gp-contact-faq h2){
+ font:400 var(--gp-subhead)/1.14 var(--gp-heading-font)!important;letter-spacing:-.012em!important
+}
+#app.gp-v1 .spa-page .page-source :is(p.font-editorial-italic,div.font-editorial-italic,p.font-body-lg,.gp-journey-copy p,.gp-journey-lead p,.case-study-intro,.case-study-copy p,.gp-video-caption p:not(.gp-home-proof),.case-study-step-copy) {
+ font:400 var(--gp-text)/1.58 Inter,sans-serif!important;letter-spacing:0!important;text-transform:none
+}
+#app.gp-v1 .page-source .case-study-step-number{font:600 .9rem/1.4 Inter,sans-serif;letter-spacing:.06em;color:#49644e}
+#app.gp-v1 .gp-home-numbers-list dd {font:400 var(--gp-title)/1 var(--gp-heading-font);letter-spacing:-.02em}
+#app .gp-home-numbers .gp-home-numbers-list dt {font:500 clamp(.84rem,1.15vw,1.05rem)/1.4 Inter,sans-serif}
+#app.gp-v1 .gp-home-numbers .gp-home-evidence-inner {padding-block:clamp(3.5rem,6.6vw,6rem)}
+#app .gp-home-numbers .gp-home-numbers-list {margin-top:clamp(3rem,6.4vw,6rem)}
+#app .gp-home-numbers::after{background:linear-gradient(0deg,#031911dd,transparent 85%),linear-gradient(90deg,#06181290,transparent 88%)}
+#app.gp-v1 .gp-home-practice .gp-feature-pair h2{max-width:17ch}
+#app.gp-v1 .gp-clients-intro{background:linear-gradient(#05191155,#061a15cc),url(assets/portfolio/hotel-entrance.jpg) center 52%/cover}
+#app .gp-journey-frame img[src*="portfolio/"],#app .gp-journey-figure img[src*="portfolio/"] {filter:contrast(1.045) saturate(1.04)}
+#app .gp-video-hero #heroVideo {object-position:54% 50%;filter:brightness(1.07)}
+#app .gp-video-hero::after{background:linear-gradient(90deg,#031411ad,rgba(6,23,18,.35) 39%,transparent 70%),linear-gradient(0deg,#03160fc9,transparent 39%)}
+#app #courtyardExperience .courtyard-copy h1 {font-size:var(--gp-title)!important;line-height:1.02!important}
+#app #courtyardExperience .courtyard-chapter h2 {font-size:var(--gp-section)!important;line-height:1.06!important}
+@media(max-width:680px) {
+ #app.gp-v1 .spa-page .page-source .gp-video-hero {min-height:610px;height:91svh}
+ #app.gp-v1 .gp-video-caption{padding-top:2rem}
+ #app.gp-v1 .spa-page .page-source .gp-video-caption h1 {font-size:clamp(2.85rem,12.2vw,3.35rem)!important;width:12ch}
+ #app .gp-video-hero::after{background:linear-gradient(0deg,#041812ed,#04181255 74%,transparent),linear-gradient(90deg,#051b1577,transparent)}
+ #app .gp-video-hero #heroVideo {object-position:57% 50%}
+ #app .gp-home-numbers .gp-home-numbers-list dt {font-size:.8rem}
+ #app .gp-home-numbers .gp-home-numbers-list dd {font-size:2.8rem}
+}
+@media(max-height:550px){
+ #app #courtyardExperience .courtyard-copy h1,#app #courtyardExperience .courtyard-chapter h2{font-size:2.2rem!important}
+}

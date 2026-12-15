@@ -3,9 +3,9 @@
   const viewer = document.createElement('dialog');
   viewer.className = 'gp-viewer';
   viewer.setAttribute('aria-label', 'Project photography');
-  viewer.innerHTML = `<header><span></span><button type="button" aria-label="Close photograph" autofocus>×</button></header>
-    <img alt=""><footer><button type="button" aria-label="Previous photograph">←</button>
-    <p aria-live="polite"></p><button type="button" aria-label="Next photograph">→</button></footer>`;
+  viewer.innerHTML = `<header><span></span><button type="button" aria-label="Close photograph" autofocus><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
+    <img alt=""><footer><button type="button" aria-label="Previous photograph"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+    <p aria-live="polite"></p><button type="button" aria-label="Next photograph"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button></footer>`;
   document.body.append(viewer);
   const photo = viewer.querySelector('img');
   const [close, prev, next] = viewer.querySelectorAll('button');
@@ -36,7 +36,14 @@
       button.setAttribute('aria-haspopup','dialog');
       button.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>';
       img.parentElement.classList.add('gp-photo-open');
-      img.after(button);
+      const cover = group.closest('[data-page]').querySelector('.gp-hero-archive');
+      if (cover && i===0) {
+        cover.append(button);
+        button.classList.add('gp-cover-open');
+        img.closest('figure').hidden=true;
+        if(images.length===1) group.hidden=true;
+        else group.classList.add('gp-solo');
+      } else img.after(button);
       button.onclick = () => { list=images; show(i); viewer.showModal() };
     });
   }

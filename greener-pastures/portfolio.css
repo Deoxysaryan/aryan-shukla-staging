@@ -1,0 +1,117 @@
+/* Main portfolio only. Keep the independent courtyard renderer isolated. */
+:root {--folio-serif:"Instrument Serif",Georgia,serif;--folio-ivory:#faf8ef;--folio-ink:#102f23;--folio-green:#406049}
+#app.gp-v1 .spa-page .page-source :is(h1,h2,.case-study-heading,.case-study-step-title) {
+ font-family:var(--folio-serif)!important;font-weight:400!important;letter-spacing:-.029em!important;text-transform:none!important;font-style:normal; text-wrap:balance
+}
+#app.gp-v1 .spa-page .page-source h1{font-size:clamp(3.75rem,8vw,8.25rem)!important;line-height:.97!important;hyphens:none;word-break:normal}
+#app.gp-v1 .page-source h1 small{font:500 .16em/1.4 Inter,sans-serif;letter-spacing:.1em;vertical-align:top;display:inline-block;margin-top:.65em;color:#496546}
+#app.gp-v1 .page-source :is(h1,h2) em{font-family:var(--folio-serif);font-style:italic;color:var(--folio-green)}
+#app.gp-v1 .page-source .gp-video-hero {height:96svh;min-height:680px;max-height:1100px;isolation:isolate;align-items:center}
+#app .gp-video-hero .absolute.inset-0>video~div {display:none}
+#app .gp-video-hero::after {background:linear-gradient(90deg,rgba(4,17,16,.68),rgba(6,23,18,.42) 34%,transparent 76%),linear-gradient(0deg,rgba(4,21,14,.86),transparent 42%)}
+#app.gp-v1 .gp-video-caption {padding:4.5rem 0 0;margin:auto;width:min(86%,92rem)}
+#app.gp-v1 .page-source .gp-video-caption h1{font-size:clamp(5rem,min(9.7vw,15.8svh),11rem)!important;line-height:.89!important;width:auto;max-width:100%;margin:.17em 0 .24em;letter-spacing:-.032em!important;color:#fffcf0}
+#app.gp-v1 .gp-video-caption h1 em{display:block;color:#e4eac9}
+#app.gp-v1 .gp-video-caption .gp-home-proof{font-size:.69rem;letter-spacing:.19em;text-transform:uppercase;color:#ffffed}
+#app.gp-v1 .gp-video-caption p:not(.gp-home-proof){font:400 clamp(1rem,1.28vw,1.29rem)/1.52 Inter,sans-serif;max-width:39ch;margin-bottom:1.4rem;text-wrap:pretty;color:#fffef4}
+#app .gp-video-caption .gp-home-actions{gap:.8rem}
+#app .gp-video-caption .gp-home-actions a{min-height:50px;padding:.75rem 1.42rem;font-size:.93rem}
+#app .gp-video-caption .gp-home-actions a+ a{background:#0e251b54;border-color:#fffcf0a6;backdrop-filter:blur(7px)}
+#app .gp-video-caption .gp-home-actions a+ a:hover{background:#123225}
+#app.gp-v1 .gp-hero-scroll {inset: auto auto 2rem 7%;background:none;border:0;padding:0;letter-spacing:.14em;text-transform:uppercase;font-size:.67rem}
+#app.gp-v1 #heroVideoToggle{inset:auto 7% 2rem auto;background:#041f154d}
+.gp-film {display:flex;align-items:center;gap:1.2rem;color:#fffdf2;position:absolute;z-index:3;right:calc(7% + 66px);bottom:1.3rem}
+.gp-film a:not([hidden]){display:flex;align-items:center;gap:1.05rem;font:400 1.75rem/1.1 var(--folio-serif)}
+.gp-film small{font:500 10px/1.6 Inter,sans-serif;letter-spacing:.15em;display:block;text-transform:uppercase;margin-bottom:4px}
+.gp-film img {width:98px;height:70px;object-fit:cover;border-radius:3px}
+.gp-film button{width:44px;height:44px;border:1px solid #fffcf085;border-radius:50%;font-size:20px}
+.gp-film button:hover{background:#fffcf0;color:#142e20}
+#app.gp-v1 .gp-home-practice {position:relative;isolation:isolate;overflow:hidden;background:var(--folio-ivory);padding:clamp(4rem,8vw,9rem) 7%;border-radius:0;margin:0}
+#app.gp-v1 .gp-home-practice::before,#app .gp-intro:not(.gp-clients-intro)::before {content:"";position:absolute;inset:auto -4rem -7rem auto;width:clamp(15rem,23vw,27rem);aspect-ratio:320/460;pointer-events:none;background:url(frond.svg) center/contain no-repeat;opacity:.18;z-index:-1}
+#app .gp-intro:not(.gp-clients-intro){position:relative;isolation:isolate;overflow:hidden}
+#app .gp-intro:not(.gp-clients-intro)::before{right:2%;bottom:-30%;opacity:.16}
+#app.gp-v1 .gp-home-practice .gp-photo-frame {border-radius:49% 49% .3rem .3rem/40% 40% .3rem .3rem;aspect-ratio:1.12;max-height:670px;position:relative}
+#app.gp-v1 .gp-home-practice .gp-photo-note{display:none}
+#app.gp-v1 .page-source .gp-home-practice h2{font-size:clamp(3.5rem,6vw,6.7rem)!important;line-height:.99!important;max-width:11ch;margin:.1em 0}
+#app.gp-v1 .gp-home-practice .gp-feature-pair {gap:clamp(2rem,7vw,8rem)}
+#app .gp-home-practice .gp-photo-frame img {height:100%;object-fit:cover}
+#app .gp-home-numbers::after{background:linear-gradient(0deg,#071a13ed,#071a1394 45%,#071a1326),linear-gradient(90deg,#071a1380,transparent)}
+#app.gp-v1 .gp-home-numbers .gp-home-evidence-inner{padding-block:clamp(4rem,9vw,10rem) clamp(2rem,5vw,4rem)}
+#app .gp-home-numbers-list {margin-top:clamp(4rem,10vw,10rem)}
+#app .gp-service-story,.gp-about-story{--story-paper:#f4f4e9}
+#app .gp-journey-frame img,#app .gp-service-visual .gp-photo-frame,#app .gp-case-photo-frame {border-radius:.4rem}
+#app .gp-journey-copy p {text-wrap:pretty}
+#app .gp-service-visual figcaption,#app .gp-case-photo figcaption span {font-size:.92rem;line-height:1.55}
+#app .gp-service-opening-grid .gp-service-visual {transform:none}
+#app .gp-service-opening-grid .gp-photo-frame {aspect-ratio:1.3}
+#app .gp-case-photo figcaption strong{font:400 clamp(1.75rem,2.3vw,2.7rem)/1.12 var(--folio-serif)}
+#app .case-study-page .case-study-hero {min-height:clamp(34rem,76svh,52rem);isolation:isolate;background-color:#102b23}
+#app .case-study-page .case-study-hero-content {width:86%;padding-bottom:clamp(3rem,6vw,6rem)}
+#app .case-study-page .case-study-hero-overlay,#app .gp-hero-archive:before {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06170fe8,transparent 75%),linear-gradient(90deg,#06170faa,transparent 84%)}
+#app [data-page=girtara] .gp-hero-archive {background:url(assets/4k/girtara1-1600.webp) center 52%/cover}
+#app [data-page=tajpalace] .gp-hero-archive {background:url(assets/4k/taj-lucknow-1600.webp) center 50%/cover}
+#app .case-study-hero .case-study-location,#app .case-study-hero .case-study-intro{color:#fffdf2}
+#app .case-study-hero .case-study-eyebrow {color:#f4f0d5;letter-spacing:.18em}
+#app .case-study-page .case-study-heading{font-size:clamp(2.65rem,5.2vw,5.55rem)!important;line-height:1!important}
+#app .case-study-step-title{font-size:clamp(1.85rem,2.6vw,2.8rem);line-height:1.05}
+#app .case-study-step-number {font:italic 400 1.6rem/1 var(--folio-serif)}
+#app .gp-clients-intro {background:linear-gradient(#0519116b,#061a15bd),url(assets/4k/fort-barwara-retaining-walls-1600.webp) center 50%/cover;min-height:clamp(26rem,60svh,42rem);width:100%;max-width:none;border-radius:0}
+#app .gp-clients-intro :is(h1,p){color:#fffcef!important}
+#app .gp-clients-rail {background:#123428}
+#app .gp-client-index {font-size:clamp(.8rem,1.3vw,1.2rem);letter-spacing:.055em;line-height:1.6;color:#f6f2de}
+#app .gp-contact-form-card {border-radius:8px}
+#app .gp-contact-faq h3 button {text-align:left}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes folioRise {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ @keyframes folioPhoto {from{clip-path:inset(9% 0 0 0);opacity:.45}to{clip-path:inset(0);opacity:1}}
+ #app .gp-video-caption>*, .gp-film a:not([hidden]),#app .gp-in-view{animation:folioRise .75s cubic-bezier(.19,.72,.19,1) backwards}
+ #app .gp-video-caption h1 {animation-delay:.06s}
+ #app .gp-video-caption h1+p {animation-delay:.13s}
+ #app .gp-home-actions {animation-delay:.2s}
+ #app .gp-in-view:is(.gp-photo-frame,.gp-case-photo,.gp-service-visual) {animation:folioPhoto .85s ease-out}
+ #app .gp-home-numbers-list.gp-in-view>div{animation:folioRise .8s both}
+ #app .gp-home-numbers-list.gp-in-view>div:nth-child(2){animation-delay:.1s}
+ #app .gp-home-numbers-list.gp-in-view>div:nth-child(3){animation-delay:.2s}
+}
+@media (max-width:900px){
+ #app.gp-v1 .page-source .gp-video-caption h1{font-size:clamp(4.45rem,13vw,6.75rem)!important}
+ #app .gp-film img{width:70px;height:54px}
+ #app .gp-film{bottom:1.7rem}
+ #app .gp-film a:not([hidden]){font-size:1.4rem}
+}
+@media(max-width:680px){
+ #app.gp-v1 .page-source .gp-video-hero{height:96svh;min-height:650px;max-height:920px}
+ #app.gp-v1 .gp-video-caption{width:89%;padding:0;margin-block:auto}
+ #app.gp-v1 .page-source .gp-video-caption h1{font-size:clamp(4.15rem,18vw,6rem)!important;line-height:.94!important;margin:.3em 0}
+ #app .gp-video-hero::after{background:linear-gradient(0deg,#061b13ef,rgba(4,16,12,.28) 74%,#071e1833),linear-gradient(90deg,#091e1855,transparent)}
+ #app.gp-v1 .gp-video-caption .gp-home-proof{font-size:.6rem;letter-spacing:.145em}
+ #app.gp-v1 .gp-video-caption p:not(.gp-home-proof){font-size:1rem;max-width:33ch}
+ #app.gp-v1 .gp-video-caption .gp-home-actions {gap:.5rem}
+ #app.gp-v1 .gp-video-caption .gp-home-actions a {font-size:clamp(.76rem,3.3vw,.9rem);padding:.65rem 3.3vw;gap:.35rem;min-height:46px}
+ #app.gp-v1 .gp-hero-scroll{display:none}
+ #app.gp-v1 #heroVideoToggle{right:5.5%;bottom:1.45rem}
+ #app.gp-v1 .gp-film {left:5.5%;right:calc(5.5% + 51px);bottom:1.45rem;gap:.25rem;justify-content:space-between;min-height:44px}
+ #app.gp-v1 .gp-film a:not([hidden]){gap:.7rem;font-size:clamp(1.08rem,5vw,1.45rem);min-height:44px}
+ #app.gp-v1 .gp-film small{font-size:.54rem;letter-spacing:.1em}
+ #app.gp-v1 .gp-film button{flex:none}
+ #app.gp-v1 .gp-film img{width:48px;height:44px}
+ #app .gp-home-practice::before,#app .gp-intro:not(.gp-clients-intro)::before {opacity:.1}
+ #app .gp-intro:not(.gp-clients-intro)::before {right:-6rem}
+ #app.gp-v1 .gp-home-practice {padding-inline:6%}
+ #app .gp-home-numbers-list {margin-top:3rem}
+ #app.gp-v1 .spa-page .page-source h1{font-size:clamp(3.22rem,13.5vw,5.4rem)!important}
+}
+@media(max-width:360px){#app.gp-v1 .gp-film img{display:none}}
+#app .gp-hero-archive button.gp-cover-open {inset:auto 4% 1.1rem auto;width:48px;height:48px;z-index:4;padding:4px;justify-content:center;align-items:center}
+#app .gp-case-photo-grid[hidden],#app .gp-case-photo[hidden]{display:none!important}
+#app .gp-case-photo-grid.gp-solo {grid-template-columns:1fr;max-width:54rem}
+#app .gp-service-opening-copy .gp-craft,#app .gp-water-opening .gp-craft{display:inline-block;vertical-align:middle;margin-inline-end:.75rem}
+#app .gp-service-opening-copy :is(p,div).font-editorial-italic{font-style:italic}
+#app .gp-film button{display:grid;place-items:center}
+#app .gp-film a svg{font-size:.72em}
+#app .gp-film img{object-position:center}
+#app .gp-video-hero .gp-home-proof{max-width:none}
+@media(max-width:680px){
+ #app.gp-v1 .spa-page .page-source .gp-video-caption h1{font-size:clamp(3.95rem,18.2vw,6.25rem)!important}
+ #app .gp-hero-archive .case-study-hero-content{padding-bottom:5rem}
+}
