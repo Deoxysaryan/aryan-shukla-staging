@@ -4008,10 +4008,11 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                             showPlaybackState();
                         }
                     }
-                    if (heroVideo.canPlayType('application/vnd.apple.mpegurl')) {
+                    const supportsBuffer = window.MediaSource && MediaSource.isTypeSupported(mime);
+                    if (!supportsBuffer && heroVideo.canPlayType('application/vnd.apple.mpegurl')) {
                         heroVideo.addEventListener('error',assemble,{once:true});
                         heroVideo.src=base+'banner.m3u8';
-                    } else if (window.MediaSource && MediaSource.isTypeSupported(mime)) {
+                    } else if (supportsBuffer) {
                         const media=new MediaSource();
                         media.addEventListener('sourceopen',async()=>{
                             try {
