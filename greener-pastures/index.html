@@ -1679,6 +1679,7 @@ grid-column: auto;
 #app.gp-v1 .gp-film{right:7%}
 @media(max-width:767px){#app.gp-v1 .gp-film{right:5.5%}}
 #app .gp-home-clients.has-logo-motion.is-logo-visible .gp-home-client-track{animation-play-state:running}
+@media(min-width:1051px){#filmStill ~ div{display:none}#filmStill ~ div:last-child{display:block;background:linear-gradient(90deg,rgba(4,24,18,.69),rgba(4,24,18,.36) 35%,transparent 70%)}}
 #filmStill[hidden]{display:none!important}
 #app.gp-v1 .gp-film-window video#heroVideo{width:100%;height:100%;object-fit:contain!important;object-position:center;filter:none!important;transform:none!important}
 @media(max-width:1050px),(orientation:portrait){
@@ -3116,14 +3117,14 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 
                 // Desktop UHD rendition. Safari plays HLS, other browsers append the same packets.
                 function loadBanner() {
-                    if (navigator.maxTouchPoints || matchMedia('(max-width: 1050px)').matches) {
+                    if (matchMedia('(max-width: 1050px)').matches) {
                         const network = navigator.connection;
                         const slow = network?.saveData || /2g|3g/.test(network?.effectiveType) ||
                             (network?.downlink > 0 && network.downlink < 7);
                         playMobileSource(slow && document.documentElement.dataset.photoQuality !== '4k');
                         return true;
                     }
-                    const base = 'assets/film-uhd/';
+                    const base = 'assets/film-desktop-v2/';
                     const parts = ['init.mp4', ...Array.from({length:8},(_,i)=>'shot'+i+'.m4s')];
                     const mime = 'video/mp4; codecs="avc1.640033, mp4a.40.2"';
                     const read = async file => {
