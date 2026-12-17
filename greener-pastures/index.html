@@ -1863,6 +1863,28 @@ body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortc
 }
 #app.gp-v1 [data-page="hardscape"] .gp-feature-pair p:last-child { margin-bottom:0 }
 </style>
+<style>
+.services-dropdown a[data-route],#mobileDrawer a:is([href="#hardscape"],[href="#softscape"],[href="#irrigation"],[href="#pools"]) { text-transform:none }
+#app .project-stories {max-width:76rem;margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,5vw,4.5rem)}
+#app .project-story {min-width:0;margin:0}
+#app .project-story:first-child {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+#app .project-story .project-work-photo {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:1rem;margin:0}
+#app .project-story-caption {padding-top:1rem}
+#app .project-story-caption h3 {margin:0 0 .45rem}
+#app .project-story-caption p {margin:0;max-width:49ch;line-height:1.55}
+#app .project-story:first-child .project-story-caption {padding:0}
+#app .gp-client-index {grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.25rem,3vw,2.5rem)}
+#app .gp-client-index li {display:flex;flex-direction:column;align-items:stretch;gap:.6rem}
+#app .client-mark {display:grid;place-items:center;background:white;border-radius:.75rem;height:clamp(5rem,8vw,7rem);padding:.75rem}
+#app .client-mark img {display:block;width:auto;height:auto;max-width:min(100%,8.5rem);max-height:100%;object-fit:contain}
+#app .client-mark img[src$=".jpg"],#app .client-mark img[src$="jubilant-life-sciences.png"] {max-height:3.1rem}
+@media(max-width:700px){
+ #app .project-stories,#app .project-story:first-child {display:block}
+ #app .project-story + .project-story {margin-top:2.15rem}
+ #app .project-story:first-child .project-story-caption {padding-top:1rem}
+ #app .gp-client-index {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
 </head>
 
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
@@ -1889,9 +1911,9 @@ body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortc
                     <button type="button" class="services-trigger" aria-expanded="false" aria-controls="desktopServices">SERVICES <span
                             class="material-symbols-outlined" aria-hidden="true">expand_more</span></button>
                     <div id="desktopServices" class="services-dropdown" inert>
-                        <a data-route="hardscape" href="#hardscape">HARDSCAPE</a>
-                        <a data-route="softscape" href="#softscape">SOFTSCAPE</a>
-                        <a data-route="irrigation" href="#irrigation">IRRIGATION</a>
+                        <a data-route="hardscape" href="#hardscape">Hardscape</a>
+                        <a data-route="softscape" href="#softscape">Softscape</a>
+                        <a data-route="irrigation" href="#irrigation">Irrigation</a>
                         <a data-route="pools" href="#pools">Pools &amp; Water Bodies</a>
                     </div>
                 </div>
@@ -1913,9 +1935,9 @@ body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortc
                 <button class="mobile-services-toggle" type="button" aria-expanded="false" aria-controls="mobileServices">SERVICES <span
                         class="material-symbols-outlined" aria-hidden="true">expand_more</span></button>
                 <div id="mobileServices" class="mobile-services-list" inert hidden>
-                    <a data-route="hardscape" href="#hardscape">HARDSCAPE</a>
-                    <a data-route="softscape" href="#softscape">SOFTSCAPE</a>
-                    <a data-route="irrigation" href="#irrigation">IRRIGATION</a>
+                    <a data-route="hardscape" href="#hardscape">Hardscape</a>
+                    <a data-route="softscape" href="#softscape">Softscape</a>
+                    <a data-route="irrigation" href="#irrigation">Irrigation</a>
                     <a data-route="pools" href="#pools">Pools &amp; Water Bodies</a>
                 </div>
                 <a data-route="clients" href="#clients">CLIENTS</a>
@@ -2250,7 +2272,7 @@ Greener Pastures has worked in landscape construction since 2005. We bring civil
                     class="gp-intro gp-service-intro gp-service-photo-opening min-h-screen bg-surface flex flex-col justify-end px-margin-mobile md:px-gutter pb-24 pt-48 relative overflow-hidden">
                     <div class="gp-service-opening-grid">
                         <div class="gp-service-opening-copy z-10 relative">
-                            <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-8"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 31Q14 17 28 8 M10 25C5 14 15 6 31 4c-1 14-6 25-21 21Z M17 18l1-7 M21 15l7-1 M13 22l9-1"/></svg>Services</p>
+                            <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-8">Services</p>
                             <h1
                                 class="font-display-xl text-display-xl text-primary uppercase tracking-tighter break-words max-w-5xl">
                                 Softscape</h1>
@@ -2391,7 +2413,7 @@ Greener Pastures has worked in landscape construction since 2005. We bring civil
                         class="gp-intro gp-service-intro gp-service-photo-opening min-h-screen bg-surface flex flex-col justify-end pb-32 pt-40 px-margin-mobile md:px-gutter rounded-t-section-radius relative overflow-hidden">
                         <div class="gp-service-opening-grid">
                             <div class="gp-service-opening-copy relative z-10">
-                                <span class="font-eyebrow text-eyebrow text-secondary uppercase block mb-8"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14 18 5l16 9-16 9z M2 14v6l16 10 16-10v-6 M18 23v7 M10 10l16 9v6 M10 19l16-9 M18 14v4"/></svg>Services</span>
+                                <span class="font-eyebrow text-eyebrow text-secondary uppercase block mb-8">Services</span>
                                 <h1
                                     class="font-display-xl text-display-xl text-primary uppercase md:text-display-xl text-headline-lg-mobile leading-none">
                                     Hardscape
@@ -2448,7 +2470,7 @@ Greener Pastures has worked in landscape construction since 2005. We bring civil
                     class="gp-intro gp-service-intro gp-service-photo-opening min-h-screen bg-surface flex flex-col justify-end px-margin-mobile md:px-gutter pb-24 pt-48 relative overflow-hidden">
                     <div class="gp-service-opening-grid">
                         <div class="gp-service-opening-copy z-10 relative">
-                            <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-8"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 30h6l-1-9h-4z M13 21h10v-3H13z M18 15V6 M15 15Q10 5 3 13 M21 15Q26 5 33 13 M3 16v2m5-4v2m20-2v2m5 0v2 M9 30h18"/></svg>Services</p>
+                            <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-8">Services</p>
                             <h1
                                 class="font-display-xl text-display-xl text-primary uppercase tracking-tighter break-words max-w-5xl">
                                 Irrigation</h1>
@@ -2608,7 +2630,7 @@ Greener Pastures has worked in landscape construction since 2005. We bring civil
 
                     <section class="gp-water-opening w-full max-w-max-width mx-auto px-margin-mobile md:px-gutter pb-32">
                         <div class="mb-8">
-                            <span class="font-eyebrow text-eyebrow text-secondary"><svg class="gp-craft" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21V7a3 3 0 0 1 6 0 M21 21V7a3 3 0 0 1 6 0 M9 12h12M9 17h12 M2 24q4-4 8 0t8 0 8 0 8 0 M2 30q4-4 8 0t8 0 8 0 8 0"/></svg>Services</span>
+                            <span class="font-eyebrow text-eyebrow text-secondary">Services</span>
                         </div>
                         <h1
                             class="font-display-xl text-display-xl text-primary mb-12 uppercase break-words hyphens-auto">
@@ -2804,23 +2826,7 @@ Greener Pastures has worked in landscape construction since 2005. We bring civil
 
                     <section
                         class="gp-section gp-project-work-summary bg-sage py-24 px-margin-mobile md:px-gutter rounded-t-[5rem] relative z-30">
-                        <div
-                            class="max-w-max-width mx-auto flex flex-col md:flex-row justify-around items-center gap-12 text-center gp-portfolio-work">
-                            <div class="fade-up">
-                                <img class="project-work-photo" loading="lazy" src="project-photographs/fort-grounds.webp" alt="Fort and terraces across the hillside"><h3>Challenging sites</h3>
-                                <div class="font-eyebrow text-eyebrow text-secondary tracking-widest uppercase">At Six Senses Fort Barwara, steps and terraces connect gardens across more than 20 metres of changing ground.</div>
-                            </div>
-                            <div class="w-px h-24 bg-primary/20 hidden md:block"></div>
-                            <div class="fade-up" style="transition-delay: 100ms;">
-                                <img class="project-work-photo" loading="lazy" src="project-photographs/estate-path.webp" alt="Patterned stone path between planted borders"><h3>Landscape packages</h3>
-                                <div class="font-eyebrow text-eyebrow text-secondary tracking-widest uppercase">At Girtara, the stone paths follow the geometry of the planting beds. The inlay was set out from a centre line so the pattern stayed true along the walk.</div>
-                            </div>
-                            <div class="w-px h-24 bg-primary/20 hidden md:block"></div>
-                            <div class="fade-up" style="transition-delay: 200ms;">
-                                <img class="project-work-photo" loading="lazy" src="project-photographs/inlay-team.webp" alt="Crew setting a stone inlay pattern together"><h3>Trade coordination</h3>
-                                <div class="font-eyebrow text-eyebrow text-secondary tracking-widest uppercase">Here the stone team fits a patterned inlay. Each piece has to meet the next cleanly before the paving can be fixed and finished.</div>
-                            </div>
-                        </div>
+                        <div class="project-stories"><article class="project-story"><img class="project-work-photo" loading="lazy" src="project-photographs/fort-grounds.webp" alt="Fort and terraces across the hillside"><div class="project-story-caption"><h3>Challenging sites</h3><p>At Six Senses Fort Barwara, steps and terraces connect gardens across more than 20 metres of changing ground.</p></div></article><article class="project-story"><img class="project-work-photo" loading="lazy" src="project-photographs/estate-path.webp" alt="Patterned stone path between planted borders"><div class="project-story-caption"><h3>Landscape packages</h3><p>At Girtara, the stone paths follow the geometry of the planting beds. The inlay was set out from a centre line so the pattern stayed true along the walk.</p></div></article><article class="project-story"><img class="project-work-photo" loading="lazy" src="project-photographs/inlay-team.webp" alt="Crew setting a stone inlay pattern together"><div class="project-story-caption"><h3>Trade coordination</h3><p>Here the stone team fits a patterned inlay. Each piece has to meet the next cleanly before the paving can be fixed and finished.</p></div></article></div>
                     </section>
 
 
@@ -2841,22 +2847,22 @@ Greener Pastures has worked in landscape construction since 2005. We bring civil
                     <div class="max-w-max-width mx-auto">
                         <h2 id="selected-clients" class="gp-clients-heading" data-cms-ignore>Selected clients</h2>
                         <ul class="gp-client-index" role="list" aria-labelledby="selected-clients">
-                            <li><span data-cms-key="clients::text::3">RADISSON</span></li>
-                            <li><span data-cms-key="clients::text::5">ALSTOM</span></li>
-                            <li><span data-cms-key="clients::text::7">TECH MAHINDRA</span></li>
-                            <li><span data-cms-key="clients::text::9">STERLING HOLIDAY</span></li>
-                            <li><span data-cms-key="clients::text::11">COUNTRY INN &amp; SUITES</span></li>
-                            <li><span data-cms-key="clients::text::13">COCA-COLA</span></li>
-                            <li><span data-cms-key="clients::text::27">RITZ RESORT</span></li>
-                            <li><span data-cms-key="clients::text::29">ESPIRE GROUP</span></li>
-                            <li>
+                            <li><span class="client-mark"><img src="assets/clients/radisson.svg" alt="" loading="lazy" decoding="async"></span><span data-cms-key="clients::text::3">RADISSON</span></li>
+                            <li><span class="client-mark"><img src="assets/clients/alstom.svg" alt="" loading="lazy" decoding="async"></span><span data-cms-key="clients::text::5">ALSTOM</span></li>
+                            <li><span class="client-mark"><img src="assets/clients/tech-mahindra.svg" alt="" loading="lazy" decoding="async"></span><span data-cms-key="clients::text::7">TECH MAHINDRA</span></li>
+                            <li><span class="client-mark"><img src="assets/clients/sterling-holidays.png" alt="" loading="lazy" decoding="async"></span><span data-cms-key="clients::text::9">STERLING HOLIDAY</span></li>
+                            <li><span class="client-mark"><img src="assets/clients/country-inn-suites.svg" alt="" loading="lazy" decoding="async"></span><span data-cms-key="clients::text::11">COUNTRY INN &amp; SUITES</span></li>
+                            <li><span class="client-mark"><img src="assets/clients/coca-cola.svg" alt="" loading="lazy" decoding="async"></span><span data-cms-key="clients::text::13">COCA-COLA</span></li>
+                            <li><span class="client-mark"><img src="assets/clients/ritz-resort.jpg" alt="" loading="lazy" decoding="async"></span><span data-cms-key="clients::text::27">RITZ RESORT</span></li>
+                            <li><span class="client-mark"><img src="assets/clients/espire-group.jpg" alt="" loading="lazy" decoding="async"></span><span data-cms-key="clients::text::29">ESPIRE GROUP</span></li>
+                            <li><span class="client-mark"><img src="assets/clients/six-senses.svg" alt="" loading="lazy" decoding="async"></span>
 
                                     <span data-cms-key="clients::text::31">SIX SENSES</span>
 
                             </li>
-                            <li><span data-cms-key="clients::text::33">WIPRO TECHNOLOGIES</span></li>
-                            <li><span data-cms-key="clients::text::35">JUBILANT LIFE SCIENCES</span></li>
-                            <li><span data-cms-key="clients::text::37">LOTUS HERBALS</span></li>
+                            <li><span class="client-mark"><img src="assets/clients/wipro.svg" alt="" loading="lazy" decoding="async"></span><span data-cms-key="clients::text::33">WIPRO TECHNOLOGIES</span></li>
+                            <li><span class="client-mark"><img src="assets/clients/jubilant-life-sciences.png" alt="" loading="lazy" decoding="async"></span><span data-cms-key="clients::text::35">JUBILANT LIFE SCIENCES</span></li>
+                            <li><span class="client-mark"><img src="assets/clients/lotus-herbals.jpg" alt="" loading="lazy" decoding="async"></span><span data-cms-key="clients::text::37">LOTUS HERBALS</span></li>
                         </ul>
 
                     </div>
