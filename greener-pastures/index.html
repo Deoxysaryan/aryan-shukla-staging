@@ -2,10 +2,12 @@
 <html lang="en" class="reading-scale scroll-smooth">
 
 <head>
-    <link rel="stylesheet" href="reading-sizes.css?v=1">
     <meta charset="utf-8">
+    <meta name="theme-color" content="#fefae0">
+    <script src="appearance.js?v=1"></script>
+    <link rel="stylesheet" href="appearance.css?v=1">
+    <link rel="stylesheet" href="reading-sizes.css?v=1">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" media="(max-width: 900px)" content="#fefae0">
     <title>Landscape Development Company in India | Greener Pastures</title>
     <meta name="description"
         content="Greener Pastures is a landscape development company based in Noida, India. See how we build paving, planting, irrigation, pools and water features.">
@@ -1648,7 +1650,7 @@ grid-column: auto;
     </style>
     <link rel="stylesheet" href="refinements.css?v=gp-proof-2">
     <link rel="stylesheet" href="images-and-type.css?v=20261214-case-photos">
-    <link rel="stylesheet" href="home-evidence.css?v=1">
+    <link rel="stylesheet" href="home-evidence.css?v=2">
     <script src="home-client-logos.js?v=2" defer></script>
 <script>
     // Staging display restriction. Public assets remain readable.
@@ -1917,6 +1919,14 @@ body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortc
 #app .case-film .project-story-caption{padding:0}
 #app .case-film h2{margin:.3em 0}
 @media(min-width:850px){#app .case-film{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
+#app .gp-water-opening .gp-service-visual{grid-row:auto}
+#app .gp-water-opening .gp-service-opening-copy p + p {margin-top:.75rem}
+#app.gp-v1 .gp-project-work-summary {padding-block-end:calc(var(--section-overlap, 3rem) + 2.25rem)}
+#app .client-project-link{text-decoration:underline;text-underline-offset:.18em;color:inherit}
+#app .office-details {display:grid;gap:1.5rem;align-content:start}
+@media (min-width:1200px){#app .office-details{grid-template-columns:minmax(0,1fr) minmax(14rem,1.15fr)}}
+#app .gp-contact-details .office-details address {line-height:1.55}
+#app .gp-contact-details h2:only-child {margin-bottom:0}
 #app .service-film-frame{margin:0;min-width:0}
 #app .service-film-frame video{display:block;width:100%;height:auto;object-fit:contain;border-radius:1rem}
 @media(max-width:949px){#app [data-page="hardscape"] .gp-feature-pair>.service-film-frame{order:1}}
@@ -1966,6 +1976,7 @@ body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortc
                 <a data-route="clients" href="#clients">CLIENTS</a>
                 <a data-route="projects" href="#projects">PROJECTS</a>
                 <a data-route="contact" href="#contact">CONTACT</a>
+                <label class="appearance-control appearance-nav"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.3" stroke="currentColor" stroke-width="1.4"/><path d="M10 2.7a7.3 7.3 0 0 1 0 14.6z" fill="currentColor"/></svg><span class="appearance-sr">Appearance</span><select data-appearance-choice aria-label="Website appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
             </div>
             <a data-route="contact" class="visit-cta" href="#contact/contact-inquiry" data-anchor="contact-inquiry">Discuss your project</a>
             <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Open navigation"
@@ -1976,6 +1987,7 @@ body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortc
                 <div class="mobile-drawer-head"><span>MENU</span><button id="mobileCloseBtn" type="button"
                         aria-label="Close navigation"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
                 </div>
+                <label class="appearance-control appearance-drawer"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.3" stroke="currentColor" stroke-width="1.4"/><path d="M10 2.7a7.3 7.3 0 0 1 0 14.6z" fill="currentColor"/></svg><span>Appearance</span><select data-appearance-choice aria-label="Website appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
                 <a data-route="home" href="#home">HOME</a>
                 <a data-route="about" href="#about">ABOUT</a>
                 <button class="mobile-services-toggle" type="button" aria-expanded="false" aria-controls="mobileServices">SERVICES <span
@@ -2486,7 +2498,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                 <section class="gp-section irrigation-care bg-sage px-margin-mobile md:px-gutter">
 <div class="max-w-max-width mx-auto"><h2>Care after installation</h2>
 <div><p>We offer annual maintenance contracts for complete irrigation systems. Tell us about the system on your site.</p>
-<a href="#contact" data-route="contact">Enquire about irrigation maintenance</a></div></div>
+<a href="#contact/contact-inquiry" data-route="contact" data-anchor="contact-inquiry">Enquire about irrigation maintenance</a></div></div>
 </section>
 
 
@@ -2499,25 +2511,17 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                 <div class="flex-grow pt-32 md:pt-40">
 
                     <section class="gp-water-opening w-full max-w-max-width mx-auto px-margin-mobile md:px-gutter pb-32">
-                        <div class="mb-8">
-                            <span class="font-eyebrow text-eyebrow text-secondary">Services</span>
-                        </div>
-                        <h1
-                            class="font-display-xl text-display-xl text-primary mb-12 uppercase break-words hyphens-auto">
-                            Pools &amp; Water Bodies
-                        </h1>
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-gutter items-end">
-                            <div class="gp-service-buyer-copy md:col-span-5 pb-8">
-                                <p class="font-editorial-italic text-editorial-italic text-on-surface-variant mb-6">
-                                    Pool construction
-                                </p>
+                        <div class="gp-service-opening-grid">
+                            <div class="gp-service-opening-copy">
+                                <p class="font-eyebrow text-eyebrow uppercase text-secondary mb-8">Services</p>
+                                <h1 class="font-display-xl text-display-xl text-primary mb-6">Pools &amp; Water Bodies</h1>
                                 <p class="font-body-lg text-body-lg text-on-surface-variant">
                                     We build <strong class="gp-emphasis">pools, fountains and water features</strong> from your drawings and specifications.</p>
                                     <p class="font-body-lg text-body-lg text-on-surface-variant">
                                     We coordinate the <strong class="gp-emphasis">pool edges, deck and drainage</strong> so the paving meets the water cleanly.</p>
 
                             </div>
-                            <figure class="gp-service-visual md:col-span-7">
+                            <figure class="gp-service-visual">
                                 <div class="gp-photo-frame gp-photo-frame--wide">
                                     <img alt="Illuminated pool terrace edged by timber decking and planters at dusk" class="w-full object-contain" data-live-photo="night" src="assets/4k/pool-terrace-at-dusk-1600.webp" srcset="assets/4k/pool-terrace-at-dusk-1600.webp 1600w, assets/4k/pool-terrace-at-dusk-3840.webp 3840w" sizes="(min-width: 1440px) 800px, (min-width: 768px) calc(58vw - 72px), calc(100vw - 40px)" width="1600" height="904" loading="lazy" decoding="async" data-photo-master="assets/4k/pool-terrace-at-dusk-3840.webp" />
                                 </div>
@@ -2532,9 +2536,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                             <div class="flex justify-between items-end mb-16">
                                 <h2
                                     class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
-                                    Pools &amp; Water Bodies</h2>
-                                <span class="font-eyebrow text-eyebrow text-secondary hidden md:block">TECHNICAL
-                                    EXPERTISE</span>
+                                    Swimming pools and water features</h2>
                             </div>
                             <div class="field-guide"><figure><video id="stone-cascade" data-service-film="assets/stone-cascade.mp4" width="1920" height="1282" poster="assets/4k/stone-wall-cascades-1600.webp" muted playsinline autoplay loop preload="none" aria-label="Three sheets of water fall from the stone wall into a tiled basin."></video><figcaption><strong>Water in motion</strong> Three sheets of water fall from the stone wall into a tiled basin.</figcaption></figure><div class="field-groups"><section><h3>Spaces for swimming</h3><dl><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 14l12-9 8 4-12 10z M2 14v3l8 5 12-10V9 M6 14l8-6 4 2-8 6z"/></svg>Architectural Pools</dt><dd>Swimming pools with edges, coping and decks built to the approved plans.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 6h20v12H2z M5 10h14M5 14h14"/></svg>Lap Pools</dt><dd>For a lap pool, we set out the long swimming edge and carry that line through the adjoining deck.</dd></div></dl></section><section><h3>Water in the landscape</h3><dl><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 16h18c-1 4-4 5-9 5s-8-1-9-5z M12 16V7m0 4C10 2 4 3 5 9m7 2c2-9 8-8 7-2"/></svg>Fountains</dt><dd>We set the basin and its stone edges around the pipework, lighting and adjoining paving.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 5h8v5h5v5h7 M3 8h4v4q0 2 2 2h3v3q0 2 2 2h7 M2 22q3-2 6 0t6 0 6 0"/></svg>Waterfalls and Cascades</dt><dd>We build the drop and the basin that catches the water, leaving access to service the system.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 12h18M6 10V5l6-3 6 3v5 M6 15v3l6 3 6-3v-3"/></svg>Reflecting Pools</dt><dd>Shallow pools with carefully set levels and edges to create a still surface.</dd></div></dl></section></div></div></div>
 </section>
@@ -2632,7 +2634,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                             <h2 class="font-display-sm font-bold text-display-sm text-primary mb-2 tracking-tighter">
                                 Hotels, resorts and private estates
                             </h2>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">On the grounds of a fort, the first question is how to connect the terraces. On a private estate, it may be how to carry a carved stone to a spot machinery cannot reach. These photographs show the work on site.
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">On the grounds of a fort, the first question is how to connect the terraces. On a private estate, it may be how to carry a carved stone to a spot machinery cannot reach. The project films and photographs below show the work on site.
                             </p>
                         </div>
                     </section>
@@ -2688,7 +2690,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                 class="page-source bg-background text-on-background antialiased selection:bg-sage selection:text-primary">
                 <section class="client-lead" data-cms-ignore>
                     <img src="assets/4k/ranthambore1-1600.webp" srcset="assets/4k/ranthambore1-1600.webp 1600w, assets/4k/ranthambore1-3840.webp 3840w" sizes="(max-width: 900px) 1150px, 100vw" loading="lazy" decoding="async" alt="A stepped water feature framed by the gardens of Fort Barwara">
-<div><h1>Our clients</h1><p>At Six Senses Fort Barwara, stone steps link gardens across more than 20 metres of changing ground. Our clients also include hotel groups and companies with workplace campuses.</p></div>
+<div><h1>Our clients</h1><p>At <a class="client-project-link" href="#projects/fort-barwara" data-route="projects" data-anchor="fort-barwara">Six Senses Fort Barwara</a>, stone steps link gardens across more than 20 metres of changing ground. Our clients also include hotel groups and companies with workplace campuses.</p></div>
                 </section>
 
                 <section class="gp-clients-rail bg-primary text-sage relative z-10">
@@ -2785,7 +2787,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                                     <h2 class="font-editorial-italic text-editorial-italic text-primary mb-8">Contact our Noida office</h2>
 
                                 </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                                <div class="office-details">
 
                                     <div>
                                         <div class="gp-contact-symbol-label"><span class="material-symbols-outlined" aria-hidden="true">location_on</span><span
@@ -2793,7 +2795,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                                         <address class="font-body-md text-body-md text-on-surface not-italic">
 38, First Floor,<br>
                                             Ansal Fortune Arcade,<br />
-                                            Block K, Sector 18 Noida - 201301
+                                            Block K, Sector 18, Noida 201301
                                         </address>
 
                                     </div>
@@ -2861,6 +2863,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 <p>© 2026 Greener Pastures. All rights reserved.</p>
 
 </div>
+<label class="appearance-control appearance-footer"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.3" stroke="currentColor" stroke-width="1.4"/><path d="M10 2.7a7.3 7.3 0 0 1 0 14.6z" fill="currentColor"/></svg><span>Appearance</span><select data-appearance-choice aria-label="Website appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <nav class="footer-legal" aria-label="Website policies">
 <a href="privacy.html">Privacy Policy</a>
 <a href="terms.html">Terms &amp; Conditions</a>
@@ -2946,6 +2949,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 const desktopStory = window.matchMedia('(min-width: 980px) and (min-height: 680px)');
                 const mobileStory = window.matchMedia('(max-width: 759px) and (min-height: 710px)');
                 let storyRequest = 0;
+                const caseAnchors = { girtara: 'girtara', fortbarwara: 'fort-barwara', tajpalace: 'taj-lucknow' };
                 const anchorRoutes = { inquiry: 'pools', 'irrigation-inquiry': 'irrigation', 'contact-inquiry': 'contact' };
                 const emailAddress = 'contact@greenerpastures.co.in';
 
@@ -3289,6 +3293,12 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
 
                 function routeFromHash(focus = false) {
                     const [route, anchor] = location.hash.slice(1).split('/');
+                    if (Object.hasOwn(caseAnchors, route)) {
+                        const destination = caseAnchors[route];
+                        history.replaceState(null, '', '#projects/' + destination);
+                        setActive('projects', { anchor: destination, focus });
+                        return;
+                    }
                     const alias = Object.hasOwn(anchorRoutes, route) ? anchorRoutes[route] : null;
                     setActive(alias || route || 'home', { anchor: alias ? route : anchor, focus });
                 }
@@ -3383,7 +3393,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                             event.preventDefault();
                             closeMobile(true);
                         } else if (event.key === 'Tab') {
-                            const items = [...drawer.querySelectorAll('a[href], button:not(:disabled)')]
+                            const items = [...drawer.querySelectorAll('a[href], button:not(:disabled), select:not(:disabled)')]
                                 .filter(item => !item.closest('[inert]') && item.getClientRects().length);
                             const first = items[0], last = items.at(-1);
                             if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
@@ -3463,6 +3473,14 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     function validBrief() {
                         for (const field of form.querySelectorAll('input[required], textarea[required]')) {
                             field.setCustomValidity(field.value.trim() ? '' : 'Please fill in this field.');
+                        }
+                        const phone = form.elements.namedItem('phone');
+                        if (phone && phone.value.trim()) {
+                            const number = phone.value.trim().replace(/(?:ext\.?|x)\s*\d+$/i, '').trim();
+                            const digits = number.replace(/\D/g, '');
+                            if (!/^\+?[\d\s().-]+$/.test(number) || digits.length < 7 || digits.length > 15) {
+                                phone.setCustomValidity('Enter a phone number with 7 to 15 digits. You can include a country code.');
+                            }
                         }
                         return form.reportValidity();
                     }

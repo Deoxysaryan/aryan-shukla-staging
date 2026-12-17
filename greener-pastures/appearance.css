@@ -1,0 +1,87 @@
+/* This layer precedes the legacy typography and utility layers so the palette
+   can override their colour declarations independently of layout. */
+.appearance-control {display:inline-flex;align-items:center;gap:.4rem;position:relative;color:inherit;font:550 .875rem/1.3 "DM Sans",sans-serif;letter-spacing:0;text-transform:none}
+.appearance-control svg {flex:none}
+.appearance-control select {font:inherit;letter-spacing:0;color:inherit;background:transparent;border:0;border-radius:.3rem;padding:.4rem 1.1rem .4rem .25rem;min-height:44px;cursor:pointer;appearance:none}
+.appearance-control::after {content:"";pointer-events:none;position:absolute;right:.32rem;width:.36rem;height:.36rem;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-.13rem) rotate(45deg)}
+.appearance-control select option {background:Canvas;color:CanvasText}
+.appearance-control select:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.appearance-control .appearance-sr {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.appearance-drawer {display:flex;gap:.6rem;border-bottom:1px solid currentColor}
+.appearance-drawer select {margin-left:auto}
+.appearance-footer {color:#fffbe9}
+@media(max-width:520px) {
+  .appearance-legal {min-width:40px;min-height:44px;justify-content:center}
+  .appearance-legal select {position:absolute;inset:0;width:100%;opacity:0}
+  .appearance-legal::after {display:none}
+  .appearance-legal:focus-within {outline:2px solid currentColor;border-radius:4px}
+}
+/* Keep the compact desktop menu within its pill at tablet landscape sizes. */
+@media(min-width:901px) and (max-width:1150px) {
+  #globalNav .brand-nav img {width:clamp(115px,13vw,150px)}
+  #globalNav .desktop-nav-links {gap:clamp(7px,1vw,12px)}
+  #globalNav .appearance-nav {width:42px;min-height:44px;justify-content:center}
+  .appearance-nav select {position:absolute;inset:0;width:100%;opacity:0}
+  .appearance-nav::after {display:none}
+  .appearance-nav:focus-within {outline:2px solid currentColor;border-radius:4px}
+  #globalNav .desktop-nav-links>a,#globalNav .services-trigger {letter-spacing:.12em}
+}
+@layer appearance {
+  html[data-appearance="light"] {color-scheme:light}
+  html[data-appearance="dark"] {
+    color-scheme:dark;
+    --canvas:#272923;
+    --surface:#30332c;
+    --raised:#393d32;
+    --bar:#34372c;
+    --ink:#f4f5e9;
+    --copy:#d1d5c7;
+    --sage:#c2d6aa;
+    --line:#69715d;
+    --deep:#18261e;
+    --gp-ink:var(--ink);--gp-leaf:var(--sage);--gp-paper:var(--canvas);--gp-tonal:var(--surface);
+    --folio-ivory:var(--canvas);--folio-ink:var(--ink);--folio-green:var(--sage);
+    --gp-art-ink:var(--sage);--gp-art-line:var(--line);
+    background:var(--canvas)!important;
+  }
+  [data-appearance="dark"] {
+    & body, & .page-source, & .gp-water-opening, & .case-films, & .gp-intro,
+    & .gp-section, & .gp-legal-main {background-color:var(--canvas)!important;color:var(--ink)!important}
+    & :is(.gp-section.bg-olive,.gp-section.bg-sage,.gp-home-clients,.gp-journey,.gp-about-practice,.gp-section.bg-surface-bright) {background-color:var(--surface)!important}
+    & .gp-journey {--story-paper:var(--surface)!important;--story-muted:var(--copy)!important;--story-ink:var(--ink)!important}
+    & :is(.field-groups dl>div,.service-detail,.gp-contact-form-card) {border-color:var(--line)!important}
+    & :is(.gp-intro,.gp-section,.gp-water-opening,.gp-home-clients,.gp-journey,.case-films,.gp-legal-main) :is(h1,h2,h3,h4,dt,strong,address,label),
+    & :is(.gp-legal-content,.gp-home-clients-controls,.gp-icon-action) a {color:var(--ink)!important}
+    & :is(.gp-intro,.gp-section,.gp-water-opening,.gp-journey,.case-films,.gp-legal-main) :is(p,dd,figcaption,.font-eyebrow,.text-on-surface-variant,.form-help),
+    & .gp-intro .text-on-surface, & .gp-legal-draft {color:var(--copy)!important}
+    & :is(.gp-journey-stage,.gp-service-brief,.gp-journey-service-link,.gp-journey-index a,.gp-section a,.gp-water-opening a,.gp-intro a) {color:var(--sage)!important}
+    & .gp-journey-index [aria-current] {color:var(--ink)!important}
+    & :is(.gp-craft,.field-groups svg,.gp-section .material-symbols-outlined,.gp-contact-symbol-label,.gp-icon-action) {color:var(--sage)!important}
+    & .gp-about-story .gp-journey-index a::after {background:var(--line)!important}
+    & .gp-about-story .gp-journey-index a:has(~ [aria-current="step"])::after {background:var(--sage)!important}
+    & :is(.gp-home-practice,.gp-intro)::before {filter:brightness(0) invert(.9);opacity:.12}
+    & :is(#globalNav,.services-dropdown,.mobile-drawer-inner,.gp-legal-page>header,#siteHeader::before) {background:var(--bar)!important;color:var(--ink)!important;border-color:var(--line)!important}
+    & :is(.global-nav,.mobile-drawer-inner,.gp-legal-nav) :is(a,button,.appearance-control) {color:var(--ink)!important}
+    & :is(.services-dropdown a,.mobile-drawer-inner a):is(:hover,:focus-visible,.active) {background:var(--raised)!important}
+    & :is(.brand-nav,.gp-legal-nav,.footer-logo) img {filter:brightness(0) invert(.95)!important}
+    & :is(.visit-cta,.brief-shortcut,#contact-inquiry button[type="submit"]) {background:var(--sage)!important;color:#17291d!important;border-color:var(--sage)!important}
+    & :is(.visit-cta,.brief-shortcut,#contact-inquiry button[type="submit"]):hover {background:#deebca!important;color:#122317!important}
+    & :is(.site-footer,.gp-legal-footer,.review-notice,.gp-clients-rail) {background-color:var(--deep)!important;color:var(--ink)!important}
+    & .gp-client-index {color:var(--ink)!important}
+    & :is(.client-mark,.gp-home-client-list li) {background:#fff!important;border-radius:.65rem}
+    & .gp-home-client-list li {padding:.5rem .75rem}
+    & .gp-contact-form-card, & .gp-enquiry-copyout {background:var(--raised)!important;color:var(--ink)!important}
+    & #contact-inquiry :is(input,textarea) {color:var(--ink)!important;border-color:var(--line)!important}
+    & #contact-inquiry input::placeholder {color:#bec3b6!important;opacity:1}
+    & .gp-irrigation-figure {background:var(--raised)!important;border-color:var(--line)!important;color:var(--ink)!important}
+    & .gp-irrigation-figure li .material-symbols-outlined {background:var(--deep)!important;color:var(--sage)!important;border-color:var(--line)!important}
+    & :is(.gp-journey-service-link,.gp-service-proof) {background:var(--raised)!important;border-color:var(--line)!important;color:var(--sage)!important}
+    & :is(.gp-journey-service-link,.gp-service-proof):hover {background:var(--deep)!important}
+    & #contact-enquiry-help a {text-decoration:underline!important;text-underline-offset:.17em}
+    & .gp-home-client-list {row-gap:.8rem}
+    & .gp-copy-enquiry {color:var(--sage)!important;background:transparent!important;border-color:var(--line)!important}
+    & .gp-photo-note {background:var(--deep)!important;color:var(--ink)!important;border-color:var(--line)!important}
+    & :focus-visible {outline-color:#d1e7ad!important}
+    & ::selection {background:#c2d6aa;color:#17291d}
+  }
+}
