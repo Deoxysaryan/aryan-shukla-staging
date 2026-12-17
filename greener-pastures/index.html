@@ -1838,6 +1838,15 @@ body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortc
 #app.gp-v1 .gp-service-opening-copy .font-editorial-italic{font:inherit!important;font-size:clamp(1rem,1.35vw,1.2rem)!important;line-height:1.55!important;max-width:44ch}
 #app.gp-v1 .gp-service-opening-copy .font-eyebrow,#app.gp-v1 .gp-water-opening .font-eyebrow{font-size:.875rem!important;margin-bottom:0}
 #app .service-detail{padding:.75rem 0}
+</style><style>
+@layer portfolioType {
+  #app .gp-service-opening-copy h1,#app .gp-water-opening h1{font-size:clamp(2rem,3.5vw,3rem)!important}
+}
+#app .gp-service-visual,#app .gp-contact-form-card{opacity:1!important;transform:none!important;animation:none!important}
+@media(max-width:840px){
+  #app .gp-portfolio-work>.fade-up>.project-work-photo{grid-row:1 / span 2;grid-column:1;align-self:center;margin:0}
+  #app .gp-portfolio-work>.fade-up>:is(h3,.font-eyebrow){grid-column:2}
+}
 </style></head>
 
 <body class="bg-surface text-on-surface antialiased font-body-md overflow-x-hidden">
@@ -2609,14 +2618,14 @@ Established in 2005, Greener Pastures builds landscapes for hotels, estates and 
                                 </div>
 
                                 <div
-                                    class="bg-surface-container-low p-8 rounded-lg border border-outline-variant/20 hover:bg-surface-container-high transition-colors md:col-span-1">
+                                    class="service-detail md:col-span-1">
                                     
                                     <h3 class="font-body-lg text-body-lg font-semibold text-primary mb-4">Lap Pools</h3>
                                     <p class="font-body-md text-body-md text-on-surface-variant">Pools built for lap swimming, with edges and finishes coordinated with the surrounding deck.</p>
                                 </div>
 
                                 <div
-                                    class="bg-surface-container-low p-8 rounded-lg border border-outline-variant/20 hover:bg-surface-container-high transition-colors md:col-span-2 flex flex-col md:flex-row gap-8 items-center">
+                                    class="service-detail md:col-span-2 flex flex-col md:flex-row gap-8 items-center">
                                     <div class="flex-1">
                                         
                                         <h3 class="font-body-lg text-body-lg font-semibold text-primary mb-4">Reflecting
@@ -2962,9 +2971,9 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 const pageTitles = {
                     "home": "Landscape Construction Company in India | Greener Pastures",
                     "about": "Landscape Contractor for Architects and Owners | Greener Pastures",
-                    "hardscape": "Hardscape and Stone Paving Contractor | Greener Pastures",
-                    "softscape": "Softscape and Landscape Planting Contractor | Greener Pastures",
-                    "irrigation": "Landscape Irrigation Installation and Maintenance | Greener Pastures",
+                    "hardscape": "Hardscape | Greener Pastures",
+                    "softscape": "Softscape | Greener Pastures",
+                    "irrigation": "Irrigation | Greener Pastures",
                     "pools": "Pools & Water Bodies | Greener Pastures",
                     "projects": "Commercial Landscaping and Construction Projects | Greener Pastures",
                     "girtara": "Girtara Private Estate Landscaping Case Study | Greener Pastures",
