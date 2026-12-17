@@ -1897,6 +1897,20 @@ body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortc
  top:1.4rem;width:calc(100% - 2.5rem);height:2px;background:#a9b9a7;
 }
 #app .gp-about-story .gp-journey-index a:has(~ [aria-current="step"])::after {background:#315f48}
+#app .field-guide {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(2rem,6vw,6rem)}
+#app .field-guide figure {margin:0}
+#app .field-guide figure img {width:100%;height:auto;display:block;border-radius:1rem!important}
+#app .field-guide figcaption {margin-top:.75rem;font-size:.9rem;line-height:1.5}
+#app .field-guide figcaption strong {display:block}
+#app .field-groups section+section {margin-top:2.2rem}
+#app .field-groups h3 {margin:0 0 1rem}
+#app .field-groups dl {margin:0}
+#app .field-groups dl>div {padding:.7rem 0;border-top:1px solid #17352633}
+#app .field-groups dt {display:flex;gap:.5rem;align-items:center;font-weight:600}
+#app .field-groups dt span {font-size:1.12rem;margin:0}
+#app .field-groups dd {margin:.25rem 0 0 1.62rem;font-size:1rem;line-height:1.55}
+@media(max-width:849px){#app .field-guide{grid-template-columns:1fr}}
+@media(min-width:850px){#app .field-guide figure{position:sticky;top:6rem}}
 </style>
 </head>
 
@@ -2326,93 +2340,17 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                             <h2
                                 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase">Planting and ground preparation</h2>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">agriculture</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Ground Preparation</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Grade the site and prepare soil for planting and turf.</p>
-                            </div>
-
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">grass</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Natural Turf
-                                </h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Lay natural turf on a prepared base, with attention to levels and edges.</p>
-                            </div>
-
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">forest</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Planting</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Set out trees, shrubs and perennials to the planting plan.</p>
-                            </div>
-
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">science</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Soil Testing</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Use soil conditions and test results to guide site preparation.</p>
-                            </div>
-
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">water_drop</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Drainage</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Grade planted areas and provide suitable routes for surface water.</p>
-                            </div>
-
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">texture</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Artificial Turf</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Install artificial turf where it suits the intended use and approved specification.</p>
-                            </div>
-
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">potted_plant</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Dry Planting</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Prepare and plant areas that use drought-tolerant species.</p>
-                            </div>
-
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">restaurant</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Kitchen Gardens
-                                </h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Build planting beds for herbs, vegetables and other edible crops.</p>
-                            </div>
-
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">yard</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Green Walls</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Install vertical planting where ground-level space is limited.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                        <div class="field-guide"><figure><img src="assets/4k/fort-barwara-garden-terraces-800.webp" srcset="assets/4k/fort-barwara-garden-terraces-800.webp 800w, assets/4k/fort-barwara-garden-terraces-1600.webp 1600w" sizes="(min-width:900px) 45vw, 90vw" loading="lazy" alt="Palms, shade trees and low planting follow the garden terraces."><figcaption><strong>Six Senses Fort Barwara</strong> Palms, shade trees and low planting follow the garden terraces.</figcaption></figure><div class="field-groups"><section><h3>Prepare the ground</h3><dl><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">agriculture</span>Ground Preparation</dt><dd>Grade the site and prepare soil for planting and turf.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">science</span>Soil Testing</dt><dd>Use soil conditions and test results to guide site preparation.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">water_drop</span>Drainage</dt><dd>Grade planted areas and provide suitable routes for surface water.</dd></div></dl></section><section><h3>Establish the landscape</h3><dl><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">grass</span>Natural Turf</dt><dd>Lay natural turf on a prepared base, with attention to levels and edges.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">forest</span>Planting</dt><dd>Set out trees, shrubs and perennials to the planting plan.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">texture</span>Artificial Turf</dt><dd>Install artificial turf where it suits the intended use and approved specification.</dd></div></dl></section><section><h3>Plant for the setting</h3><dl><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">potted_plant</span>Dry Planting</dt><dd>Prepare and plant areas that use drought-tolerant species.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">restaurant</span>Kitchen Gardens</dt><dd>Build planting beds for herbs, vegetables and other edible crops.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">yard</span>Green Walls</dt><dd>Install vertical planting where ground-level space is limited.</dd></div></dl></section></div></div></div>
+</section>
 
             </div>
         </section>
@@ -2531,89 +2469,17 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                             <h2
                                 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase">Irrigation systems and controls</h2>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">water_drop</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Drip irrigation installation
-                                </h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Surface or subsurface lines that deliver water near plant roots.</p>
-                            </div>
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">sprinkler</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Sprinkler system installation
-                                </h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Spray and rotor heads placed to suit the areas they serve.</p>
-                            </div>
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">cloud</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Humidity Controls
-                                </h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Where specified, a compatible sensor can adjust the watering schedule as humidity changes.</p>
-                            </div>
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">tune</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Zone Management
-                                </h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">A lawn and a shrub bed can run on separate schedules, even when they share a water supply.</p>
-                            </div>
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">water</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Pop Up Sprinklers
-                                </h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Sprinkler heads that rise while watering and retract when off.</p>
-                            </div>
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">water</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Rain Guns
-                                </h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Longer range sprinklers for large planted or turf areas, where specified.</p>
-                            </div>
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">timer</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Timer Controls</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Timers that set when watering starts and how long it runs.</p>
-                            </div>
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">potted_plant</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Water Supply</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Coordinate the layout with the <strong class="gp-emphasis">water supply available at the site</strong>.</p>
-                            </div>
-                            <div
-                                class="service-detail">
-                                
-                                <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">tune</span>
-                                    <h3 class="font-body-lg text-body-lg text-primary font-semibold mb-2">Control Options
-                                </h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Manual, partly automatic and fully automatic sprinkler systems.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                        <div class="field-guide"><figure><img src="assets/portfolio/estate-lawn.jpg" loading="lazy" alt="Open turf and hedge borders can run on separate watering schedules."><figcaption><strong>One site, different watering needs</strong> Open turf and hedge borders can run on separate watering schedules.</figcaption></figure><div class="field-groups"><section><h3>Start with the supply</h3><dl><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">potted_plant</span>Water Supply</dt><dd>Coordinate the layout with the <strong class="gp-emphasis">water supply available at the site</strong>.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">tune</span>Zone Management</dt><dd>A lawn and a shrub bed can run on separate schedules, even when they share a water supply.</dd></div></dl></section><section><h3>Deliver water where it’s needed</h3><dl><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">water_drop</span>Drip irrigation installation</dt><dd>Surface or subsurface lines that deliver water near plant roots.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">sprinkler</span>Sprinkler system installation</dt><dd>Spray and rotor heads placed to suit the areas they serve.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">water</span>Pop Up Sprinklers</dt><dd>Sprinkler heads that rise while watering and retract when off.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">water</span>Rain Guns</dt><dd>Longer range sprinklers for large planted or turf areas, where specified.</dd></div></dl></section><section><h3>Set the schedule</h3><dl><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">timer</span>Timer Controls</dt><dd>Timers that set when watering starts and how long it runs.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">cloud</span>Humidity Controls</dt><dd>Where specified, a compatible sensor can adjust the watering schedule as humidity changes.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                    style="font-variation-settings: 'FILL' 0;" aria-hidden="true">tune</span>Control Options</dt><dd>Manual, partly automatic and fully automatic sprinkler systems.</dd></div></dl></section></div></div></div>
+</section>
 
                 <section class="gp-section bg-sage py-16 px-margin-mobile md:px-gutter mt-section-overlap relative z-40">
                     <div class="max-w-max-width mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
@@ -2679,63 +2545,13 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                                 <span class="font-eyebrow text-eyebrow text-secondary hidden md:block">TECHNICAL
                                     EXPERTISE</span>
                             </div>
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-                                <div
-                                    class="service-detail">
-                                    
-                                    <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                        data-icon="pool" aria-hidden="true">pool</span>
-                                    <h3 class="font-body-lg text-body-lg font-semibold text-primary mb-4">Architectural
-                                        Pools</h3>
-                                    <p class="font-body-md text-body-md text-on-surface-variant">Swimming pools with edges, coping and decks built to the approved plans.</p>
-                                </div>
-
-                                <div
-                                    class="service-detail">
-                                    
-                                    <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                        data-icon="water_drop" aria-hidden="true">water_drop</span>
-                                    <h3 class="font-body-lg text-body-lg font-semibold text-primary mb-4">Fountains</h3>
-                                    <p class="font-body-md text-body-md text-on-surface-variant">We set the basin and its stone edges around the pipework, lighting and adjoining paving.</p>
-                                </div>
-
-                                <div
-                                    class="service-detail">
-                                    
-                                    <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                        data-icon="waves" aria-hidden="true">waves</span>
-                                    <h3 class="font-body-lg text-body-lg font-semibold text-primary mb-4">Waterfalls and Cascades
-                                    </h3>
-                                    <p class="font-body-md text-body-md text-on-surface-variant">We build the drop and the basin that catches the water, leaving access to service the system.</p>
-                                </div>
-
-                                <div
-                                    class="service-detail md:col-span-1">
-                                    
-                                    <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                        data-icon="hot_tub" aria-hidden="true">hot_tub</span>
-                                    <h3 class="font-body-lg text-body-lg font-semibold text-primary mb-4">Lap Pools</h3>
-                                    <p class="font-body-md text-body-md text-on-surface-variant">For a lap pool, we set out the long swimming edge and carry that line through the adjoining deck.</p>
-                                </div>
-
-                                <div
-                                    class="service-detail md:col-span-2 flex flex-col md:flex-row gap-8 items-center">
-                                    <div class="flex-1">
-                                        
-                                        <span class="material-symbols-outlined text-4xl text-primary mb-6"
-                                            data-icon="landscape" aria-hidden="true">landscape</span>
-                                    <h3 class="font-body-lg text-body-lg font-semibold text-primary mb-4">Reflecting
-                                            Pools</h3>
-                                        <p class="font-body-md text-body-md text-on-surface-variant">Shallow pools with carefully set levels and edges to create a still surface.</p>
-                                    </div>
-                                    <div class="gp-photo-frame gp-photo-frame--landscape gp-reflecting-photo w-full md:w-1/3">
-                                        <img alt="Blue pool reflecting a sandstone colonnade and open sky" class="w-full h-full object-cover" data-live-photo="water" src="assets/4k/sandstone-reflecting-pool-1600.webp" srcset="assets/4k/sandstone-reflecting-pool-1600.webp 1600w, assets/4k/sandstone-reflecting-pool-3840.webp 3840w" sizes="(min-width: 1440px) 325px, (min-width: 768px) calc(25vw - 44px), calc(50vw - 28px)" width="587" height="392" loading="lazy" decoding="async" data-photo-master="assets/4k/sandstone-reflecting-pool-3840.webp" />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
+                            <div class="field-guide"><figure><img src="assets/4k/stone-wall-cascades-800.webp" srcset="assets/4k/stone-wall-cascades-800.webp 800w, assets/4k/stone-wall-cascades-1600.webp 1600w" sizes="(min-width:900px) 45vw, 90vw" loading="lazy" alt="Three sheets of water fall from the stone wall into a tiled basin."><figcaption><strong>Water in motion</strong> Three sheets of water fall from the stone wall into a tiled basin.</figcaption></figure><div class="field-groups"><section><h3>Spaces for swimming</h3><dl><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                        data-icon="pool" aria-hidden="true">pool</span>Architectural Pools</dt><dd>Swimming pools with edges, coping and decks built to the approved plans.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                        data-icon="hot_tub" aria-hidden="true">hot_tub</span>Lap Pools</dt><dd>For a lap pool, we set out the long swimming edge and carry that line through the adjoining deck.</dd></div></dl></section><section><h3>Water in the landscape</h3><dl><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                        data-icon="water_drop" aria-hidden="true">water_drop</span>Fountains</dt><dd>We set the basin and its stone edges around the pipework, lighting and adjoining paving.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                        data-icon="waves" aria-hidden="true">waves</span>Waterfalls and Cascades</dt><dd>We build the drop and the basin that catches the water, leaving access to service the system.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                                            data-icon="landscape" aria-hidden="true">landscape</span>Reflecting Pools</dt><dd>Shallow pools with carefully set levels and edges to create a still surface.</dd></div></dl></section></div></div></div>
+</section>
 
                     <section
                         class="gp-section gp-pool-systems bg-sage w-full rounded-t-section-radius mt-section-overlap pt-32 pb-32 px-margin-mobile md:px-gutter relative z-20">
