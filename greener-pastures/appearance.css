@@ -7,7 +7,7 @@
 .appearance-control select option {background:Canvas;color:CanvasText}
 .appearance-control select:focus-visible {outline:2px solid currentColor;outline-offset:2px}
 .appearance-control .appearance-sr {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.appearance-drawer {display:flex;gap:.6rem;border-bottom:1px solid currentColor}
+.appearance-drawer {display:flex;gap:.6rem;border-bottom:1px solid #bcc4ad}
 .appearance-drawer select {margin-left:auto}
 .appearance-footer {color:#fffbe9}
 @media(max-width:520px) {
@@ -61,6 +61,8 @@
     & .gp-about-story .gp-journey-index a:has(~ [aria-current="step"])::after {background:var(--sage)!important}
     & :is(.gp-home-practice,.gp-intro)::before {filter:brightness(0) invert(.9);opacity:.12}
     & :is(#globalNav,.services-dropdown,.mobile-drawer-inner,.gp-legal-page>header,#siteHeader::before) {background:var(--bar)!important;color:var(--ink)!important;border-color:var(--line)!important}
+    & .mobile-drawer-head {color:var(--copy)!important}
+    & :is(.appearance-drawer,.mobile-drawer-inner>a,.mobile-services-toggle) {border-bottom-color:#56604e!important}
     & :is(.global-nav,.mobile-drawer-inner,.gp-legal-nav) :is(a,button,.appearance-control) {color:var(--ink)!important}
     & :is(.services-dropdown a,.mobile-drawer-inner a):is(:hover,:focus-visible,.active) {background:var(--raised)!important}
     & :is(.brand-nav,.gp-legal-nav,.footer-logo) img {filter:brightness(0) invert(.95)!important}
