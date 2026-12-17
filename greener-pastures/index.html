@@ -1868,12 +1868,14 @@ body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortc
 #app .project-stories {max-width:76rem;margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,5vw,4.5rem)}
 #app .project-story {min-width:0;margin:0}
 #app .project-story:first-child {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
-#app .project-story .project-work-photo {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:1rem;margin:0}
+#app .project-story .project-work-photo {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:1rem!important;margin:0}
 #app .project-story-caption {padding-top:1rem}
 #app .project-story-caption h3 {margin:0 0 .45rem}
 #app .project-story-caption p {margin:0;max-width:49ch;line-height:1.55}
 #app .project-story:first-child .project-story-caption {padding:0}
 #app .gp-client-index {grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.25rem,3vw,2.5rem)}
+/* Portfolio evidence must be readable on arrival, including after a fast scroll. */
+#app .gp-client-index > li {opacity:1!important;transform:none!important;animation:none!important}
 #app .gp-client-index li {display:flex;flex-direction:column;align-items:stretch;gap:.6rem}
 #app .client-mark {display:grid;place-items:center;background:white;border-radius:.75rem;height:clamp(5rem,8vw,7rem);padding:.75rem}
 #app .client-mark img {display:block;width:auto;height:auto;max-width:min(100%,8.5rem);max-height:100%;object-fit:contain}
@@ -2146,7 +2148,7 @@ We’re the landscape contractor on site. We work with architects and project te
                             class="font-display-xl text-display-xl text-primary mb-8 md:text-[140px] md:leading-[120px]">
                             About Greener Pastures</h1>
                         <p class="font-editorial-italic text-editorial-italic text-on-surface-variant max-w-2xl">
-Greener Pastures has worked in landscape construction since 2005. We bring civil works, stonework, planting and water systems together on hotel grounds, private estates and workplace campuses.
+Since 2005, our crews have built landscapes for hotels, private estates and workplaces. We work from your architect’s drawings and bring the stonework, planting and water systems together on site.
                         </p>
                     </div>
                 </header>
@@ -2161,7 +2163,7 @@ Greener Pastures has worked in landscape construction since 2005. We bring civil
                         <div class="space-y-8 max-w-xl">
                             <h2 class="font-editorial-italic text-editorial-italic text-primary">From drawings to site</h2>
                             <div class="space-y-6 font-body-lg text-body-lg text-on-surface-variant">
-                                <p>Before work starts, we check where materials can enter, how the ground slopes and which trades need access first.</p>
+                                <p>We take on a small number of projects at a time. Our in-house team walks each site before work starts, checking the slopes, access routes and space the crews will need.</p>
                                 <p>A pipe beneath a path has to go in before the stone is laid. A tree needs a route onto site before paving closes that route. We plan the order of work with the other teams on site.</p>
                                 <p> We check <strong class="gp-emphasis">levels, materials and finishes</strong> as the work progresses, when it is still practical to put details right.</p>
 
@@ -2301,7 +2303,7 @@ Greener Pastures has worked in landscape construction since 2005. We bring civil
                             <h2 class="font-editorial-italic text-editorial-italic text-primary">Build from the soil up
                             </h2>
                             <p class="font-body-lg text-body-lg text-on-surface-variant">We prepare the ground and install <strong class="gp-emphasis">trees, shrubs, turf and groundcover</strong> from your planting plans.</p>
-                            <p class="font-body-lg  text-body-lg text-on-surface-variant">Before planting begins, we check where water collects, how roots will be watered and where the beds meet the paving. Those decisions are much harder to change once the lawn is down.</p>
+                            <p class="font-body-lg  text-body-lg text-on-surface-variant">Before the first tree goes in, we check where rain collects and how water will reach the roots. That groundwork matters as much to a kitchen garden as it does to a hotel lawn.</p>
 
                         </div>
                     </div>
@@ -2447,7 +2449,7 @@ Greener Pastures has worked in landscape construction since 2005. We bring civil
                                     class="font-headline-lg text-headline-lg text-primary mb-8 md:text-headline-lg text-headline-lg-mobile">
                                     Paving and stonework</h2>
                                 <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
-                                    We build <strong class="gp-emphasis">driveways, paths, courtyards and decks</strong> from your drawings, including paving, levels, joints and edges.
+                                    From the driveway where guests arrive to the deck beside a pool, we build <strong class="gp-emphasis">paths, courtyards and terraces</strong> from your drawings. Our work extends to pergolas, pavilions, outdoor lighting and furniture in stone, timber and metal.
 
                                 </p>
                                 <p class="font-body-md text-body-md text-on-surface-variant mb-12">
@@ -2505,7 +2507,7 @@ Greener Pastures has worked in landscape construction since 2005. We bring civil
                             <h2 class="font-editorial-italic text-editorial-italic text-primary">Landscape irrigation installation</h2>
 
                             <p class="font-body-lg text-body-lg text-on-surface-variant">We install <strong class="gp-emphasis">drip lines and sprinklers</strong> to suit your planting, site levels and water supply.</p>
-                            <p class="font-body-lg text-body-lg text-on-surface-variant">Systems can include <strong class="gp-emphasis">separate watering zones</strong>, timers and compatible sensors. Annual maintenance contracts are available for complete irrigation systems.</p>
+                            <p class="font-body-lg text-body-lg text-on-surface-variant">A sunny lawn and a shaded bed need different amounts of water. We set them on <strong class="gp-emphasis">separate watering schedules</strong> and offer annual maintenance for the complete irrigation system.</p>
 
                         </div>
                     </div>
@@ -2740,7 +2742,7 @@ Greener Pastures has worked in landscape construction since 2005. We bring civil
                                     <h3 class="font-eyebrow text-eyebrow text-forest-darker">Filtration &amp; Circulation
                                         </h3>
                                     </div>
-                                    <p class="font-body-md text-body-md text-on-surface-variant">We plan space for the pumps and filters, including access for the people who will maintain them.</p>
+                                    <p class="font-body-md text-body-md text-on-surface-variant">Guests see the pool and the stone at its edge. Behind it, we allow room for the pumps and filters so the maintenance crew can reach them once the deck is finished.</p>
                                 </div>
 
                                 <div>
@@ -2840,7 +2842,7 @@ Greener Pastures has worked in landscape construction since 2005. We bring civil
                 class="page-source bg-background text-on-background antialiased selection:bg-sage selection:text-primary">
                 <section class="client-lead" data-cms-ignore>
                     <img src="assets/4k/ranthambore1-1600.webp" srcset="assets/4k/ranthambore1-1600.webp 1600w, assets/4k/ranthambore1-3840.webp 3840w" sizes="(max-width: 900px) 1150px, 100vw" loading="lazy" decoding="async" alt="A stepped water feature framed by the gardens of Fort Barwara">
-<div><h1>Our clients</h1><p>Our clients include hospitality groups and companies with workplace campuses. Six Senses Fort Barwara is one example of our work on a heritage hotel site.</p></div>
+<div><h1>Our clients</h1><p>At Six Senses Fort Barwara, stone steps link gardens across more than 20 metres of changing ground. Our clients also include hotel groups and companies with workplace campuses.</p></div>
                 </section>
 
                 <section class="gp-clients-rail bg-primary text-sage relative z-10">
