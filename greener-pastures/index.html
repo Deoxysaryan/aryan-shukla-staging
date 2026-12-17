@@ -1890,6 +1890,13 @@ body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortc
   #app :is([data-page="softscape"], [data-page="irrigation"]) .gp-feature-pair {padding-bottom:2rem}
   #app .gp-irrigation-figure figcaption {line-height:1.4!important}
 }
+/* Connect the four existing stage icons at their centres. */
+#app .gp-about-story .gp-journey-index a {position:relative}
+#app .gp-about-story .gp-journey-index a:not(:last-child)::after {
+ content:"";position:absolute;pointer-events:none;inset-inline-start:calc(50% + 1.25rem);
+ top:1.4rem;width:calc(100% - 2.5rem);height:2px;background:#a9b9a7;
+}
+#app .gp-about-story .gp-journey-index a:has(~ [aria-current="step"])::after {background:#315f48}
 </style>
 </head>
 
@@ -2212,7 +2219,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                             <ol class="gp-journey-chapters" role="list" aria-labelledby="project-journey">
                                 <li id="journey-scope" class="gp-journey-chapter is-current" data-journey-stage="scope">
                                     <div class="gp-journey-copy">
-                                        <p class="gp-journey-stage" data-cms-ignore>Scope</p>
+                                        <p class="gp-journey-stage" data-cms-ignore>Step 1 of 4 · Scope</p>
                                         <h3>Start with your plans</h3>
                                         <p>We <strong class="gp-emphasis">review the drawings</strong> with you and your design team and agree what needs to be built.</p>
                                     </div>
@@ -2225,7 +2232,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                                 </li>
                                 <li id="journey-site" class="gp-journey-chapter" data-journey-stage="site">
                                     <div class="gp-journey-copy">
-                                        <p class="gp-journey-stage" data-cms-ignore>Site</p>
+                                        <p class="gp-journey-stage" data-cms-ignore>Step 2 of 4 · Site</p>
                                         <h3>Walk the site together</h3>
                                         <p>We check how equipment and materials can get in, <strong class="gp-emphasis">where levels change</strong> and what work needs to happen first.</p>
                                     </div>
@@ -2238,7 +2245,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                                 </li>
                                 <li id="journey-build" class="gp-journey-chapter" data-journey-stage="build">
                                     <div class="gp-journey-copy">
-                                        <p class="gp-journey-stage" data-cms-ignore>Build</p>
+                                        <p class="gp-journey-stage" data-cms-ignore>Step 3 of 4 · Build</p>
                                         <h3>Lay the stone and plant the grounds</h3>
                                         <p>We coordinate the crews laying stone, planting and installing water systems, <strong class="gp-emphasis">checking levels and finishes</strong> as the work comes together.</p>
                                     </div>
@@ -2251,7 +2258,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                                 </li>
                                 <li id="journey-handover" class="gp-journey-chapter" data-journey-stage="handover">
                                     <div class="gp-journey-copy">
-                                        <p class="gp-journey-stage" data-cms-ignore>Handover</p>
+                                        <p class="gp-journey-stage" data-cms-ignore>Step 4 of 4 · Handover</p>
                                         <h3>Walk the finished landscape</h3>
                                         <p>We <strong class="gp-emphasis">walk the finished site</strong> with you, look at the details together and agree what happens next.</p>
                                     </div>
