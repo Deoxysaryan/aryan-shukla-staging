@@ -3088,7 +3088,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                 let startupTimer;
                 function playMobileSource(hd) {
                     clearTimeout(startupTimer);
-                    const src = 'assets/film-uhd/mobile-' + (hd ? 'hd' : '4k') + '.mp4';
+                    const src = 'assets/film-night-v3/mobile-' + (hd ? 'hd' : '4k') + '.mp4';
                     const fallback = () => {
                         clearTimeout(startupTimer);
                         if (hd) {
@@ -3124,7 +3124,7 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                         playMobileSource(slow && document.documentElement.dataset.photoQuality !== '4k');
                         return true;
                     }
-                    const base = 'assets/film-desktop-v2/';
+                    const base = 'assets/film-night-v3/';
                     const parts = ['init.mp4', ...Array.from({length:8},(_,i)=>'shot'+i+'.m4s')];
                     const mime = 'video/mp4; codecs="avc1.640033, mp4a.40.2"';
                     const read = async file => {
