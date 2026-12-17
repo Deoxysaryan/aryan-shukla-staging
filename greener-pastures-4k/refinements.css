@@ -1923,3 +1923,15 @@ html[data-photo-quality="4k"] [data-photo-size] {
 .gp-legal-content p {
     max-inline-size: 64ch;
 }
+
+/* The execution heading sits directly above the sequence on small screens. */
+#app .case-study-execution > div:first-child > h2:last-child {margin-bottom:0}
+#app .case-study-step:not(:last-child) {padding-bottom:clamp(1.4rem,2.2vw,2rem)}
+#app .case-study-cta .case-study-heading {margin-bottom:0}
+#app .case-study-cta .case-study-buttons {margin-top:clamp(1.25rem,2.25vw,2rem)}
+@media(max-width:900px) {
+  #app .case-study-execution {row-gap:1.5rem}
+}
+@media(min-width:901px) and (min-height:640px) {
+  #app .case-study-execution > div:first-child {position:sticky;top:var(--header-space,7rem)}
+}

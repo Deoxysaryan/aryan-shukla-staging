@@ -1,0 +1,14 @@
+/* Use the same size for the same reading role. Keep each template's face and styling. */
+@layer readingSizes {
+  :is(.reading-scale, .case-study-page) {
+    --reading-title: clamp(2.15rem, 1.54rem + 2.5vw, 3.25rem);
+    --reading-section: clamp(1.8rem, 1.34rem + 1.72vw, 2.9rem);
+    --reading-subhead: clamp(1.29rem, 1.02rem + 1vw, 1.575rem);
+    --reading-body: clamp(1rem, .94rem + .24vw, 1.1rem);
+  }
+  :is(.reading-scale, .case-study-page) h1 {font-size:var(--reading-title)!important}
+  :is(.reading-scale, .case-study-page) h2 {font-size:var(--reading-section)!important}
+  :is(.reading-scale main, .reading-scale .page-source, .case-study-page) :is(h3,.case-study-step-title,.case-study-stat-number) {font-size:var(--reading-subhead)!important}
+  :is(.reading-scale main, .reading-scale .page-source, .case-study-page) :is(p,.case-study-step-copy,.case-study-stat-label):not(.font-eyebrow,.gp-legal-draft,.gp-home-proof,.gp-journey-stage,.gp-photo-note,.form-status) {font-size:var(--reading-body)!important}
+  .reading-scale :is(.gp-home-proof,.gp-journey-stage) {font-size:.8125rem!important}
+}
