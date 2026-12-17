@@ -1911,6 +1911,9 @@ body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortc
 #app .field-groups dd {margin:.25rem 0 0 1.62rem;font-size:1rem;line-height:1.55}
 @media(max-width:849px){#app .field-guide{grid-template-columns:1fr}}
 @media(min-width:850px){#app .field-guide figure{position:sticky;top:6rem}}
+#app .service-film-frame{margin:0;min-width:0}
+#app .service-film-frame video{display:block;width:100%;height:auto;object-fit:contain;border-radius:1rem}
+@media(max-width:949px){#app [data-page="hardscape"] .gp-feature-pair>.service-film-frame{order:1}}
 #app .watering-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.75rem,1.5vw,1.4rem);align-self:center}
 #app .watering-pair figure{min-width:0;margin:0}
 #app .watering-pair video{display:block;width:100%;height:auto;aspect-ratio:1920/1282;object-fit:contain;border-radius:1rem!important}
@@ -2317,8 +2320,8 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
 
                         </div>
                         <figure class="gp-service-visual">
-                            <div class="gp-photo-frame gp-photo-frame--landscape">
-                                <img data-cms-ignore-image alt="Layered shrubs and flowering plants at the edge of a lawn" class="gp-photo" data-live-photo="plants" src="assets/4k/layered-garden-planting-1600.webp" srcset="assets/4k/layered-garden-planting-1600.webp 1600w, assets/4k/layered-garden-planting-3840.webp 3840w" sizes="(min-width: 1300px) 550px, (min-width: 950px) 43vw, calc(100vw - 2.5rem)" width="587" height="392" loading="lazy" decoding="async" data-photo-master="assets/4k/layered-garden-planting-3840.webp" />
+                            <div class="service-film-frame" data-cms-ignore>
+                                <video data-service-film="assets/layered-planting.mp4" width="1920" height="1282" poster="assets/4k/layered-garden-planting-1600.webp" muted playsinline autoplay loop preload="none" aria-label="Low flowers and taller shrubs move in a planted border beside the lawn."></video>
                             </div>
                             <figcaption>Low flowering plants sit in front of taller shrubs along the lawn.</figcaption>
                         </figure>
@@ -2395,8 +2398,8 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                     <section
                         class="gp-section bg-surface-bright py-32 px-margin-mobile md:px-gutter rounded-t-section-radius mt-section-overlap relative z-20">
                         <div class="max-w-max-width mx-auto gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-                            <figure class="gp-photo-frame gp-photo-frame--landscape">
-                                <img class="gp-photo" alt="Circular paving and steps beside curved lawns and planting beds" data-live-photo="landscape" src="assets/4k/circular-stone-terrace-1600.webp" width="587" height="392" loading="lazy" decoding="async" srcset="assets/4k/circular-stone-terrace-1600.webp 1600w, assets/4k/circular-stone-terrace-3840.webp 3840w" sizes="(min-width: 1536px) 735px, (min-width: 950px) calc(52vw - 32px), calc(100vw - 48px)" data-photo-master="assets/4k/circular-stone-terrace-3840.webp" />
+                            <figure class="service-film-frame" data-cms-ignore>
+                                <video data-service-film="assets/girtara-inlay.mp4" width="1280" height="960" poster="project-photographs/inlay-team.webp" muted playsinline autoplay loop preload="none" aria-label="A worker finishes the paving beside the stone inlay at Girtara."></video>
                             </figure>
                             <div class="flex flex-col justify-center">
                                 <h2
