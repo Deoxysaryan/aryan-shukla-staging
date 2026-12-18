@@ -68,7 +68,7 @@
     vertical-align: middle;
 }
 
-#app .page-source img:not([src$="logo.png"]) {
+#app .page-source img:not([src$="logo.png"],[src*="/clients/"]) {
     border-radius: inherit;
 }
 
