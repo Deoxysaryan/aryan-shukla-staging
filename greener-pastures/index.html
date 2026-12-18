@@ -3548,15 +3548,15 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
     let retries = 0;
     let retryTimer;
     function updatePlayback() {
-      if (!inView || document.hidden || motion.matches || !navigator.onLine) {
+      const width = Math.ceil(film.clientWidth * window.devicePixelRatio);
+      if (!inView || !width || document.hidden || motion.matches || !navigator.onLine) {
         clearTimeout(retryTimer);
         film.pause();
         return;
       }
       const full = film.dataset.serviceFilm;
       const compact = film.dataset.compactFilm;
-      const width = Math.ceil(film.clientWidth * window.devicePixelRatio);
-      const compactFits = width > 0 && width <= Number(film.dataset.compactWidth)
+      const compactFits = width <= Number(film.dataset.compactWidth)
         && document.documentElement.dataset.photoQuality !== '4k';
       const source = film.getAttribute('src');
       if (!source) {
