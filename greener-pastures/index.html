@@ -1561,7 +1561,9 @@ grid-column: auto;
         .mobile-navigation-open { overflow: hidden; }
         .mobile-services-list[hidden], .accordion-content[hidden], [data-project-featured][hidden],
         [data-project-category][hidden], [data-project-empty][hidden], .form-status:empty { display: none !important; }
-        #projects-enquiry-form, #irrigation-inquiry, #inquiry, #contact-inquiry { scroll-margin-top: 112px; }
+        #projects-enquiry-form, #irrigation-inquiry, #inquiry, #contact-inquiry, #app .case-film {
+            scroll-margin-top: calc(var(--phone-top, 0px) + var(--phone-bar, 96px) + 16px);
+        }
         .global-nav :focus-visible, .mobile-drawer :focus-visible, [data-project-filter]:focus-visible,
         .accordion-item button:focus-visible {
             outline: 2px solid currentColor;
@@ -1718,6 +1720,13 @@ footer .review-notice p{max-width:92ch;margin:.32rem 0 0;font:inherit;color:inhe
  font:600 14px/1.2 "DM Sans",sans-serif;letter-spacing:-.015em;text-decoration:none;
  color:#fffbe8!important;background:#102f23!important;border-radius:99px;min-height:44px;padding:0 17px
 }
+#app .is-active .client-lead{
+ background-image:url("assets/4k/ranthambore1-800.webp");background-size:cover;background-position:50% 56%
+}
+#contact-inquiry .gp-form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+#contact-inquiry .gp-form-actions button{min-height:44px;max-width:100%;font-family:inherit;line-height:1.25}
+#contact-inquiry .gp-form-actions button[type="submit"]{padding:.72rem 1.35rem;font-weight:600}
+#contact-enquiry-help a{white-space:nowrap}
 #globalNav .visit-cta:hover,.gp-legal-nav .visit-cta:hover,.brief-shortcut:hover{background:#255540!important}
 @media(min-width:901px) and (max-width:1100px){
  #globalNav{gap:10px}#globalNav .desktop-nav-links{gap:12px}
@@ -1725,7 +1734,7 @@ footer .review-notice p{max-width:92ch;margin:.32rem 0 0;font:inherit;color:inhe
 }
 @media(max-width:900px){
  #globalNav{gap:6px;padding-right:calc(6px + var(--phone-right))}
- #globalNav .visit-cta,.gp-legal-nav .visit-cta{font-size:13px;padding:0 13px;margin-left:auto;min-height:38px}
+ #globalNav .visit-cta,.gp-legal-nav .visit-cta{font-size:13px;padding:0 13px;margin-left:auto;min-height:44px}
 }
 @media(max-width:370px){
  #globalNav{padding-left:calc(10px + var(--phone-left));gap:3px}
@@ -1839,7 +1848,7 @@ body.mobile-navigation-open .brief-shortcut,body:has(dialog[open]) .brief-shortc
 @media(max-width:849px){#app .field-guide{grid-template-columns:1fr}}
 @media(min-width:850px){#app .field-guide figure{position:sticky;top:6rem}}
 #app .case-films{padding-block:clamp(1.25rem,3vw,2.5rem) clamp(4rem,8vw,7rem)}
-#app .case-film{max-width:76rem;margin-inline:auto;display:grid;align-items:center;gap:clamp(.9rem,3vw,3rem);scroll-margin-top:6rem}
+#app .case-film{max-width:76rem;margin-inline:auto;display:grid;align-items:center;gap:clamp(.9rem,3vw,3rem)}
 #app .case-film + .case-film{margin-block-start:clamp(2.75rem,6vw,5.5rem)}
 #app .case-film .project-story-caption{padding:0}
 #app .case-film h2{margin:.3em 0}
@@ -2265,7 +2274,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                         </div>
                         <figure class="gp-service-visual">
                             <div class="service-film-frame" data-cms-ignore>
-                                <video data-service-film="assets/layered-planting.mp4" width="1920" height="1282" poster="assets/4k/layered-garden-planting-1600.webp" muted playsinline autoplay loop preload="none" aria-label="Low flowers and taller shrubs move in a planted border beside the lawn."></video>
+                                <video data-service-film="assets/layered-planting.mp4" width="1920" height="1282" data-film-poster="assets/4k/layered-garden-planting-1600.webp" muted playsinline autoplay loop preload="none" aria-label="Low flowers and taller shrubs move in a planted border beside the lawn."></video>
                             </div>
                             <figcaption>Low flowering plants sit in front of taller shrubs along the lawn.</figcaption>
                         </figure>
@@ -2297,7 +2306,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                             <h2
                                 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase">Planting and ground preparation</h2>
                         </div>
-                        <div class="field-guide"><figure><img src="assets/4k/fort-barwara-garden-terraces-800.webp" srcset="assets/4k/fort-barwara-garden-terraces-800.webp 800w, assets/4k/fort-barwara-garden-terraces-1600.webp 1600w" sizes="(min-width:900px) 45vw, 90vw" loading="lazy" alt="Palms, shade trees and low planting follow the garden terraces."><figcaption><strong>Six Senses Fort Barwara</strong> Palms, shade trees and low planting follow the garden terraces.</figcaption></figure><div class="field-groups"><section><h3>Prepare the ground</h3><dl><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                        <div class="field-guide"><figure><img src="assets/4k/fort-barwara-garden-terraces-800.webp" width="800" height="534" srcset="assets/4k/fort-barwara-garden-terraces-800.webp 800w, assets/4k/fort-barwara-garden-terraces-1600.webp 1600w" sizes="(min-width:900px) 45vw, 90vw" loading="lazy" alt="Palms, shade trees and low planting follow the garden terraces."><figcaption><strong>Six Senses Fort Barwara</strong> Palms, shade trees and low planting follow the garden terraces.</figcaption></figure><div class="field-groups"><section><h3>Prepare the ground</h3><dl><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
                                     style="font-variation-settings: 'FILL' 0;" aria-hidden="true">agriculture</span>Ground Preparation</dt><dd>Grade the site and prepare soil for planting and turf.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
                                     style="font-variation-settings: 'FILL' 0;" aria-hidden="true">science</span>Soil Testing</dt><dd>Use soil conditions and test results to guide site preparation.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 15h20M5 18h14M9 21h6M12 2v10m-4-4 4 4 4-4"/></svg>Drainage</dt><dd>Grade planted areas and provide suitable routes for surface water.</dd></div></dl></section><section><h3>Establish the landscape</h3><dl><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
                                     style="font-variation-settings: 'FILL' 0;" aria-hidden="true">grass</span>Natural Turf</dt><dd>Lay natural turf on a prepared base, with attention to levels and edges.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
@@ -2343,7 +2352,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                         class="gp-section bg-surface-bright py-32 px-margin-mobile md:px-gutter rounded-t-section-radius mt-section-overlap relative z-20">
                         <div class="max-w-max-width mx-auto gp-feature-pair grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
                             <figure class="service-film-frame" data-cms-ignore>
-                                <video data-service-film="assets/girtara-inlay.mp4" width="1280" height="960" poster="project-photographs/inlay-team.webp" muted playsinline autoplay loop preload="none" aria-label="A worker finishes the paving beside the stone inlay at Girtara."></video>
+                                <video data-service-film="assets/girtara-inlay.mp4" width="1280" height="960" data-film-poster="project-photographs/inlay-team.webp" muted playsinline autoplay loop preload="none" aria-label="A worker finishes the paving beside the stone inlay at Girtara."></video>
                             </figure>
                             <div class="flex flex-col justify-center">
                                 <h2
@@ -2380,7 +2389,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                             <p class="font-editorial-italic text-editorial-italic text-primary mb-4 italic">We plan watering zones around the planting, using drip lines for beds and sprinklers for lawns.</p>
 
                         </div>
-                        <div class="watering-pair"><figure><video data-service-film="assets/drip-line-detail.mp4" width="1920" height="1282" poster="assets/4k/drip-line-detail-1600.webp" muted playsinline autoplay loop preload="none" aria-label="A drop of water forming beneath a black irrigation tube just above the soil"></video><figcaption><strong>Drip</strong>A slow release delivers water near the roots of each plant.</figcaption></figure><figure><video data-service-film="assets/lawn-sprinklers.mp4" data-compact-film="assets/lawn-sprinklers-960.mp4" data-compact-width="960" width="1920" height="1282" poster="assets/4k/lawn-sprinklers-1600.webp" muted playsinline autoplay loop preload="none" aria-label="Sprinklers watering a green lawn"></video><figcaption><strong>Spray</strong>Sprinklers spread water across a wider stretch of lawn.</figcaption></figure></div>
+                        <div class="watering-pair"><figure><video data-service-film="assets/drip-line-detail.mp4" width="1920" height="1282" data-film-poster="assets/4k/drip-line-detail-1600.webp" muted playsinline autoplay loop preload="none" aria-label="A drop of water forming beneath a black irrigation tube just above the soil"></video><figcaption><strong>Drip</strong>A slow release delivers water near the roots of each plant.</figcaption></figure><figure><video data-service-film="assets/lawn-sprinklers.mp4" data-compact-film="assets/lawn-sprinklers-960.mp4" data-compact-width="960" width="1920" height="1282" data-film-poster="assets/4k/lawn-sprinklers-1600.webp" muted playsinline autoplay loop preload="none" aria-label="Sprinklers watering a green lawn"></video><figcaption><strong>Spray</strong>Sprinklers spread water across a wider stretch of lawn.</figcaption></figure></div>
                     </div>
                     <div
                         class="absolute top-1/4 right-[-10%] w-1/2 h-1/2 bg-sage/20 rounded-full blur-[120px] pointer-events-none">
@@ -2416,7 +2425,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                             <h2
                                 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase">Irrigation systems and controls</h2>
                         </div>
-                        <div class="field-guide"><figure><img src="assets/portfolio/estate-lawn.jpg" loading="lazy" alt="An open lawn bordered by clipped hedges in front of an estate building."><figcaption><strong>One site, different watering needs</strong> Open turf and hedge borders can run on separate watering schedules.</figcaption></figure><div class="field-groups"><section><h3>Start with the supply</h3><dl><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 8h8V5h5v3h4v5h-5v-2H3z M18 15q-4 5 0 6 4-1 0-6z"/></svg>Water Supply</dt><dd>Coordinate the layout with the <strong class="gp-emphasis">water supply available at the site</strong>.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3v5m-8 6v-4h16v4M12 8v6 M2 16h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4z"/></svg>Zone Management</dt><dd>A lawn and a shrub bed can run on separate schedules, even when they share a water supply.</dd></div></dl></section><section><h3>Deliver water where it’s needed</h3><dl><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 5h20v4H2z M6 9v2m12-2v2 M6 14q-5 7 0 7t0-7z M18 14q-5 7 0 7t0-7z"/></svg>Drip irrigation installation</dt><dd>Surface or subsurface lines that deliver water near plant roots.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 19h18M10 19v-4h4v4M12 12V4M9 12Q6 4 2 7M15 12q3-8 7-5"/></svg>Sprinkler system installation</dt><dd>Spray and rotor heads placed to suit the areas they serve.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 19h20M9 19v-6h6v6M8 12h8M11 9Q7 2 2 7M13 9q4-7 9-2"/></svg>Pop Up Sprinklers</dt><dd>Sprinkler heads that rise while watering and retract when off.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 21h10M9 21v-7l6-5 2 2-6 5M15 8q3-5 7-3M17 9q3-2 5-1"/></svg>Rain Guns</dt><dd>Longer range sprinklers for large planted or turf areas, where specified.</dd></div></dl></section><section><h3>Set the schedule</h3><dl><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
+                        <div class="field-guide"><figure><img src="assets/portfolio/estate-lawn.jpg" width="1600" height="904" loading="lazy" alt="An open lawn bordered by clipped hedges in front of an estate building."><figcaption><strong>One site, different watering needs</strong> Open turf and hedge borders can run on separate watering schedules.</figcaption></figure><div class="field-groups"><section><h3>Start with the supply</h3><dl><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 8h8V5h5v3h4v5h-5v-2H3z M18 15q-4 5 0 6 4-1 0-6z"/></svg>Water Supply</dt><dd>Coordinate the layout with the <strong class="gp-emphasis">water supply available at the site</strong>.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3v5m-8 6v-4h16v4M12 8v6 M2 16h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4z"/></svg>Zone Management</dt><dd>A lawn and a shrub bed can run on separate schedules, even when they share a water supply.</dd></div></dl></section><section><h3>Deliver water where it’s needed</h3><dl><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 5h20v4H2z M6 9v2m12-2v2 M6 14q-5 7 0 7t0-7z M18 14q-5 7 0 7t0-7z"/></svg>Drip irrigation installation</dt><dd>Surface or subsurface lines that deliver water near plant roots.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 19h18M10 19v-4h4v4M12 12V4M9 12Q6 4 2 7M15 12q3-8 7-5"/></svg>Sprinkler system installation</dt><dd>Spray and rotor heads placed to suit the areas they serve.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 19h20M9 19v-6h6v6M8 12h8M11 9Q7 2 2 7M13 9q4-7 9-2"/></svg>Pop Up Sprinklers</dt><dd>Sprinkler heads that rise while watering and retract when off.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 21h10M9 21v-7l6-5 2 2-6 5M15 8q3-5 7-3M17 9q3-2 5-1"/></svg>Rain Guns</dt><dd>Longer range sprinklers for large planted or turf areas, where specified.</dd></div></dl></section><section><h3>Set the schedule</h3><dl><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
                                     style="font-variation-settings: 'FILL' 0;" aria-hidden="true">timer</span>Timer Controls</dt><dd>Timers that set when watering starts and how long it runs.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M11 3q-6 7-6 11a6 6 0 0 0 12 0q0-4-6-11z M17 5h5M19 3v4"/></svg>Humidity Controls</dt><dd>Where specified, a compatible sensor can adjust the watering schedule as humidity changes.</dd></div><div><dt><span class="material-symbols-outlined text-4xl text-primary mb-6"
                                     style="font-variation-settings: 'FILL' 0;" aria-hidden="true">tune</span>Control Options</dt><dd>Manual, partly automatic and fully automatic sprinkler systems.</dd></div></dl></section></div></div></div>
 </section>
@@ -2464,7 +2473,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                                     class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
                                     Swimming pools and water features</h2>
                             </div>
-                            <div class="field-guide"><figure><video id="stone-cascade" data-service-film="assets/stone-cascade.mp4" data-compact-film="assets/stone-cascade-1280.mp4" data-compact-width="1280" width="1920" height="1282" poster="assets/4k/stone-wall-cascades-1600.webp" muted playsinline autoplay loop preload="none" aria-label="Three sheets of water fall from the stone wall into a tiled basin."></video><figcaption><strong>Water in motion</strong> Three sheets of water fall from the stone wall into a tiled basin.</figcaption></figure><div class="field-groups"><section><h3>Spaces for swimming</h3><dl><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 14l12-9 8 4-12 10z M2 14v3l8 5 12-10V9 M6 14l8-6 4 2-8 6z"/></svg>Architectural Pools</dt><dd>Swimming pools with edges, coping and decks built to the approved plans.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 6h20v12H2z M5 10h14M5 14h14"/></svg>Lap Pools</dt><dd>For a lap pool, we set out the long swimming edge and carry that line through the adjoining deck.</dd></div></dl></section><section><h3>Water in the landscape</h3><dl><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 16h18c-1 4-4 5-9 5s-8-1-9-5z M12 16V7m0 4C10 2 4 3 5 9m7 2c2-9 8-8 7-2"/></svg>Fountains</dt><dd>We set the basin and its stone edges around the pipework, lighting and adjoining paving.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 5h8v5h5v5h7 M3 8h4v4q0 2 2 2h3v3q0 2 2 2h7 M2 22q3-2 6 0t6 0 6 0"/></svg>Waterfalls and Cascades</dt><dd>We build the drop and the basin that catches the water, leaving access to service the system.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 12h18M6 10V5l6-3 6 3v5 M6 15v3l6 3 6-3v-3"/></svg>Reflecting Pools</dt><dd>Shallow pools with carefully set levels and edges to create a still surface.</dd></div></dl></section></div></div></div>
+                            <div class="field-guide"><figure><video id="stone-cascade" data-service-film="assets/stone-cascade.mp4" data-compact-film="assets/stone-cascade-1280.mp4" data-compact-width="1280" width="1920" height="1282" data-film-poster="assets/4k/stone-wall-cascades-1600.webp" muted playsinline autoplay loop preload="none" aria-label="Three sheets of water fall from the stone wall into a tiled basin."></video><figcaption><strong>Water in motion</strong> Three sheets of water fall from the stone wall into a tiled basin.</figcaption></figure><div class="field-groups"><section><h3>Spaces for swimming</h3><dl><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 14l12-9 8 4-12 10z M2 14v3l8 5 12-10V9 M6 14l8-6 4 2-8 6z"/></svg>Architectural Pools</dt><dd>Swimming pools with edges, coping and decks built to the approved plans.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 6h20v12H2z M5 10h14M5 14h14"/></svg>Lap Pools</dt><dd>For a lap pool, we set out the long swimming edge and carry that line through the adjoining deck.</dd></div></dl></section><section><h3>Water in the landscape</h3><dl><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 16h18c-1 4-4 5-9 5s-8-1-9-5z M12 16V7m0 4C10 2 4 3 5 9m7 2c2-9 8-8 7-2"/></svg>Fountains</dt><dd>We set the basin and its stone edges around the pipework, lighting and adjoining paving.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 5h8v5h5v5h7 M3 8h4v4q0 2 2 2h3v3q0 2 2 2h7 M2 22q3-2 6 0t6 0 6 0"/></svg>Waterfalls and Cascades</dt><dd>We build the drop and the basin that catches the water, leaving access to service the system.</dd></div><div><dt><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 12h18M6 10V5l6-3 6 3v5 M6 15v3l6 3 6-3v-3"/></svg>Reflecting Pools</dt><dd>Shallow pools with carefully set levels and edges to create a still surface.</dd></div></dl></section></div></div></div>
 </section>
 
                     <section
@@ -2575,7 +2584,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                                 <p>The crew wets the newly laid paving. The dark border follows the curve of the terrace.</p>
                             </div>
                             <div class="service-film-frame">
-                                <video data-service-film="assets/case-films/girtara.mp4" width="1600" height="720" poster="assets/case-films/girtara.webp" muted playsinline autoplay loop preload="none" aria-label="Girtara. Stonework on site."></video>
+                                <video data-service-film="assets/case-films/girtara.mp4" width="1600" height="720" data-film-poster="assets/case-films/girtara.webp" muted playsinline autoplay loop preload="none" aria-label="Girtara. Stonework on site."></video>
                             </div>
                         </article>
                         <article class="case-film" id="fort-barwara" aria-labelledby="fort-barwara-title">
@@ -2585,7 +2594,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                                 <p>The lit spillways connect one stone basin to the next down the garden.</p>
                             </div>
                             <div class="service-film-frame">
-                                <video data-service-film="assets/case-films/fort-barwara.mp4" width="1400" height="1050" poster="assets/case-films/fort-barwara.webp" muted playsinline autoplay loop preload="none" aria-label="Six Senses Fort Barwara. Water across changing levels."></video>
+                                <video data-service-film="assets/case-films/fort-barwara.mp4" width="1400" height="1050" data-film-poster="assets/case-films/fort-barwara.webp" muted playsinline autoplay loop preload="none" aria-label="Six Senses Fort Barwara. Water across changing levels."></video>
                             </div>
                         </article>
                         <article class="case-film" id="taj-lucknow" aria-labelledby="taj-lucknow-title">
@@ -2595,7 +2604,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                                 <p>The water reflects the planting. Beside it, the timber deck leaves a clear route between the pool, seating and planted edge.</p>
                             </div>
                             <div class="service-film-frame">
-                                <video data-service-film="assets/case-films/taj-lucknow.mp4" width="1600" height="1200" poster="assets/case-films/taj-lucknow.webp" muted playsinline autoplay loop preload="none" aria-label="Taj Palace Lucknow. The pool terrace."></video>
+                                <video data-service-film="assets/case-films/taj-lucknow.mp4" width="1600" height="1200" data-film-poster="assets/case-films/taj-lucknow.webp" muted playsinline autoplay loop preload="none" aria-label="Taj Palace Lucknow. The pool terrace."></video>
                             </div>
                         </article>
                     </div>
@@ -2615,7 +2624,7 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
             <div
                 class="page-source bg-background text-on-background antialiased selection:bg-sage selection:text-primary">
                 <section class="client-lead" data-cms-ignore>
-                    <img src="assets/4k/ranthambore1-1600.webp" srcset="assets/4k/ranthambore1-1600.webp 1600w, assets/4k/ranthambore1-3840.webp 3840w" sizes="(max-width: 900px) 1150px, 100vw" loading="lazy" decoding="async" alt="A stepped water feature framed by the gardens of Fort Barwara">
+                    <img src="assets/4k/ranthambore1-1600.webp" srcset="assets/4k/ranthambore1-1600.webp 1600w, assets/4k/ranthambore1-3840.webp 3840w" sizes="(max-width: 740px) max(767px, 107svh), 100vw" fetchpriority="high" loading="lazy" decoding="async" alt="A stepped water feature framed by the gardens of Fort Barwara">
 <div><h1>Our clients</h1><p>At <a class="client-project-link" href="#projects/fort-barwara" data-route="projects" data-anchor="fort-barwara">Six Senses Fort Barwara</a>, stone steps link gardens across more than 20 metres of changing ground. Our clients also include hotel groups and companies with workplace campuses.</p></div>
                 </section>
 
@@ -2694,14 +2703,10 @@ Since 2005, our crews have built landscapes for hotels, private estates and work
                                             type="tel" />
                                     </div>
 
-                                    <button
-                                        class="mt-4 bg-primary text-on-primary font-body-md uppercase tracking-widest px-8 py-4 rounded-full hover:bg-forest-darker transition-colors self-start focus:ring-2 focus:ring-sage focus:outline-none flex items-center gap-2"
-                                        type="submit">
-                                        Open email draft
-                                        
-                                    </button>
-                                    <button class="gp-copy-enquiry" type="button" data-copy-enquiry data-cms-ignore>Copy enquiry</button>
-
+                                    <div class="gp-form-actions">
+                                        <button class="bg-primary text-on-primary font-body-md rounded-full hover:bg-forest-darker transition-colors focus:ring-2 focus:ring-sage focus:outline-none" type="submit">Open email draft</button>
+                                        <button class="gp-copy-enquiry" type="button" data-copy-enquiry data-cms-ignore>Copy enquiry</button>
+                                    </div>
                                 <p class="form-status text-sm text-on-surface-variant" role="status" data-cms-ignore data-enquiry-status></p>
                                 <textarea class="gp-enquiry-copyout" data-copy-enquiry-output aria-label="Enquiry text to copy" rows="5" readonly hidden></textarea>
 
@@ -3205,7 +3210,10 @@ class="site-footer bg-primary dark:bg-forest-darker text-sage font-body-md text-
                     desktopServicesTrigger.classList.toggle('active', servicesRoutes.includes(route));
                     closeMobile();
                     page.querySelectorAll('.fade-up').forEach(element => element.classList.add('visible'));
-                    const leadPhoto = route !== 'home' && page.querySelector('.gp-photo-frame > img[loading="lazy"]');
+                    for (const film of page.querySelectorAll('video[data-film-poster]:not([poster])')) {
+                        film.poster = film.dataset.filmPoster;
+                    }
+                    const leadPhoto = route !== 'home' && page.querySelector('.client-lead > img, .gp-photo-frame > img[loading="lazy"]');
                     if (leadPhoto) leadPhoto.loading = 'eager';
                     const targetId = route === 'home' && anchor === 'about' ? 'home-practice' : anchor;
                     const target = targetId && document.getElementById(targetId);
