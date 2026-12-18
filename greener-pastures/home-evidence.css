@@ -150,7 +150,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0 clamp(.55rem, 2vw, 2.15rem);
+    gap: .8rem clamp(.55rem, 2vw, 2.15rem);
     margin: 0 auto;
     padding: 0 clamp(.75rem, 4vw, 6rem);
     list-style: none;
