@@ -140,7 +140,8 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
 .flow-evidence .measure-flow li::before{content:"";width:7px;height:7px;flex:none;border:1px solid var(--accent);border-radius:50%;background:var(--soft);z-index:1}.flow-evidence .measure-flow::before{left:17px}
 .case-page-proof{width:100%;aspect-ratio:997/452;object-fit:contain;background:#1e2119}
 .work-action{display:inline-block;border-inline-start:2px solid var(--accent);padding-inline-start:8px;margin:0 0 8px;color:var(--ink);font-size:13px;font-weight:800;line-height:1.4}
-.engage-map{margin:14px 0 0}.engage-map>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr);gap:8px 14px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}.engage-map dt{font-weight:800}.engage-map dd{margin:0;color:var(--muted)}
+.engage-map{margin:14px 0 0}.engage-map>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr);gap:8px 14px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.engage-map dt{display:grid;grid-template-columns:17px minmax(0,1fr);align-items:start;gap:8px;font-weight:800}.engage-map dt svg{width:17px;height:17px;margin-top:1px;color:var(--accent)}.engage-map dd{margin:0;color:var(--muted)}
 #faq.band,#enquire.band{padding-block:55px}.enquire-steps{list-style:none;padding:0;margin:0 0 12px;max-width:37ch}.enquire-steps li{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start;gap:9px;margin-bottom:10px}.enquire-steps li>span{display:grid;place-items:center;width:25px;height:25px;border:1px solid var(--line);border-radius:50%;font-size:12px;font-weight:800;color:var(--accent)}.enquire-steps strong{font-size:14px}.enquire-steps p{font-size:13px;color:var(--muted);line-height:1.45}
 @media(max-width:660px){
  .hero h1{text-wrap:initial}.hero h1 em{display:inline-block;max-width:100%;text-wrap:balance}.hero-host{margin-bottom:13px}
@@ -149,7 +150,7 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
  .service-row{grid-template-columns:minmax(0,1fr);gap:2px;padding-block:16px}.service-row .evidence{max-width:none}
  .service-example>summary{align-items:center}.service-example[open]>summary{margin-bottom:4px}.service-example>summary span{min-width:0}
  .case .life figcaption{flex-wrap:wrap}.case .life figcaption .text-link{min-height:44px}
- .engage-map>div{font-size:13px;gap:8px}.engage-next{margin-top:7px}.enquire-steps{margin-bottom:8px}
+ .engage-map>div{grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr);font-size:13px;gap:8px}.engage-map dt{gap:6px}.engage-next{margin-top:7px}.enquire-steps{margin-bottom:8px}
 }
 @media(max-width:380px){.hero h1{font-size:38px}}
 @media(max-width:340px){.hero h1{font-size:34px}.voice-slide.voice-feature figure{grid-template-columns:36px minmax(0,1fr)}.voice-feature .voice-portrait{width:36px;height:43px}}
@@ -227,10 +228,18 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
 <header class="engage-header"><div class="intro"><p class="eyebrow">Work with Aryan Shukla</p><h2 id="engage-title">Align your team.<br>Or work with mine.</h2></div><img class="portrait" src="img/aryan-daylight.jpg" alt="Aryan Shukla speaking at an event" width="568" height="456" loading="lazy"></header>
 <div class="engage-lanes">
   <article class="engage-lane"><p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4m-2-12a4 4 0 0 1 0 8"/></svg> System integration</p><h3>Already have a team?</h3><p>I get your people and agencies working from one plan. We agree on the goal, who owns each step and what we review together.</p>
-    <dl class="engage-map"><div><dt>Web team</dt><dd>Makes the offer and enquiry step clear</dd></div><div><dt>Marketing team</dt><dd>Promotes the agreed offer</dd></div><div><dt>Practice team</dt><dd>Follows up and records the outcome</dd></div></dl>
+    <dl class="engage-map">
+      <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4m8-12-4 16"/></svg><span>Web team</span></dt><dd>Makes the offer and enquiry step clear</dd></div>
+      <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3Zm4 4 2 5m12-8h2"/></svg><span>Marketing team</span></dt><dd>Promotes the agreed offer</dd></div>
+      <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m1 10 2 2 4-4"/></svg><span>Practice team</span></dt><dd>Follows up and records the outcome</dd></div>
+    </dl>
   </article>
   <article class="engage-lane"><p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg> 360° marketing execution</p><h3>Need a team to do the work?</h3><p>My team builds the site, handles SEO and runs campaigns. Start with what your practice needs.</p>
-    <dl class="engage-map"><div><dt>Consultations</dt><dd>Service pages and a way to book</dd></div><div><dt>Coaching programmes</dt><dd>An offer page and an application form</dd></div><div><dt>Crystal shops</dt><dd>Product pages and checkout</dd></div></dl>
+    <dl class="engage-map">
+      <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4m-5 3h18m-12 5 2 2 4-4"/></svg><span>Consultations</span></dt><dd>Service pages and a way to book</dd></div>
+      <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2 10 10-5 10 5-10 5-10-5Zm4 2v5c3.4 2.6 8.6 2.6 12 0v-5m4-2v6"/></svg><span>Coaching programmes</span></dt><dd>An offer page and an application form</dd></div>
+      <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Zm-4 6h20M12 22 8 9l2-6m4 0 2 6-4 13"/></svg><span>Crystal shops</span></dt><dd>Product pages and checkout</dd></div>
+    </dl>
   </article>
 </div><div class="engage-next"><a class="text-link" href="#enquire">Discuss my practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></div></section>
 <section class="band faq" id="faq"><div class="small-wrap"><header class="intro"><p class="eyebrow">FAQs</p><h2>Questions before you enquire?</h2></header>
