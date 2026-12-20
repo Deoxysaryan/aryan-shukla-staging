@@ -57,7 +57,7 @@ class PractitionerReleaseTest(unittest.TestCase):
             src = parent / "source"
             src.mkdir()
             (src / "practitioners.html").write_text(HTML, encoding="utf-8")
-            for name in Page(HTML).assets | {SHARE_IMAGE, CASE_FILM, CASE_POSTER, CASE_PAGE_PROOF, "nng-one-launch-plan.vtt"}:
+            for name in Page(HTML).assets | {SHARE_IMAGE, CASE_FILM, CASE_POSTER, CASE_PAGE_PROOF, "nng-launch-in-action.vtt"}:
                 asset = src / name
                 asset.parent.mkdir(parents=True, exist_ok=True)
                 asset.write_bytes(b"asset fixture")
