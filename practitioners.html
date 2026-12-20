@@ -207,14 +207,17 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
 <div class="engage-lanes">
   <article class="engage-lane"><p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4m-2-12a4 4 0 0 1 0 8"/></svg> Aryan as your system integrator</p><h3>You want the work kept in-house</h3><p>You want marketing and sales to sit inside your practice. I run the operation with your people and agency partners, and hire for the roles you’re missing.</p>
     
+    <a class="text-link" href="#enquire" data-delivery="inhouse" aria-label="Discuss my practice: in-house operation">Discuss my practice <span aria-hidden="true">→</span></a>
   </article>
   <article class="engage-lane"><p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg> My team for 360° marketing</p><h3>You want a team without hiring</h3><p>You want more people to find and enquire about an offer without building a marketing department. My team builds the booking page or shop and runs SEO or ads.</p>
     
+    <a class="text-link" href="#enquire" data-delivery="team" aria-label="Discuss my practice: Aryan’s delivery team">Discuss my practice <span aria-hidden="true">→</span></a>
   </article>
-</div><div class="engage-next"><a class="text-link" href="#enquire">Discuss my practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></div></section>
+</div></div></section>
 <section class="band" id="enquire"><div class="wrap contact-grid">
 <div><header class="intro"><p class="eyebrow">First conversation</p><h2>Tell me about your practice</h2></header><p>What needs doing, and who’s working on it now? That tells me where to start with your people or mine.</p><div class="contact-routes"><a class="plain" id="direct-wa" href="https://wa.me/918860557250?text=Hi%20Aryan%2C%20I'd%20like%20to%20discuss%20marketing%20for%20my%20practice.">WhatsApp Aryan directly <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a9 9 0 0 1-13.4 8L3 21l1.4-4.4A9 9 0 1 1 21 11.5ZM8 8c0 3.7 4.3 7.6 7.4 7.4l1-2-2.4-1-1 1c-1.4-.6-2.7-2-3.2-3.2l1-1-1-2.3Z"/></svg></a><a class="plain" href="mailto:marketing@scalewitharyan.com">Email Aryan <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></div></div>
 <form id="brief" action="https://wa.me/918860557250" method="get"><fieldset id="fields" disabled>
+<label for="delivery">Who should run the work?</label><select id="delivery"><option value="">Not sure yet</option><option value="inhouse">Aryan running my in-house operation</option><option value="team">Aryan’s team delivering the work</option></select>
 <label for="practice">Your practice</label><select id="practice" required><option value="">Choose a practice</option><option>Astrology</option><option>Numerology</option><option>Vastu</option><option>Tarot</option><option>Reiki</option><option>Crystal shop</option><option>Manifestation coaching</option><option>Spiritual coaching</option><option>Life coaching</option><option>Other</option></select>
 <label for="priority">What needs work?</label><select id="priority" required><option value="">Choose a priority</option><option>Show up in search</option><option>Build or improve my website</option><option>Bring in better enquiries</option><option>Fix follow-up and bookings</option><option>Not sure yet</option></select>
 <label for="profile">Website or Instagram <small>(optional)</small></label><input id="profile" maxlength="180" placeholder="Link or @username" type="text" inputmode="url" autocomplete="off" spellcheck="false">
@@ -266,6 +269,10 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
 (() => {
   const form = document.getElementById('brief');
   const practice = document.getElementById('practice');
+  const delivery = document.getElementById('delivery');
+  document.querySelectorAll('[data-delivery]').forEach(link => link.addEventListener('click', () => {
+    delivery.value = link.dataset.delivery;
+  }));
   const priority = document.getElementById('priority');
   const quick = document.getElementById('hero-brief');
   const quickPractice = document.getElementById('quick-practice');
@@ -346,7 +353,8 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
     opening = true;
     const ref = (qa ? 'SWA-QA-' : 'SWA-') + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2,'0')).join('').toUpperCase();
     const url = new URL(form.action);
-    url.searchParams.set('text', [...lines, 'Ref: ' + ref].filter(Boolean).join('\n'));
+    const model = delivery.value && 'Delivery preference: ' + delivery.selectedOptions[0].textContent;
+    url.searchParams.set('text', [lines[0], model, ...lines.slice(1), 'Ref: ' + ref].filter(Boolean).join('\n'));
     let redirected = false;
     const go = () => { if (!redirected) { redirected = true; location.assign(url.href); } };
     if (!enabled || gpc) { go(); return; }
