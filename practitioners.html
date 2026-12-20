@@ -382,10 +382,14 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
     let message = 'Hi Aryan, ' + (intro[offer] || offer);
     if (need === 'Not sure yet') {
       const note = notes[0].value.trim();
-      message += note ? '\n\n' + note + '\nWhere would you start?' : ' I’m not sure what to work on first. Where would you start?';
-    } else message += ' ' + (goal[need] || need);
-    if (delivery.value === 'team') message += '\n\nCould your team take this on?';
-    if (delivery.value === 'inhouse') message += '\n\nI’d like you to run this in-house with me.';
+      message += note ? '\n\n' + note : ' I’m not sure what to work on first.';
+      const ask = { team: 'What would your team tackle first?', inhouse: 'If you ran this in-house with me, where would you start?' };
+      message += '\n' + (ask[delivery.value] || 'Where would you start?');
+    } else {
+      message += ' ' + (goal[need] || need);
+      if (delivery.value === 'team') message += '\n\nCould your team take this on?';
+      if (delivery.value === 'inhouse') message += '\n\nI’d like you to run this in-house with me.';
+    }
     const profile = document.getElementById('profile').value.trim();
     if (profile) message += '\n' + profile;
     return message;
