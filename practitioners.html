@@ -178,16 +178,22 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
 <header class="intro"><p class="eyebrow">Case study / Transformation with NNG</p><h2 id="nng-title">How we launched Dr. Narayani Garg’s Life Map</h2></header>
 <section class="case-story" id="life-map-journey" aria-labelledby="nng-film-title">
   <div class="case-story-copy">
-    <p class="eyebrow">My role as system integrator</p>
-    <h3 id="nng-film-title">The team behind the launch</h3>
-    <ol class="launch-timeline" aria-label="Aryan’s work for NNG, in order">
-      <li><span aria-hidden="true">01</span><div><strong>Set up marketing and sales</strong><p>Connected enquiry generation with sales follow-up</p></div></li>
-      <li><span aria-hidden="true">02</span><div><strong>Built the sales and social media teams</strong><p>Set the Instagram and YouTube content plan; gave sales ownership of enquiry follow-up</p></div></li>
-      <li><span aria-hidden="true">03</span><div><strong>I led the launch around one goal: consultation enquiries.</strong><dl class="launch-scope">
-        <div><dt>Website &amp; landing pages</dt><dd>I led the web team from page design to launch, so visitors could choose a consultation and send their question straight to sales.</dd></div>
-        <div><dt>SEO &amp; AEO</dt><dd>I run the search programme. Together we map the site and landing pages to <b>80 high-intent keywords</b> for search and <b>50+ high-intent questions</b> for direct answers.</dd></div>
-        <div><dt>Meta ads</dt><dd>I led the campaign team on strategy and creative so each Life Map ad took people to the page for that same offer.</dd></div>
-      </dl></div></li>
+    <p class="eyebrow">Aryan’s role · System integrator</p>
+    <h3 id="nng-film-title">I hired the teams and ran the launch</h3>
+    <div class="team-fork" aria-label="Teams I hired and led">
+      <div><strong>Social media team</strong><span>My content plan for Instagram &amp; YouTube</span></div>
+      <div><strong>Sales team</strong><span>Owned consultation follow-up</span></div>
+    </div>
+    <div class="search-map">
+      <h4>How we mapped search to pages</h4>
+      <div class="search-inputs"><span><b>80</b> high-intent keywords</span><span><b>50+</b> high-intent questions</span></div>
+      <p><span aria-hidden="true">↳</span> Service &amp; landing pages for SEO and AEO</p>
+    </div>
+    <h4 class="route-heading">The Life Map campaign I led</h4>
+    <ol class="paid-route" aria-label="Campaign path from ad to sales">
+      <li><strong>Meta ad</strong><small>Strategy &amp; creative</small></li>
+      <li><strong>Offer page</strong><small>Design &amp; launch</small></li>
+      <li><strong>Enquiry</strong><small>To sales</small></li>
     </ol>
   </div>
   <figure class="case-film" id="nng-film">
@@ -643,5 +649,17 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
 </style>
 <style>
 .launch-timeline .launch-scope{margin-top:10px}.launch-timeline .launch-scope div{display:block;padding:0 0 12px}.launch-timeline .launch-scope div:last-child{padding-bottom:0}.launch-timeline .launch-scope dt{font-size:15px;color:var(--white);margin-bottom:3px}.launch-timeline .launch-scope dd{max-width:44ch}.launch-scope b{color:var(--white)}
+</style>
+<style>
+.case-story-copy .team-fork{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:19px;margin:0 0 20px}
+.team-fork:before{content:"";position:absolute;top:0;left:50%;height:10px;border-left:1px solid #ae7953}
+.team-fork:after{content:"";position:absolute;top:9px;left:25%;right:25%;height:8px;border:1px solid #ae7953;border-bottom:0}
+.team-fork>div{text-align:center}.team-fork strong,.team-fork span,.paid-route strong,.paid-route small{display:block}
+.team-fork strong,.paid-route strong{font-size:16px;line-height:1.35}.team-fork span,.paid-route small{font-size:13px;line-height:1.4;color:var(--pale);margin-top:3px}
+.team-fork span{max-width:20ch;margin-inline:auto}.search-map{padding:13px 16px;background:#252320;border-left:2px solid var(--orange)}
+.search-map h4,.case-story-copy .route-heading{margin:0 0 10px;font-size:15px;line-height:1.35;color:var(--white)}
+.search-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.search-inputs span{font-size:13px;color:var(--pale)}.search-inputs b{display:block;font-size:29px;line-height:1.1;color:var(--orange)}
+.search-map p{font-size:14px;margin:11px 0 0;color:var(--white)}.search-map p span{color:var(--orange);margin-right:3px}
+.case-story-copy .route-heading{margin:18px 0 10px}.paid-route{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr .8fr;gap:18px;margin:0 0 16px}.paid-route li{position:relative}.paid-route li+li:before{content:"→";position:absolute;left:-17px;top:0;color:var(--orange)}
 </style>
 </body></html>
