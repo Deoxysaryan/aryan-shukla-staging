@@ -75,7 +75,7 @@ class PractitionerReleaseTest(unittest.TestCase):
             self.assertTrue((release / CASE_FILM).exists())
             self.assertTrue((release / CASE_POSTER).exists())
             self.assertTrue((release / CASE_PAGE_PROOF).exists())
-            self.assertNotIn('src="nng-life-map-case-v2.mp4"', (release / "index.html").read_text().replace('data-src="', 'lazy-asset="').replace('href="', 'link="'))
+            self.assertNotIn('src="nng-life-map-strategy.mp4"', (release / "index.html").read_text().replace('data-src="', 'lazy-asset="').replace('href="', 'link="'))
             (src / CASE_FILM).unlink()
             with self.assertRaisesRegex(ValueError, "Missing or invalid source asset"):
                 build(src, parent / "missing-video", ORIGIN)
