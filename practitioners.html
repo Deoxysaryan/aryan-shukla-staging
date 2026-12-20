@@ -198,7 +198,7 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
     </button>
     <p class="case-film-state" role="status"></p>
     <noscript><a class="text-link" href="nng-launch-in-action.mp4">Watch the film (24 sec)</a></noscript>
-    <figcaption id="nng-visitor-path" style="padding:10px 14px;color:#eee;background:#202020;font-size:14px;line-height:1.45">How I led the teams behind social content, search, the consultation page and the Life Map campaign.</figcaption>
+    <figcaption id="nng-visitor-path" style="padding:10px 14px;color:#eee;background:#202020;font-size:14px;line-height:1.45">I led the launch from the first ad to the enquiry form. The sales team I hired owned the next conversation.</figcaption>
   </figure>
   <div class="case-story-proof">
 <div class="proof"><p class="eyebrow">Meta Ads Manager</p><b class="big" aria-label="222"><span data-case-count aria-hidden="true">222</span></b><h3>Life Map website leads</h3><div class="case-details"><figure class="lead-mix"><figcaption><strong>494</strong> reported leads across three campaigns</figcaption><div class="mix-bar" aria-hidden="true"><i></i><i></i></div><dl><div><dt>Life Map website</dt><dd>222</dd></div><div><dt>Two Meta instant forms</dt><dd>272</dd></div></dl></figure><a class="text-link" href="https://nngarg.com/landing/life-map/">Visit the Life Map page ↗</a></div></div>
@@ -208,13 +208,13 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
 <section class="band" id="engagement" aria-labelledby="engage-title"><div class="wrap">
 <header class="engage-header"><div class="intro"><p class="eyebrow">Compare delivery options</p><h2 id="engage-title">Your team or mine?</h2></div><img class="portrait" src="img/aryan-daylight.jpg" alt="Aryan Shukla speaking at an event" width="568" height="456" loading="lazy"></header>
 <div class="engage-lanes">
-  <article class="engage-lane"><p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4m-2-12a4 4 0 0 1 0 8"/></svg> Aryan as your system integrator</p><h3>You want marketing and sales under one roof</h3><p>I build and run your operation. I hire for gaps and lead your staff and agency partners towards one goal. If enquiries stall, I work with the people responsible to fix the page, the ads or the follow-up.</p>
+  <article class="engage-lane"><p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4m-2-12a4 4 0 0 1 0 8"/></svg> Aryan as your system integrator</p><h3>You want someone to run your in-house operation</h3><p>I build and run your operation. I hire for gaps and lead your staff and agency partners towards one goal. If enquiries stall, I work with the people responsible to fix the page, the ads or the follow-up.</p>
     
     <a class="text-link" href="#enquire" data-delivery="inhouse" aria-label="Discuss my in-house team">Discuss my in-house team <span aria-hidden="true">→</span></a>
   </article>
   <article class="engage-lane"><p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg> My team for 360° marketing</p><h3>You need the work done without hiring</h3><p>My team plans, builds and runs your marketing. That could mean a booking page for readings or a checkout for crystals, with search, social content and ads bringing people to it.</p>
     
-    <a class="text-link" href="#enquire" data-delivery="team" aria-label="Discuss working with Aryan’s team">Discuss working with your team <span aria-hidden="true">→</span></a>
+    <a class="text-link" href="#enquire" data-delivery="team" aria-label="Discuss working with Aryan’s team">Discuss working with Aryan’s team <span aria-hidden="true">→</span></a>
   </article>
 </div></div></section>
 <section class="band" id="services" aria-labelledby="service-title"><div class="wrap"><header class="intro"><p class="eyebrow">What we fix</p><h2 id="service-title">Where do people get stuck?</h2></header><ol id="conversion" class="service-sequence">
@@ -387,13 +387,14 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
     if (need === 'Not sure yet') {
       const note = notes[0].value.trim();
       message += note ? '\n\n' + note : ' I’m not sure what to work on first.';
-      const ask = { team: 'What would your team tackle first?', inhouse: 'If you ran this in-house with me, where would you start?' };
-      message += '\n' + (ask[delivery.value] || 'Where would you start?');
     } else {
       message += ' ' + (goal[need] || need);
-      if (delivery.value === 'team') message += '\n\nCould your team take this on?';
-      if (delivery.value === 'inhouse') message += '\n\nI’d like you to run this in-house with me.';
     }
+    const ask = {
+      team: 'Could your team take this on?',
+      inhouse: 'Can we talk about you running marketing and sales in-house for me?'
+    };
+    message += '\n\n' + (ask[delivery.value] || 'Can we talk about getting this working for my ' + (offer === 'Crystal shop' ? 'shop?' : 'practice?'));
     const profile = document.getElementById('profile').value.trim();
     if (profile) message += '\n' + profile;
     return message;
