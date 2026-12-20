@@ -418,7 +418,7 @@ t.classList.add('flipping');show(0);btn.forEach((b,k)=>b.onclick=()=>turn(k?1:-1
       const opt = [...select.options].find(o => o.value === 'Make booking or buying easier');
       opt.value = 'Make booking or buying easier';
       opt.textContent = shop ? 'Make checkout easier' : /coaching/i.test(value) ? 'Make programme applications easier' : value ? 'Make booking easier' : opt.value;
-      opt.dataset.scope = shop ? 'Product details, delivery information and checkout.' : value ? 'Session details, booking pages and forms.' : 'Websites, booking pages and shop checkout.';
+      opt.dataset.scope = shop ? 'Product details, delivery information and checkout.' : /coaching/i.test(value) ? 'Programme details, application forms and next steps.' : value ? 'Session details, booking pages and forms.' : 'Websites, booking pages and shop checkout.';
     }
     for (const note of notes) note.placeholder = shop ? 'People add crystals to their cart but leave before paying.' : value ? 'People ask about a session, but few book.' : 'Where do people get stuck?';
     syncPriority(priority.value);
