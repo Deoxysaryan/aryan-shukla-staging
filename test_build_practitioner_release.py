@@ -31,6 +31,18 @@ class PractitionerReleaseTest(unittest.TestCase):
         harness = """
 const assert = require('node:assert/strict');
 const window = {}, id='GTM-TEST123', canonical='https://example.test/', source='test', qa=false;
+let opens=0, allowPopup=false;
+const handoffs=[];
+window.open=(url,target)=>{
+  opens++; assert.equal(url,'about:blank'); assert.equal(target,'_blank');
+  if(!allowPopup) return null;
+  const popup={opener:window, document:{body:{append(){}},createElement:()=>({
+    click(){assert.equal(popup.opener,null); assert.equal(this.referrerPolicy,'no-referrer');
+      assert.equal(this.rel,'noopener noreferrer'); assert.equal(this.target,'_self');
+      handoffs.push(this.href);}
+  })}};
+  return popup;
+};
 const form={action:'https://example.invalid/'}, scripts=[], redirects=[];
 const document={createElement:()=>({}), head:{append:s=>scripts.push(s)}};
 let reloads=0;
@@ -54,6 +66,7 @@ function advance(ms) {
 start(); choice='yes'; gpc=true; start(); gpc=false; host=false; start();
 assert.equal(scripts.length,0); openDraft('private','hero'); assert.equal(window.dataLayer,undefined);
 assert.equal(redirects.length,1); assert.equal(timers.size,0);
+assert.equal(opens,0);
 host=true; opening=false; start(); start(); assert.equal(scripts.length,1);
 assert.ok(scripts[0].src.endsWith('/gtm.js?id='+id));
 openDraft('private','hero'); openDraft('private','hero');
@@ -70,6 +83,15 @@ advance(1999); assert.equal(redirects.length,2);
 advance(1); assert.equal(redirects.length,3);
 window.dataLayer.at(-1).eventCallback(); advance(2000);
 assert.equal(redirects.length,3);
+allowPopup=true; opening=false;
+const before=window.dataLayer.length;
+openDraft('private','hero'); openDraft('private','hero');
+assert.equal(handoffs.length,1); assert.equal(window.dataLayer.length,before+1);
+assert.equal(new URL(handoffs[0]).searchParams.get('text').startsWith('private'),true);
+window.dataLayer.at(-1).eventCallback(); advance(2500);
+assert.equal(redirects.length,3);
+openDraft('retry','guided'); assert.equal(handoffs.length,2);
+assert.equal(window.dataLayer.length,before+2);
 stop(); assert.equal(enabled,false); assert.equal(reloads,1);
 """
         subprocess.run(["node", "-"], input=harness + start + draft + checks, text=True, check=True)

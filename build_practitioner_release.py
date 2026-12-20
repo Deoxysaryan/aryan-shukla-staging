@@ -69,11 +69,30 @@ def render_gtm(html):
                 "    if (configured) location.reload();")
     html = once(html, r"    if \(!enabled \|\| gpc\)[\s\S]*?setTimeout\(go,300\);",
                 """    if (!host || !enabled || gpc || choice !== 'yes') { go(); return; }
-    // Queue before GTM is ready. Never hold the draft longer than two seconds.
-    const deadline = setTimeout(go, 2000);
+    // Open during the trusted tap. Detach the opener before any external navigation.
+    let popup;
+    try {
+      popup = window.open('about:blank', '_blank');
+      if (popup && !popup.closed) {
+        popup.opener = null;
+        if (popup.opener !== null) throw new Error('Could not detach opener');
+        const link = popup.document.createElement('a');
+        link.href = url.href;
+        link.target = '_self';
+        link.rel = 'noopener noreferrer';
+        link.referrerPolicy = 'no-referrer';
+        popup.document.body.append(link);
+        link.click();
+        setTimeout(() => { opening = false; }, 900);
+      } else { popup = null; }
+    } catch {
+      if (popup) popup.close();
+      popup = null;
+    }
+    const deadline = popup ? null : setTimeout(go, 2000);
     let flushing = false;
     const afterTags = () => {
-      if (flushing || redirected) return;
+      if (popup || flushing || redirected) return;
       flushing = true;
       setTimeout(() => { clearTimeout(deadline); go(); }, 150);
     };
