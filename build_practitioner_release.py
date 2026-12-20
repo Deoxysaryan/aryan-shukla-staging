@@ -15,8 +15,8 @@ APEX = "https://scalewitharyan.com/"
 STAGING_ID = "G-ZQBWMLHDPV"
 APEX_ID = "G-G5MG85MECB"
 SHARE_IMAGE = "img/nng.jpg"
-CASE_FILM = "nng-life-map-strategy.mp4"
-CASE_POSTER = "nng-life-map-strategy.webp"
+CASE_FILM = "nng-team-to-launch.mp4"
+CASE_POSTER = "nng-team-to-launch.webp"
 CASE_PAGE_PROOF = "life-map-page-proof.jpg"
 CASE_LINKS = {"mamabefit.html", "destination-pick.html", "rido-sports.html", "the-everyman.html"}
 
@@ -102,7 +102,7 @@ def build(source, output, origin, *, release=False, measurement_id=""):
     origin = validate_origin(origin)
     html = render((source / "practitioners.html").read_text(encoding="utf-8"),
                   origin, release=release, measurement_id=measurement_id)
-    assets = Page(html).assets | {SHARE_IMAGE, CASE_FILM, CASE_POSTER, CASE_PAGE_PROOF}
+    assets = Page(html).assets | {SHARE_IMAGE, CASE_FILM, CASE_POSTER, CASE_PAGE_PROOF, "nng-team-to-launch.vtt"}
     for name in sorted(assets):
         asset = source / name
         if not asset.is_file() or source not in asset.resolve().parents:

@@ -57,7 +57,7 @@ class PractitionerReleaseTest(unittest.TestCase):
             src = parent / "source"
             src.mkdir()
             (src / "practitioners.html").write_text(HTML, encoding="utf-8")
-            for name in Page(HTML).assets | {SHARE_IMAGE, CASE_FILM, CASE_POSTER, CASE_PAGE_PROOF}:
+            for name in Page(HTML).assets | {SHARE_IMAGE, CASE_FILM, CASE_POSTER, CASE_PAGE_PROOF, "nng-team-to-launch.vtt"}:
                 asset = src / name
                 asset.parent.mkdir(parents=True, exist_ok=True)
                 asset.write_bytes(b"asset fixture")
@@ -75,7 +75,7 @@ class PractitionerReleaseTest(unittest.TestCase):
             self.assertTrue((release / CASE_FILM).exists())
             self.assertTrue((release / CASE_POSTER).exists())
             self.assertTrue((release / CASE_PAGE_PROOF).exists())
-            self.assertNotIn('src="nng-life-map-strategy.mp4"', (release / "index.html").read_text().replace('data-src="', 'lazy-asset="').replace('href="', 'link="'))
+            self.assertNotIn(f'src="{CASE_FILM}"', (release / "index.html").read_text().replace('data-src="', 'lazy-asset="').replace('href="', 'link="'))
             (src / CASE_FILM).unlink()
             with self.assertRaisesRegex(ValueError, "Missing or invalid source asset"):
                 build(src, parent / "missing-video", ORIGIN)
