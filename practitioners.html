@@ -344,13 +344,12 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
   });
   if (choice === 'yes') start();
   renderChoice();
-  function openDraft(lines, route) {
+  function openDraft(message, route) {
     if (opening) return;
     opening = true;
     const ref = (qa ? 'SWA-QA-' : 'SWA-') + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2,'0')).join('').toUpperCase();
     const url = new URL(form.action);
-    const model = delivery.value && 'Delivery preference: ' + delivery.selectedOptions[0].textContent;
-    url.searchParams.set('text', [lines[0], model, ...lines.slice(1), 'Ref: ' + ref].filter(Boolean).join('\n'));
+    url.searchParams.set('text', message + '\n\nRef: ' + ref);
     let redirected = false;
     const go = () => { if (!redirected) { redirected = true; location.assign(url.href); } };
     if (!enabled || gpc) { go(); return; }
@@ -364,10 +363,32 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
   for (const input of notes) input.addEventListener('input', () => {
     for (const other of notes) if (other !== input) other.value = input.value;
   });
-  function priorityLine(value) {
-    if (value !== 'Not sure yet') return 'What I want to improve: ' + value;
-    const note = notes[0].value.trim();
-    return note ? 'Please help me work out what to fix first. Here’s what I’m noticing: ' + note : 'I’m not sure what to fix first. What should I look at in my practice?';
+  function practitionerDraft(offer, need) {
+    const intro = {
+      Astrology: 'I offer astrology consultations.', Numerology: 'I offer numerology readings.',
+      Vastu: 'I offer Vastu consultations.', Tarot: 'I read tarot.', Reiki: 'I offer Reiki sessions.',
+      'Crystal shop': 'I run a crystal shop.', 'Manifestation coaching': 'I’m a manifestation coach.',
+      'Spiritual coaching': 'I’m a spiritual coach.', 'Life coaching': 'I’m a life coach.',
+      Other: 'I run a practice.'
+    };
+    const goal = {
+      'Set up or organise my team': 'I need help getting my marketing and sales team organised.',
+      'Launch a new offer': 'I’m getting ready to launch a new offer and could use some help.',
+      'Too few people find me': 'I’d like more people to find me.',
+      'Too many poor-fit enquiries': 'I get enquiries, but most aren’t a good fit for what I offer.',
+      'Make booking or buying easier': offer === 'Crystal shop' ? 'I want to make it easier for people to buy from my shop.' : 'I want to make it easier for people to ' + (offer === 'Other' ? 'book or buy.' : 'book with me.'),
+      'Enquiries go quiet after contact': 'People enquire, but the conversation goes quiet after that.'
+    };
+    let message = 'Hi Aryan, ' + (intro[offer] || offer);
+    if (need === 'Not sure yet') {
+      const note = notes[0].value.trim();
+      message += note ? '\n\n' + note + '\nWhere would you start?' : ' I’m not sure what to work on first. Where would you start?';
+    } else message += ' ' + (goal[need] || need);
+    if (delivery.value === 'team') message += '\n\nCould your team take this on?';
+    if (delivery.value === 'inhouse') message += '\n\nI’d like you to run this in-house with me.';
+    const profile = document.getElementById('profile').value.trim();
+    if (profile) message += '\n' + profile;
+    return message;
   }
   function syncPriority(value) {
     for (const input of notes) input.parentElement.hidden = value !== 'Not sure yet';
@@ -384,18 +405,14 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!event.isTrusted || !form.checkValidity()) return;
-    const offer = practice.value;
-    const profile = document.getElementById('profile').value.trim();
-    openDraft(["Hi Aryan, I'd like to discuss marketing for my practice.", 'What I offer: ' + offer,
-      priorityLine(priority.value), profile && 'Website or Instagram: ' + profile], 'guided');
+    openDraft(practitionerDraft(practice.value, priority.value), 'guided');
   });
   document.getElementById('fields').disabled = false;
 
   quick.addEventListener('submit', event => {
     event.preventDefault();
     if (!event.isTrusted || !quick.checkValidity()) return;
-    openDraft(["Hi Aryan, I'd like to discuss marketing for my practice.", 'What I offer: ' + quickPractice.value,
-      priorityLine(quickPriority.value)], 'hero');
+    openDraft(practitionerDraft(quickPractice.value, quickPriority.value), 'hero');
   });
   document.getElementById('hero-fields').disabled = false;
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
