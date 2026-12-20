@@ -33,7 +33,7 @@ class Page(HTMLParser):
         candidates.extend(chunk.strip().split()[0] for chunk in attrs.get("srcset", "").split(",")
                           if chunk.strip())
         for value in candidates:
-            if value.startswith("img/") or value in {CASE_FILM, CASE_POSTER, CASE_PAGE_PROOF}:
+            if value.startswith("img/") or value in {CASE_FILM, CASE_POSTER, CASE_PAGE_PROOF, "nng-life-map-casebook.pdf"}:
                 path = urlsplit(value).path
                 if ".." in Path(path).parts or Path(path).is_absolute():
                     raise ValueError(f"Invalid asset path: {path}")
