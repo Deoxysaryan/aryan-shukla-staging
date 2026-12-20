@@ -76,9 +76,17 @@
     if (link.protocol === 'mailto:') tag('event','email_click');
   }, true);
   document.addEventListener('submit', e => {
-    if (e.target.matches('.enquiry-form')) tag('event','draft_request',
-      {channel:e.submitter?.value === 'email' ? 'email' : 'whatsapp'});
+    if (e.target.matches('.enquiry-form') && e.submitter?.value === 'whatsapp')
+      tag('event','draft_request',{channel:'whatsapp'});
   }, true);
+  document.addEventListener('swa:email-enquiry-accepted', e => {
+    if (id !== 'G-G5MG85MECB' || !e.target.matches('form.enquiry-form') ||
+        window['ga-disable-' + id]) return;
+    try {
+      if (navigator.globalPrivacyControl || localStorage.getItem(key) !== 'yes') return;
+    } catch { return; }
+    tag('event','email_enquiry_submitted',{send_to:id,page_location:location.origin+path,page_referrer:''});
+  });
   document.addEventListener('play', e => {
     if (e.target.matches('video')) tag('event','film_play');
   }, true);

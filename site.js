@@ -356,8 +356,11 @@ function mk(host){
      body:JSON.stringify({email:x.email.value.trim(),visitor:name,audience:x.audience.value,
       problem:x.problem.value,offer:x.offer.value,context:x.context.value,org:x.org.value.trim(),
       notes:x.notes.value.trim(),company_url:x.company_url.value})});
-    if(response.status!==202||(await response.json()).ok!==true)throw new Error();
+    if(response.status!==202)throw new Error();
+    var receipt=await response.json();
+    if(receipt?.ok!==true||receipt.code!=='accepted')throw new Error();
     status.textContent='Your enquiry was accepted for email delivery.';
+    f.dispatchEvent(new Event('swa:email-enquiry-accepted',{bubbles:true}));
    }catch{
     status.textContent='Email submission could not be confirmed. Try again or open a WhatsApp draft.';
    }finally{button.disabled=false}

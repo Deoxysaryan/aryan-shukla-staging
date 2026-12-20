@@ -466,8 +466,18 @@ t.classList.add('flipping');show(0);btn.forEach((b,k)=>b.onclick=()=>turn(k?1:-1
             delivery:delivery.value, note:target.querySelector('textarea').value.trim(),
             profile:profile(), company_url:target.elements.company_url.value})
         });
-        if (!response.ok || (await response.json()).ok !== true) throw new Error();
+        if (response.status !== 202) throw new Error();
+        const receipt = await response.json();
+        if (receipt?.ok !== true || receipt.code !== 'accepted') throw new Error();
         result.textContent = 'Enquiry submitted.';
+        // A tracking failure must not turn an accepted enquiry into a retry.
+        try {
+          if (host && enabled && choice === 'yes' && !gpc &&
+              navigator.globalPrivacyControl !== true && localStorage.getItem(key) === 'yes') {
+            if (tracking.gtmId) window.dataLayer.push({event:'email_enquiry_submitted'});
+            else send('event', 'email_enquiry_submitted');
+          }
+        } catch {}
       } catch {
         result.textContent = 'Submission not confirmed. Try again or use the WhatsApp draft.';
       } finally {

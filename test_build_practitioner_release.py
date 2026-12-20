@@ -22,6 +22,35 @@ def config(html):
 
 
 class PractitionerReleaseTest(unittest.TestCase):
+    def test_email_receipt_event(self):
+        html = render(HTML, ORIGIN, release=True, gtm_id="GTM-TEST123")
+        handler = html.split("target.addEventListener('submit', async event => {")[1].split(
+            "\n    });")[0]
+        self.assertEqual(html.count("email_enquiry_submitted"), handler.count("email_enquiry_submitted"))
+        script = """
+const assert=require('node:assert/strict'), prod='https://practitioners.scalewitharyan.com';
+const tracking={origin:prod, qa:false, gtmId:'GTM-TEST123'}, location={origin:prod};
+let host=true, enabled=true, choice='yes', gpc=false, saved='yes', code='accepted', ok=true, status=202;
+const navigator={globalPrivacyControl:false}, localStorage={getItem:()=>saved}, key='consent';
+const events=[], window={dataLayer:events}, result={}, submit={}, email={value:'secret@example.test'};
+const target={reportValidity:()=>true, querySelector:()=>email, elements:{company_url:{value:''}}};
+const offer=email, need=email, delivery=email, profile=()=>email.value;
+const fetch=async()=>({status,json:async()=>({ok,code})});
+const event={isTrusted:true,preventDefault(){}};
+async function run(){""" + handler + """
+}
+(async()=>{
+await run(); assert.deepEqual(events.splice(0),[{event:'email_enquiry_submitted'}]);
+status=200; await run(); status=503; await run(); status=202;
+code='unconfirmed'; await run(); code='accepted'; ok=false; await run(); ok=true;
+saved='no'; await run(); assert.equal(result.textContent,'Enquiry submitted.'); saved='yes';
+enabled=false; await run(); enabled=true; navigator.globalPrivacyControl=true; await run();
+navigator.globalPrivacyControl=false; location.origin='https://example.test'; await run();
+assert.equal(events.length,0);
+})().catch(e=>{console.error(e);process.exitCode=1});
+"""
+        subprocess.run(["node", "-"], input=script, text=True, check=True)
+
     def test_gtm_consent_and_single_click_offline(self):
         html = render(HTML, ORIGIN, release=True, gtm_id="GTM-TEST123")
         self.assertEqual(config(html)["gtmId"], "GTM-TEST123")

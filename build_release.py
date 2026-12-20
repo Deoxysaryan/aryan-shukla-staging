@@ -32,7 +32,7 @@ def analytics(html):
     html = re.sub(r"""<script\b[^>]*\bsrc=["'](?:\./|/)?metrics\.js(?:\?[^"']*)?["'][^>]*>\s*</script>""", '', html, flags=re.I)
     ga = f' data-ga="{measurement}"' if measurement and default_id and not preview else ''
     marker = '</body>' if '</body>' in html else '</html>'
-    return html.replace(marker, f'<script src="/metrics.js"{ga} defer></script>{marker}', 1)
+    return html.replace(marker, f'<script src="/metrics.js?v=51"{ga} defer></script>{marker}', 1)
 
 shutil.copy2(root / 'metrics.js', out)
 extras = {'privacy.html', '404.html', 'terms.html'}
