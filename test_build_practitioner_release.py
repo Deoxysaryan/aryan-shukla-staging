@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -162,6 +163,8 @@ stop(); assert.equal(enabled,false); assert.equal(reloads,1);
             preview, release = parent / "preview", parent / "release"
             build(src, preview, ORIGIN)
             build(src, release, ORIGIN, release=True, measurement_id=TEST_ID)
+            self.assertFalse((preview / "enquiry.php").exists())
+            self.assertIn("const LP_ORIGIN = '" + ORIGIN + "';", (release / "enquiry.php").read_text())
             self.assertFalse((preview / "sitemap.xml").exists())
             self.assertIn("X-Robots-Tag", (preview / ".htaccess").read_text())
             self.assertIn(ORIGIN + "/sitemap.xml", (release / "robots.txt").read_text())
@@ -177,6 +180,53 @@ stop(); assert.equal(enabled,false); assert.equal(reloads,1);
             (src / CASE_FILM).unlink()
             with self.assertRaisesRegex(ValueError, "Missing or invalid source asset"):
                 build(src, parent / "missing-video", ORIGIN)
+
+
+    def test_endpoint_offline(self):
+        endpoint = Path(__file__).with_name("enquiry.php.in").read_text().replace("__RELEASE_ORIGIN__", ORIGIN)
+        checks = r"""
+$s=['REQUEST_METHOD'=>'POST','HTTPS'=>'on','HTTP_HOST'=>substr(LP_ORIGIN,8),
+    'HTTP_ORIGIN'=>LP_ORIGIN,'CONTENT_TYPE'=>'application/json','REMOTE_ADDR'=>'192.0.2.1'];
+$raw=json_encode(['email'=>'person@example.test','offer'=>'Astrology','priority'=>'Bookings',
+                  'delivery'=>'team','note'=>'Reply please','profile'=>'','company_url'=>'']);
+$sent=0;
+$send=function($to,$subject,$body,$headers) use (&$sent) {
+    $sent++;
+    assert($to==='marketing@scalewitharyan.com' && !str_contains($headers,'example.test'));
+    assert(str_contains(base64_decode($body),'person@example.test'));
+    return true;
+};
+$yes=fn()=>true;
+foreach ([['HTTP_HOST','bad.test',403],['HTTP_ORIGIN','',403],['HTTPS','off',403],
+          ['REQUEST_METHOD','GET',405],['CONTENT_TYPE','text/plain',415]] as [$k,$v,$e])
+    assert(lpSubmit([$k=>$v]+$s,$raw,$yes,$send)[0]===$e);
+foreach (['{}', '{"email":[]}', '{"email":"not-an-email"}',
+          '{"email":"a@b.test","company_url":"filled"}','{"email":"a@b.test","bcc":"test"}'] as $bad)
+    assert(lpSubmit($s,$bad,$yes,$send)[0]===422);
+assert(lpSubmit($s,'{',$yes,$send)[0]===400);
+assert(lpSubmit($s,str_repeat('a',16385),$yes,$send)[0]===413);
+assert(lpSubmit($s,$raw,fn()=>false,$send)[0]===429 && $sent===0);
+assert(lpSubmit($s,$raw,$yes,fn()=>false)===[503,'mail_unavailable']);
+assert(lpSubmit($s,$raw,$yes,$send)===[202,'accepted'] && $sent===1);
+$dir=__DIR__.'/lp-qa-'.bin2hex(random_bytes(8));
+try {
+    for ($i=0;$i<3;$i++) assert(lpReserve($dir,'192.0.2.1',100));
+    assert(!lpReserve($dir,'192.0.2.1',101));
+    for ($i=2;$i<=6;$i++) assert(lpReserve($dir,'192.0.2.'.$i,101));
+    assert(!lpReserve($dir,'192.0.2.7',101));
+    assert(lpReserve($dir,'192.0.2.1',3700));
+    assert(!str_contains(file_get_contents($dir.'/limits.json'),'192.0.2.'));
+} finally { @unlink($dir.'/limits.json'); @rmdir($dir); }
+echo 'passed';
+"""
+        with TemporaryDirectory() as tmp:
+            script = Path(tmp) / "endpoint-test.php"
+            script.write_text(endpoint + checks)
+            result = subprocess.run([os.environ.get("PHP_BIN", "php"), "-d", "zend.assertions=1",
+                                     "-d", "assert.exception=1", "-d", "disable_functions=mail",
+                                     script.name], cwd=tmp, capture_output=True, text=True)
+            self.assertEqual(result.stdout.strip(), "passed", result.stderr)
+            self.assertEqual(result.returncode, 0, result.stderr)
 
 
 if __name__ == "__main__":

@@ -160,13 +160,20 @@ input,select{border-color:var(--field-line)}.reason-list{display:grid;grid-templ
 @media(max-width:380px){.hero h1{font-size:38px}}
 @media(max-width:340px){.hero h1{font-size:34px}.voice-slide.voice-feature figure{grid-template-columns:36px minmax(0,1fr)}.voice-feature .voice-portrait{width:36px;height:43px}}
 </style>
+<style>
+.enquiry-actions{position:relative;grid-column:1/-1;display:grid;gap:7px;min-width:0}
+.enquiry-actions>small,.enquiry-result{font-size:14px;overflow-wrap:anywhere}
+.enquiry-actions .company-url{position:absolute;left:0;top:0;width:1px;height:1px;min-height:0;opacity:0;pointer-events:none}
+.draft-action{justify-self:start;background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;min-height:44px;padding:4px 0}
+.enquiry-result:empty{display:none}.hero-mobile-cta img{object-fit:contain;image-rendering:pixelated;flex:none}
+</style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap bar-in"><a class="logo" href="https://scalewitharyan.com/"><picture><source srcset="img/pixel/horizontal-dark.webp" media="(prefers-color-scheme:dark)"><img src="img/pixel/stacked.webp" alt="Scale with Aryan" width="124" height="46"></picture></a><nav aria-label="On this page"><a href="#services">Services</a><a href="#nng">NNG case study</a><a href="#faq">FAQs</a></nav><a class="btn header-btn" href="#enquire">Talk to Aryan <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></header>
 <main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title">
-<div class="wrap hero-copy"><p class="eyebrow">Marketing for spiritual practitioners &amp; crystal shops</p><h1 id="hero-title">They found you.<br> <em>Can they book or buy?</em></h1><p class="lede">I build and run your in-house marketing and sales operation, so people can find a session, apply for a programme or buy from your shop.<span style="display:block;margin-top:6px">Need a delivery team? My team handles your 360° marketing.</span></p><p class="hero-audience">For astrology, numerology, tarot, Vastu, Reiki, manifestation and spiritual coaching, and crystal retail.</p><div class="hero-focus"><button class="btn hero-mobile-cta" type="button" aria-expanded="false" aria-controls="hero-conversion">Talk to Aryan <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="hero-conversion" id="hero-conversion"><form class="hero-brief" id="hero-brief" action="https://wa.me/918860557250" method="get" aria-label="Quick enquiry"><fieldset id="hero-fields" disabled><div class="quick-field"><label for="quick-practice">Which offer do you want to grow first?</label><select id="quick-practice" required><option value="">Choose one</option><option>Astrology</option><option>Numerology</option><option>Vastu</option><option>Tarot</option><option>Reiki</option><option>Crystal shop</option><option value="Manifestation coaching">Manifestation</option><option value="Spiritual coaching">Spiritual coach</option><option value="Life coaching">Life coach</option><option>Other</option></select></div><div class="quick-field"><label for="quick-priority">What needs work?</label><select id="quick-priority" required aria-describedby="quick-priority-scope"><option value="">Choose one priority</option><option data-scope="Marketing and sales setup, hiring and ownership.">Set up or organise my team</option><option data-scope="Positioning, brand, content and a launch plan.">Launch a new offer</option><option data-scope="Google and YouTube search, social content or paid ads.">Too few people find me</option><option data-scope="Ad targeting, messaging and lead qualification.">Too many poor-fit enquiries</option><option data-scope="Websites, booking pages and shop checkout.">Make booking or buying easier</option><option data-scope="Sales follow-up, ownership and tracking.">Enquiries go quiet after contact</option><option value="Not sure yet">Help me choose</option></select><small class="priority-scope" id="quick-priority-scope" aria-live="polite"></small><div class="stuck-prompt" hidden><label for="quick-priority-note">Where do things get stuck? <small>(optional)</small></label><textarea id="quick-priority-note" rows="2" maxlength="350" placeholder="For example: People visit my site but leave without taking the next step."></textarea></div></div><button class="btn" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a9 9 0 0 1-13.4 8L3 21l1.4-4.4A9 9 0 1 1 21 11.5ZM8 8c0 3.7 4.3 7.6 7.4 7.4l1-2-2.4-1-1 1c-1.4-.6-2.7-2-3.2-3.2l1-1-1-2.3Z"/></svg> Continue in WhatsApp</button></fieldset><noscript><a class="btn" href="https://wa.me/918860557250">WhatsApp Aryan <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></noscript></form>
-<div class="contact-routes"><a class="plain" href="mailto:marketing@scalewitharyan.com">Email <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></div></div></div></div>
+<div class="wrap hero-copy"><p class="eyebrow">Marketing for spiritual practitioners &amp; crystal shops</p><h1 id="hero-title">They found you.<br> <em>Can they book or buy?</em></h1><p class="lede">I build and run your in-house marketing and sales operation, so people can find a session, apply for a programme or buy from your shop.<span style="display:block;margin-top:6px">Need a delivery team? My team handles your 360° marketing.</span></p><p class="hero-audience">For astrology, numerology, tarot, Vastu, Reiki, manifestation and spiritual coaching, and crystal retail.</p><div class="hero-focus"><button class="btn hero-mobile-cta" type="button" aria-expanded="false" aria-controls="hero-conversion"><img src="img/pixel/avatar.webp" width="34" height="34" alt="">Talk to Aryan <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="hero-conversion" id="hero-conversion"><form class="hero-brief" id="hero-brief" action="https://wa.me/918860557250" method="get" aria-label="Quick enquiry"><fieldset id="hero-fields" disabled><div class="quick-field"><label for="quick-practice">Which offer do you want to grow first?</label><select id="quick-practice" required><option value="">Choose one</option><option>Astrology</option><option>Numerology</option><option>Vastu</option><option>Tarot</option><option>Reiki</option><option>Crystal shop</option><option value="Manifestation coaching">Manifestation</option><option value="Spiritual coaching">Spiritual coach</option><option value="Life coaching">Life coach</option><option>Other</option></select></div><div class="quick-field"><label for="quick-priority">What needs work?</label><select id="quick-priority" required aria-describedby="quick-priority-scope"><option value="">Choose one priority</option><option data-scope="Marketing and sales setup, hiring and ownership.">Set up or organise my team</option><option data-scope="Positioning, brand, content and a launch plan.">Launch a new offer</option><option data-scope="Google and YouTube search, social content or paid ads.">Too few people find me</option><option data-scope="Ad targeting, messaging and lead qualification.">Too many poor-fit enquiries</option><option data-scope="Websites, booking pages and shop checkout.">Make booking or buying easier</option><option data-scope="Sales follow-up, ownership and tracking.">Enquiries go quiet after contact</option><option value="Not sure yet">Help me choose</option></select><small class="priority-scope" id="quick-priority-scope" aria-live="polite"></small><div class="stuck-prompt" hidden><label for="quick-priority-note">Where do things get stuck? <small>(optional)</small></label><textarea id="quick-priority-note" rows="2" maxlength="350" placeholder="For example: People visit my site but leave without taking the next step."></textarea></div></div><div class="enquiry-actions"><label for="quick-email">Reply email</label><input id="quick-email" type="email" autocomplete="email" maxlength="254"><input name="company_url" class="company-url" tabindex="-1" aria-hidden="true" autocomplete="off"><button class="btn" type="submit">Submit enquiry by email</button><small>To marketing@scalewitharyan.com</small><button class="draft-action" type="button">Open WhatsApp draft instead</button><span class="enquiry-result" role="status"></span></div></fieldset><noscript><a class="btn" href="https://wa.me/918860557250">WhatsApp Aryan <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></noscript></form>
+</div></div></div>
 <a class="campaign-spread" href="#nng" aria-label="Explore Dr. Narayani Garg’s NNG case study: 700+ leads across NNG’s Meta campaigns"><img src="img/life-map-portrait.webp" alt="" fetchpriority="high"><span class="spread-copy"><small>NNG / Dr. Narayani Garg</small><b>700+</b><span>leads across NNG’s<br>Meta campaigns</span><span class="spread-link">Explore the case study ↓</span></span></a>
 </section>
 <nav class="page-shortcuts" aria-label="Explore this page"><ul class="wrap"><li><a href="#nng"><small>01 / Proof</small>NNG case study</a></li><li><a href="#services"><small>02 / Services</small>What we fix</a></li><li><a href="#faq"><small>03 / Answers</small>FAQs</a></li></ul></nav>
@@ -244,8 +251,7 @@ t.classList.add('flipping');show(0);btn.forEach((b,k)=>b.onclick=()=>turn(k?1:-1
 <label for="practice">Which offer do you want to grow first?</label><select id="practice" required><option value="">Choose one</option><option>Astrology</option><option>Numerology</option><option>Vastu</option><option>Tarot</option><option>Reiki</option><option>Crystal shop</option><option>Manifestation coaching</option><option>Spiritual coaching</option><option>Life coaching</option><option>Other</option></select>
 <label for="priority">What needs work?</label><select id="priority" required aria-describedby="priority-scope"><option value="">Choose one priority</option><option data-scope="Marketing and sales setup, hiring and ownership.">Set up or organise my team</option><option data-scope="Positioning, brand, content and a launch plan.">Launch a new offer</option><option data-scope="Google and YouTube search, social content or paid ads.">Too few people find me</option><option data-scope="Ad targeting, messaging and lead qualification.">Too many poor-fit enquiries</option><option data-scope="Websites, booking pages and shop checkout.">Make booking or buying easier</option><option data-scope="Sales follow-up, ownership and tracking.">Enquiries go quiet after contact</option><option value="Not sure yet">Help me choose</option></select><small class="priority-scope" id="priority-scope" aria-live="polite"></small><div class="stuck-prompt" hidden><label for="priority-note">Where do things get stuck? <small>(optional)</small></label><textarea id="priority-note" rows="2" maxlength="350" placeholder="For example: People visit my site but leave without taking the next step."></textarea></div>
 <label for="profile">Website or Instagram <small>(optional)</small></label><input id="profile" maxlength="180" placeholder="Link or @username" type="text" inputmode="url" autocomplete="off" spellcheck="false">
-<button class="btn" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a9 9 0 0 1-13.4 8L3 21l1.4-4.4A9 9 0 1 1 21 11.5ZM8 8c0 3.7 4.3 7.6 7.4 7.4l1-2-2.4-1-1 1c-1.4-.6-2.7-2-3.2-3.2l1-1-1-2.3Z"/></svg> Continue in WhatsApp</button>
-<div class="contact-routes"><a class="plain" href="mailto:marketing@scalewitharyan.com">Prefer email?</a></div>
+<div class="enquiry-actions"><label for="guided-email">Reply email</label><input id="guided-email" type="email" autocomplete="email" maxlength="254"><input name="company_url" class="company-url" tabindex="-1" aria-hidden="true" autocomplete="off"><button class="btn" type="submit">Submit enquiry by email</button><small>To marketing@scalewitharyan.com</small><button class="draft-action" type="button">Open WhatsApp draft instead</button><span class="enquiry-result" role="status"></span></div>
 </fieldset><details class="track-settings" id="track-settings"><summary>Analytics preferences</summary><p>Allow measurement of visits and WhatsApp clicks on this staging page. We don’t send your form answers or message to Google.</p><div class="track-actions"><button type="button" data-track="allow">Allow analytics</button><button type="button" data-track="off">Keep analytics off</button></div><p id="track-state" class="note" role="status"></p></details><noscript><p><a href="https://wa.me/918860557250">WhatsApp Aryan</a></p></noscript></form>
 </div></section>
 <section class="band projects" id="work"><div class="wrap">
@@ -429,19 +435,47 @@ t.classList.add('flipping');show(0);btn.forEach((b,k)=>b.onclick=()=>turn(k?1:-1
   syncPriority(quickPriority.value);
   priority.addEventListener('change', () => syncPriority(priority.value));
   document.querySelectorAll('[data-topic]').forEach(link => link.addEventListener('click', () => syncPriority(link.dataset.topic)));
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!event.isTrusted || !form.checkValidity()) return;
-    openDraft(practitionerDraft(practice.value, priority.value, document.getElementById('profile').value.trim()), 'guided');
-  });
-  document.getElementById('fields').disabled = false;
-
-  quick.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!event.isTrusted || !quick.checkValidity()) return;
-    openDraft(practitionerDraft(quickPractice.value, quickPriority.value), 'hero');
-  });
-  document.getElementById('hero-fields').disabled = false;
+  for (const [target, route] of [[quick, 'hero'], [form, 'guided']]) {
+    const email = target.querySelector('[type=email]');
+    const result = target.querySelector('.enquiry-result');
+    const submit = target.querySelector('[type=submit]');
+    const offer = target === quick ? quickPractice : practice;
+    const need = target === quick ? quickPriority : priority;
+    const profile = () => target.querySelector('#profile')?.value.trim() || '';
+    email.required = true;
+    target.querySelector('.draft-action').addEventListener('click', event => {
+      if (!event.isTrusted || !offer.reportValidity() || !need.reportValidity()) return;
+      result.textContent = '';
+      openDraft(practitionerDraft(offer.value, need.value, profile()), route);
+    });
+    target.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!event.isTrusted || submit.disabled || !target.reportValidity()) return;
+      if (tracking.qa !== false || !(tracking.measurementId || tracking.gtmId) ||
+          location.origin !== 'https://practitioners.scalewitharyan.com' || location.origin !== tracking.origin) {
+        result.textContent = 'Preview only. No enquiry was sent.';
+        return;
+      }
+      submit.disabled = true;
+      result.textContent = 'Submitting enquiry...';
+      try {
+        const response = await fetch('/enquiry.php', {
+          method: 'POST', mode: 'same-origin', redirect: 'error',
+          headers: {'Content-Type':'application/json', 'Accept':'application/json'},
+          body: JSON.stringify({email:email.value.trim(), offer:offer.value, priority:need.value,
+            delivery:delivery.value, note:target.querySelector('textarea').value.trim(),
+            profile:profile(), company_url:target.elements.company_url.value})
+        });
+        if (!response.ok || (await response.json()).ok !== true) throw new Error();
+        result.textContent = 'Enquiry submitted.';
+      } catch {
+        result.textContent = 'Submission not confirmed. Try again or use the WhatsApp draft.';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+    target.querySelector('fieldset').disabled = false;
+  }
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const watcher = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) {

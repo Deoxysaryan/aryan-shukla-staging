@@ -1,0 +1,92 @@
+<?php
+declare(strict_types=1);
+
+const LP_ORIGIN = '__RELEASE_ORIGIN__';
+const LP_MAILBOX = 'marketing@scalewitharyan.com';
+
+// A single locked ledger bounds both per-client and total mail volume.
+// Store only keyed client digests and timestamps; never store enquiry contents.
+function lpReserve(string $dir, string $ip, int $now): bool {
+    if (!filter_var($ip, FILTER_VALIDATE_IP)) throw new RuntimeException();
+    if (!is_dir($dir) && !@mkdir($dir, 0700) && !is_dir($dir)) throw new RuntimeException();
+    if (is_link($dir) || fileowner($dir) !== fileowner(__FILE__) || (fileperms($dir) & 0077)) {
+        throw new RuntimeException();
+    }
+    $file = fopen($dir . '/limits.json', 'c+');
+    if (!$file) throw new RuntimeException();
+    try {
+        if (!flock($file, LOCK_EX)) throw new RuntimeException();
+        $raw = stream_get_contents($file);
+        $state = $raw === '' ? ['key'=>bin2hex(random_bytes(32)), 'entries'=>[]]
+                             : json_decode($raw, true, 8, JSON_THROW_ON_ERROR);
+        if (!is_string($state['key']) || !is_array($state['entries'])) throw new RuntimeException();
+        $key = hash_hmac('sha256', inet_pton($ip), $state['key']);
+        $entries = [];
+        $hour = $minute = 0;
+        foreach ($state['entries'] as [$time, $client]) {
+            if ($time <= $now - 86400) continue;
+            $entries[] = [$time, $client];
+            if ($time > $now - 3600 && $key === $client) $hour++;
+            if ($time > $now - 60) $minute++;
+        }
+        if ($hour >= 3 || $minute >= 8 || count($entries) >= 80) return false;
+        $entries[] = [$now, $key];
+        $state['entries'] = $entries;
+        $data = json_encode($state, JSON_THROW_ON_ERROR);
+        rewind($file);
+        if (fwrite($file, $data) !== strlen($data) || !ftruncate($file, strlen($data)) || !fflush($file)) {
+            throw new RuntimeException();
+        }
+        return true;
+    } finally { fclose($file); }
+}
+
+function lpSubmit(array $s, string $raw, callable $reserve, callable $send): array {
+    if (($s['REQUEST_METHOD'] ?? '') !== 'POST') return [405, 'method_not_allowed'];
+    if (($s['HTTPS'] ?? '') !== 'on' || ($s['HTTP_ORIGIN'] ?? '') !== LP_ORIGIN ||
+        'https://' . ($s['HTTP_HOST'] ?? '') !== LP_ORIGIN ||
+        ($s['HTTP_SEC_FETCH_SITE'] ?? 'same-origin') !== 'same-origin') return [403, 'forbidden'];
+    if (strtolower(trim(explode(';', $s['CONTENT_TYPE'] ?? '')[0])) !== 'application/json') {
+        return [415, 'json_required'];
+    }
+    if (strlen($raw) > 16384) return [413, 'too_large'];
+    $fields = json_decode($raw, false, 4);
+    if (!is_object($fields)) return [400, 'invalid_json'];
+    $fields = (array)$fields;
+    $limits = ['email'=>254,'offer'=>120,'priority'=>180,'delivery'=>100,
+               'note'=>2000,'profile'=>512,'company_url'=>0];
+    if (array_diff_key($fields, $limits)) return [422, 'invalid_fields'];
+    foreach ($limits as $k=>$max) {
+        $v = array_key_exists($k, $fields) ? $fields[$k] : '';
+        if (!is_string($v) || !preg_match('/^.{0,' . $max . '}$/usD', $v) ||
+            preg_match($k === 'note' ? '/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/' : '/[\x00-\x1f\x7f]/', $v)) {
+            return [422, 'invalid_fields'];
+        }
+        $fields[$k] = trim($v);
+    }
+    if (!filter_var($fields['email'], FILTER_VALIDATE_EMAIL)) return [422, 'invalid_email'];
+    if (!$reserve($s['REMOTE_ADDR'] ?? '')) return [429, 'rate_limited'];
+    unset($fields['company_url']);
+    $body = '';
+    foreach ($fields as $k=>$v) $body .= ucfirst($k) . ': ' . $v . "\n";
+    $headers = "From: Scale with Aryan <marketing@scalewitharyan.com>\r\n" .
+               "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64";
+    return $send(LP_MAILBOX, 'Practitioner website enquiry', chunk_split(base64_encode($body)), $headers)
+        ? [202, 'accepted'] : [503, 'mail_unavailable'];
+}
+
+if (PHP_SAPI !== 'cli') {
+    ini_set('display_errors', '0');
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    header('X-Content-Type-Options: nosniff');
+    try {
+        $dir = sys_get_temp_dir() . '/swa-enquiry-' . hash('sha256', LP_ORIGIN . fileowner(__FILE__));
+        [$status,$code] = lpSubmit($_SERVER, file_get_contents('php://input', false, null, 0, 16385),
+            static function ($ip) use ($dir) { return lpReserve($dir, $ip, time()); },
+            static function ($to,$subject,$body,$headers) { return @mail($to,$subject,$body,$headers); });
+    } catch (Throwable $e) { [$status,$code] = [503,'service_unavailable']; }
+    if ($status === 405) header('Allow: POST');
+    http_response_code($status);
+    echo json_encode(['ok'=>$status === 202, 'code'=>$code]);
+}

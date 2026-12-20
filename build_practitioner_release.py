@@ -172,6 +172,9 @@ def build(source, output, origin, *, release=False, measurement_id="", gtm_id=""
         shutil.copy2(source / name, target)
     robots_text = "User-agent: *\nAllow: /\n"
     if release:
+        endpoint = (ROOT / "enquiry.php.in").read_text(encoding="utf-8")
+        (output / "enquiry.php").write_text(once(endpoint, "__RELEASE_ORIGIN__", origin),
+                                            encoding="utf-8")
         root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
         ET.SubElement(ET.SubElement(root, "url"), "loc").text = origin + "/"
         ET.ElementTree(root).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
