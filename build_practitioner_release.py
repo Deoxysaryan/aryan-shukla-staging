@@ -59,6 +59,11 @@ def validate_origin(origin):
 
 
 def render_gtm(html):
+    html = once(html, re.escape("  document.querySelectorAll('[data-delivery]')"),
+                "  let deliveryCta = 'none';\n  document.querySelectorAll('[data-delivery]')")
+    html = once(html, re.escape("    delivery.value = link.dataset.delivery;"),
+                "    delivery.value = link.dataset.delivery;\n"
+                "    if (['inhouse','team'].includes(delivery.value)) deliveryCta = delivery.value;")
     html = once(html, r"const id = tracking\.measurementId;", "const id = tracking.gtmId;")
     html = once(html, r"    window\['ga-disable-' \+ id\] = false;", "")
     html = once(html, r"    send\('js',[\s\S]*?ignore_referrer:true \}\);",
@@ -98,6 +103,8 @@ def render_gtm(html):
     };
     window.dataLayer.push({event:'whatsapp_click', page_location:canonical,
       source_bucket:source, cta_variant:route, enquiry_ref:ref, transport_type:'beacon',
+      delivery_route:['inhouse','team'].includes(delivery.value) ? delivery.value : 'unspecified',
+      delivery_cta:deliveryCta,
       eventCallback:afterTags, eventTimeout:1850});""")
     return html
 

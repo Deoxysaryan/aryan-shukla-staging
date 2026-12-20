@@ -28,6 +28,7 @@ class PractitionerReleaseTest(unittest.TestCase):
         self.assertIn('href="https://scalewitharyan.com/auralis.html"', html)
         start = html[html.index("  function start()"):html.index("  function renderChoice()")]
         draft = html[html.index("  function openDraft("):html.index("  window.addEventListener('pageshow'")]
+        attribution = html[html.index("  let deliveryCta"):html.index("  const priority =")]
         harness = """
 const assert = require('node:assert/strict');
 const window = {}, id='GTM-TEST123', canonical='https://example.test/', source='test', qa=false;
@@ -44,7 +45,11 @@ window.open=(url,target)=>{
   return popup;
 };
 const form={action:'https://example.invalid/'}, scripts=[], redirects=[];
-const document={createElement:()=>({}), head:{append:s=>scripts.push(s)}};
+const delivery={value:''};
+const links=['inhouse','team'].map(delivery=>({dataset:{delivery},
+  addEventListener(type,fn){assert.equal(type,'click');this.click=fn;}}));
+const document={createElement:()=>({}), head:{append:s=>scripts.push(s)},
+  querySelectorAll:s=>{assert.equal(s,'[data-delivery]');return links;}};
 let reloads=0;
 const location={assign:s=>redirects.push(s), reload:()=>reloads++};
 let host=true, gpc=false, choice='', enabled=false, configured=false, opening=false;
@@ -73,28 +78,39 @@ openDraft('private','hero'); openDraft('private','hero');
 const clicks=window.dataLayer.filter(x=>x.event==='whatsapp_click');
 assert.equal(clicks.length,1); assert.ok(!JSON.stringify(clicks).includes('private'));
 assert.equal(clicks[0].transport_type,'beacon');
+function checkAttribution(route,cta,variant) {
+  const e=window.dataLayer.at(-1);
+  assert.deepEqual([e.delivery_route,e.delivery_cta,e.cta_variant],[route,cta,variant]);
+}
+checkAttribution('unspecified','none','hero');
 advance(1200); assert.equal(redirects.length,1);
 clicks[0].eventCallback(); clicks[0].eventCallback();
 advance(149); assert.equal(redirects.length,1);
 advance(1); assert.equal(redirects.length,2);
 advance(2000); assert.equal(redirects.length,2);
-opening=false; openDraft('private','guided');
+opening=false; delivery.value='team'; openDraft('private','guided');
+checkAttribution('team','none','guided');
 advance(1999); assert.equal(redirects.length,2);
 advance(1); assert.equal(redirects.length,3);
 window.dataLayer.at(-1).eventCallback(); advance(2000);
 assert.equal(redirects.length,3);
 allowPopup=true; opening=false;
+links[0].click(); links[1].click(); delivery.value='inhouse';
 const before=window.dataLayer.length;
 openDraft('private','hero'); openDraft('private','hero');
 assert.equal(handoffs.length,1); assert.equal(window.dataLayer.length,before+1);
+checkAttribution('inhouse','team','hero');
 assert.equal(new URL(handoffs[0]).searchParams.get('text').startsWith('private'),true);
 window.dataLayer.at(-1).eventCallback(); advance(2500);
 assert.equal(redirects.length,3);
+links[0].click(); delivery.value='';
 openDraft('retry','guided'); assert.equal(handoffs.length,2);
+checkAttribution('unspecified','inhouse','guided');
 assert.equal(window.dataLayer.length,before+2);
 stop(); assert.equal(enabled,false); assert.equal(reloads,1);
 """
-        subprocess.run(["node", "-"], input=harness + start + draft + checks, text=True, check=True)
+        subprocess.run(["node", "-"], input=harness + attribution + start + draft + checks,
+                       text=True, check=True)
 
     def test_gtm_preview_and_invalid_configuration(self):
         self.assertNotIn("GTM-TEST123", render(HTML, ORIGIN, gtm_id="GTM-TEST123"))
