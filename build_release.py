@@ -37,6 +37,8 @@ def analytics(html):
 shutil.copy2(root / 'metrics.js', out)
 extras = {'privacy.html', '404.html', 'terms.html'}
 pages = sorted(p for p in root.glob('*.html') if p.name not in extras)
+if origin.hostname == 'scalewitharyan.com':
+    pages = [p for p in pages if p.name not in {'practitioners.html', 'casebook-print.html'}]
 for extra in extras:
     content = (root / extra).read_text().replace(staging, base)
     content = re.sub(r'(href|src)="(?:\./)?(?=[\w.-]+(?:\.html|\.css|\.js|/))', r'\1="/', content)
@@ -62,3 +64,5 @@ for name in ['appearance.js','appearance.css','site.css','cases.css','ai-lab.css
     shutil.copy2(root / name, out / name)
 ET.ElementTree(urls).write(out / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 (out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n')
+if not preview and origin.hostname == 'scalewitharyan.com':
+    shutil.copyfile(root / 'backend/apex-enquiry.php.in', out / 'enquiry.php')

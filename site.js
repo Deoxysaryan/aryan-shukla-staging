@@ -245,13 +245,15 @@ Object.values(ENQUIRY).forEach(function(group){
 });
 var FORM_MARKUP=`
 <div class="quick-contact"><a href="https://wa.me/918860557250" target="_blank" rel="noopener">WhatsApp Aryan</a><a href="mailto:marketing@scalewitharyan.com">Email Aryan</a></div>
-<form class="fm enquiry-form">
+<form class="fm enquiry-form" action="/enquiry.php" method="post">
  <h3>Prepare an enquiry</h3>
  <div class="enquiry-fields">
   <fieldset class="role-choice enquiry-wide"><legend>Which best describes you?</legend>
    ${Object.entries(ENQUIRY).map(([key,item])=>'<label><input type="radio" name="audience" required value="'+key+'"><span>'+item.label+'</span></label>').join('')}
   </fieldset>
   <label class="enquiry-wide"><span>Your name</span><input name="visitor" autocomplete="name" maxlength="90" required></label>
+  <label class="enquiry-wide"><span>Reply email (for email enquiries)</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+  <input name="company_url" hidden tabindex="-1" autocomplete="off">
  </div>
  <details class="enquiry-more"><summary>Add details <small>(optional)</small></summary>
   <div class="enquiry-fields">
@@ -262,15 +264,14 @@ var FORM_MARKUP=`
    <label class="enquiry-wide"><span>Anything else Aryan should know?</span><textarea name="notes" rows="3" maxlength="320"></textarea></label>
   </div>
  </details>
- <p class="enquiry-note">Review your message in WhatsApp or email before sending it to Aryan.</p>
+ <p class="enquiry-note">Email enquiries go to marketing@scalewitharyan.com. WhatsApp opens a draft for you to review.</p>
  <div class="enquiry-actions">
-  <button class="btn wa" type="submit" value="whatsapp">Open WhatsApp draft</button>
-  <button class="btn bl" type="submit" value="email">Open email draft</button>
+  <button class="btn bl" type="submit" value="email">Submit enquiry by email</button>
+  <button class="btn wa" type="submit" value="whatsapp" formnovalidate>Open WhatsApp draft</button>
  </div>
  <p class="enquiry-status" role="status"></p>
  <div class="enquiry-followup" hidden>
   <a data-enquiry-wa target="_blank" rel="noopener">Open WhatsApp draft</a>
-  <a data-enquiry-email>Open email draft</a>
  </div>
 </form>`;
 function mk(host){
@@ -322,11 +323,17 @@ function mk(host){
   input.addEventListener('change',function(){setAudience(input.value,host.dataset.topic||defaultTopic)});
  });
  f.addEventListener('input',function(){clearDraft();x.visitor.setCustomValidity('')});
- f.addEventListener('submit',function(e){
+ f.addEventListener('keydown',function(e){
+  if(e.key==='Enter' && e.target.matches('input'))e.preventDefault();
+ });
+ f.addEventListener('submit',async function(e){
   e.preventDefault();
+  if(!e.isTrusted||!e.submitter)return;
+  var byEmail=e.submitter.value==='email';
   var group=ENQUIRY[x.audience.value],name=x.visitor.value.trim();
   if(!name){x.visitor.setCustomValidity('Please enter your name.');f.reportValidity();return}
-  if(!group||!f.reportValidity())return;
+  if(!group){f.querySelector('[name=audience]').reportValidity();return}
+  if(byEmail&&!f.reportValidity())return;
   var msg=['Hi Aryan,','Audience: '+group.label,'Name: '+name];
   if(x.problem.value)msg.push('I need help with: '+x.problem.value);
   if(x.offer.value)msg.push('Interested in: '+x.offer.value);
@@ -335,13 +342,32 @@ function mk(host){
   if(x.notes.value.trim())msg.push('Details: '+x.notes.value.trim());
   msg.push('Page: '+D.querySelector('main h1').innerText.replace(/\s+/g,' ').trim());
   var body=msg.join('\n');
-  var waLink=$('[data-enquiry-wa]',follow),email=$('[data-enquiry-email]',follow);
+  if(byEmail){
+   clearDraft();
+   if(location.origin!=='https://scalewitharyan.com'){
+    status.textContent='Preview only. No email was sent.';return;
+   }
+   var button=e.submitter;
+   if(button.disabled)return;
+   button.disabled=true;status.textContent='Submitting enquiry...';
+   try{
+    var response=await fetch(f.action,{method:'POST',mode:'same-origin',redirect:'error',
+     headers:{'Content-Type':'application/json',Accept:'application/json'},
+     body:JSON.stringify({email:x.email.value.trim(),visitor:name,audience:x.audience.value,
+      problem:x.problem.value,offer:x.offer.value,context:x.context.value,org:x.org.value.trim(),
+      notes:x.notes.value.trim(),company_url:x.company_url.value})});
+    if(response.status!==202||(await response.json()).ok!==true)throw new Error();
+    status.textContent='Your enquiry was accepted for email delivery.';
+   }catch{
+    status.textContent='Email submission could not be confirmed. Try again or open a WhatsApp draft.';
+   }finally{button.disabled=false}
+   return;
+  }
+  var waLink=$('[data-enquiry-wa]',follow);
   waLink.href=wa(body);
-  email.href='mailto:marketing@scalewitharyan.com?subject='+encodeURIComponent('Enquiry from '+name)+'&body='+encodeURIComponent(body);
-  var byEmail=e.submitter&&e.submitter.value==='email';
-  status.textContent='Draft ready. Press Send in '+(byEmail?'your email app':'WhatsApp')+' to reach Aryan.';
+  status.textContent='Draft ready. Press Send in WhatsApp to reach Aryan.';
   follow.hidden=false;
-  (byEmail?email:waLink).click();
+  waLink.click();
  });
  setAudience(host.dataset.audience||'',host.dataset.topic);
  var entryKey=null,defaultTopic=null;
