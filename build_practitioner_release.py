@@ -67,10 +67,19 @@ def render_gtm(html):
     html = once(html, r"    send\('event', 'page_view',[\s\S]*?\}\);", "")
     html = once(html, r"    window\['ga-disable-' \+ id\] = true;[\s\S]*?\n    \}",
                 "    if (configured) location.reload();")
-    html = once(html, r"    send\('event','whatsapp_click',[\s\S]*?event_timeout:275 \}\);",
-                "    window.dataLayer.push({event:'whatsapp_click', page_location:canonical, "
-                "source_bucket:source, cta_variant:route, enquiry_ref:ref, "
-                "eventCallback:go, eventTimeout:275});")
+    html = once(html, r"    if \(!enabled \|\| gpc\)[\s\S]*?setTimeout\(go,300\);",
+                """    if (!host || !enabled || gpc || choice !== 'yes') { go(); return; }
+    // Queue before GTM is ready. Never hold the draft longer than two seconds.
+    const deadline = setTimeout(go, 2000);
+    let flushing = false;
+    const afterTags = () => {
+      if (flushing || redirected) return;
+      flushing = true;
+      setTimeout(() => { clearTimeout(deadline); go(); }, 150);
+    };
+    window.dataLayer.push({event:'whatsapp_click', page_location:canonical,
+      source_bucket:source, cta_variant:route, enquiry_ref:ref, transport_type:'beacon',
+      eventCallback:afterTags, eventTimeout:1850});""")
     return html
 
 

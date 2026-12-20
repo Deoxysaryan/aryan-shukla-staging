@@ -36,17 +36,41 @@ const document={createElement:()=>({}), head:{append:s=>scripts.push(s)}};
 let reloads=0;
 const location={assign:s=>redirects.push(s), reload:()=>reloads++};
 let host=true, gpc=false, choice='', enabled=false, configured=false, opening=false;
+let now=0;
+const timers=new Map();
+function setTimeout(fn, delay) { const key=Symbol(); timers.set(key,[now+delay,fn]); return key; }
+function clearTimeout(key) { timers.delete(key); }
+function advance(ms) {
+  const end=now+ms;
+  while(timers.size) {
+    const [key,[at,fn]]=[...timers].sort((a,b)=>a[1][0]-b[1][0])[0];
+    if(at>end) break;
+    now=at; timers.delete(key); fn();
+  }
+  now=end;
+}
 """
         checks = """
 start(); choice='yes'; gpc=true; start(); gpc=false; host=false; start();
 assert.equal(scripts.length,0); openDraft('private','hero'); assert.equal(window.dataLayer,undefined);
+assert.equal(redirects.length,1); assert.equal(timers.size,0);
 host=true; opening=false; start(); start(); assert.equal(scripts.length,1);
 assert.ok(scripts[0].src.endsWith('/gtm.js?id='+id));
 openDraft('private','hero'); openDraft('private','hero');
 const clicks=window.dataLayer.filter(x=>x.event==='whatsapp_click');
 assert.equal(clicks.length,1); assert.ok(!JSON.stringify(clicks).includes('private'));
-clicks[0].eventCallback(); stop(); assert.equal(enabled,false); assert.equal(reloads,1);
-setTimeout(()=>assert.equal(redirects.length,2),310);
+assert.equal(clicks[0].transport_type,'beacon');
+advance(1200); assert.equal(redirects.length,1);
+clicks[0].eventCallback(); clicks[0].eventCallback();
+advance(149); assert.equal(redirects.length,1);
+advance(1); assert.equal(redirects.length,2);
+advance(2000); assert.equal(redirects.length,2);
+opening=false; openDraft('private','guided');
+advance(1999); assert.equal(redirects.length,2);
+advance(1); assert.equal(redirects.length,3);
+window.dataLayer.at(-1).eventCallback(); advance(2000);
+assert.equal(redirects.length,3);
+stop(); assert.equal(enabled,false); assert.equal(reloads,1);
 """
         subprocess.run(["node", "-"], input=harness + start + draft + checks, text=True, check=True)
 
