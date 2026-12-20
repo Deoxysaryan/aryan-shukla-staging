@@ -18,7 +18,7 @@ SHARE_IMAGE = "img/nng.jpg"
 CASE_FILM = "nng-launch-in-action.mp4"
 CASE_POSTER = "nng-one-launch-plan.webp"
 CASE_PAGE_PROOF = "life-map-page-proof.jpg"
-CASE_LINKS = {"mamabefit.html", "destination-pick.html", "rido-sports.html", "the-everyman.html"}
+CASE_LINKS = {"auralis.html", "mamabefit.html", "destination-pick.html", "rido-sports.html", "the-everyman.html"}
 
 
 class Page(HTMLParser):
@@ -58,9 +58,27 @@ def validate_origin(origin):
     return f"https://{name}"
 
 
-def render(html, origin, *, release=False, measurement_id=""):
+def render_gtm(html):
+    html = once(html, r"const id = tracking\.measurementId;", "const id = tracking.gtmId;")
+    html = once(html, r"    window\['ga-disable-' \+ id\] = false;", "")
+    html = once(html, r"    send\('js',[\s\S]*?ignore_referrer:true \}\);",
+                "    window.dataLayer.push({'gtm.start': Date.now(), event:'gtm.js'});")
+    html = once(html, r"/gtag/js\?id=", "/gtm.js?id=")
+    html = once(html, r"    send\('event', 'page_view',[\s\S]*?\}\);", "")
+    html = once(html, r"    window\['ga-disable-' \+ id\] = true;[\s\S]*?\n    \}",
+                "    if (configured) location.reload();")
+    html = once(html, r"    send\('event','whatsapp_click',[\s\S]*?event_timeout:275 \}\);",
+                "    window.dataLayer.push({event:'whatsapp_click', page_location:canonical, "
+                "source_bucket:source, cta_variant:route, enquiry_ref:ref, "
+                "eventCallback:go, eventTimeout:275});")
+    return html
+
+
+def render(html, origin, *, release=False, measurement_id="", gtm_id=""):
     origin = validate_origin(origin)
-    if release and (not re.fullmatch(r"G-[A-Z0-9]{10}", measurement_id)
+    if gtm_id and (measurement_id or not re.fullmatch(r"GTM-[A-Z0-9]+", gtm_id)):
+        raise ValueError("Supply a valid GTM container ID without a measurement ID.")
+    if release and not gtm_id and (not re.fullmatch(r"G-[A-Z0-9]{10}", measurement_id)
                     or measurement_id in {STAGING_ID, APEX_ID}):
         raise ValueError("A release requires a separate, verified practitioner GA4 measurement ID.")
     canonical = origin + "/"
@@ -84,9 +102,13 @@ def render(html, origin, *, release=False, measurement_id=""):
     html = once(html, r'<script type="application/ld\+json">[\s\S]*?</script>',
                 '<script type="application/ld+json">' + json.dumps(schema) + '</script>')
     config = '<script type="application/json" id="lp-tracking-config">'
+    if release and gtm_id:
+        tracking["gtmId"] = gtm_id
     html = once(html, re.escape(config) + r'[\s\S]*?</script>',
                 config + json.dumps(tracking, separators=(",", ":")) + '</script>')
     if release:
+        if gtm_id:
+            html = render_gtm(html)
         html = once(html, r"on this staging page", "on this page")
     for case in CASE_LINKS:
         if f'href="{case}"' not in html:
@@ -95,13 +117,13 @@ def render(html, origin, *, release=False, measurement_id=""):
     return html
 
 
-def build(source, output, origin, *, release=False, measurement_id=""):
+def build(source, output, origin, *, release=False, measurement_id="", gtm_id=""):
     source, output = Path(source).resolve(), Path(output).resolve()
     if source == output or source in output.parents or output.exists():
         raise ValueError("Choose a new output directory outside the repo.")
     origin = validate_origin(origin)
     html = render((source / "practitioners.html").read_text(encoding="utf-8"),
-                  origin, release=release, measurement_id=measurement_id)
+                  origin, release=release, measurement_id=measurement_id, gtm_id=gtm_id)
     assets = Page(html).assets | {SHARE_IMAGE, CASE_FILM, CASE_POSTER, CASE_PAGE_PROOF, "nng-launch-in-action.vtt"}
     for name in sorted(assets):
         asset = source / name
@@ -138,10 +160,13 @@ def main():
     parser.add_argument("origin", help="Confirmed HTTPS practitioner subdomain")
     parser.add_argument("output", type=Path, help="New directory outside the repo")
     parser.add_argument("--release", action="store_true", help="Build an indexable package; does not deploy")
-    parser.add_argument("--measurement-id", default="", help="Dedicated GA4 ID; required only for --release")
+    ids = parser.add_mutually_exclusive_group()
+    ids.add_argument("--measurement-id", default="", help="Dedicated GA4 measurement ID")
+    ids.add_argument("--gtm-id", default="", help="Production GTM container instead of direct GA4")
     args = parser.parse_args()
     try:
-        build(ROOT, args.output, args.origin, release=args.release, measurement_id=args.measurement_id)
+        build(ROOT, args.output, args.origin, release=args.release,
+              measurement_id=args.measurement_id, gtm_id=args.gtm_id)
     except (ValueError, OSError) as error:
         parser.error(str(error))
 

@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import re
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 import xml.etree.ElementTree as ET
@@ -20,6 +21,41 @@ def config(html):
 
 
 class PractitionerReleaseTest(unittest.TestCase):
+    def test_gtm_consent_and_single_click_offline(self):
+        html = render(HTML, ORIGIN, release=True, gtm_id="GTM-TEST123")
+        self.assertEqual(config(html)["gtmId"], "GTM-TEST123")
+        self.assertNotIn("/gtag/js", html)
+        self.assertIn('href="https://scalewitharyan.com/auralis.html"', html)
+        start = html[html.index("  function start()"):html.index("  function renderChoice()")]
+        draft = html[html.index("  function openDraft("):html.index("  window.addEventListener('pageshow'")]
+        harness = """
+const assert = require('node:assert/strict');
+const window = {}, id='GTM-TEST123', canonical='https://example.test/', source='test', qa=false;
+const form={action:'https://example.invalid/'}, scripts=[], redirects=[];
+const document={createElement:()=>({}), head:{append:s=>scripts.push(s)}};
+let reloads=0;
+const location={assign:s=>redirects.push(s), reload:()=>reloads++};
+let host=true, gpc=false, choice='', enabled=false, configured=false, opening=false;
+"""
+        checks = """
+start(); choice='yes'; gpc=true; start(); gpc=false; host=false; start();
+assert.equal(scripts.length,0); openDraft('private','hero'); assert.equal(window.dataLayer,undefined);
+host=true; opening=false; start(); start(); assert.equal(scripts.length,1);
+assert.ok(scripts[0].src.endsWith('/gtm.js?id='+id));
+openDraft('private','hero'); openDraft('private','hero');
+const clicks=window.dataLayer.filter(x=>x.event==='whatsapp_click');
+assert.equal(clicks.length,1); assert.ok(!JSON.stringify(clicks).includes('private'));
+clicks[0].eventCallback(); stop(); assert.equal(enabled,false); assert.equal(reloads,1);
+setTimeout(()=>assert.equal(redirects.length,2),310);
+"""
+        subprocess.run(["node", "-"], input=harness + start + draft + checks, text=True, check=True)
+
+    def test_gtm_preview_and_invalid_configuration(self):
+        self.assertNotIn("GTM-TEST123", render(HTML, ORIGIN, gtm_id="GTM-TEST123"))
+        for measurement, container in [(TEST_ID, "GTM-TEST123"), ("", "GTM-bad?")]:
+            with self.assertRaises(ValueError):
+                render(HTML, ORIGIN, release=True, measurement_id=measurement, gtm_id=container)
+
     def test_preview_is_noindex_without_analytics(self):
         html = render(HTML, ORIGIN, measurement_id=TEST_ID)
         self.assertIn('name="robots" content="noindex, follow"', html)
