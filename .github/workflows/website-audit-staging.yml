@@ -1,0 +1,94 @@
+name: Website audit staging
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'audit-tool.py'
+      - '.github/workflows/website-audit-staging.yml'
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Target HTTPS site (leave all fields blank for the staging benchmark)
+        type: string
+      direct_1:
+        description: Direct competitor page 1
+        type: string
+      direct_2:
+        description: Direct competitor page 2
+        type: string
+      direct_3:
+        description: Direct competitor page 3
+        type: string
+      aspire_1:
+        description: Aspirational peer page 1
+        type: string
+      aspire_2:
+        description: Aspirational peer page 2
+        type: string
+      aspire_3:
+        description: Aspirational peer page 3
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: aryan-website-audit-staging
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /audit-tool.py
+            /audit-tool-report.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install bounded crawler dependencies
+        run: python -m pip install --disable-pip-version-check beautifulsoup4==4.15.0 Protego==0.7.0
+      - name: Verify parser and scope checks
+        run: |
+          python -m py_compile audit-tool.py
+          python - <<'PY'
+          import runpy
+          t = runpy.run_path('audit-tool.py')
+          for url in ('file:///tmp/a','https://localhost/','https://127.0.0.1/','https://user@example.com'):
+              try:
+                  t['norm'](url)
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError(url)
+          p=t['parse']('https://example.com/',{},b'<title>Offer</title><meta name="robots" content="noindex"><main><h1>Offer</h1><a href="/book">Book a call</a></main>')
+          assert p['robots']=='noindex' and p['action']=='Book a call'
+          assert t['rank']([{**p,'state':'Checked','source':'Sitemap','url':'https://example.com/','final':'https://example.com/'}],[])[0]['priority']=='Fix first'
+          PY
+      - name: Crawl public site and six peers
+        env:
+          SITE: ${{ inputs.site }}
+          DIRECT_1: ${{ inputs.direct_1 }}
+          DIRECT_2: ${{ inputs.direct_2 }}
+          DIRECT_3: ${{ inputs.direct_3 }}
+          ASPIRE_1: ${{ inputs.aspire_1 }}
+          ASPIRE_2: ${{ inputs.aspire_2 }}
+          ASPIRE_3: ${{ inputs.aspire_3 }}
+        run: python audit-tool.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website-audit-evidence
+          path: |
+            audit-tool-report.json
+            audit-tool-custom.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Publish the approved benchmark to staging only
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.site == '')
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add audit-tool-report.json
+          git diff --cached --quiet || git commit -m 'Refresh GitHub staging audit report'
+          git push origin HEAD:main
