@@ -28,9 +28,10 @@ async function bounded(response,limit=BYTE_CAP){
   let size=0,out='';const decoder=new TextDecoder();
   try{while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();throw new Error('Response exceeded the audit size cap.');}out+=decoder.decode(value,{stream:true});}return out+decoder.decode();}finally{reader.releaseLock();}
 }
-async function publicFetch(start,mode){
+async function publicFetch(start,mode,rules){
   let u=urlOf(start),redirects=[];const scope=siteHost(u);
   for(let i=0;i<3;i++){
+    if(mode==='html'&&rules&&!rules.allowed(u.pathname))throw new Error('Blocked by robots.txt');
     const r=await outbound(u.href,{headers:{'User-Agent':BOT,'Accept':mode==='html'?'text/html':'application/xml,text/plain,*/*;q=0.2'}});
     const location=r.headers.get('Location');
     if(location&&[301,302,303,307,308].includes(r.status)){
@@ -81,9 +82,9 @@ async function crawl(start,cap=PAGE_CAP){
       const locs=[...sm.body.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)].map(x=>x[1].trim()).slice(0,180);if(/<sitemapindex[\s>]/i.test(sm.body)){queueMaps.push(...locs.slice(0,2));continue;}
       for(const loc of locs){const p=pageLink(root,loc);if(p)queue.set(p,'Sitemap');}}catch{warnings.push('A sitemap could not be read within the audit limits.');}}
   }
-  if(cap===1){const only=await publicFetch(root.href,'html');if(!only.body)return {pages:[{url:root.href,http:only.code,state:'Unavailable'}],discovered:1};const p=await parseHTML(only);delete p.links;return {pages:[p],discovered:1};}
+  if(cap===1){if(!rules.allowed(root.pathname))return {pages:[{url:root.href,state:'Blocked by robots.txt'}],discovered:1};const only=await publicFetch(root.href,'html',rules);if(!only.body)return {pages:[{url:root.href,http:only.code,state:'Unavailable'}],discovered:1};const p=await parseHTML(only);delete p.links;return {pages:[p],discovered:1};}
   while(seen.size<cap){const batch=[...queue.keys()].filter(u=>!seen.has(u)).slice(0,Math.min(3,cap-seen.size));if(!batch.length)break;
-    const result=await Promise.all(batch.map(async u=>{seen.add(u);if(!rules.allowed(urlOf(u).pathname))return {url:u,state:'Blocked by robots.txt'};try{const r=await publicFetch(u,'html');if(!r.body)return {url:u,http:r.code,state:r.code===200?'Not HTML':'HTTP '+r.code};return {...await parseHTML(r),requested:u};}catch(e){return {url:u,state:text(e.message,145)};}}));
+    const result=await Promise.all(batch.map(async u=>{seen.add(u);if(!rules.allowed(urlOf(u).pathname))return {url:u,state:'Blocked by robots.txt'};try{const r=await publicFetch(u,'html',rules);if(!r.body)return {url:u,http:r.code,state:r.code===200?'Not HTML':'HTTP '+r.code};return {...await parseHTML(r),requested:u};}catch(e){return {url:u,state:text(e.message,145)};}}));
     for(const p of result){const source=queue.get(p.requested||p.url);for(const u of p.links||[])if(queue.size<250&&!queue.has(u))queue.set(u,p.url);delete p.links;rows.push({...p,source});}}
   return {pages:rows,discovered:queue.size,warnings};
 }
