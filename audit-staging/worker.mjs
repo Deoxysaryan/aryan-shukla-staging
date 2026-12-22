@@ -3,7 +3,7 @@ const BOT = 'ScaleWithAryanAudit';
 const MODEL = 'gemini-2.5-flash-lite';
 const PAGE_CAP = 20;
 const BYTE_CAP = 450000;
-const outbound = (url, options={}) => fetch(url, {...options, redirect:'manual', signal:AbortSignal.timeout(10000)});
+const outbound = (url, options={}) => fetch(url, {...options, redirect:'manual', signal:options.signal||AbortSignal.timeout(10000)});
 const text = (v,n=220) => String(v??'').replace(/\s+/g,' ').trim().slice(0,n);
 
 function urlOf(value,base){
@@ -99,14 +99,25 @@ function makeFindings(pages){const out=[];function add(order,title,records,evide
 }
 const status=(state,reason,data={})=>({state,reason,...data});
 async function google(env,prompt,kind){
-  const endpoint='https://generativelanguage.googleapis.com/v1beta/models/'+MODEL+':generateContent';
-  const tools=[kind==='maps'?{google_maps:{}}:{google_search:{}}];
-  try{const r=await outbound(endpoint,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],tools,generationConfig:{maxOutputTokens:500,temperature:0.1}})});
-    if(!r.ok){await r.body?.cancel();return status('unavailable','Gemini returned HTTP '+r.status+'.');}
-    const j=JSON.parse(await bounded(r,160000)),c=j.candidates?.[0],g=c?.groundingMetadata;const links=[];
-    for(const item of g?.groundingChunks||[]){const obj=kind==='maps'?item.maps:item.web;try{const u=new URL(obj?.uri);if(u.protocol==='https:'&&links.length<10&&!links.some(s=>s.url===u.href))links.push({url:u.href,title:text(obj.title,140)});}catch{}}
-    if(!links.length)return status('unavailable','No '+(kind==='maps'?'Maps':'web')+' grounding citations were returned.');
-    return status('measured',kind==='maps'?'Google Maps-grounded listing sample; not local-pack rank.':'One Gemini web-grounded answer; not observed visibility across all AI engines.',{prompt,sources:links,model:MODEL,answer:text(c.content?.parts?.filter(p=>!p.thought).map(p=>p.text).join(' '),1500),queries:(g?.webSearchQueries||[]).slice(0,8)});
+  const endpoint='https://generativelanguage.googleapis.com/v1beta/interactions';
+  const maps=kind==='maps',type=maps?'google_maps':'google_search';
+  try{
+    const r=await outbound(endpoint,{method:'POST',signal:AbortSignal.timeout(25000),headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify({model:MODEL,input:prompt,store:false,tools:[{type}],generation_config:{max_output_tokens:750}})});
+    if(!r.ok){
+      let code='';try{const j=JSON.parse(await bounded(r,12000));code=/^[A-Z_]+$/.test(j.error?.status||'')?' ('+j.error.status+')':'';}catch{}
+      return status('unavailable','Gemini returned HTTP '+r.status+code+'.');
+    }
+    const j=JSON.parse(await bounded(r,160000));
+    const blocks=(j.steps||[]).filter(s=>s.type==='model_output').flatMap(s=>s.content||[]).filter(c=>c.type==='text');
+    const links=[];
+    for(const cite of blocks.flatMap(c=>c.annotations||[])){
+      if(cite.type!==(maps?'place_citation':'url_citation'))continue;
+      try{const u=new URL(cite.url);if(u.protocol==='https:'&&!links.some(s=>s.url===u.href))links.push({url:u.href,title:cite.name||cite.title||u.href});}catch{}
+    }
+    if(!links.length)return status('unavailable','No '+(maps?'Google Maps':'web')+' grounding citations were returned.');
+    const suggestions=maps?'':(j.steps||[]).filter(s=>s.type==='google_search_result').flatMap(s=>s.result||[]).map(s=>s.search_suggestions||'').find(Boolean)||'';
+    if(!maps&&!suggestions)return status('unavailable','Google did not return the search suggestions needed to show this answer.');
+    return status('measured',maps?'Google Maps-grounded listing sample; not local-pack rank.':'One Gemini web-grounded answer; not observed visibility across all AI engines.',{prompt,sources:links,model:MODEL,answer:blocks.map(c=>c.text).join('\n'),suggestions});
   }catch{return status('unavailable','The grounded lookup could not be completed.');}
 }
 async function backlinks(env,root){
