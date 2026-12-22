@@ -122,7 +122,12 @@ async function google(env,prompt,kind){
 }
 async function backlinks(env,root){
   try{const u='https://www.getcrawly.com/api/v1/backlinks?domain='+encodeURIComponent(siteHost(root));const r=await outbound(u,{headers:{Authorization:'Bearer '+env.CRAWLY_API_KEY}});if(!r.ok){await r.body?.cancel();return status('unavailable','Crawly returned HTTP '+r.status+'.');}
-    const data=JSON.parse(await bounded(r,350000));return status('measured','Crawly open-index snapshot. Not a complete census or a Google penalty verdict.',{provider:'Crawly',endpoint:'https://www.getcrawly.com/api',data});
+    const raw=JSON.parse(await bounded(r,350000));
+    const referring=raw.summary?.referring_domains??raw.referring_domains,total=raw.summary?.total_links??raw.total_links;
+    if(!Number.isSafeInteger(referring)||referring<0||!Number.isSafeInteger(total)||total<0)return status('unavailable','Crawly did not return a usable backlink count.');
+    const rows=raw.backlinks?.backlinks??raw.backlinks?.rows;
+    const data={summary:{referring_domains:referring,total_links:total},backlinks:{backlinks:(Array.isArray(rows)?rows:[]).slice(0,10).map(row=>({source_domain:text(row.source_domain??row.domain??row.source,120),link_count:Number.isSafeInteger(row.link_count)?row.link_count:'Not reported'})).filter(row=>row.source_domain)}};
+    return status('measured',total===0?'Crawly found no links in its index for this domain. Other indexes may differ.':'Crawly open-index snapshot. Not a complete census or a Google penalty verdict.',{provider:'Crawly',endpoint:'https://www.getcrawly.com/api',data});
   }catch{return status('unavailable','Backlink index response could not be read within the staging limits.');}
 }
 export class AuditBudget {constructor(state){this.state=state;}async fetch(){const day=new Date().toISOString().slice(0,10);const accepted=await this.state.storage.transaction(async t=>{const last=await t.get('count');const count=last?.day===day?last.value:0;if(count>=30)return false;await t.put('count',{day,value:count+1});return true;});return new Response(null,{status:accepted?204:429});}}
