@@ -31,5 +31,13 @@
         "AuditBudget"
       ]
     }
+  ],
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "AUDIT_LEADS",
+      "database_name": "swa-audit-leads-staging",
+      "database_id": "71d03c70-f93b-4354-a29f-f244db359d0e"
+    }
   ]
 }
