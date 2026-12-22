@@ -70,13 +70,13 @@ def parse(url, headers, body):
     if re.search(r'^(just a moment|attention required|access denied|verify you are human)',title,re.I): raise ValueError('Challenge page, not site content')
     h1=main.find('h1'); heads=[clean(h.get_text(' ')) for h in main.select('h1,h2,h3,h4,summary')]
     anchors=[clean(a.get_text(' ') or a.get('aria-label')) for a in main.select('a,button') if not a.find_parent('nav')]
-    pick=lambda items,pattern: next((x for x in items if re.search(pattern,x,re.I)),'')
+    pick=lambda items,pattern: next((x for x in items if len(x)<=112 and 'template' not in x.lower() and re.search(pattern,x,re.I)),'')
     canon=doc.select_one('link[rel=canonical][href]'); desc=doc.select_one('meta[name=description]')
     return dict(title=title,heading=clean(h1.get_text(' ')) if h1 else '',description=clean(desc.get('content')) if desc else '',
       canonical=urljoin(url,canon['href']) if canon else '',robots=', '.join([a.get('content','') for a in doc.select('meta[name=robots],meta[name=googlebot]')]+[headers.get('x-robots-tag','')]).strip(', '),
       schema=len(doc.select('script[type="application/ld+json"]')),
-      action=pick(anchors,r'\b(book|enquire|enquiry|contact|discuss|apply|schedule|request a quote)\b'),
-      proof=pick(heads+anchors,r'case stud|client results|what clients say|testimonial|track record'),
+      action=pick(anchors,r'^(book|enquire|contact|discuss|apply|schedule|request a quote|talk to)\b'),
+      proof=pick(heads+anchors,r'case stud|client results|what clients say|testimonial|track record|^before |^after '),
       delivery=pick(heads,r'how (it|we) work|what (you get|we deliver)|deliverables|90 days|course syllabus|weekly review'),
       question=pick(heads,r'\?|frequently asked questions|\bfaq\b'),
       links=list(dict.fromkeys(v for a in doc.select('a[href]') if (v:=link(url,a['href'])) and host(v)==host(url) and is_page(v))))
@@ -122,9 +122,9 @@ def scan(site, limit):
             for u in parsed.pop('links') if limit>1 else []:
                 if len(found)<250:found.setdefault(u,url)
             parsed.pop('links',None)
-            row.update(parsed,state='Checked',final=final)
+            row.update(parsed,state='Checked' if final==url else 'Checked after redirect',final=final)
         except (ValueError,OSError,subprocess.TimeoutExpired) as exc:row['state']=clean(str(exc))
-    ok=sum(r['state']=='Checked' for r in rows)
+    ok=sum(r['state'].startswith('Checked') for r in rows)
     return rows,dict(Discovered=len(found),Checked=ok,Unavailable=len(checked)-ok,Unscanned=len(found)-len(checked)),warnings
 
 def rank(rows,peers):
@@ -133,7 +133,7 @@ def rank(rows,peers):
         items.append(dict(priority=level,title=title,evidence=[dict(url=r['url'],observation=(r.get(key) or r['state'])) for r in rows],fix=fix,retest=retest))
     bad=[r for r in rows if r.get('code') in (404,410)]
     if bad:add('Fix first','Listed or linked pages return 404/410',bad,'state','Correct the source link, restore the page, or redirect it only to a relevant replacement.','Re-fetch the listed URLs.')
-    good=[r for r in rows if r['state']=='Checked']
+    good=[r for r in rows if r['state'].startswith('Checked')]
     blocked=[r for r in good if r['source']=='Sitemap' and re.search(r'\b(noindex|none)\b',r['robots'],re.I)]
     if blocked:add('Fix first','A sitemap page has a noindex instruction',blocked,'robots','Confirm its intended job, then align its sitemap inclusion and indexing directive.','Read the live header and HTML and compare to the intended scope.')
     alias=[r for r in good if r['canonical'] and r['canonical']!=r['final']]
@@ -142,7 +142,7 @@ def rank(rows,peers):
     if blank:add('Fix next','Search pages lack titles',blank,'state','Add a plain, distinct title matching the buyer intent on each page.','Re-fetch the HTML and confirm each unique title.')
     hits=[p for p in peers if p['tier']=='Direct' and p.get('delivery')]
     if good and not any(r['delivery'] for r in good) and hits:
-        add('Review manually','Make ownership and deliverables easier to find',good[:1]+hits,'delivery','Direct peers show a labelled delivery section. Show what the founder gets and who runs it on the most relevant offer page.','Verify the section in the rendered page and compare equivalent offers.')
+        add('Review manually','Make ownership and deliverables easier to find',[{**good[0],'delivery':'No specific delivery heading detected on the observed entry page. Review the live copy before changing it.'}]+hits,'delivery','Direct peers show a labelled delivery section. Show what the founder gets and who runs it on the most relevant offer page.','Verify the section in the rendered page and compare equivalent offers.')
     return items
 
 def main():
