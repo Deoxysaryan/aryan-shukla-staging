@@ -1,0 +1,44 @@
+name: Anonymous audit staging checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'audit-staging/**'
+      - '.github/workflows/audit-staging-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: audit-staging
+      - name: Validate JavaScript and staging guardrails
+        run: |
+          node --check audit-staging/worker.mjs
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import worker, { AuditBudget } from './audit-staging/worker.mjs';
+          const settings=JSON.parse(fs.readFileSync('audit-staging/wrangler.jsonc','utf8'));
+          const origin='https://deoxysaryan.github.io';
+          const target='https://worker.example/audit';
+          assert.equal(settings.workers_dev,true);
+          assert(!settings.routes);
+          assert.equal(settings.name,'swa-audit-staging');
+          assert.equal((await worker.fetch(new Request(target,{method:'OPTIONS',headers:{Origin:origin}}),{})).status,204);
+          assert.equal((await worker.fetch(new Request(target,{method:'OPTIONS',headers:{Origin:'https://scalewitharyan.com'}}),{})).status,404);
+          const req=url=>new Request(target,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({url})});
+          assert.equal((await worker.fetch(req('https://example.com'),{})).status,503);
+          const env={GEMINI_API_KEY:'fixture',CRAWLY_API_KEY:'fixture',AUDIT_RATE:{limit:async()=>({success:false})},AUDIT_BUDGET:{}};
+          assert.equal((await worker.fetch(req('https://127.0.0.1/'),env)).status,400);
+          assert.equal((await worker.fetch(req('https://example.com'),env)).status,429);
+          const memory=new Map();
+          const budget=new AuditBudget({storage:{transaction:async f=>f({get:async k=>memory.get(k),put:async(k,v)=>memory.set(k,v)})}});
+          for(let i=0;i<30;i++)assert.equal((await budget.fetch()).status,204);
+          assert.equal((await budget.fetch()).status,429);
+          console.log('Staging isolation, URL guard, fail-closed providers and quota checks passed. No live provider calls.');
+          JS
