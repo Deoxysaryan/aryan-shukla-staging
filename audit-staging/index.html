@@ -245,7 +245,7 @@ body{background:white;color:black;font-size:11px}
           <details id="search-fields">
             <summary>Search &amp; Maps details</summary>
             <div class="fields">
-              <label>Maps listing name (if different)<input name="business" maxlength="120" placeholder="e.g. Your brand"></label>
+              <label>Google Maps listing name<input name="business" maxlength="120" placeholder="e.g. Your brand"></label>
               <label>Service or search query<input name="offer" maxlength="110" placeholder="e.g. furniture store"></label>
               <label>City for Google Maps<input name="location" maxlength="100" placeholder="e.g. Delhi, India"></label>
             </div>
@@ -773,7 +773,8 @@ async function health() {
   feedback("Checking audit availability.");
   try{
     const r=await fetch(endpoint+"/health",{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(9000)});
-    if(!r.ok||!(await r.json()).ready)throw new Error();
+    const readiness=await r.json();
+    if(!r.ok||!readiness.ready||!readiness.leadCaptureReady)throw new Error();
     ui.ready=true;feedback();
   }catch{
     feedback("The audit service is unavailable. Try the connection again.","error");
