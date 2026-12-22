@@ -45,7 +45,9 @@ button:disabled{opacity:.62;cursor:not-allowed}
 .lead{font-size:17px;color:#dfded8;max-width:53ch}
 .scope-label{white-space:nowrap;color:#cecec6;font-size:13px;padding:0 0 4px}
 .scope-label::before{content:"";display:inline-block;width:8px;height:8px;border:2px solid var(--orange);margin-right:8px}
-.start{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.lead-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 13px}
+.submit-line{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:9px}
+#report-title{scroll-margin-top:14px}
 label,.field-label{display:grid;gap:6px;min-width:0;font-size:13px;font-weight:800}
 input,select{min-width:0;min-height:48px;padding:10px 12px;border:1px solid #a6a8a0;border-radius:6px;background:var(--white);color:var(--ink);font-size:16px}
 input{width:100%}
@@ -187,14 +189,15 @@ h3{font-size:19px}
 .intake{padding:24px 0 17px}
 .intro{margin-bottom:16px}
 .lead{font-size:15px}
-.start{grid-template-columns:minmax(0,1fr)}
+.lead-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+.submit-line{display:grid;gap:9px}
 .primary{width:100%}
 .fields,.peer-fields,.first-grid,.split{grid-template-columns:minmax(0,1fr)}
 .first-grid{gap:9px}
 .report{padding-top:19px}
 .report-head{align-items:flex-start;margin-bottom:10px}
 .report-head h2{font-size:20px}
-.report-head .subtle{padding:0 10px}
+.report-head .subtle{width:44px;min-width:44px;padding:0;gap:0;font-size:0}
 .report-tabs{display:grid;grid-template-columns:1fr 1fr 1fr}
 .report-tabs button{font-size:12px;padding:7px 4px;min-height:50px;line-height:1.2;min-width:0}
 .finding-feature{padding:12px 13px}
@@ -206,7 +209,7 @@ h3{font-size:19px}
 .toolbar label{width:100%;min-width:0}
 table{min-width:375px}
 }
-@media(max-width:360px){.wrap{width:calc(100% - 26px)}h1{font-size:30px}.report-head .subtle{font-size:12px}.report-tabs button{font-size:11px}.coverage-summary{padding:14px}.countline strong{font-size:29px}}
+@media(max-width:360px){.wrap{width:calc(100% - 26px)}h1{font-size:30px}.report-head .subtle{font-size:0}.report-tabs button{font-size:11px}.coverage-summary{padding:14px}.countline strong{font-size:29px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
 @media print{
 body{background:white;color:black;font-size:11px}
@@ -230,15 +233,19 @@ body{background:white;color:black;font-size:11px}
     <div class="wrap">
       <div class="intro"><div><p class="eyebrow">Search visibility</p><h1 id="title">Website Visibility Audit</h1><p class="lead">See what buyers can find, what they miss, and what to fix first.</p></div><span class="scope-label">No sign-in required</span></div>
       <form id="form">
-        <div class="start">
+        <div class="lead-grid">
           <label for="target">Website URL<input id="target" name="url" inputmode="url" autocomplete="url" maxlength="480" required placeholder="example.com"></label>
-          <button class="primary" id="run" type="submit" disabled>Run audit <span data-icon="arrow" aria-hidden="true"></span></button>
+          <label>Full name<input name="fullName" autocomplete="name" maxlength="120" required></label>
+          <label>Email address<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required></label>
+          <label>Mobile number<input name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="+91" required></label>
+          <label>Designation<input name="designation" autocomplete="organization-title" maxlength="120" required></label>
+          <label>Company<input name="company" autocomplete="organization" maxlength="120" required></label>
         </div>
         <div class="disclosures">
           <details id="search-fields">
             <summary>Search &amp; Maps details</summary>
             <div class="fields">
-              <label>Business name<input name="business" maxlength="120" placeholder="e.g. Your brand"></label>
+              <label>Maps listing name (if different)<input name="business" maxlength="120" placeholder="e.g. Your brand"></label>
               <label>Service or search query<input name="offer" maxlength="110" placeholder="e.g. furniture store"></label>
               <label>City for Google Maps<input name="location" maxlength="100" placeholder="e.g. Delhi, India"></label>
             </div>
@@ -249,6 +256,7 @@ body{background:white;color:black;font-size:11px}
             <div class="peer-fields" id="peer-inputs"></div>
           </details>
         </div>
+        <div class="submit-line"><p class="hint" id="contact-note">These details are used to provide your audit and are kept out of the report.</p><button class="primary" id="run" type="submit" disabled aria-describedby="contact-note">Get free audit <span data-icon="arrow" aria-hidden="true"></span></button></div>
       </form>
       <div class="feedback"><p id="status" role="status" aria-live="polite" aria-atomic="true">Checking audit availability.</p><button id="retry" type="button" hidden>Retry connection</button></div>
     </div>
@@ -682,7 +690,8 @@ function draw(r) {
   titleLink.append(icon("external"));
   name.append(titleLink);
   identity.append(node("p","Visibility report","eyebrow"),name,hint("Checked "+new Date(r.observedAt).toLocaleString()));
-  header.append(identity,button("Print report",()=>window.print(),"subtle","print"));
+  const print=button("Print report",()=>window.print(),"subtle","print");print.setAttribute("aria-label","Print report");print.title="Print report";
+  header.append(identity,print);
   const tablist=node("div",undefined,"report-tabs");
   tablist.setAttribute("role","tablist");tablist.setAttribute("aria-label","Audit views");
   for(const t of tabs){
@@ -724,7 +733,7 @@ function feedback(message="", mode="") {
 }
 function setRun() {
   by("run").disabled=!ui.ready||ui.busy;
-  by("run").replaceChildren(document.createTextNode(ui.busy?"Running audit":"Run audit"),icon("arrow"));
+  by("run").replaceChildren(document.createTextNode(ui.busy?"Running audit":"Get free audit"),icon("arrow"));
   by("report").setAttribute("aria-busy",String(ui.busy));
 }
 function renderInputs() {
@@ -802,16 +811,26 @@ by("form").addEventListener("submit",async e=>{
     }
   }
   const d=new FormData(e.currentTarget);
+  const lead=Object.fromEntries(['fullName','email','mobile','designation','company'].map(key=>[key,String(d.get(key)||'').trim()]));
+  for(const [key,label] of [['fullName','full name'],['email','email address'],['mobile','mobile number'],['designation','designation'],['company','company']]){
+    if(!lead[key]){invalid(e.currentTarget.elements.namedItem(key),'Enter your '+label+'.');return;}
+  }
+  const digits=lead.mobile.replace(/\D/g,'');
+  if(!/^\+?[0-9 ()-]+$/.test(lead.mobile)||digits.length<7||digits.length>15){
+    invalid(e.currentTarget.elements.namedItem('mobile'),'Enter a valid mobile number with country code.');return;
+  }
   ui.busy=true;setRun();
   feedback("Checking public pages and external sources…","busy");
   try{
     const r=await fetch(endpoint+"/audit",{
       method:"POST",headers:{"Content-Type":"application/json"},credentials:"omit",
       signal:AbortSignal.timeout(100000),
-      body:JSON.stringify({url,business:d.get("business"),offer:d.get("offer"),location:d.get("location"),peers})
+      body:JSON.stringify({url,lead,business:d.get("business"),offer:d.get("offer"),location:d.get("location"),peers})
     });
     const j=await r.json();
     if(!r.ok)throw new Error(j.error||"The audit did not complete. Please try again.");
+    by("search-fields").open=false;
+    by("compare-fields").open=false;
     draw(j);
   }catch(e){
     const message=e.name==="TimeoutError"?"The audit timed out. Try a more specific URL.":e instanceof TypeError||e instanceof SyntaxError?"Could not reach the audit service. Try again shortly.":e.message;
