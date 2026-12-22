@@ -3,6 +3,7 @@ const BOT = 'ScaleWithAryanAudit';
 const MODEL = 'gemini-2.5-flash-lite';
 const PAGE_CAP = 20;
 const BYTE_CAP = 450000;
+const PEER_BYTE_CAP = 1500000;
 const outbound = (url, options={}) => fetch(url, {...options, redirect:'manual', signal:options.signal||AbortSignal.timeout(10000)});
 const text = (v,n=220) => String(v??'').replace(/\s+/g,' ').trim().slice(0,n);
 
@@ -28,7 +29,7 @@ async function bounded(response,limit=BYTE_CAP){
   let size=0,out='';const decoder=new TextDecoder();
   try{while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();throw new Error('Response exceeded the audit size cap.');}out+=decoder.decode(value,{stream:true});}return out+decoder.decode();}finally{reader.releaseLock();}
 }
-async function publicFetch(start,mode,rules){
+async function publicFetch(start,mode,rules,limit=BYTE_CAP){
   let u=urlOf(start),redirects=[];const scope=siteHost(u);
   for(let i=0;i<3;i++){
     if(mode==='html'&&rules&&!rules.allowed(u.pathname))throw new Error('Blocked by robots.txt');
@@ -41,7 +42,7 @@ async function publicFetch(start,mode,rules){
     }
     const type=r.headers.get('Content-Type')||'';
     if(!r.ok||mode==='html'&&!type.includes('html')){await r.body?.cancel();return {url:u.href,code:r.status,type,body:'',redirects,robots:r.headers.get('X-Robots-Tag')||''};}
-    return {url:u.href,code:r.status,type,body:await bounded(r),redirects,robots:r.headers.get('X-Robots-Tag')||''};
+    return {url:u.href,code:r.status,type,body:await bounded(r,limit),redirects,robots:r.headers.get('X-Robots-Tag')||''};
   }
   throw new Error('Redirect cap reached.');
 }
@@ -82,7 +83,7 @@ async function crawl(start,cap=PAGE_CAP){
       const locs=[...sm.body.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)].map(x=>x[1].trim()).slice(0,180);if(/<sitemapindex[\s>]/i.test(sm.body)){queueMaps.push(...locs.slice(0,2));continue;}
       for(const loc of locs){const p=pageLink(root,loc);if(p)queue.set(p,'Sitemap');}}catch{warnings.push('A sitemap could not be read within the audit limits.');}}
   }
-  if(cap===1){if(!rules.allowed(root.pathname))return {pages:[{url:root.href,state:'Blocked by robots.txt'}],discovered:1};const only=await publicFetch(root.href,'html',rules);if(!only.body)return {pages:[{url:root.href,http:only.code,state:'Unavailable'}],discovered:1};const p=await parseHTML(only);delete p.links;return {pages:[p],discovered:1};}
+  if(cap===1){if(!rules.allowed(root.pathname))return {pages:[{url:root.href,state:'Blocked by robots.txt'}],discovered:1};const only=await publicFetch(root.href,'html',rules,PEER_BYTE_CAP);if(!only.body)return {pages:[{url:root.href,http:only.code,state:'Unavailable'}],discovered:1};const p=await parseHTML(only);delete p.links;return {pages:[p],discovered:1};}
   while(seen.size<cap){const batch=[...queue.keys()].filter(u=>!seen.has(u)).slice(0,Math.min(3,cap-seen.size));if(!batch.length)break;
     const result=await Promise.all(batch.map(async u=>{seen.add(u);if(!rules.allowed(urlOf(u).pathname))return {url:u,state:'Blocked by robots.txt'};try{const r=await publicFetch(u,'html',rules);if(!r.body)return {url:u,http:r.code,state:r.code===200?'Not HTML':'HTTP '+r.code};return {...await parseHTML(r),requested:u};}catch(e){return {url:u,state:text(e.message,145)};}}));
     for(const p of result){const source=queue.get(p.requested||p.url);for(const u of p.links||[])if(queue.size<250&&!queue.has(u))queue.set(u,p.url);delete p.links;rows.push({...p,source});}}
@@ -130,19 +131,36 @@ async function backlinks(env,root){
     return status('measured',total===0?'Crawly found no links in its index for this domain. Other indexes may differ.':'Crawly open-index snapshot. Not a complete census or a Google penalty verdict.',{provider:'Crawly',endpoint:'https://www.getcrawly.com/api',data});
   }catch{return status('unavailable','Backlink index response could not be read within the staging limits.');}
 }
+function auditLead(value){
+  if(!value||typeof value!=='object')throw new Error('Refresh the audit form and fill in all contact fields.');
+  const field=(key,max,label)=>{const source=value[key];if(typeof source!=='string'||!source.trim()||source.length>max)throw new Error('Enter '+label+'.');return text(source,max);};
+  const fullName=field('fullName',120,'your full name'),email=field('email',254,'your email address').toLowerCase();
+  const mobile=field('mobile',25,'your mobile number'),designation=field('designation',120,'your designation'),company=field('company',120,'your company');
+  if(!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email))throw new Error('Enter a valid email address.');
+  const digits=mobile.replace(/\D/g,'');
+  if(!/^\+?[0-9 ()-]+$/.test(mobile)||digits.length<7||digits.length>15)throw new Error('Enter a valid mobile number with country code.');
+  return {fullName,email,mobile:(mobile.startsWith('+')?'+':'')+digits,designation,company};
+}
+async function saveAuditLead(db,root,lead){
+  const now=new Date().toISOString();
+  const result=await db.prepare('INSERT INTO audit_leads (lead_id,first_requested_at,last_requested_at,website_url,website_domain,full_name,email,mobile,designation,company) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(website_domain,email) DO UPDATE SET last_requested_at=excluded.last_requested_at,website_url=excluded.website_url,full_name=excluded.full_name,mobile=excluded.mobile,designation=excluded.designation,company=excluded.company')
+    .bind(crypto.randomUUID(),now,now,root.href,siteHost(root),lead.fullName,lead.email,lead.mobile,lead.designation,lead.company).run();
+  if(!result.success)throw new Error('Audit contact write failed.');
+}
 export class AuditBudget {constructor(state){this.state=state;}async fetch(){const day=new Date().toISOString().slice(0,10);const accepted=await this.state.storage.transaction(async t=>{const last=await t.get('count');const count=last?.day===day?last.value:0;if(count>=30)return false;await t.put('count',{day,value:count+1});return true;});return new Response(null,{status:accepted?204:429});}}
 export default {async fetch(request,env){const here=new URL(request.url),origin=request.headers.get('Origin');
-  if(here.pathname==='/health'&&request.method==='GET')return cors(200,{ready:Boolean(env.GEMINI_API_KEY&&env.CRAWLY_API_KEY&&env.AUDIT_RATE&&env.AUDIT_BUDGET)},origin);
+  if(here.pathname==='/health'&&request.method==='GET')return cors(200,{ready:Boolean(env.GEMINI_API_KEY&&env.CRAWLY_API_KEY&&env.AUDIT_RATE&&env.AUDIT_BUDGET&&env.AUDIT_LEADS)},origin);
   if(here.pathname!=='/audit'||origin!==ORIGIN)return cors(404,{error:'Not found.'},origin);
   if(request.method==='OPTIONS')return cors(204,null,origin);
   if(request.method!=='POST'||!(request.headers.get('Content-Type')||'').startsWith('application/json'))return cors(405,{error:'Use the staging audit form.'},origin);
-  if(!env.GEMINI_API_KEY||!env.CRAWLY_API_KEY||!env.AUDIT_RATE||!env.AUDIT_BUDGET)return cors(503,{error:'The full staging audit is not connected yet.'},origin);
-  try{const input=JSON.parse(await bounded(request,9000)),root=urlOf(input.url);const location=text(input.location,100),business=text(input.business,120)||siteHost(root),offer=text(input.offer,110)||'services';
+  if(!env.GEMINI_API_KEY||!env.CRAWLY_API_KEY||!env.AUDIT_RATE||!env.AUDIT_BUDGET||!env.AUDIT_LEADS)return cors(503,{error:'The full staging audit is not connected yet.'},origin);
+  try{const input=JSON.parse(await bounded(request,9000)),root=urlOf(input.url);const lead=auditLead(input.lead);const location=text(input.location,100),business=text(input.business,120)||lead.company,offer=text(input.offer,110)||'services';
     const peers=(Array.isArray(input.peers)?input.peers:[]).slice(0,6).filter(p=>p&&p.url).map((p,i)=>({url:urlOf(p.url).href,tier:i<3?'Direct':'Aspirational'}));
     if(peers.length&&(peers.length!==6||new Set([siteHost(root),...peers.map(p=>siteHost(urlOf(p.url)))]).size!==7))throw new Error('Provide three direct and three aspirational peer pages on six different domains, or leave the comparison blank.');
     if(!(await env.AUDIT_RATE.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'})).success)return cors(429,{error:'Audit rate limit reached. Try again in one minute.'},origin);
     const budget=env.AUDIT_BUDGET.get(env.AUDIT_BUDGET.idFromName('staging-global'));
     if(!(await budget.fetch('https://budget.invalid/')).ok)return cors(429,{error:'The no-billing staging quota has been used for today.'},origin);
+    try{await saveAuditLead(env.AUDIT_LEADS,root,lead);}catch{return cors(503,{error:'We could not save your audit request. Please try again shortly.'},origin);}
     const query='Which businesses offer '+offer+(location?' in '+location:'')+'? Cite actual web sources. Do not assume any business is a match.';
     const mapsQuery='Find the exact Google Maps business listing for '+business+' ('+siteHost(root)+') in '+location+'. Report only sourced location and listing details; distinguish similarly named results. Do not claim rank.';
     const [seo,geo,back,maps]=await Promise.all([crawl(root.href).catch(e=>({pages:[],discovered:0,warning:text(e.message)})),google(env,query,'search'),backlinks(env,root),location?google(env,mapsQuery,'maps'):Promise.resolve(status('not measured','Enter a business city for a meaningful Google Maps lookup.'))]);
