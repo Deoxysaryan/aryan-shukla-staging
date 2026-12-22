@@ -1,7 +1,7 @@
 {
   "site": "https://scalewitharyan.com/",
-  "scanned_at": "2026-12-22T06:29:37.019080+00:00",
-  "run_url": "https://github.com/Deoxysaryan/aryan-shukla-staging/actions/runs/50990699332",
+  "scanned_at": "2026-12-22T06:32:14.457766+00:00",
+  "run_url": "https://github.com/Deoxysaryan/aryan-shukla-staging/actions/runs/50991123381",
   "coverage": {
     "Discovered": 18,
     "Checked": 18,
@@ -37,7 +37,7 @@
       "canonical": "https://scalewitharyan.com/about.html",
       "robots": "index,follow,max-image-preview:large",
       "schema": 1,
-      "action": "Prepare an enquiry",
+      "action": "",
       "proof": "Read case studies",
       "delivery": "",
       "question": "Frequently asked questions",
@@ -71,7 +71,7 @@
       "canonical": "https://scalewitharyan.com/audiences.html",
       "robots": "index,follow,max-image-preview:large",
       "schema": 1,
-      "action": "Prepare an enquiry",
+      "action": "",
       "proof": "",
       "delivery": "",
       "question": "Frequently asked questions",
@@ -156,7 +156,7 @@
       "canonical": "https://scalewitharyan.com/institutions.html",
       "robots": "index,follow,max-image-preview:large",
       "schema": 1,
-      "action": "Prepare an enquiry",
+      "action": "",
       "proof": "",
       "delivery": "",
       "question": "Frequently asked questions",
@@ -224,7 +224,7 @@
       "canonical": "https://scalewitharyan.com/students.html",
       "robots": "index,follow,max-image-preview:large",
       "schema": 1,
-      "action": "Prepare an enquiry",
+      "action": "",
       "proof": "",
       "delivery": "",
       "question": "Starting your first job?",
@@ -313,7 +313,7 @@
       "proof": "What clients say",
       "delivery": "",
       "question": "Where do you need help?",
-      "state": "Checked",
+      "state": "Checked after redirect",
       "final": "https://scalewitharyan.com/"
     }
   ],
@@ -329,7 +329,7 @@
       "robots": "index, follow, index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
       "schema": 7,
       "action": "Book a growth call",
-      "proof": "Food equipment manufacturer, Coimbatore How a Coimbatore Manufacturer Grew Sales from ₹50 Lakh to ₹90 Lakh Monthly closures ₹50L → ₹90L Monthly closures Growth in monthly closures ~80% Growth in monthly closures Read the case stud",
+      "proof": "Play: Client testimonial: Shan Kandasamy, CEO, Infragreen",
       "delivery": "",
       "question": "",
       "state": "Checked",
@@ -346,7 +346,7 @@
       "canonical": "https://shubhamverma.in/services/fractional-cmo/",
       "robots": "index, follow",
       "schema": 1,
-      "action": "Free tool IndiaMART vs your own website: cost per real enquiry Free calculator: IndiaMART vs your own website. See sales, orders, cost per real enquiry and cost per order over 1, 3 and 5 years, from your own numbers. Open the tool",
+      "action": "",
       "proof": "",
       "delivery": "How it works",
       "question": "Is this you?",
@@ -365,10 +365,10 @@
       "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       "schema": 2,
       "action": "Book a strategy call",
-      "proof": "Read the full case study",
+      "proof": "Before we start",
       "delivery": "What you get",
       "question": "Do you need a fractional CMO?",
-      "state": "Checked",
+      "state": "Checked after redirect",
       "final": "https://upgrowth.in/services/fractional-cmo/",
       "tier": "Direct"
     },
@@ -383,7 +383,7 @@
       "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       "schema": 1,
       "action": "",
-      "proof": "Individual Case Study Template Bottom Form",
+      "proof": "Before WebFX",
       "delivery": "",
       "question": "",
       "state": "Checked",
@@ -400,7 +400,7 @@
       "canonical": "",
       "robots": "",
       "schema": 0,
-      "action": "Product Marketing Book‍‍ (Scaling Startups)",
+      "action": "Book my discovery call",
       "proof": "Client Results ‍",
       "delivery": "",
       "question": "",
@@ -434,7 +434,7 @@
       "evidence": [
         {
           "url": "https://scalewitharyan.com/",
-          "observation": "Checked"
+          "observation": "No specific delivery heading detected on the observed entry page. Review the live copy before changing it."
         },
         {
           "url": "https://shubhamverma.in/services/fractional-cmo/",
