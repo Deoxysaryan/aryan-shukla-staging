@@ -145,6 +145,15 @@ legend{padding-inline:5px;color:#faf7f2;font-weight:800;font-size:14px}
 .compare-row p,.finding-row p{margin-bottom:7px}
 .compare-title{display:grid;gap:2px;overflow-wrap:anywhere}
 .compare-title .hint{font-weight:600}
+.peer-names{font-size:12px;color:var(--muted);font-weight:700}
+.scroll caption,.mobile-evidence figcaption{font-weight:800;padding:9px 11px}
+.mobile-evidence{display:none}
+.mobile-evidence dl{padding:0 11px 11px;font-size:13px;overflow-wrap:anywhere}
+.mobile-evidence dt{font-weight:800;margin-top:7px}
+.mobile-evidence dd{margin:2px 0 0}
+.evidence-list{margin-top:9px}
+.coverage-item :is(.state,span){overflow-wrap:anywhere}
+.workspace-count{margin-top:3px}
 .compare-row .proof-list{margin-top:8px}
 .finding-row summary strong{display:block}
 .finding-row summary .state{margin-bottom:4px}
@@ -207,7 +216,11 @@ h3{font-size:19px}
 .rail-item:nth-child(even),.coverage-item:nth-child(even){border-inline-start:1px solid var(--line)}
 .rail-item:last-child,.coverage-item:last-child{border-bottom:0;grid-column:1 / -1}
 .toolbar label{width:100%;min-width:0}
-table{min-width:375px}
+.scroll.has-mobile{display:none}
+.mobile-evidence{display:block}
+.mobile-evidence>summary,.mobile-evidence .inventory summary{overflow-wrap:anywhere}
+.mobile-evidence>summary{margin-top:9px}
+.coverage-item button{gap:4px}
 }
 @media(max-width:360px){.wrap{width:calc(100% - 26px)}h1{font-size:30px}.report-head .subtle{font-size:0}.report-tabs button{font-size:11px}.coverage-summary{padding:14px}.countline strong{font-size:29px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
@@ -218,6 +231,7 @@ body{background:white;color:black;font-size:11px}
 #view-brief,#view-workspace{display:block!important}#view-compare{display:none!important}
 .report{padding:0}.report-head h2{font-size:24px}.coverage-summary{background:white;color:black;border:1px solid #888}.coverage-summary .hint{color:#333}
 .finding-row,.finding-feature,.metric,.compare-row,tr,.inventory details{break-inside:avoid}
+.scroll.has-mobile{display:block}.mobile-evidence{display:none}
 }
 </style>
 </head>
@@ -296,7 +310,7 @@ const tabs = [
   {key:"workspace",label:"Audit Workspace"}
 ];
 const metrics = [
-  {label:"Page title & main heading", value:p=>Boolean(p.title&&p.h1?.length), proof:p=>["Title: "+(p.title||"Missing"),"Heading: "+(p.h1?.join(" / ")||"Missing")].join(" | ")},
+  {label:"Page title & main heading", value:p=>Boolean(p.title&&p.h1?.length), proof:p=>["Title: "+(pageText(p.title)||"Missing"),"Heading: "+(p.h1?.map(pageText).join(" / ")||"Missing")].join(" | ")},
   {label:"Meta description",value:p=>Boolean(p.description),proof:p=>p.description||"No meta description found."},
   {label:"Question headings",value:p=>Boolean(p.questions?.length),proof:p=>p.questions?.join(" | ")||"No question heading detected."},
   {label:"Structured data",value:p=>Boolean(p.schema?.length),proof:p=>p.schema?.join(", ")||"No parsed schema type detected."}
@@ -357,6 +371,12 @@ function focusElement(element) {
   element.scrollIntoView({block:"start",behavior:"instant"});
 }
 function siteName(url) {try{return new URL(url).hostname.replace(/^www\./i,"");}catch{return url;}}
+function pageText(value) {
+  // Decode only character references from the crawler; the output remains plain text.
+  const decoder=document.createElement("textarea");
+  decoder.innerHTML=String(value??"").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  return decoder.value;
+}
 function table(title, headers, rows) {
   const wrap=node("div",undefined,"scroll"),t=node("table");
   t.append(node("caption",title));
@@ -371,7 +391,21 @@ function table(title, headers, rows) {
   wrap.setAttribute("role","region");
   wrap.setAttribute("aria-label",title);
   wrap.append(t);
-  return wrap;
+  const items=node("div",undefined,"inventory");
+  for(const [first,...rest] of rows){
+    const fields=node("dl");
+    rest.forEach((value,i)=>{
+      fields.append(node("dt",headers[i+1]),node("dd",value instanceof Node?value.textContent:value??"Not reported"));
+    });
+    if(first instanceof HTMLAnchorElement){
+      const dd=node("dd");dd.append(first.cloneNode(true));fields.append(node("dt","Source"),dd);
+    }
+    items.append(detail(first instanceof Node?first.textContent:first,[fields]));
+  }
+  wrap.classList.add("has-mobile");
+  const compact=detail(title+" ("+number(rows.length)+")",[items],"mobile-evidence");
+  const group=node("div");group.append(wrap,compact);
+  return group;
 }
 function classify(f) {
   if(/structured data|json-ld|schema/i.test(f.title))return "markup";
@@ -401,6 +435,8 @@ function comparison(report,tier) {
 function channelState(r,key) {
   if(key==="seo")return r.coverage.checked?["Measured","good"]:["Unavailable","warn"];
   const s=r[key]?.state;
+  if(key==="maps"&&(s==="no match"||/^Google Maps returned no listings|^No identified listing matched/.test(r.maps?.reason||"")))return ["No listing matched","warn"];
+  if(key==="geo"&&(s==="no citations"||/^Google AI Mode did not return an answer/.test(r.geo?.reason||"")))return ["No cited answer","warn"];
   if((key==="geo"||key==="maps")&&s==="measured"&&!r[key].sources?.length)return ["Unavailable","warn"];
   return s==="measured"?["Measured","good"]:s==="not measured"?["Not measured",""]:["Unavailable","warn"];
 }
@@ -451,7 +487,10 @@ function reportCoverage(r) {
     }
     el.append(bar,legend);
   }
-  if(r.notes?.length)el.append(detail("Crawl notes",r.notes.map(hint)));
+  if(r.notes?.length){
+    const notes=detail("Crawl notes",r.notes.map(hint));
+    notes.open=!c.checked;el.append(notes);
+  }
   return el;
 }
 function brief(r,panel) {
@@ -469,7 +508,7 @@ function brief(r,panel) {
     const n=first.proof?.length||0;
     card.append(detail(n===1?"View evidence": "View evidence ("+n+" URLs)",[renderProof(first.proof),renderedRetest(first)]));
   }else if(r.coverage.checked){
-    card.append(node("h3","No priority issue found in these checks"),node("p","The checked pages passed the rules run here. Open the evidence to see what was measured and what is still unknown."));
+    card.append(node("h3","No priority issue found in these checks"),node("p","No priority fix surfaced in the pages we could read. Open the evidence for the result and limits of each check."));
   }else{
     card.append(node("h3","No page verified yet"),node("p","The crawler did not receive usable HTML. Check the URL and the crawl notes before drawing a conclusion."));
   }
@@ -479,7 +518,9 @@ function brief(r,panel) {
   const coverage=node("div",undefined,"coverage-cards");
   for(const ch of channels){
     const item=node("div",undefined,"coverage-item");
-    item.append(icon(ch.icon),node("strong",ch.label),node("span",ch.desc),state(...channelState(r,ch.key)),button("View evidence",()=>move("workspace","evidence-"+ch.key),"","arrow"));
+    const evidence=button("View evidence",()=>move("workspace","evidence-"+ch.key),"","arrow");
+    evidence.setAttribute("aria-label","View "+ch.label+" evidence");
+    item.append(icon(ch.icon),node("strong",ch.label),node("span",ch.desc),state(...channelState(r,ch.key)),evidence);
     coverage.append(item);
   }
   s.append(coverage);
@@ -531,7 +572,7 @@ function buildCompare(r,panel) {
       }
       for(const {metric,match} of data[type]){
         const title=node("span",undefined,"compare-title");
-        title.append(node("strong",metric.label),node("span",type==="lead"?"Present on your page; absent on "+match.length+" peer page"+(match.length===1?"":"s")+".":"Missing on your page; found on "+match.length+" peer page"+(match.length===1?"":"s")+".","hint"));
+        title.append(node("strong",metric.label),node("span",type==="lead"?"On your page, missing from:":"Missing on your page, found on:","hint"),node("span",match.map(p=>siteName(p.url)).join(" · "),"peer-names"));
         const proof=[{url:data.self.url,value:metric.proof(data.self)},...match.map(p=>({url:p.url,value:metric.proof(p)}))];
         col.append(detail(title,[renderProof(proof)],"compare-row"));
       }
@@ -548,7 +589,7 @@ function buildCompare(r,panel) {
     const list=node("ul",undefined,"proof-list");
     for(const page of used){
       const li=node("li");
-      li.append(link(page.url,page.url),document.createTextNode(page.state==="checked"?(page.title||"No title"):(page.reason||page.state||"Unavailable")));
+      li.append(link(page.url,page.url),document.createTextNode(page.state==="checked"?(pageText(page.title)||"No title"):(page.reason||(page.http?"HTTP "+page.http:page.state)||"Unavailable")));
       list.append(li);
     }
     v.append(list);
@@ -557,15 +598,21 @@ function buildCompare(r,panel) {
   select.addEventListener("change",render);
   render();
 }
-function grounded(parent,title,id,reportValue,isMaps=false) {
+function grounded(parent,title,id,reportValue,isMaps=false,target="") {
   const s=section(title,id),v=reportValue||{};
   s.classList.add("no-print");
   s.append(hint(v.reason||"No provider result was returned."));
   if(v.prompt)s.append(hint("Query: "+v.prompt));
   if(v.state!=="measured"||!v.sources?.length){parent.append(s);return;}
   if(v.observedAt)s.append(hint("Result sampled "+new Date(v.observedAt).toLocaleString()));
-  if(v.answer)s.append(node("p",v.answer,"source-text"));
-  const list=node("ul",undefined,"proof-list");
+  const list=node("ul",undefined,"proof-list evidence-list");
+  if(v.answer){
+    const host=siteName(target);
+    const direct=v.sources.some(source=>{const h=siteName(source.url);return h===host||h.endsWith("."+host);});
+    s.append(node("h4",direct?"Your site is cited directly":"No direct citation to your site in this sample"));
+    if(!direct&&v.sources.some(source=>/google\.[^/]+\/goto\?/.test(source.url)))s.append(hint("Google redirect links may hide the source domain. Open them to confirm."));
+    s.append(detail("Read the sampled answer",[node("p",v.answer,"source-text")]));
+  }
   for(const entry of v.sources){
     const li=node("li");
     li.append(link(entry.url,entry.title||entry.url));
@@ -585,7 +632,7 @@ function buildInventory(r,s) {
     const data=node("dl");
     for(const [k,v] of [
       ["Page",link(p.url)],
-      ["Title",p.title],
+      ["Title",pageText(p.title)],
       ["Main heading",p.h1?.join(" / ")],
       ["Canonical",p.canonical?link(p.canonical):null],
       ["Robots",p.state==="checked"?(p.robots||"No directive observed"):null],
@@ -634,14 +681,14 @@ function workspace(r,panel) {
   const aeo=section("AEO readiness","evidence-aeo");
   aeo.append(hint(r.aeo.scope));
   if(r.aeo.questionHeadings.length){
-    aeo.append(table("Question headings",["Page","Observed questions"],r.aeo.questionHeadings.map(x=>[link(x.url),x.headings.join(" · ")])));
+    aeo.append(table("Question headings",["Page","Observed questions"],r.aeo.questionHeadings.map(x=>[link(x.url),x.headings.map(pageText).join(" · ")])));
   }
   if(r.aeo.markup.length){
     aeo.append(table("Structured data",["Page","Parsed types"],r.aeo.markup.map(x=>[link(x.url),x.types.join(" · ")])));
   }
   if(!r.aeo.questionHeadings.length&&!r.aeo.markup.length)aeo.append(hint(r.coverage.checked?"No question headings or structured data were detected.":"Page HTML was unavailable."));
   panel.append(aeo);
-  grounded(panel,"GEO · Google AI Mode evidence","evidence-geo",r.geo);
+  grounded(panel,"GEO · Google AI Mode evidence","evidence-geo",r.geo,false,r.target);
   const bk=section("Backlink snapshot","evidence-backlinks");
   bk.append(hint(r.backlinks.reason));
   if(r.backlinks.state==="measured"&&r.backlinks.data){
@@ -699,7 +746,9 @@ function draw(r) {
   by("coverage-preview").hidden=true;
   move("brief","report-title");
   const measured=channels.filter(ch=>channelState(r,ch.key)[0]==="Measured").length;
-  feedback("Report ready · "+measured+" of 5 checks returned evidence.");
+  const coverage=number(measured)+" of "+number(channels.length)+" checks returned evidence";
+  identity.append(node("p",coverage,"hint workspace-count"));
+  feedback("Report ready · "+coverage+".");
 }
 function feedback(message="", mode="") {
   const p=by("status");
