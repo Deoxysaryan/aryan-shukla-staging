@@ -275,6 +275,41 @@ var FORM_MARKUP=`
   <a data-enquiry-wa target="_blank" rel="noopener">Open WhatsApp draft</a>
  </div>
 </form>`;
+function homepageFounderDraft(fields,name){
+ if(!D.body.classList.contains('layout-index')||fields.audience.value!=='founder')return '';
+ var routes={
+  'Marketing audit':["I'd like a paid marketing audit to see where we're losing buyers.","What would you need from me to get started?"],
+  'System integrator':["I'd like you to build and run our marketing and sales operation with our team.","Can we talk about what you'd take on?"],
+  '360\u00b0 marketing execution':["I'd like your team to handle the marketing work for us.","What would you take on first?"]
+ };
+ var offer=fields.offer.value;
+ if(!Object.hasOwn(routes,offer))return '';
+ var stages={
+  'Idea to first customers':"We're working towards our first customers.",
+  'First revenue':"We've made our first sales.",
+  'Growth':"We're looking to grow.",
+  'Established business':"We've been in business for a while."
+ };
+ var problems={
+  'Our offer is hard to explain':"We're struggling to explain our offer clearly.",
+  'Too few relevant enquiries':"We're not getting enough enquiries from the right people.",
+  'Enquiries don\u2019t turn into sales':"We get enquiries, but too few turn into sales.",
+  'Ads are costing too much':"We're spending more on ads than we'd like.",
+  'Low search visibility':"People aren't finding us in search.",
+  'Our website or app needs work':"Our website or app needs work.",
+  'Content misses our audience':"Our content isn't reaching the right people.",
+  'Our brand identity is unclear':"Our brand identity isn't clear yet.",
+  'Teams aren\u2019t aligned':"Our teams aren't on the same page.",
+  'I need to understand my sales numbers':"I'd like to get a clearer read on our sales numbers.",
+  'Applying AI to real tasks':"I'd like to use AI in our day-to-day work.",
+  'Not sure / something else':"I'm not sure what needs fixing first."
+ };
+ var company=fields.org.value.trim(),notes=fields.notes.value.trim();
+ var intro="Hi Aryan, I'm "+name+(company?' from '+company:'')+'.';
+ var stage=fields.context.value,problem=fields.problem.value;
+ var opening=[intro,Object.hasOwn(stages,stage)?stages[stage]:'',Object.hasOwn(problems,problem)?problems[problem]:'',routes[offer][0]].filter(Boolean).join(' ');
+ return [opening,notes,routes[offer][1]].filter(Boolean).join('\n\n');
+}
 function mk(host){
  var template=D.createElement('template');template.innerHTML=FORM_MARKUP.trim();
  var f=template.content.querySelector('form');host.appendChild(template.content);
@@ -335,14 +370,6 @@ function mk(host){
   if(!name){x.visitor.setCustomValidity('Please enter your name.');f.reportValidity();return}
   if(!group){f.querySelector('[name=audience]').reportValidity();return}
   if(byEmail&&!f.reportValidity())return;
-  var msg=['Hi Aryan,','Audience: '+group.label,'Name: '+name];
-  if(x.problem.value)msg.push('I need help with: '+x.problem.value);
-  if(x.offer.value)msg.push('Interested in: '+x.offer.value);
-  if(x.context.value)msg.push(group.context+': '+x.context.value);
-  if(x.org.value.trim())msg.push(group.org+': '+x.org.value.trim());
-  if(x.notes.value.trim())msg.push('Details: '+x.notes.value.trim());
-  msg.push('Page: '+D.querySelector('main h1').innerText.replace(/\s+/g,' ').trim());
-  var body=msg.join('\n');
   if(byEmail){
    clearDraft();
    if(location.origin!=='https://scalewitharyan.com'){
@@ -366,6 +393,17 @@ function mk(host){
     status.textContent='Email submission could not be confirmed. Try again or open a WhatsApp draft.';
    }finally{button.disabled=false}
    return;
+  }
+  var body=homepageFounderDraft(x,name);
+  if(!body){
+   var msg=['Hi Aryan,','Audience: '+group.label,'Name: '+name];
+   if(x.problem.value)msg.push('I need help with: '+x.problem.value);
+   if(x.offer.value)msg.push('Interested in: '+x.offer.value);
+   if(x.context.value)msg.push(group.context+': '+x.context.value);
+   if(x.org.value.trim())msg.push(group.org+': '+x.org.value.trim());
+   if(x.notes.value.trim())msg.push('Details: '+x.notes.value.trim());
+   msg.push('Page: '+D.querySelector('main h1').innerText.replace(/\s+/g,' ').trim());
+   body=msg.join('\n');
   }
   var waLink=$('[data-enquiry-wa]',follow);
   waLink.href=wa(body);
