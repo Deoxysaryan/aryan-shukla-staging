@@ -278,16 +278,15 @@ var FORM_MARKUP=`
 function homepageFounderDraft(fields,name){
  if(!D.body.classList.contains('layout-index')||fields.audience.value!=='founder')return '';
  var routes={
-  'Marketing audit':["I'd like a paid marketing audit to see where we're losing buyers.","What would you need from me to get started?"],
-  'System integrator':["I'd like you to build and run our marketing and sales operation with our team.","Can we talk about what you'd take on?"],
-  '360\u00b0 marketing execution':["I'd like your team to handle the marketing work for us.","What would you take on first?"]
+  'Marketing audit':["I'd like a paid marketing audit to see where we're losing buyers.","What would you need to audit how we get and follow up with leads?"],
+  'System integrator':["I'd like you to build and run our marketing and sales operation with our team.","What would you own, and what would stay with our team?"],
+  '360\u00b0 marketing execution':["I'd like your team to handle the marketing work for us.","Which parts of our marketing could your team take on directly?"]
  };
  var offer=fields.offer.value;
  if(!Object.hasOwn(routes,offer))return '';
  var stages={
   'Idea to first customers':"We're working towards our first customers.",
   'First revenue':"We've made our first sales.",
-  'Growth':"We're looking to grow.",
   'Established business':"We've been in business for a while."
  };
  var problems={
