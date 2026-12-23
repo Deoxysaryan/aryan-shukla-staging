@@ -1,6 +1,5 @@
 const ORIGIN = 'https://deoxysaryan.github.io';
 const BOT = 'ScaleWithAryanAudit';
-const MODEL = 'gemini-2.5-flash-lite';
 const PAGE_CAP = 20;
 const BYTE_CAP = 450000;
 const PEER_BYTE_CAP = 1500000;
@@ -99,27 +98,89 @@ function makeFindings(pages){const out=[];function add(order,title,records,evide
   return out;
 }
 const status=(state,reason,data={})=>({state,reason,...data});
-async function google(env,prompt,kind){
-  const endpoint='https://generativelanguage.googleapis.com/v1beta/interactions';
-  const maps=kind==='maps',type=maps?'google_maps':'google_search';
+// Grounding is drawn from the provider's actual Google results, not from model recall.
+const SEARCHAPI_ENDPOINT='https://www.searchapi.io/api/v1/search';
+const SEARCHAPI_CALL_CAP=90;
+const parts=v=>Array.isArray(v)?v:[];
+
+function evidenceLink(value){
   try{
-    const r=await outbound(endpoint,{method:'POST',signal:AbortSignal.timeout(25000),headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify({model:MODEL,input:prompt,store:false,tools:[{type}],generation_config:{max_output_tokens:750}})});
+    const u=new URL(value);
+    if(u.protocol!=='https:'||u.username||u.password||u.port||value.length>2048)return '';
+    return u.href;
+  }catch{return '';}
+}
+function sampleTime(raw){
+  const value=raw.search_metadata?.created_at;
+  return typeof value==='string'&&!Number.isNaN(Date.parse(value))?new Date(value).toISOString():undefined;
+}
+function aiModeReport(raw,prompt){
+  const sources=[],seen=new Set();
+  for(const entry of parts(raw.reference_links)){
+    const url=evidenceLink(entry?.link);
+    if(!url||seen.has(url))continue;
+    seen.add(url);
+    sources.push({url,title:text(entry.title||entry.source,180)||new URL(url).hostname,description:text(entry.source,75)});
+    if(sources.length===10)break;
+  }
+  const answer=parts(raw.text_blocks).filter(b=>b?.type==='paragraph').map(b=>text(b.answer,900)).filter(Boolean).slice(0,2).join('\n\n');
+  if(!answer||!sources.length)return status('unavailable','Google AI Mode did not return an answer with usable web citations for this query.',{prompt});
+  return status('measured','One Google AI Mode response with cited web sources. It does not measure other AI engines or guarantee ranking.',{prompt,sources,answer,evidenceType:'Google AI Mode',observedAt:sampleTime(raw)});
+}
+const normalizePlace=v=>text(v,240).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const containsPlace=(value,token)=>Boolean(token)&&(' '+value+' ').includes(' '+token+' ');
+function placeName(v,city){
+  const label=normalizePlace(v);
+  return city&&label.endsWith(' '+city)?label.slice(0,-city.length-1):label;
+}
+function mapsReport(raw,{root,business,location,prompt}){
+  const city=normalizePlace(location.split(',')[0]),name=placeName(business,city),host=siteHost(root),sources=[],seen=new Set();
+  const rows=parts(raw.local_results);
+  for(const p of rows){
+    if(!p?.title||!/^[-_a-z0-9]{12,180}$/i.test(String(p.place_id||'')))continue;
+    const addr=text(p.address?.full_address||p.address,256);
+    const addressCity=normalizePlace(p.address?.city||p.structured_address?.city);
+    const inCity=addressCity?containsPlace(addressCity,city):containsPlace(normalizePlace(addr||p.title),city);
+    let siteMatch=false;
+    try{siteMatch=siteHost(new URL(p.website))===host;}catch{}
+    if(!inCity||(!siteMatch&&(!name||placeName(p.title,city)!==name))||seen.has(p.place_id))continue;
+    seen.add(p.place_id);
+    const u=new URL('https://www.google.com/maps/search/');
+    u.search=new URLSearchParams({api:'1',query:text(p.title,180)+(addr?', '+addr:''),query_place_id:p.place_id}).toString();
+    sources.push({url:u.href,title:text(p.title,180),description:addr});
+    if(sources.length===3)break;
+  }
+  if(!sources.length)return status('unavailable',rows.length?'No identified listing matched the business and city in the Google Maps results. Check the exact listing name or use a city rather than a service area.':'Google Maps returned no listings for the submitted name and city.',{prompt});
+  return status('measured',sources.length===1?'Google Maps listing matched by reported name or website and city. This is not a local-pack ranking.':'Multiple listings matched the business and city. Use the exact address to distinguish them.',{prompt,sources,evidenceType:'Google Maps',observedAt:sampleTime(raw)});
+}
+function countryBias(location){
+  const country=normalizePlace(location.split(',').at(-1));
+  return ({india:'in','united states':'us',usa:'us','united kingdom':'gb',uk:'gb',canada:'ca',australia:'au','united arab emirates':'ae',uae:'ae',singapore:'sg'})[country]||'';
+}
+async function googleEvidence(env,engine,prompt,context,isAllowed){
+  if(!env.SEARCHAPI_KEY)return status('unavailable','The no-billing Google evidence provider is not connected on staging.');
+  if(!isAllowed)return status('unavailable','The staging allowance for Google evidence has been used. The crawl and backlink checks can still run.');
+  const u=new URL(SEARCHAPI_ENDPOINT);
+  u.searchParams.set('engine',engine);
+  u.searchParams.set('q',prompt);
+  u.searchParams.set('hl','en');
+  const country=countryBias(context.location);
+  if(engine==='google_ai_mode'&&country)u.searchParams.set('gl',country);
+  try{
+    const r=await outbound(u.href,{headers:{Authorization:'Bearer '+env.SEARCHAPI_KEY,Accept:'application/json'},signal:AbortSignal.timeout(25000)});
     if(!r.ok){
-      let code='';try{const j=JSON.parse(await bounded(r,12000));code=/^[A-Z_]+$/.test(j.error?.status||'')?' ('+j.error.status+')':'';}catch{}
-      return status('unavailable','Gemini returned HTTP '+r.status+code+'.');
+      await r.body?.cancel();
+      const reason=r.status===429?'The free Google evidence provider is rate-limited or out of credits.':
+        r.status===401||r.status===403?'The staging Google evidence credential is not authorized for this lookup.':
+        'The Google evidence provider returned HTTP '+r.status+'.';
+      return status('unavailable',reason,{prompt});
     }
-    const j=JSON.parse(await bounded(r,160000));
-    const blocks=(j.steps||[]).filter(s=>s.type==='model_output').flatMap(s=>s.content||[]).filter(c=>c.type==='text');
-    const links=[];
-    for(const cite of blocks.flatMap(c=>c.annotations||[])){
-      if(cite.type!==(maps?'place_citation':'url_citation'))continue;
-      try{const u=new URL(cite.url);if(u.protocol==='https:'&&!links.some(s=>s.url===u.href))links.push({url:u.href,title:cite.name||cite.title||u.href});}catch{}
+    const raw=JSON.parse(await bounded(r,1100000));
+    if(raw.error||raw.search_metadata?.status&&raw.search_metadata.status.toLowerCase()!=='success'){
+      return status('unavailable','The provider did not complete this Google lookup.',{prompt});
     }
-    if(!links.length)return status('unavailable','No '+(maps?'Google Maps':'web')+' grounding citations were returned.');
-    const suggestions=maps?'':(j.steps||[]).filter(s=>s.type==='google_search_result').flatMap(s=>s.result||[]).map(s=>s.search_suggestions||'').find(Boolean)||'';
-    if(!maps&&!suggestions)return status('unavailable','Google did not return the search suggestions needed to show this answer.');
-    return status('measured',maps?'Google Maps-grounded listing sample; not local-pack rank.':'One Gemini web-grounded answer; not observed visibility across all AI engines.',{prompt,sources:links,model:MODEL,answer:blocks.map(c=>c.text).join('\n'),suggestions});
-  }catch{return status('unavailable','The grounded lookup could not be completed.');}
+    return engine==='google_maps'?mapsReport(raw,{...context,prompt}):aiModeReport(raw,prompt);
+  }catch{return status('unavailable','The Google evidence lookup could not be completed.',{prompt});}
 }
 async function backlinks(env,root){
   try{const u='https://www.getcrawly.com/api/v1/backlinks?domain='+encodeURIComponent(siteHost(root));const r=await outbound(u,{headers:{Authorization:'Bearer '+env.CRAWLY_API_KEY}});if(!r.ok){await r.body?.cancel();return status('unavailable','Crawly returned HTTP '+r.status+'.');}
@@ -147,23 +208,54 @@ async function saveAuditLead(db,root,lead){
     .bind(crypto.randomUUID(),now,now,root.href,siteHost(root),lead.fullName,lead.email,lead.mobile,lead.designation,lead.company).run();
   if(!result.success)throw new Error('Audit contact write failed.');
 }
-export class AuditBudget {constructor(state){this.state=state;}async fetch(){const day=new Date().toISOString().slice(0,10);const accepted=await this.state.storage.transaction(async t=>{const last=await t.get('count');const count=last?.day===day?last.value:0;if(count>=30)return false;await t.put('count',{day,value:count+1});return true;});return new Response(null,{status:accepted?204:429});}}
+export class AuditBudget{
+  constructor(state){this.state=state;}
+  async fetch(request){
+    const evidence=request&&new URL(request.url).pathname==='/google-evidence';
+    const count=evidence?Number(await request.text()):1;
+    if(count!==1&&count!==2)return new Response(null,{status:400});
+    const accepted=await this.state.storage.transaction(async t=>{
+      if(evidence){
+        const used=await t.get('searchapi-calls-v1')||0;
+        if(used+count>SEARCHAPI_CALL_CAP)return false;
+        await t.put('searchapi-calls-v1',used+count);
+        return true;
+      }
+      const day=new Date().toISOString().slice(0,10);
+      const last=await t.get('count'),used=last?.day===day?last.value:0;
+      if(used>=30)return false;
+      await t.put('count',{day,value:used+1});
+      return true;
+    });
+    return new Response(null,{status:accepted?204:429});
+  }
+}
 export default {async fetch(request,env){const here=new URL(request.url),origin=request.headers.get('Origin');
-  if(here.pathname==='/health'&&request.method==='GET')return cors(200,{ready:Boolean(env.GEMINI_API_KEY&&env.CRAWLY_API_KEY&&env.AUDIT_RATE&&env.AUDIT_BUDGET&&env.AUDIT_LEADS),leadCaptureReady:Boolean(env.AUDIT_LEADS)},origin);
+  if(here.pathname==='/health'&&request.method==='GET')return cors(200,{ready:Boolean(env.CRAWLY_API_KEY&&env.AUDIT_RATE&&env.AUDIT_BUDGET&&env.AUDIT_LEADS),leadCaptureReady:Boolean(env.AUDIT_LEADS),googleEvidenceReady:Boolean(env.SEARCHAPI_KEY)},origin);
   if(here.pathname!=='/audit'||origin!==ORIGIN)return cors(404,{error:'Not found.'},origin);
   if(request.method==='OPTIONS')return cors(204,null,origin);
   if(request.method!=='POST'||!(request.headers.get('Content-Type')||'').startsWith('application/json'))return cors(405,{error:'Use the staging audit form.'},origin);
-  if(!env.GEMINI_API_KEY||!env.CRAWLY_API_KEY||!env.AUDIT_RATE||!env.AUDIT_BUDGET||!env.AUDIT_LEADS)return cors(503,{error:'The full staging audit is not connected yet.'},origin);
-  try{const input=JSON.parse(await bounded(request,9000)),root=urlOf(input.url);const lead=auditLead(input.lead);const location=text(input.location,100),business=text(input.business,120)||siteHost(root),offer=text(input.offer,110)||'services';
+  if(!env.CRAWLY_API_KEY||!env.AUDIT_RATE||!env.AUDIT_BUDGET||!env.AUDIT_LEADS)return cors(503,{error:'The full staging audit is not connected yet.'},origin);
+  try{const input=JSON.parse(await bounded(request,9000)),root=urlOf(input.url);const lead=auditLead(input.lead);const location=text(input.location,100),business=text(input.business,120)||siteHost(root),offer=text(input.offer,110);
     const peers=(Array.isArray(input.peers)?input.peers:[]).slice(0,6).filter(p=>p&&p.url).map((p,i)=>({url:urlOf(p.url).href,tier:i<3?'Direct':'Aspirational'}));
     if(peers.length&&(peers.length!==6||new Set([siteHost(root),...peers.map(p=>siteHost(urlOf(p.url)))]).size!==7))throw new Error('Provide three direct and three aspirational peer pages on six different domains, or leave the comparison blank.');
     if(!(await env.AUDIT_RATE.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'})).success)return cors(429,{error:'Audit rate limit reached. Try again in one minute.'},origin);
     const budget=env.AUDIT_BUDGET.get(env.AUDIT_BUDGET.idFromName('staging-global'));
     if(!(await budget.fetch('https://budget.invalid/')).ok)return cors(429,{error:'The no-billing staging quota has been used for today.'},origin);
     try{await saveAuditLead(env.AUDIT_LEADS,root,lead);}catch{return cors(503,{error:'We could not save your audit request. Please try again shortly.'},origin);}
-    const query='Which businesses offer '+offer+(location?' in '+location:'')+'? Cite actual web sources. Do not assume any business is a match.';
-    const mapsQuery='Find the exact Google Maps business listing for '+business+' ('+siteHost(root)+') in '+location+'. Report only sourced location and listing details; distinguish similarly named results. Do not claim rank.';
-    const [seo,geo,back,maps]=await Promise.all([crawl(root.href).catch(e=>({pages:[],discovered:0,warning:text(e.message)})),google(env,query,'search'),backlinks(env,root),location?google(env,mapsQuery,'maps'):Promise.resolve(status('not measured','Enter a business city for a meaningful Google Maps lookup.'))]);
+    const query=offer?'Which businesses offer '+offer+(location?' in '+location:'')+'?':'What does '+siteHost(root)+' offer?';
+    const mapsQuery=business+' '+location;
+    const context={root,business,location};
+    let evidenceAllowed=false;
+    if(env.SEARCHAPI_KEY){
+      try{evidenceAllowed=(await budget.fetch('https://budget.invalid/google-evidence',{method:'POST',body:location?'2':'1'})).ok;}catch{}
+    }
+    const [seo,geo,back,maps]=await Promise.all([
+      crawl(root.href).catch(e=>({pages:[],discovered:0,warning:text(e.message)})),
+      googleEvidence(env,'google_ai_mode',query,context,evidenceAllowed),
+      backlinks(env,root),
+      location?googleEvidence(env,'google_maps',mapsQuery,context,evidenceAllowed):Promise.resolve(status('not measured','Enter the listing name and city for a Google Maps lookup.'))
+    ]);
     const peerReports=await Promise.all(peers.map(async p=>{try{const r=await crawl(p.url,1);return {...p,...r.pages[0],reason:r.warning};}catch(e){return {...p,state:'unavailable',reason:text(e.message,150)};}}));
     const ready=seo.pages.filter(p=>p.state==='checked');
     return cors(200,{target:root.href,observedAt:new Date().toISOString(),coverage:{discovered:seo.discovered,checked:ready.length,unavailable:seo.pages.length-ready.length,unscanned:Math.max(0,seo.discovered-seo.pages.length)},notes:[seo.warning,...(seo.warnings||[])].filter(Boolean),pages:seo.pages,findings:makeFindings(seo.pages),aeo:{state:ready.length?'measured':'unavailable',scope:'On-page answer readiness, not evidence of AI citation.',questionHeadings:ready.filter(p=>p.questions.length).map(p=>({url:p.url,headings:p.questions})),markup:ready.filter(p=>p.schema.length).map(p=>({url:p.url,types:p.schema}))},geo,backlinks:back,maps,peers:peerReports},origin);
