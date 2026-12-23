@@ -60,7 +60,7 @@ async function parseHTML(r){
   const page={url:r.url,http:r.code,state:'checked',redirects:r.redirects, title:'',h1:[],description:'',canonical:'',robots:r.robots, schema:[], questions:[], links:[], words:0};
   const root=urlOf(r.url),canon={};let schemaText='',q='',total=0;
   const rewriter=new HTMLRewriter()
-    .on('title',{text(t){if(page.title.length<280)page.title+=t.text;}})
+    .on('head > title',{text(t){if(page.title.length<280)page.title+=t.text;}})
     .on('h1',{element(e){let h='';e.onEndTag(()=>page.h1.push(text(h)));},text(t){if(!page.h1.length)page.firstH1=(page.firstH1||'')+t.text;}})
     .on('h2,h3,summary',{element(e){q='';e.onEndTag(()=>{const a=text(q,150);if(page.questions.length<6&&a&&(a.endsWith('?')||/frequently asked questions/i.test(a)))page.questions.push(a);});},text(t){if(q.length<170)q+=t.text;}})
     .on('p',{text(t){total+=t.text.trim().split(/\s+/).filter(Boolean).length;}})
@@ -75,7 +75,7 @@ async function parseHTML(r){
 async function crawl(start,cap=PAGE_CAP){
   const root=urlOf(start),base=new URL('/',root);const queue=new Map([[root.href,'Submitted URL']]),rows=[],seen=new Set(),warnings=[];
   const rr=await publicFetch(new URL('robots.txt',base).href,'txt');
-  if(rr.code!==404&&(rr.code!==200||rr.type.includes('text/html')))return {pages:[],discovered:1,warning:'robots.txt was unavailable; crawl paused.'};
+  if(rr.code!==404&&(rr.code!==200||rr.type.includes('text/html')))return {pages:[],discovered:1,warning:'robots.txt could not be verified (HTTP '+rr.code+'). Crawl paused before checking pages.'};
   const rules=rulesFor(rr.code===200?rr.body:'');
   if(cap>1){const queueMaps=(rules.sitemaps.length?rules.sitemaps:[new URL('sitemap.xml',base).href]).slice(0,2);const mapped=new Set();
     while(queueMaps.length&&mapped.size<3){let sitemap;try{sitemap=urlOf(queueMaps.shift(),base);if(siteHost(sitemap)!==siteHost(root)||mapped.has(sitemap.href))continue;mapped.add(sitemap.href);const sm=await publicFetch(sitemap.href,'xml');if(sm.code!==200||sm.type.includes('text/html'))continue;
@@ -124,7 +124,7 @@ function aiModeReport(raw,prompt){
     if(sources.length===10)break;
   }
   const answer=parts(raw.text_blocks).filter(b=>b?.type==='paragraph').map(b=>text(b.answer,900)).filter(Boolean).slice(0,2).join('\n\n');
-  if(!answer||!sources.length)return status('unavailable','Google AI Mode did not return an answer with usable web citations for this query.',{prompt});
+  if(!answer||!sources.length)return status('no citations','Google AI Mode did not return an answer with usable web citations for this query.',{prompt});
   return status('measured','One Google AI Mode response with cited web sources. It does not measure other AI engines or guarantee ranking.',{prompt,sources,answer,evidenceType:'Google AI Mode',observedAt:sampleTime(raw)});
 }
 const normalizePlace=v=>text(v,240).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -150,7 +150,7 @@ function mapsReport(raw,{root,business,location,prompt}){
     sources.push({url:u.href,title:text(p.title,180),description:addr});
     if(sources.length===3)break;
   }
-  if(!sources.length)return status('unavailable',rows.length?'No identified listing matched the business and city in the Google Maps results. Check the exact listing name or use a city rather than a service area.':'Google Maps returned no listings for the submitted name and city.',{prompt});
+  if(!sources.length)return status('no match',rows.length?'No identified listing matched the business and city in the Google Maps results. Check the exact listing name or use a city rather than a service area.':'Google Maps returned no listings for the submitted name and city.',{prompt});
   return status('measured',sources.length===1?'Google Maps listing matched by reported name or website and city. This is not a local-pack ranking.':'Multiple listings matched the business and city. Use the exact address to distinguish them.',{prompt,sources,evidenceType:'Google Maps',observedAt:sampleTime(raw)});
 }
 function countryBias(location){
