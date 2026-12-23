@@ -286,7 +286,7 @@ const icons = {
 const channels = [
   {key:"seo", label:"SEO", icon:"search", desc:"Page and crawl checks"},
   {key:"aeo", label:"AEO", icon:"answer", desc:"On-page answer readiness"},
-  {key:"geo", label:"GEO", icon:"spark", desc:"Cited AI search sample"},
+  {key:"geo", label:"GEO", icon:"spark", desc:"Google AI Mode citations"},
   {key:"backlinks", label:"Backlinks", icon:"link", desc:"Referring domains and links"},
   {key:"maps", label:"Google Maps", icon:"pin", desc:"Cited listing lookup"}
 ];
@@ -401,7 +401,7 @@ function comparison(report,tier) {
 function channelState(r,key) {
   if(key==="seo")return r.coverage.checked?["Measured","good"]:["Unavailable","warn"];
   const s=r[key]?.state;
-  if(key==="geo"&&s==="measured"&&!outputSuggestions(r.geo.suggestions||"").length)return ["Unavailable","warn"];
+  if((key==="geo"||key==="maps")&&s==="measured"&&!r[key].sources?.length)return ["Unavailable","warn"];
   return s==="measured"?["Measured","good"]:s==="not measured"?["Not measured",""]:["Unavailable","warn"];
 }
 
@@ -557,47 +557,23 @@ function buildCompare(r,panel) {
   select.addEventListener("change",render);
   render();
 }
-function outputSuggestions(raw) {
-  const template=node("template");
-  template.innerHTML=raw;
-  const items=[];
-  for(const item of template.content.querySelectorAll("a[href]")){
-    try{
-      const u=new URL(item.getAttribute("href"),"https://www.google.com");
-      const name=item.textContent.trim();
-      if(u.origin==="https://www.google.com"&&u.pathname==="/search"&&name&&!items.some(a=>a.href===u.href))items.push(link(u.href,name));
-    }catch{}
-    if(items.length===5)break;
-  }
-  return items;
-}
 function grounded(parent,title,id,reportValue,isMaps=false) {
   const s=section(title,id),v=reportValue||{};
   s.classList.add("no-print");
   s.append(hint(v.reason||"No provider result was returned."));
-  const suggestions=isMaps?[]:outputSuggestions(v.suggestions||"");
-  if(v.state!=="measured"||!v.sources?.length){parent.append(s);return;}
-  if(!isMaps&&!suggestions.length){
-    s.append(hint("The provider did not return usable Google Search suggestions for public display."));
-    parent.append(s);
-    return;
-  }
   if(v.prompt)s.append(hint("Query: "+v.prompt));
+  if(v.state!=="measured"||!v.sources?.length){parent.append(s);return;}
+  if(v.observedAt)s.append(hint("Result sampled "+new Date(v.observedAt).toLocaleString()));
   if(v.answer)s.append(node("p",v.answer,"source-text"));
   const list=node("ul",undefined,"proof-list");
   for(const entry of v.sources){
     const li=node("li");
     li.append(link(entry.url,entry.title||entry.url));
+    if(entry.description)li.append(node("span",entry.description));
     if(isMaps){const label=node("span","Google Maps","maps-credit");label.translate=false;li.append(label);}
     list.append(li);
   }
   s.append(list);
-  if(suggestions.length){
-    const p=node("p",undefined,"hint pad-top");
-    p.append("Google Search suggestions: ");
-    suggestions.forEach((a,i)=>{if(i)p.append(" · ");p.append(a);});
-    s.append(p);
-  }
   parent.append(s);
 }
 function buildInventory(r,s) {
@@ -665,7 +641,7 @@ function workspace(r,panel) {
   }
   if(!r.aeo.questionHeadings.length&&!r.aeo.markup.length)aeo.append(hint(r.coverage.checked?"No question headings or structured data were detected.":"Page HTML was unavailable."));
   panel.append(aeo);
-  grounded(panel,"GEO · cited search evidence","evidence-geo",r.geo);
+  grounded(panel,"GEO · Google AI Mode evidence","evidence-geo",r.geo);
   const bk=section("Backlink snapshot","evidence-backlinks");
   bk.append(hint(r.backlinks.reason));
   if(r.backlinks.state==="measured"&&r.backlinks.data){
