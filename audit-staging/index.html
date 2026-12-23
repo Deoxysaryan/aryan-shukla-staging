@@ -253,12 +253,34 @@ body{background:white;color:black;font-size:11px}
 .benchmark-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:800;margin-top:6px}
 @media(max-width:650px){.benchmark{padding-top:23px}.benchmark-list{grid-template-columns:minmax(0,1fr);gap:3px}.benchmark-first{padding:13px 12px}.benchmark-first h2{font-size:23px}}
 @media print{.benchmark{padding:0}.benchmark-nav{display:none}.benchmark-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.free-dashboard{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:24px;align-items:start}
-.free-unlocked,.free-findings{display:grid;gap:12px;min-width:0}
-.free-findings{margin-top:10px}.free-findings h4,.audit-locked h4{font-size:22px;line-height:1.22;margin:7px 0}
-.free-checks{padding:0;margin:6px 0 0;list-style:none}.free-checks li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:5px 9px;padding:8px 0;border-bottom:1px solid var(--line)}.free-checks li p,.free-checks li a{grid-column:2/-1}.free-checks li a{width:fit-content;min-height:36px;display:inline-flex;align-items:center}
-.audit-locked{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}.audit-locked h3,.locked-content{position:relative}.locked-layout{display:grid;gap:25px;filter:blur(5px);opacity:.43;margin:15px 0 0;pointer-events:none}.locked-placeholder{padding:18px;display:flex;gap:12px;align-items:flex-end;min-height:152px;background:#e5e7e1;border:1px solid #c1c8bf}.locked-placeholder i{display:block;background:#788e82;flex:1;height:70px}.locked-comparison i:nth-child(2n){height:42px}.locked-comparison i:nth-child(3n){height:100px}.locked-priorities{display:grid;gap:10px}.locked-priorities i{height:9px;margin-right:16%}.locked-priorities i:nth-child(2n){margin-right:34%}.locked-content{margin:-163px 0 0;padding:17px;background:var(--paper);border:1px solid var(--line);border-radius:8px}.locked-content ul{padding-left:20px;margin:8px 0 15px}.locked-content .primary{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;width:fit-content;max-width:100%}
-@media(max-width:700px){.free-dashboard{grid-template-columns:minmax(0,1fr);gap:20px}.audit-locked{padding:13px}.locked-placeholder{min-height:104px}.locked-content{margin-top:-101px;padding:13px}}
+.free-dashboard{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);grid-template-areas:"findings locked" "checks locked";grid-template-rows:auto 1fr;gap:24px;align-items:start}
+.free-primary{grid-area:findings;min-width:0}.free-secondary{grid-area:checks;min-width:0;display:grid;gap:16px}
+.free-findings{display:grid;gap:12px;margin-top:10px}
+.free-findings h4{font-size:21px;line-height:1.25;margin:6px 0 7px;overflow-wrap:anywhere}
+.free-findings .finding-feature>p:not(.eyebrow){line-height:1.5}
+.free-findings details{margin-top:10px;border-top:1px solid var(--line)}
+.free-findings summary{font-size:14px;min-height:44px;justify-content:space-between}
+.free-findings summary::after{flex:none}
+.free-findings .proof-list{padding-left:17px;overflow-wrap:anywhere}
+.free-checks{padding:0;margin:6px 0 0;list-style:none}
+.free-checks li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:5px 9px;padding:8px 0;border-bottom:1px solid var(--line)}
+.free-checks li p,.free-checks li a{grid-column:2/-1}
+.free-checks li a{width:fit-content;min-height:44px;display:inline-flex;align-items:center}
+.audit-locked{grid-area:locked;overflow:hidden;background:var(--night);color:#fff;border:1px solid #353a36;border-radius:8px;padding:20px;min-width:0}
+.locked-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.locked-state{display:inline-flex;align-items:center;gap:5px;border:1px solid #6d6258;border-radius:4px;padding:3px 7px;font-size:12px;font-weight:800;color:#ffe3cc}
+.locked-state .icon,.locked-state svg{width:14px;height:14px}
+.locked-layout{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:hidden;background:#202422;border:1px solid #3a443e;border-radius:6px;padding:12px;margin:14px 0 17px;pointer-events:none}
+.locked-placeholder{display:flex;align-items:flex-end;gap:8px;min-height:80px;padding:8px;filter:blur(4px);opacity:.78}
+.locked-placeholder i{display:block;flex:1;min-width:0;height:34px;background:#c5d4ca}
+.locked-comparison i:nth-child(2n){height:22px;background:#b07a55}.locked-comparison i:nth-child(3n){height:56px}
+.locked-priorities{display:grid;gap:6px;align-content:center;border-inline-start:1px solid #566259;padding-inline-start:13px}
+.locked-priorities i{height:6px;margin-right:12%}.locked-priorities i:nth-child(2n){margin-right:31%;background:#b07a55}
+.locked-content h4{font-size:21px;line-height:1.25;margin:0 0 6px}
+.locked-content ul{color:#e2e6e2;font-size:14px;padding-left:18px;margin:0 0 15px;display:grid;gap:4px}
+.locked-content .primary{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--orange);border-radius:6px;text-decoration:none;font-weight:800;line-height:1.25}
+.audit-locked :focus-visible{outline-color:#ffe3cc}
+@media(max-width:700px){.free-dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"findings" "locked" "checks";grid-template-rows:auto;gap:18px}.audit-locked{padding:15px}.locked-layout{margin:11px 0 13px;padding:7px 10px}.locked-placeholder{min-height:66px}.free-findings h4,.locked-content h4{font-size:19px}}
 </style>
 </head>
 <body>
@@ -353,6 +375,7 @@ const format = new Intl.NumberFormat();
 const number = value => Number.isFinite(value) ? format.format(value) : "Not reported";
 const icons = {
   arrow: '<path d="M5 12h14m-7-7 7 7-7 7"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   external: '<path d="M7 17 17 7M7 7h10v10"/>',
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>',
   answer: '<path d="M7.9 20a9 9 0 1 0-4-4L3 21Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3m.08 4h.01"/>',
@@ -564,8 +587,9 @@ function draw(r) {
   const title=heading("h2","Website audit: "+siteName(r.target),"report-title");
   identity.append(node("p","Your free audit","eyebrow"),title,hint("Checked "+new Date(r.observedAt).toLocaleDateString()));
   top.append(identity);
-  const dashboard=node("div",undefined,"free-dashboard"), free=node("div",undefined,"free-unlocked");
+  const dashboard=node("div",undefined,"free-dashboard");
   const finding=section("What to fix first","brief-heading");
+  finding.classList.add("free-primary");
   const highlight=node("div",undefined,"free-findings");
   const rows=[...(r.findings||[])].sort((a,b)=>a.order-b.order).slice(0,2);
   for(const [i,f] of rows.entries()){
@@ -589,22 +613,30 @@ function draw(r) {
     if(source)li.append(link(source.url,ch.key==="maps"?"Open listing":"View cited source"));
     checksList.append(li);
   }
-  checks.append(checksList);free.append(finding,checks,reportCoverage(r));
+  checks.append(checksList);
+  const diagnostics=node("div",undefined,"free-secondary");
+  diagnostics.append(checks,reportCoverage(r));
   const locked=section("Full audit","full-audit-heading");
   locked.classList.add("audit-locked");
+  const lockedHeader=node("div",undefined,"locked-heading");
+  const badge=node("span",undefined,"locked-state");
+  badge.append(icon("lock"),document.createTextNode("Locked"));
+  lockedHeader.append(locked.firstElementChild,badge);
   const shell=node("div",undefined,"locked-layout");shell.setAttribute("aria-hidden","true");
   for(const kind of ["comparison","priorities"]){
     const block=node("div",undefined,"locked-placeholder locked-"+kind);
     for(let i=0;i<5;i++)block.append(node("i"));shell.append(block);
   }
   const unlock=node("div",undefined,"locked-content");
-  unlock.append(node("p","Locked","eyebrow"),node("h4","See where you’re losing buyers"));
+  unlock.append(node("h4","See where you’re losing buyers"));
   const parts=node("ul");
   for(const item of ["Competitor gaps","From ad click to sales follow-up","Which fixes to make first and who owns them"])parts.append(node("li",item));
   const contact=node("a","Contact for a full audit","primary");
   contact.href="https://wa.me/918860557250?text="+encodeURIComponent("Hi Aryan, I ran the free website audit for "+siteName(r.target)+". Could we set up a quick call to discuss the full audit?");
   contact.target="_blank";contact.rel="noopener noreferrer";contact.append(icon("arrow"));
-  unlock.append(parts,contact);locked.append(shell,unlock);dashboard.append(free,locked);
+  unlock.append(parts,contact);
+  locked.append(lockedHeader,shell,unlock);
+  dashboard.append(finding,locked,diagnostics);
   out.replaceChildren(top,dashboard);
   out.hidden=false;by("coverage-preview").hidden=true;
   focusElement(title);feedback("Your free audit is ready.");
