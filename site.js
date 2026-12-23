@@ -239,6 +239,7 @@ var ENQUIRY={
   offers:['Paid cohort','One-to-one mentoring','Training through my college','Marketing','Sales','Project management','Soft skills','Communication','Combined skills training'],
   context:'Current stage',stages:['In college or university','Recently graduated','In my first role','Preparing for an internship'],org:'College or company',offerLabel:'Training area'}
 };
+if(D.body.classList.contains('layout-index'))ENQUIRY.founder.offers.push('360\u00b0 marketing execution');
 Object.values(ENQUIRY).forEach(function(group){
  group.offers.push('AI enablement training');
  group.problems.push('Applying AI to real tasks');
