@@ -233,6 +233,26 @@ body{background:white;color:black;font-size:11px}
 .finding-row,.finding-feature,.metric,.compare-row,tr,.inventory details{break-inside:avoid}
 .scroll.has-mobile{display:block}.mobile-evidence{display:none}
 }
+.benchmark{padding-top:36px}
+.benchmark-head{max-width:730px;margin-bottom:22px}
+.benchmark-head h1{margin:5px 0 10px}
+.benchmark-head .hint,.benchmark-first .hint{margin-top:10px}
+.benchmark-first{border-left:4px solid var(--rust);padding:19px 20px;background:var(--white)}
+.benchmark-first h2{margin:5px 0 9px;max-width:31ch}
+.benchmark-first p{max-width:76ch}
+.benchmark-links,.benchmark-nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:7px}
+.benchmark-links a,.benchmark-nav a,.benchmark-list a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:800}
+.benchmark-nav a{color:var(--ink)}
+.benchmark-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;list-style:none;padding:0;margin-top:11px}
+.benchmark-list li{border-top:2px solid var(--line);padding:13px 0;min-width:0;overflow-wrap:anywhere}
+.benchmark-list strong{font-size:13px;color:var(--rust)}
+.benchmark-list h3{margin:5px 0 7px}
+.benchmark-list p,.benchmark-order{font-size:15px}
+.benchmark-order{padding-left:24px;margin:9px 0 14px}
+.benchmark-order li{margin:0 0 10px;padding-left:3px}
+.benchmark-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:800;margin-top:6px}
+@media(max-width:650px){.benchmark{padding-top:23px}.benchmark-list{grid-template-columns:minmax(0,1fr);gap:3px}.benchmark-first{padding:13px 12px}.benchmark-first h2{font-size:23px}}
+@media print{.benchmark{padding:0}.benchmark-nav{display:none}.benchmark-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -242,7 +262,7 @@ body{background:white;color:black;font-size:11px}
     <span class="top-tag">Free search audit</span>
   </div>
 </header>
-<main>
+<main id="audit-tool">
   <section class="intake" aria-labelledby="title">
     <div class="wrap">
       <div class="intro"><div><p class="eyebrow">Search visibility</p><h1 id="title">Website Visibility Audit</h1><p class="lead">See what buyers can find, what they miss, and what to fix first.</p></div><span class="scope-label">No sign-in required</span></div>
@@ -277,6 +297,50 @@ body{background:white;color:black;font-size:11px}
   </section>
   <section id="coverage-preview" class="rail" aria-label="Audit areas"><div class="wrap rail-items" id="rail-items"></div></section>
   <section class="wrap report" id="report" aria-label="Audit report" hidden></section>
+</main>
+<main id="founder-benchmark" class="wrap report benchmark" hidden>
+  <header class="benchmark-head">
+    <p class="eyebrow">Scale with Aryan / Founder benchmark</p>
+    <h1>Make the paid audit easier to buy.</h1>
+    <p>Six competitors make it easier to see a relevant result, understand the deliverable, or take a first step. Scale with Aryan has the proof; the homepage makes buyers piece it together.</p>
+    <p class="hint"><time datetime="2026-12-23">23 December 2026</time> &middot; 3 direct + 3 aspirational comparisons &middot; Public page review, not rankings or conversion data</p>
+  </header>
+  <section class="benchmark-first" aria-labelledby="benchmark-first-title">
+    <p class="eyebrow">Fix first &middot; Homepage</p>
+    <h2 id="benchmark-first-title">Put the audit deliverable and one result beside the CTA.</h2>
+    <p>Keep the problem-led hook. Tell founders they'll get a ranked fix list with an owner and a measure for each fix. Put the Rido result next to <strong>Discuss a paid audit</strong>: 68% lower Meta cost per form lead for flooring adhesive, June vs. August 2026.</p>
+    <p class="benchmark-links"><a href="https://scalewitharyan.com/">Current homepage</a><a href="https://scalewitharyan.com/rido-sports.html">Rido case and calculation</a></p>
+    <p class="hint"><strong>Retest:</strong> In a five-second mobile read, can a founder explain the paid deliverable, the Rido metric and the next step? Track qualified enquiries received, not WhatsApp opens.</p>
+  </section>
+  <nav class="benchmark-nav" aria-label="Benchmark sections">
+    <a href="#direct">Direct competitors</a><a href="#aspirational">Aspirational benchmarks</a><a href="#fix-order">Fix order</a>
+  </nav>
+  <section id="direct" class="section" aria-labelledby="direct-title">
+    <h2 id="direct-title">Direct competitors</h2>
+    <ol class="benchmark-list">
+      <li><strong>Growth Hackers</strong><h3>Case studies are easier to find.</h3><p>Case studies have a top-level navigation slot and a dedicated index. Scale with Aryan highlights NNG, but finding a different case takes more scrolling or a broad Work &amp; Results click.</p><a href="https://growthhackers.digital/case-studies/">Open Growth Hackers' case index</a></li>
+      <li><strong>Digidarts</strong><h3>Proof is tied to a specific problem.</h3><p>Its ASICS case leads with the reported 95% organic traffic retained during migration. Scale with Aryan's Rido card can do the same for ad spend: name the product, channel, metric and period next to the number.</p><a href="https://www.digidarts.com/asicscasestudy/">Open the ASICS migration case</a></li>
+      <li><strong>Schbang</strong><h3>The service page shows how the work is delivered.</h3><p>Its Media Solutions page breaks out planning, buying, performance and technology, then shows related work. Scale with Aryan lists audit, integration and execution; explain what Aryan owns on each route.</p><a href="https://www.schbang.com/solutions/media-solutions">Open Schbang's Media Solutions page</a></li>
+    </ol>
+  </section>
+  <section id="aspirational" class="section" aria-labelledby="aspirational-title">
+    <h2 id="aspirational-title">Aspirational benchmarks</h2>
+    <ol class="benchmark-list">
+      <li><strong>Neil Patel</strong><h3>The free audit is a clear first step.</h3><p>The homepage links to a named SEO + AI check and its own page explains the report. Scale with Aryan's paid audit covers a different problem. Give the free visibility check its own label, route and limits.</p><a href="https://neilpatel.com/seo-analyzer/">Open the SEO + AI audit page</a></li>
+      <li><strong>WebFX</strong><h3>The case follows the buyer past the click.</h3><p>Its Thompson Tractor case connects search visibility to leads and sits next to a proposal route. Show the same handoff for Rido: ad, form, sales check. Report lead outcomes only where you have evidence.</p><a href="https://www.webfx.com/portfolio/case-studies/thompson-tractor-omniseo/">Open the Thompson Tractor case</a></li>
+      <li><strong>Smart Insights</strong><h3>A founder can see what they'll take away.</h3><p>It names a planning template before asking for an email. Scale with Aryan explains its methodology but could show a sample buyer drop-off map with three example fixes, owners and a success measure.</p><a href="https://www.smartinsights.com/insights/free-marketing-templates/">Open the strategy template offer</a></li>
+    </ol>
+  </section>
+  <section id="fix-order" class="section" aria-labelledby="fix-order-title">
+    <h2 id="fix-order-title">What to change, in order</h2>
+    <ol class="benchmark-order">
+      <li><strong>Make the paid audit concrete.</strong> Put the deliverable, a relevant case and one paid-audit CTA together.</li>
+      <li><strong>Make it clear who does the work.</strong> Show two routes on the founder page: Aryan builds and runs the client's operation, or Aryan's team delivers the work. Put a named case next to each once verified.</li>
+      <li><strong>Separate the free check from the paid audit.</strong> Offer the free visibility check as a secondary route. Show a sample report, explain crawl and citation limits, then let founders choose whether to ask for help.</li>
+    </ol>
+    <p class="hint"><strong>What the scan did not prove:</strong> The technical board found no missing signal versus these pages. The sampled Google AI Mode answer showed no direct Scale with Aryan citation. Neither result measures ranking, demand or lost conversions.</p>
+    <div class="inline-actions"><a href="./">Back to Website Visibility Audit</a><a href="https://scalewitharyan.com/founders.html">Current founder page</a></div>
+  </section>
 </main>
 <footer class="site-foot"><div class="wrap foot-inner"><span>Scale with Aryan</span><span>Staging &middot; Public pages only</span></div></footer>
 <script>
@@ -508,10 +572,11 @@ function brief(r,panel) {
     const n=first.proof?.length||0;
     card.append(detail(n===1?"View evidence": "View evidence ("+n+" URLs)",[renderProof(first.proof),renderedRetest(first)]));
   }else if(r.coverage.checked){
-    card.append(node("h3","No priority issue found in these checks"),node("p","No priority fix surfaced in the pages we could read. Open the evidence for the result and limits of each check."));
+    card.append(node("h3","No urgent technical fix from this sample"),node("p","The checked pages did not trigger a priority technical rule. That does not tell you whether your offer, proof or next step is as clear as a competitor’s."));
   }else{
     card.append(node("h3","No page verified yet"),node("p","The crawler did not receive usable HTML. Check the URL and the crawl notes before drawing a conclusion."));
   }
+  if(isSwaHome(r.target))card.append(benchmarkLink());
   grid.append(card,reportCoverage(r));
   panel.append(grid);
   const s=section("Search visibility checks","coverage-heading");
@@ -529,13 +594,20 @@ function brief(r,panel) {
   s.append(actions);
   panel.append(s);
 }
+function isSwaHome(url){return siteName(url)==="scalewitharyan.com"&&new URL(url).pathname==="/";}
+function benchmarkLink(){
+  const a=node("a","Read the six-competitor founder benchmark","benchmark-link");
+  a.href="?report=founder-benchmark";
+  return a;
+}
 function editInputs(control) {
   const d=by(control);
   d.open=true;
   focusElement(d.querySelector("input"));
 }
 function buildCompare(r,panel) {
-  panel.append(heading("h3","Competitor Gap Board","compare-heading"),hint("Same signals, compared on one audited page per business. This is not a rankings report."));
+  panel.append(heading("h3","Competitor Gap Board","compare-heading"),hint("One page per business: title and main heading, meta description, question headings and structured data. This does not assess positioning, conversion or rankings."));
+  if(isSwaHome(r.target))panel.append(benchmarkLink());
   if(!r.peers?.length){
     const s=section("Your comparison is empty","compare-empty");
     s.append(hint("Add three direct competitors and three aspirational competitors to compare their pages with yours."));
@@ -561,7 +633,7 @@ function buildCompare(r,panel) {
     const split=node("div",undefined,"split pad-top");
     for(const [type,title,empty] of [
       ["lead","Where you lead","No advantage found in these page checks."],
-      ["gap","Where competitors are ahead","No gap found in these page checks."]
+      ["gap","Where competitors are ahead","Your page was not missing any of the checked signals that these peers showed."]
     ]){
       const col=node("section",undefined,"comparison-col"+(type==="gap"?" gap":""));
       col.append(node("h3",title));
@@ -580,7 +652,7 @@ function buildCompare(r,panel) {
     }
     output.append(split);
     if(data.self&&data.checked.length&&data.equal.length){
-      const s=section("No difference detected");
+      const s=section("Signals that matched across checked pages");
       s.append(hint(data.equal.map(row=>row.metric.label).join(" · ")));
       output.append(s);
     }
@@ -664,7 +736,7 @@ function workspace(r,panel) {
     fixes.replaceChildren();
     tally.textContent=rows.length+" "+(rows.length===1?"finding":"findings");
     if(!rows.length){
-      fixes.append(hint(r.coverage.checked?"No priority issues in this set of checks.":"No priority can be assigned until at least one page is verified."));
+      fixes.append(hint(r.coverage.checked?"No pages triggered a fix in this filter. Review the evidence below for the rules that ran.":"No priority can be assigned until at least one page is verified."));
     }
     for(const f of rows){
       const summary=node("span");
@@ -863,7 +935,13 @@ by("form").addEventListener("submit",async e=>{
     feedback(message+(ui.report?" Your previous report is still below.":""),"error");
   }finally{ui.busy=false;setRun();}
 });
-health();
+if(new URLSearchParams(location.search).get("report")==="founder-benchmark"){
+  by("audit-tool").hidden=true;
+  by("founder-benchmark").hidden=false;
+  document.title="Founder Benchmark | Scale with Aryan";
+}else{
+  health();
+}
 </script>
 </body>
 </html>
