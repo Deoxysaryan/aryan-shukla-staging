@@ -581,11 +581,11 @@ function reportCoverage(r) {
   }
   return el;
 }
-function draw(r) {
+function draw(r, { sample = false } = {}) {
   ui.report=r;
   const out=by("report"), top=node("header",undefined,"report-head"), identity=node("div");
   const title=heading("h2","Website audit: "+siteName(r.target),"report-title");
-  identity.append(node("p","Your free audit","eyebrow"),title,hint("Checked "+new Date(r.observedAt).toLocaleDateString()));
+  identity.append(node("p",sample?"Sample report · Simulated findings":"Your free audit","eyebrow"),title,hint(sample?"Example data only. No audit was run.":"Checked "+new Date(r.observedAt).toLocaleDateString()));
   top.append(identity);
   const dashboard=node("div",undefined,"free-dashboard");
   const finding=section("What to fix first","brief-heading");
@@ -634,12 +634,17 @@ function draw(r) {
   const contact=node("a","Contact for a full audit","primary");
   contact.href="https://wa.me/918860557250?text="+encodeURIComponent("Hi Aryan, I ran the free website audit for "+siteName(r.target)+". Could we set up a quick call to discuss the full audit?");
   contact.target="_blank";contact.rel="noopener noreferrer";contact.append(icon("arrow"));
+  if(sample){
+    contact.href="#full-audit-heading";
+    contact.removeAttribute("target");
+    contact.addEventListener("click",event=>event.preventDefault());
+  }
   unlock.append(parts,contact);
   locked.append(lockedHeader,shell,unlock);
   dashboard.append(finding,locked,diagnostics);
   out.replaceChildren(top,dashboard);
   out.hidden=false;by("coverage-preview").hidden=true;
-  focusElement(title);feedback("Your free audit is ready.");
+  if(!sample){focusElement(title);feedback("Your free audit is ready.");}
 }
 function feedback(message="", mode="") {
   const p=by("status");
@@ -732,6 +737,21 @@ if(new URLSearchParams(location.search).get("report")==="founder-benchmark"){
   by("audit-tool").hidden=true;
   by("founder-benchmark").hidden=false;
   document.title="Founder Benchmark | Scale with Aryan";
+}else if(new URLSearchParams(location.search).get("report")==="sample"){
+  document.querySelector(".intake").hidden=true;
+  document.title="Sample Website Audit | Scale with Aryan";
+  draw({
+    target:"https://example.com/",observedAt:"2026-12-22T12:00:00Z",
+    coverage:{checked:18,discovered:23,unavailable:1,unscanned:4},
+    findings:[
+      {order:1,title:"A service page link is broken",fix:"Update the link or restore the page so customers can reach the service.",proof:[{url:"https://example.com/services/strategy",value:"HTTP 404; linked from the services page."}]},
+      {order:2,title:"A service page has no main heading",fix:"Add a clear heading that names the service so visitors know what the page offers.",proof:[{url:"https://example.com/services/design",value:"Title: Web design; H1: missing."}]}
+    ],
+    aeo:{state:"measured",reason:"Checked public pages for question headings and structured data."},
+    geo:{state:"no citations",reason:"No cited answer was returned for the sample query."},
+    backlinks:{state:"measured",data:{summary:{referring_domains:18}},reason:"Sample backlink counts."},
+    maps:{state:"not measured",reason:"No listing and city were supplied for this sample."}
+  },{sample:true});
 }else{
   health();
 }
