@@ -58,9 +58,9 @@ function rulesFor(body){
 }
 async function parseHTML(r){
   const page={url:r.url,http:r.code,state:'checked',redirects:r.redirects, title:'',h1:[],description:'',canonical:'',robots:r.robots, schema:[], questions:[], links:[], words:0};
-  const root=urlOf(r.url),canon={};let schemaText='',q='',total=0;
+  const root=urlOf(r.url),canon={};let schemaText='',q='',total=0,readingTitle=false,finishedTitle=false;
   const rewriter=new HTMLRewriter()
-    .on('head > title',{text(t){if(page.title.length<280)page.title+=t.text;}})
+    .on('head > title',{element(e){if(finishedTitle)return;readingTitle=true;e.onEndTag(()=>{readingTitle=false;finishedTitle=true;});},text(t){if(readingTitle&&!finishedTitle&&page.title.length<280)page.title+=t.text;}})
     .on('h1',{element(e){let h='';e.onEndTag(()=>page.h1.push(text(h)));},text(t){if(!page.h1.length)page.firstH1=(page.firstH1||'')+t.text;}})
     .on('h2,h3,summary',{element(e){q='';e.onEndTag(()=>{const a=text(q,150);if(page.questions.length<6&&a&&(a.endsWith('?')||/frequently asked questions/i.test(a)))page.questions.push(a);});},text(t){if(q.length<170)q+=t.text;}})
     .on('p',{text(t){total+=t.text.trim().split(/\s+/).filter(Boolean).length;}})
@@ -92,7 +92,7 @@ function makeFindings(pages){const out=[];function add(order,title,records,evide
   const good=pages.filter(p=>p.state==='checked');const buyers=good.filter(p=>!/\bnoindex\b/i.test(p.robots));
   add(1,'Linked pages returned 404 or 410',pages.filter(p=>[404,410].includes(p.http)),p=>'HTTP '+p.http+'; source: '+p.source,'Update the link or restore a relevant destination.','Fetch the source and final URL again.');
   add(1,'A sitemap URL is marked noindex',good.filter(p=>p.source==='Sitemap'&&/\bnoindex\b/i.test(p.robots)),p=>p.robots,'Keep noindex only if the page is intentionally excluded, and remove such URLs from the sitemap.','Check the corrected robots directive and sitemap.');
-  add(2,'Important page labels are missing',buyers.filter(p=>!p.title||!p.h1.length),p=>'Title: '+(p.title||'missing')+'; H1: '+(p.h1.join(' / ')||'missing'),'Add a distinct buyer-facing title and main heading.','Verify both in the live HTML.');
+  add(2,'Page title or main heading missing',buyers.filter(p=>!p.title||!p.h1.length),p=>'Title: '+(p.title||'missing')+'; H1: '+(p.h1.join(' / ')||'missing'),'Add the missing page title or main heading. Keep the one that is already present.','Verify both in the live HTML.');
   add(2,'A linked page specifies another canonical',buyers.filter(p=>p.canonical&&p.canonical!==p.url),p=>p.canonical,'Point the source link or sitemap at the intended canonical.','Re-crawl and check source consistency.');
   add(2,'Structured data could not be parsed',good.filter(p=>p.invalidSchema),p=>p.invalidSchema+' invalid JSON-LD block(s)','Correct the JSON-LD and verify the eligible markup type separately.','Reparse the live HTML.');
   return out;
