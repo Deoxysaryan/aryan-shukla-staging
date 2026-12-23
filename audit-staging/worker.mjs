@@ -208,6 +208,18 @@ async function saveAuditLead(db,root,lead){
     .bind(crypto.randomUUID(),now,now,root.href,siteHost(root),lead.fullName,lead.email,lead.mobile,lead.designation,lead.company).run();
   if(!result.success)throw new Error('Audit contact write failed.');
 }
+export function visibilityPreview(root,seo,geo,back,maps){
+  const ready=seo.pages.filter(p=>p.state==='checked');
+  const cite=value=>({state:value.state,reason:value.reason,sources:(value.sources||[]).slice(0,1)});
+  return {
+    target:root.href,observedAt:new Date().toISOString(),
+    coverage:{discovered:seo.discovered,checked:ready.length,unavailable:seo.pages.length-ready.length,unscanned:Math.max(0,seo.discovered-seo.pages.length)},
+    notes:[seo.warning,...(seo.warnings||[])].filter(Boolean),
+    findings:makeFindings(seo.pages).sort((a,b)=>a.order-b.order).slice(0,2).map(({order,title,fix,proof})=>({order,title,fix,proof:proof.slice(0,2)})),
+    aeo:{state:ready.length?'measured':'unavailable',reason:ready.length?'Checked public pages for question headings and structured data.':'No public HTML could be verified.'},
+    geo:cite(geo),backlinks:{state:back.state,reason:back.reason,data:{summary:back.data?.summary}},maps:cite(maps)
+  };
+}
 export class AuditBudget{
   constructor(state){this.state=state;}
   async fetch(request){
@@ -231,14 +243,12 @@ export class AuditBudget{
   }
 }
 export default {async fetch(request,env){const here=new URL(request.url),origin=request.headers.get('Origin');
-  if(here.pathname==='/health'&&request.method==='GET')return cors(200,{ready:Boolean(env.CRAWLY_API_KEY&&env.AUDIT_RATE&&env.AUDIT_BUDGET&&env.AUDIT_LEADS),leadCaptureReady:Boolean(env.AUDIT_LEADS),googleEvidenceReady:Boolean(env.SEARCHAPI_KEY)},origin);
+  if(here.pathname==='/health'&&request.method==='GET')return cors(200,{ready:Boolean(env.CRAWLY_API_KEY&&env.AUDIT_RATE&&env.AUDIT_BUDGET&&env.AUDIT_LEADS),leadCaptureReady:Boolean(env.AUDIT_LEADS),reportMode:'free-summary-v1',googleEvidenceReady:Boolean(env.SEARCHAPI_KEY)},origin);
   if(here.pathname!=='/audit'||origin!==ORIGIN)return cors(404,{error:'Not found.'},origin);
   if(request.method==='OPTIONS')return cors(204,null,origin);
   if(request.method!=='POST'||!(request.headers.get('Content-Type')||'').startsWith('application/json'))return cors(405,{error:'Use the staging audit form.'},origin);
   if(!env.CRAWLY_API_KEY||!env.AUDIT_RATE||!env.AUDIT_BUDGET||!env.AUDIT_LEADS)return cors(503,{error:'The full staging audit is not connected yet.'},origin);
   try{const input=JSON.parse(await bounded(request,9000)),root=urlOf(input.url);const lead=auditLead(input.lead);const location=text(input.location,100),business=text(input.business,120)||siteHost(root),offer=text(input.offer,110);
-    const peers=(Array.isArray(input.peers)?input.peers:[]).slice(0,6).filter(p=>p&&p.url).map((p,i)=>({url:urlOf(p.url).href,tier:i<3?'Direct':'Aspirational'}));
-    if(peers.length&&(peers.length!==6||new Set([siteHost(root),...peers.map(p=>siteHost(urlOf(p.url)))]).size!==7))throw new Error('Provide three direct and three aspirational peer pages on six different domains, or leave the comparison blank.');
     if(!(await env.AUDIT_RATE.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'})).success)return cors(429,{error:'Audit rate limit reached. Try again in one minute.'},origin);
     const budget=env.AUDIT_BUDGET.get(env.AUDIT_BUDGET.idFromName('staging-global'));
     if(!(await budget.fetch('https://budget.invalid/')).ok)return cors(429,{error:'The no-billing staging quota has been used for today.'},origin);
@@ -256,8 +266,6 @@ export default {async fetch(request,env){const here=new URL(request.url),origin=
       backlinks(env,root),
       location?googleEvidence(env,'google_maps',mapsQuery,context,evidenceAllowed):Promise.resolve(status('not measured','Enter the listing name and city for a Google Maps lookup.'))
     ]);
-    const peerReports=await Promise.all(peers.map(async p=>{try{const r=await crawl(p.url,1);return {...p,...r.pages[0],reason:r.warning};}catch(e){return {...p,state:'unavailable',reason:text(e.message,150)};}}));
-    const ready=seo.pages.filter(p=>p.state==='checked');
-    return cors(200,{target:root.href,observedAt:new Date().toISOString(),coverage:{discovered:seo.discovered,checked:ready.length,unavailable:seo.pages.length-ready.length,unscanned:Math.max(0,seo.discovered-seo.pages.length)},notes:[seo.warning,...(seo.warnings||[])].filter(Boolean),pages:seo.pages,findings:makeFindings(seo.pages),aeo:{state:ready.length?'measured':'unavailable',scope:'On-page answer readiness, not evidence of AI citation.',questionHeadings:ready.filter(p=>p.questions.length).map(p=>({url:p.url,headings:p.questions})),markup:ready.filter(p=>p.schema.length).map(p=>({url:p.url,types:p.schema}))},geo,backlinks:back,maps,peers:peerReports},origin);
+    return cors(200,visibilityPreview(root,seo,geo,back,maps),origin);
   }catch(e){return cors(400,{error:text(e.message,170)||'Invalid audit request.'},origin);}
 }};
