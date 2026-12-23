@@ -253,19 +253,25 @@ body{background:white;color:black;font-size:11px}
 .benchmark-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:800;margin-top:6px}
 @media(max-width:650px){.benchmark{padding-top:23px}.benchmark-list{grid-template-columns:minmax(0,1fr);gap:3px}.benchmark-first{padding:13px 12px}.benchmark-first h2{font-size:23px}}
 @media print{.benchmark{padding:0}.benchmark-nav{display:none}.benchmark-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.free-dashboard{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:24px;align-items:start}
+.free-unlocked,.free-findings{display:grid;gap:12px;min-width:0}
+.free-findings{margin-top:10px}.free-findings h4,.audit-locked h4{font-size:22px;line-height:1.22;margin:7px 0}
+.free-checks{padding:0;margin:6px 0 0;list-style:none}.free-checks li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:5px 9px;padding:8px 0;border-bottom:1px solid var(--line)}.free-checks li p,.free-checks li a{grid-column:2/-1}.free-checks li a{width:fit-content;min-height:36px;display:inline-flex;align-items:center}
+.audit-locked{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}.audit-locked h3,.locked-content{position:relative}.locked-layout{display:grid;gap:25px;filter:blur(5px);opacity:.43;margin:15px 0 0;pointer-events:none}.locked-placeholder{padding:18px;display:flex;gap:12px;align-items:flex-end;min-height:152px;background:#e5e7e1;border:1px solid #c1c8bf}.locked-placeholder i{display:block;background:#788e82;flex:1;height:70px}.locked-comparison i:nth-child(2n){height:42px}.locked-comparison i:nth-child(3n){height:100px}.locked-priorities{display:grid;gap:10px}.locked-priorities i{height:9px;margin-right:16%}.locked-priorities i:nth-child(2n){margin-right:34%}.locked-content{margin:-163px 0 0;padding:17px;background:var(--paper);border:1px solid var(--line);border-radius:8px}.locked-content ul{padding-left:20px;margin:8px 0 15px}.locked-content .primary{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;width:fit-content;max-width:100%}
+@media(max-width:700px){.free-dashboard{grid-template-columns:minmax(0,1fr);gap:20px}.audit-locked{padding:13px}.locked-placeholder{min-height:104px}.locked-content{margin-top:-101px;padding:13px}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="../" aria-label="Scale with Aryan home"><img src="../img/pixel/horizontal-dark.webp" width="380" height="75" alt="Scale with Aryan"></a>
+    <a class="brand" href="https://scalewitharyan.com/" aria-label="Scale with Aryan home"><img src="../img/pixel/horizontal-dark.webp" width="380" height="75" alt="Scale with Aryan"></a>
     <span class="top-tag">Free search audit</span>
   </div>
 </header>
 <main id="audit-tool">
   <section class="intake" aria-labelledby="title">
     <div class="wrap">
-      <div class="intro"><div><p class="eyebrow">Search visibility</p><h1 id="title">Website Visibility Audit</h1><p class="lead">See what buyers can find, what they miss, and what to fix first.</p></div><span class="scope-label">No sign-in required</span></div>
+      <div class="intro"><div><p class="eyebrow">Search visibility</p><h1 id="title">Website Visibility Audit</h1><p class="lead">See what people can find, what’s missing and what to fix first.</p></div><span class="scope-label">No sign-in required</span></div>
       <form id="form">
         <div class="lead-grid">
           <label for="target">Website URL<input id="target" name="url" inputmode="url" autocomplete="url" maxlength="480" required placeholder="example.com"></label>
@@ -283,11 +289,6 @@ body{background:white;color:black;font-size:11px}
               <label>Service or search query<input name="offer" maxlength="110" placeholder="e.g. furniture store"></label>
               <label>City for Google Maps<input name="location" maxlength="100" placeholder="e.g. Delhi, India"></label>
             </div>
-          </details>
-          <details id="compare-fields">
-            <summary>Competitor URLs <span class="hint">(optional)</span></summary>
-            <p class="hint" id="compare-hint">Add three direct and three aspirational competitors. Use a comparable page for each.</p>
-            <div class="peer-fields" id="peer-inputs"></div>
           </details>
         </div>
         <div class="submit-line"><p class="hint" id="contact-note">These details are used to provide your audit and are kept out of the report.</p><button class="primary" id="run" type="submit" disabled aria-describedby="contact-note">Get free audit <span data-icon="arrow" aria-hidden="true"></span></button></div>
@@ -557,270 +558,56 @@ function reportCoverage(r) {
   }
   return el;
 }
-function brief(r,panel) {
-  panel.append(heading("h3","What to fix first","brief-heading"));
-  const first=priority(r)[0],grid=node("div",undefined,"first-grid pad-top");
-  const card=node("article",undefined,"finding-feature"),top=node("div",undefined,"feature-top");
-  top.append(node("span",first?"Highest priority":"Audit finding","eyebrow"));
-  if(first){
-    const pixel=node("img");pixel.src="../img/pixel/avatar.webp";pixel.width=38;pixel.height=38;pixel.alt="";
-    top.append(pixel);
-  }
-  card.append(top);
-  if(first){
-    card.append(node("h3",first.title),node("p",first.fix));
-    const n=first.proof?.length||0;
-    card.append(detail(n===1?"View evidence": "View evidence ("+n+" URLs)",[renderProof(first.proof),renderedRetest(first)]));
-  }else if(r.coverage.checked){
-    card.append(node("h3","No urgent technical fix from this sample"),node("p","The checked pages did not trigger a priority technical rule. That does not tell you whether your offer, proof or next step is as clear as a competitor’s."));
-  }else{
-    card.append(node("h3","No page verified yet"),node("p","The crawler did not receive usable HTML. Check the URL and the crawl notes before drawing a conclusion."));
-  }
-  if(isSwaHome(r.target))card.append(benchmarkLink());
-  grid.append(card,reportCoverage(r));
-  panel.append(grid);
-  const s=section("Search visibility checks","coverage-heading");
-  const coverage=node("div",undefined,"coverage-cards");
-  for(const ch of channels){
-    const item=node("div",undefined,"coverage-item");
-    const evidence=button("View evidence",()=>move("workspace","evidence-"+ch.key),"","arrow");
-    evidence.setAttribute("aria-label","View "+ch.label+" evidence");
-    item.append(icon(ch.icon),node("strong",ch.label),node("span",ch.desc),state(...channelState(r,ch.key)),evidence);
-    coverage.append(item);
-  }
-  s.append(coverage);
-  const actions=node("div",undefined,"inline-actions");
-  actions.append(button("View all findings",()=>move("workspace","workspace-heading"),"primary","list"),button(r.peers?.length?"Compare competitors":"Add competitors",()=>move("compare","compare-heading"),"secondary","arrow"));
-  s.append(actions);
-  panel.append(s);
-}
-function isSwaHome(url){return siteName(url)==="scalewitharyan.com"&&new URL(url).pathname==="/";}
-function benchmarkLink(){
-  const a=node("a","Read the six-competitor founder benchmark","benchmark-link");
-  a.href="?report=founder-benchmark";
-  return a;
-}
-function editInputs(control) {
-  const d=by(control);
-  d.open=true;
-  focusElement(d.querySelector("input"));
-}
-function buildCompare(r,panel) {
-  panel.append(heading("h3","Competitor Gap Board","compare-heading"),hint("One page per business: title and main heading, meta description, question headings and structured data. This does not assess positioning, conversion or rankings."));
-  if(isSwaHome(r.target))panel.append(benchmarkLink());
-  if(!r.peers?.length){
-    const s=section("Your comparison is empty","compare-empty");
-    s.append(hint("Add three direct competitors and three aspirational competitors to compare their pages with yours."));
-    const actions=node("div",undefined,"inline-actions");
-    actions.append(button("Add competitor URLs",()=>editInputs("compare-fields"),"primary","arrow"));
-    s.append(actions);panel.append(s);
-    return;
-  }
-  const toolbar=node("div",undefined,"toolbar"),label=node("label"),select=node("select");
-  label.append(document.createTextNode("Competitor group"),select);
-  for(const [key,description] of [["Direct","Direct competitors"],["Aspirational","Aspirational competitors"]]){
-    const option=node("option",description);option.value=key;select.append(option);
-  }
-  const actions=node("div",undefined,"toolbar-actions");
-  actions.append(button("Edit competitor URLs",()=>editInputs("compare-fields"),"secondary"));
-  toolbar.append(label,actions);
-  const output=node("div");
-  panel.append(toolbar,output);
-  function render(){
-    const data=comparison(r,select.value);
-    output.replaceChildren();
-    output.append(hint(number(data.checked.length)+" of "+number(data.peers.length)+" competitor pages verified in this group."));
-    const split=node("div",undefined,"split pad-top");
-    for(const [type,title,empty] of [
-      ["lead","Where you lead","No advantage found in these page checks."],
-      ["gap","Where competitors are ahead","Your page was not missing any of the checked signals that these peers showed."]
-    ]){
-      const col=node("section",undefined,"comparison-col"+(type==="gap"?" gap":""));
-      col.append(node("h3",title));
-      if(!data.self||!data.checked.length){
-        col.append(hint("Not comparable. Both your page and a competitor page need verified HTML."));
-      }else if(!data[type].length){
-        col.append(hint(empty));
-      }
-      for(const {metric,match} of data[type]){
-        const title=node("span",undefined,"compare-title");
-        title.append(node("strong",metric.label),node("span",type==="lead"?"On your page, missing from:":"Missing on your page, found on:","hint"),node("span",match.map(p=>siteName(p.url)).join(" · "),"peer-names"));
-        const proof=[{url:data.self.url,value:metric.proof(data.self)},...match.map(p=>({url:p.url,value:metric.proof(p)}))];
-        col.append(detail(title,[renderProof(proof)],"compare-row"));
-      }
-      split.append(col);
-    }
-    output.append(split);
-    if(data.self&&data.checked.length&&data.equal.length){
-      const s=section("Signals that matched across checked pages");
-      s.append(hint(data.equal.map(row=>row.metric.label).join(" · ")));
-      output.append(s);
-    }
-    const v=section("Pages compared");
-    const used=[...(data.self?[data.self]:[{url:r.target,title:"",state:"Unavailable"}]),...data.peers];
-    const list=node("ul",undefined,"proof-list");
-    for(const page of used){
-      const li=node("li");
-      li.append(link(page.url,page.url),document.createTextNode(page.state==="checked"?(pageText(page.title)||"No title"):(page.reason||(page.http?"HTTP "+page.http:page.state)||"Unavailable")));
-      list.append(li);
-    }
-    v.append(list);
-    output.append(v);
-  }
-  select.addEventListener("change",render);
-  render();
-}
-function grounded(parent,title,id,reportValue,isMaps=false,target="") {
-  const s=section(title,id),v=reportValue||{};
-  s.classList.add("no-print");
-  s.append(hint(v.reason||"No provider result was returned."));
-  if(v.prompt)s.append(hint("Query: "+v.prompt));
-  if(v.state!=="measured"||!v.sources?.length){parent.append(s);return;}
-  if(v.observedAt)s.append(hint("Result sampled "+new Date(v.observedAt).toLocaleString()));
-  const list=node("ul",undefined,"proof-list evidence-list");
-  if(v.answer){
-    const host=siteName(target);
-    const direct=v.sources.some(source=>{const h=siteName(source.url);return h===host||h.endsWith("."+host);});
-    s.append(node("h4",direct?"Your site is cited directly":"No direct citation to your site in this sample"));
-    if(!direct&&v.sources.some(source=>/google\.[^/]+\/goto\?/.test(source.url)))s.append(hint("Google redirect links may hide the source domain. Open them to confirm."));
-    s.append(detail("Read the sampled answer",[node("p",v.answer,"source-text")]));
-  }
-  for(const entry of v.sources){
-    const li=node("li");
-    li.append(link(entry.url,entry.title||entry.url));
-    if(entry.description)li.append(node("span",entry.description));
-    if(isMaps){const label=node("span","Google Maps","maps-credit");label.translate=false;li.append(label);}
-    list.append(li);
-  }
-  s.append(list);
-  parent.append(s);
-}
-function buildInventory(r,s) {
-  const list=node("div",undefined,"inventory");
-  if(!r.pages.length){list.append(hint("No crawl results to list."));s.append(list);return;}
-  for(const p of r.pages){
-    const label=node("span",undefined,"compare-title");
-    label.append(node("strong",p.requested||p.url),node("span",p.state==="checked"?"Checked · HTTP "+p.http:p.state||"Unavailable","hint"));
-    const data=node("dl");
-    for(const [k,v] of [
-      ["Page",link(p.url)],
-      ["Title",pageText(p.title)],
-      ["Main heading",p.h1?.join(" / ")],
-      ["Canonical",p.canonical?link(p.canonical):null],
-      ["Robots",p.state==="checked"?(p.robots||"No directive observed"):null],
-      ["Found via",p.source]
-    ]){
-      const dt=node("dt",k),dd=node("dd");
-      dd.append(v||"Not reported");data.append(dt,dd);
-    }
-    list.append(detail(label,[data]));
-  }
-  s.append(list);
-}
-function workspace(r,panel) {
-  panel.append(heading("h3","Audit Workspace","workspace-heading"),hint("Prioritized fixes, source evidence and a retest for each finding."));
-  const order=priority(r);
-  const toolbar=node("div",undefined,"toolbar"),label=node("label"),filter=node("select"),tally=hint("");
-  label.append("Filter findings",filter);
-  for(const [value,name] of [["all","All findings"],...Object.entries(areas)]){
-    const opt=node("option",name);opt.value=value;
-    if(value!=="all"&&!order.some(f=>classify(f)===value))opt.disabled=true;
-    filter.append(opt);
-  }
-  tally.setAttribute("role","status");
-  toolbar.append(label,tally);
-  const fixes=node("div");
-  panel.append(toolbar,fixes);
-  function renderFixes(){
-    const rows=order.filter(f=>filter.value==="all"||filter.value===classify(f));
-    fixes.replaceChildren();
-    tally.textContent=rows.length+" "+(rows.length===1?"finding":"findings");
-    if(!rows.length){
-      fixes.append(hint(r.coverage.checked?"No pages triggered a fix in this filter. Review the evidence below for the rules that ran.":"No priority can be assigned until at least one page is verified."));
-    }
-    for(const f of rows){
-      const summary=node("span");
-      summary.append(state(areas[classify(f)]),node("strong",f.title));
-      fixes.append(detail(summary,[node("p",f.fix),renderProof(f.proof),renderedRetest(f)],"finding-row"));
-    }
-  }
-  filter.addEventListener("change",renderFixes);
-  renderFixes();
-  const seo=section("SEO URL inventory","evidence-seo");
-  seo.append(hint("Open a URL for the observed title, headings, canonical and robots directives."));
-  buildInventory(r,seo);
-  panel.append(seo);
-  const aeo=section("AEO readiness","evidence-aeo");
-  aeo.append(hint(r.aeo.scope));
-  if(r.aeo.questionHeadings.length){
-    aeo.append(table("Question headings",["Page","Observed questions"],r.aeo.questionHeadings.map(x=>[link(x.url),x.headings.map(pageText).join(" · ")])));
-  }
-  if(r.aeo.markup.length){
-    aeo.append(table("Structured data",["Page","Parsed types"],r.aeo.markup.map(x=>[link(x.url),x.types.join(" · ")])));
-  }
-  if(!r.aeo.questionHeadings.length&&!r.aeo.markup.length)aeo.append(hint(r.coverage.checked?"No question headings or structured data were detected.":"Page HTML was unavailable."));
-  panel.append(aeo);
-  grounded(panel,"GEO · Google AI Mode evidence","evidence-geo",r.geo,false,r.target);
-  const bk=section("Backlink snapshot","evidence-backlinks");
-  bk.append(hint(r.backlinks.reason));
-  if(r.backlinks.state==="measured"&&r.backlinks.data){
-    const d=r.backlinks.data,pair=node("div",undefined,"metric-pair");
-    for(const [n,k] of [[d.summary?.referring_domains,"Referring domains"],[d.summary?.total_links,"Links in index"]]){
-      const item=node("div",undefined,"metric");item.append(node("strong",number(n)),node("span",k));pair.append(item);
-    }
-    bk.append(pair);
-    if(d.backlinks?.backlinks?.length){
-      bk.append(table("Sample referring domains",["Source domain","Links in index"],d.backlinks.backlinks.slice(0,10).map(x=>[x.source_domain,number(x.link_count)])));
-    }
-    bk.append(link(r.backlinks.endpoint,"Crawly data source"));
-  }
-  panel.append(bk);
-  grounded(panel,"Google Maps listing evidence","evidence-maps",r.maps,true);
-}
 function draw(r) {
   ui.report=r;
-  const out=by("report");
-  const header=node("div",undefined,"report-head");
-  const identity=node("div"),name=heading("h2","","report-title"),titleLink=link(r.target,siteName(r.target));
-  titleLink.append(icon("external"));
-  name.append(titleLink);
-  identity.append(node("p","Visibility report","eyebrow"),name,hint("Checked "+new Date(r.observedAt).toLocaleString()));
-  const print=button("Print report",()=>window.print(),"subtle","print");print.setAttribute("aria-label","Print report");print.title="Print report";
-  header.append(identity,print);
-  const tablist=node("div",undefined,"report-tabs");
-  tablist.setAttribute("role","tablist");tablist.setAttribute("aria-label","Audit views");
-  for(const t of tabs){
-    const tab=button(t.label,()=>move(t.key));
-    tab.id="tab-"+t.key;
-    tab.setAttribute("role","tab");
-    tab.setAttribute("aria-controls","view-"+t.key);
-    tablist.append(tab);
+  const out=by("report"), top=node("header",undefined,"report-head"), identity=node("div");
+  const title=heading("h2","Website audit: "+siteName(r.target),"report-title");
+  identity.append(node("p","Your free audit","eyebrow"),title,hint("Checked "+new Date(r.observedAt).toLocaleDateString()));
+  top.append(identity);
+  const dashboard=node("div",undefined,"free-dashboard"), free=node("div",undefined,"free-unlocked");
+  const finding=section("What to fix first","brief-heading");
+  const highlight=node("div",undefined,"free-findings");
+  const rows=[...(r.findings||[])].sort((a,b)=>a.order-b.order).slice(0,2);
+  for(const [i,f] of rows.entries()){
+    const tile=node("article",undefined,"finding-feature");
+    tile.append(node("p",i?"Also worth fixing":"Fix first","eyebrow"),node("h4",f.title),node("p",f.fix));
+    if(f.proof?.length)tile.append(detail("See evidence",[renderProof(f.proof.slice(0,2))]));
+    highlight.append(tile);
   }
-  tablist.addEventListener("keydown",e=>{
-    if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
-    e.preventDefault();
-    const at=tabs.findIndex(t=>t.key===ui.active);
-    const to=e.key==="Home"?0:e.key==="End"?tabs.length-1:(at+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;
-    move(tabs[to].key);by("tab-"+tabs[to].key).focus();
-  });
-  out.replaceChildren(header,tablist);
-  for(const t of tabs){
-    const p=node("div");
-    p.id="view-"+t.key;
-    p.setAttribute("role","tabpanel");
-    p.setAttribute("aria-labelledby","tab-"+t.key);
-    if(t.key==="brief")brief(r,p);
-    if(t.key==="compare")buildCompare(r,p);
-    if(t.key==="workspace")workspace(r,p);
-    out.append(p);
+  if(!rows.length){
+    const tile=node("article",undefined,"finding-feature");
+    tile.append(node("h4",r.coverage.checked?"No priority technical issue found":"We couldn’t verify a public page"),hint(r.coverage.checked?"This check covers public website and search signals. It does not inspect ads or enquiry follow-up.":"Review the URL and crawl notes before drawing a conclusion."));highlight.append(tile);
   }
-  out.hidden=false;
-  by("coverage-preview").hidden=true;
-  move("brief","report-title");
-  const measured=channels.filter(ch=>channelState(r,ch.key)[0]==="Measured").length;
-  const coverage=number(measured)+" of "+number(channels.length)+" checks returned evidence";
-  identity.append(node("p",coverage,"hint workspace-count"));
-  feedback("Report ready · "+coverage+".");
+  finding.append(highlight);
+  const checks=section("What we checked","coverage-heading"), checksList=node("ul",undefined,"free-checks");
+  for(const ch of channels){
+    const li=node("li"),value=r[ch.key];
+    li.append(icon(ch.icon),node("strong",ch.label),state(...channelState(r,ch.key)));
+    if(value?.reason)li.append(hint(value.reason));
+    if(ch.key==="backlinks"&&Number.isFinite(value?.data?.summary?.referring_domains))li.append(hint(number(value.data.summary.referring_domains)+" referring domains"));
+    const source=value?.sources?.[0];
+    if(source)li.append(link(source.url,ch.key==="maps"?"Open listing":"View cited source"));
+    checksList.append(li);
+  }
+  checks.append(checksList);free.append(finding,checks,reportCoverage(r));
+  const locked=section("Full audit","full-audit-heading");
+  locked.classList.add("audit-locked");
+  const shell=node("div",undefined,"locked-layout");shell.setAttribute("aria-hidden","true");
+  for(const kind of ["comparison","priorities"]){
+    const block=node("div",undefined,"locked-placeholder locked-"+kind);
+    for(let i=0;i<5;i++)block.append(node("i"));shell.append(block);
+  }
+  const unlock=node("div",undefined,"locked-content");
+  unlock.append(node("p","Locked","eyebrow"),node("h4","See where you’re losing buyers"));
+  const parts=node("ul");
+  for(const item of ["Competitor gaps","From ad click to sales follow-up","Which fixes to make first and who owns them"])parts.append(node("li",item));
+  const contact=node("a","Contact for a full audit","primary");
+  contact.href="https://wa.me/918860557250?text="+encodeURIComponent("Hi Aryan, I ran the free website audit for "+siteName(r.target)+". Could we set up a quick call to discuss the full audit?");
+  contact.target="_blank";contact.rel="noopener noreferrer";contact.append(icon("arrow"));
+  unlock.append(parts,contact);locked.append(shell,unlock);dashboard.append(free,locked);
+  out.replaceChildren(top,dashboard);
+  out.hidden=false;by("coverage-preview").hidden=true;
+  focusElement(title);feedback("Your free audit is ready.");
 }
 function feedback(message="", mode="") {
   const p=by("status");
@@ -839,16 +626,6 @@ function renderInputs() {
     const item=node("div",undefined,"rail-item");
     item.append(icon(c.icon),node("strong",c.label),node("span",c.desc));
     by("rail-items").append(item);
-  }
-  for(const group of ["Direct","Aspirational"]){
-    const set=node("fieldset");set.append(node("legend",group==="Direct"?"Direct competitors":"Aspirational competitors"));
-    for(let i=1;i<=3;i++){
-      const label=node("label",group+" competitor "+i),field=node("input");
-      field.name="peer";field.maxLength=480;field.inputMode="url";field.placeholder="example.com/service";
-      field.setAttribute("aria-describedby","compare-hint");
-      label.append(field);set.append(label);
-    }
-    by("peer-inputs").append(set);
   }
 }
 function validURL(value) {
@@ -883,31 +660,16 @@ by("retry").addEventListener("click",health);
 by("form").addEventListener("input",e=>{
   if(e.target.hasAttribute("aria-invalid")){
     e.target.removeAttribute("aria-invalid");
-    if(e.target.name==="peer")e.target.setAttribute("aria-describedby","compare-hint");
-    else e.target.removeAttribute("aria-describedby");
+    e.target.removeAttribute("aria-describedby");
   }
 });
 by("form").addEventListener("submit",async e=>{
   e.preventDefault();
   if(!ui.ready||ui.busy)return;
-  const field=by("target"),peerFields=[...by("peer-inputs").querySelectorAll("input")];
+  const field=by("target");
   let url;
   try{url=validURL(field.value.trim());}
   catch{invalid(field,"Enter a public website URL, such as example.com.");return;}
-  const submitted=peerFields.map(x=>x.value.trim()),peers=[];
-  if(submitted.some(Boolean)){
-    if(!submitted.every(Boolean)){
-      invalid(peerFields[submitted.findIndex(x=>!x)],"Add all six competitor URLs, or clear the competitor fields to run without a comparison.","compare-fields");return;
-    }
-    const seen=new Set([siteName(url)]);
-    for(const [i,value] of submitted.entries()){
-      let p;
-      try{p=validURL(value);}
-      catch{invalid(peerFields[i],"Enter a public HTTPS competitor URL.","compare-fields");return;}
-      if(seen.has(siteName(p))){invalid(peerFields[i],"Use six different competitor domains, excluding your own.","compare-fields");return;}
-      seen.add(siteName(p));peers.push({url:p});
-    }
-  }
   const d=new FormData(e.currentTarget);
   const lead=Object.fromEntries(['fullName','email','mobile','designation','company'].map(key=>[key,String(d.get(key)||'').trim()]));
   for(const [key,label] of [['fullName','full name'],['email','email address'],['mobile','mobile number'],['designation','designation'],['company','company']]){
@@ -923,12 +685,11 @@ by("form").addEventListener("submit",async e=>{
     const r=await fetch(endpoint+"/audit",{
       method:"POST",headers:{"Content-Type":"application/json"},credentials:"omit",
       signal:AbortSignal.timeout(100000),
-      body:JSON.stringify({url,lead,business:d.get("business"),offer:d.get("offer"),location:d.get("location"),peers})
+      body:JSON.stringify({url,lead,business:d.get("business"),offer:d.get("offer"),location:d.get("location")})
     });
     const j=await r.json();
     if(!r.ok)throw new Error(j.error||"The audit did not complete. Please try again.");
     by("search-fields").open=false;
-    by("compare-fields").open=false;
     draw(j);
   }catch(e){
     const message=e.name==="TimeoutError"?"The audit timed out. Try a more specific URL.":e instanceof TypeError||e instanceof SyntaxError?"Could not reach the audit service. Try again shortly.":e.message;
