@@ -204,6 +204,7 @@ function auditLead(value){
   return {fullName,email,mobile:(mobile.startsWith('+')?'+':'')+digits,designation,company};
 }
 const AUDIT_MAIL_RELAY = 'https://scalewitharyan.com/free-audit-mail.php';
+const AUDIT_VERIFICATION_HOURS = 48;
 
 async function saveAuditLead(db,root,lead,mailFields){
   const now=new Date().toISOString();
@@ -239,11 +240,19 @@ async function deliverAuditMail(env,id){
   let accepted=false;
   try{accepted=(await auditMailRelay(env,'POST',row.payload))===202;}catch{}
   if(accepted){
-    await db.prepare('UPDATE audit_mail_outbox SET sent_at=?,payload=NULL,lease_until=0 WHERE id=? AND lease_until=?').bind(Date.now(),id,lease).run();
+    const {requestedAt,business,offer,location}=JSON.parse(row.payload);
+    const verification=JSON.stringify({requestedAt,business,offer,location});
+    await db.prepare('UPDATE audit_mail_outbox SET sent_at=?,payload=?,lease_until=0 WHERE id=? AND lease_until=?').bind(Date.now(),verification,id,lease).run();
   }else{
     const delay=Math.min(3600000,60000*(2**Math.min(Math.max(0,row.attempts-1),6)));
     await db.prepare('UPDATE audit_mail_outbox SET next_attempt_at=?,lease_until=0 WHERE id=? AND lease_until=?').bind(Date.now()+delay,id,lease).run();
   }
+}
+
+async function expireAuditVerification(db){
+  if(!db)return;
+  const cutoff=Date.now()-AUDIT_VERIFICATION_HOURS*60*60*1000;
+  await db.prepare('UPDATE audit_mail_outbox SET payload=NULL WHERE sent_at IS NOT NULL AND payload IS NOT NULL AND sent_at<=?').bind(cutoff).run();
 }
 
 async function drainAuditMail(env){
@@ -287,7 +296,7 @@ export class AuditBudget{
   }
 }
 export default {
-async scheduled(_event,env){await drainAuditMail(env);},
+async scheduled(_event,env){await Promise.all([drainAuditMail(env),expireAuditVerification(env.AUDIT_LEADS_PROD)]);},
 async fetch(request,env,ctx){const here=new URL(request.url),origin=request.headers.get('Origin');
   const live=LIVE_ORIGINS.has(origin);
   const leadDb=live?env.AUDIT_LEADS_PROD:env.AUDIT_LEADS;
@@ -299,7 +308,7 @@ async fetch(request,env,ctx){const here=new URL(request.url),origin=request.head
     try{await leadDb.prepare('SELECT id,lead_id,payload,next_attempt_at,lease_until,attempts,sent_at FROM audit_mail_outbox LIMIT 0').all();outboxReady=true;}catch{}
     try{relayStatus=await auditMailRelay(env,'GET');}catch{}
     const relayReady=relayStatus===204;
-    return cors(outboxReady&&relayReady?200:503,{mode:'no-send',ready:outboxReady&&relayReady,outboxReady,relayReady,relayStatus},origin);
+    return cors(outboxReady&&relayReady?200:503,{mode:'no-send',ready:outboxReady&&relayReady,outboxReady,relayReady,relayStatus,optionalVerificationHours:AUDIT_VERIFICATION_HOURS},origin);
   }
   if(here.pathname!=='/audit'||(origin!==STAGING_ORIGIN&&!(live&&leadDb)))return cors(404,{error:'Not found.'},origin);
   if(request.method==='OPTIONS')return cors(204,null,origin);
