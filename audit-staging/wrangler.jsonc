@@ -38,6 +38,11 @@
       "binding": "AUDIT_LEADS",
       "database_name": "swa-audit-leads-staging",
       "database_id": "71d03c70-f93b-4354-a29f-f244db359d0e"
+    },
+    {
+      "binding": "AUDIT_LEADS_PROD",
+      "database_name": "swa-audit-leads",
+      "database_id": "fabfd41f-c41b-452a-b996-442698f90649"
     }
   ]
 }
