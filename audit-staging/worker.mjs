@@ -203,11 +203,54 @@ function auditLead(value){
   if(!/^\+?[0-9 ()-]+$/.test(mobile)||digits.length<7||digits.length>15)throw new Error('Enter a valid mobile number with country code.');
   return {fullName,email,mobile:(mobile.startsWith('+')?'+':'')+digits,designation,company};
 }
-async function saveAuditLead(db,root,lead){
+const AUDIT_MAIL_RELAY = 'https://scalewitharyan.com/free-audit-mail.php';
+
+async function saveAuditLead(db,root,lead,mailFields){
   const now=new Date().toISOString();
-  const result=await db.prepare('INSERT INTO audit_leads (lead_id,first_requested_at,last_requested_at,website_url,website_domain,full_name,email,mobile,designation,company) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(website_domain,email) DO UPDATE SET last_requested_at=excluded.last_requested_at,website_url=excluded.website_url,full_name=excluded.full_name,mobile=excluded.mobile,designation=excluded.designation,company=excluded.company')
-    .bind(crypto.randomUUID(),now,now,root.href,siteHost(root),lead.fullName,lead.email,lead.mobile,lead.designation,lead.company).run();
-  if(!result.success)throw new Error('Audit contact write failed.');
+  const leadWrite=db.prepare('INSERT INTO audit_leads (lead_id,first_requested_at,last_requested_at,website_url,website_domain,full_name,email,mobile,designation,company) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(website_domain,email) DO UPDATE SET last_requested_at=excluded.last_requested_at,website_url=excluded.website_url,full_name=excluded.full_name,mobile=excluded.mobile,designation=excluded.designation,company=excluded.company')
+    .bind(crypto.randomUUID(),now,now,root.href,siteHost(root),lead.fullName,lead.email,lead.mobile,lead.designation,lead.company);
+  if(!mailFields){
+    if(!(await leadWrite.run()).success)throw new Error('Audit contact write failed.');
+    return null;
+  }
+  const id=crypto.randomUUID();
+  const payload=JSON.stringify({id,requestedAt:now,websiteUrl:root.href,...lead,...mailFields});
+  const enqueue=db.prepare('INSERT INTO audit_mail_outbox (id,lead_id,payload,next_attempt_at) VALUES (?,(SELECT lead_id FROM audit_leads WHERE website_domain=? AND email=?),?,?)').bind(id,siteHost(root),lead.email,payload,Date.now());
+  if(!(await db.batch([leadWrite,enqueue])).every(result=>result.success))throw new Error('Audit contact write failed.');
+  return id;
+}
+
+async function auditMailRelay(env,method,body){
+  const response=await fetch(AUDIT_MAIL_RELAY,{
+    method,body,redirect:'error',signal:AbortSignal.timeout(12000),
+    headers:{'X-SWA-Audit-Key':env.AUDIT_MAIL_KEY,...(body?{'Content-Type':'application/json'}:{})}
+  });
+  await response.body?.cancel();
+  return response.status;
+}
+
+async function deliverAuditMail(env,id){
+  if(!env.AUDIT_MAIL_KEY||!env.AUDIT_LEADS_PROD)return;
+  const db=env.AUDIT_LEADS_PROD;
+  const now=Date.now();
+  const lease=now+60000;
+  const row=await db.prepare('UPDATE audit_mail_outbox SET lease_until=?,attempts=attempts+1 WHERE id=? AND sent_at IS NULL AND next_attempt_at<=? AND lease_until<=? RETURNING payload,attempts').bind(lease,id,now,now).first();
+  if(!row)return;
+  let accepted=false;
+  try{accepted=(await auditMailRelay(env,'POST',row.payload))===202;}catch{}
+  if(accepted){
+    await db.prepare('UPDATE audit_mail_outbox SET sent_at=?,payload=NULL,lease_until=0 WHERE id=? AND lease_until=?').bind(Date.now(),id,lease).run();
+  }else{
+    const delay=Math.min(3600000,60000*(2**Math.min(Math.max(0,row.attempts-1),6)));
+    await db.prepare('UPDATE audit_mail_outbox SET next_attempt_at=?,lease_until=0 WHERE id=? AND lease_until=?').bind(Date.now()+delay,id,lease).run();
+  }
+}
+
+async function drainAuditMail(env){
+  if(!env.AUDIT_MAIL_KEY||!env.AUDIT_LEADS_PROD)return;
+  const now=Date.now();
+  const {results}=await env.AUDIT_LEADS_PROD.prepare('SELECT id FROM audit_mail_outbox WHERE sent_at IS NULL AND next_attempt_at<=? AND lease_until<=? ORDER BY next_attempt_at LIMIT 8').bind(now,now).all();
+  for(const row of results)await deliverAuditMail(env,row.id);
 }
 export function visibilityPreview(root,seo,geo,back,maps){
   const ready=seo.pages.filter(p=>p.state==='checked');
@@ -243,10 +286,20 @@ export class AuditBudget{
     return new Response(null,{status:accepted?204:429});
   }
 }
-export default {async fetch(request,env){const here=new URL(request.url),origin=request.headers.get('Origin');
+export default {
+async scheduled(_event,env){await drainAuditMail(env);},
+async fetch(request,env,ctx){const here=new URL(request.url),origin=request.headers.get('Origin');
   const live=LIVE_ORIGINS.has(origin);
   const leadDb=live?env.AUDIT_LEADS_PROD:env.AUDIT_LEADS;
   if(here.pathname==='/health'&&request.method==='GET')return cors(200,{ready:Boolean(env.CRAWLY_API_KEY&&env.AUDIT_RATE&&env.AUDIT_BUDGET&&leadDb),leadCaptureReady:Boolean(leadDb),environment:live?'production':'staging',reportMode:'free-summary-v1',googleEvidenceReady:Boolean(env.SEARCHAPI_KEY)},origin);
+  if(here.pathname==='/notification-health'&&request.method==='GET'&&live){
+    if(!env.AUDIT_MAIL_KEY||!leadDb||!env.AUDIT_RATE)return cors(503,{mode:'no-send',ready:false},origin);
+    if(!(await env.AUDIT_RATE.limit({key:'mail-health:'+(request.headers.get('CF-Connecting-IP')||'unknown')})).success)return cors(429,{mode:'no-send',ready:false},origin);
+    let outboxReady=false,relayReady=false;
+    try{await leadDb.prepare('SELECT id,lead_id,payload,next_attempt_at,lease_until,attempts,sent_at FROM audit_mail_outbox LIMIT 0').all();outboxReady=true;}catch{}
+    try{relayReady=(await auditMailRelay(env,'HEAD'))===204;}catch{}
+    return cors(outboxReady&&relayReady?200:503,{mode:'no-send',ready:outboxReady&&relayReady,outboxReady,relayReady},origin);
+  }
   if(here.pathname!=='/audit'||(origin!==STAGING_ORIGIN&&!(live&&leadDb)))return cors(404,{error:'Not found.'},origin);
   if(request.method==='OPTIONS')return cors(204,null,origin);
   if(request.method!=='POST'||!(request.headers.get('Content-Type')||'').startsWith('application/json'))return cors(405,{error:'Use the website audit form.'},origin);
@@ -255,7 +308,9 @@ export default {async fetch(request,env){const here=new URL(request.url),origin=
     if(!(await env.AUDIT_RATE.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'})).success)return cors(429,{error:'Audit rate limit reached. Try again in one minute.'},origin);
     const budget=env.AUDIT_BUDGET.get(env.AUDIT_BUDGET.idFromName('staging-global'));
     if(!(await budget.fetch('https://budget.invalid/')).ok)return cors(429,{error:'Free audit capacity has been reached for today. Please try again tomorrow.'},origin);
-    try{await saveAuditLead(leadDb,root,lead);}catch{return cors(503,{error:'We could not save your audit request. Please try again shortly.'},origin);}
+    let mailId;
+    try{mailId=await saveAuditLead(leadDb,root,lead,live?{business:text(input.business,120),offer,location}:null);}catch{return cors(503,{error:'We could not save your audit request. Please try again shortly.'},origin);}
+    if(mailId)ctx?.waitUntil(deliverAuditMail(env,mailId).catch(()=>{}));
     const query=offer?'Which businesses offer '+offer+(location?' in '+location:'')+'?':'What does '+siteHost(root)+' offer?';
     const mapsQuery=business+' '+location;
     const context={root,business,location};
