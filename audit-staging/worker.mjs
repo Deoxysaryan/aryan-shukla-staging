@@ -297,7 +297,7 @@ async fetch(request,env,ctx){const here=new URL(request.url),origin=request.head
     if(!(await env.AUDIT_RATE.limit({key:'mail-health:'+(request.headers.get('CF-Connecting-IP')||'unknown')})).success)return cors(429,{mode:'no-send',ready:false},origin);
     let outboxReady=false,relayStatus=0;
     try{await leadDb.prepare('SELECT id,lead_id,payload,next_attempt_at,lease_until,attempts,sent_at FROM audit_mail_outbox LIMIT 0').all();outboxReady=true;}catch{}
-    try{relayStatus=await auditMailRelay(env,'HEAD');}catch{}
+    try{relayStatus=await auditMailRelay(env,'GET');}catch{}
     const relayReady=relayStatus===204;
     return cors(outboxReady&&relayReady?200:503,{mode:'no-send',ready:outboxReady&&relayReady,outboxReady,relayReady,relayStatus},origin);
   }
