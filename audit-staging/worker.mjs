@@ -1,4 +1,5 @@
-const ORIGIN = 'https://deoxysaryan.github.io';
+const STAGING_ORIGIN = 'https://deoxysaryan.github.io';
+const LIVE_ORIGINS = new Set(['https://scalewitharyan.com','https://www.scalewitharyan.com']);
 const BOT = 'ScaleWithAryanAudit';
 const PAGE_CAP = 20;
 const BYTE_CAP = 450000;
@@ -19,7 +20,7 @@ function pageLink(base,value){
 }
 function cors(status,body,origin){
   const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
-  if(origin===ORIGIN)Object.assign(headers,{'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST, GET, OPTIONS'});
+  if(origin===STAGING_ORIGIN||LIVE_ORIGINS.has(origin))Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST, GET, OPTIONS'});
   return new Response(status===204?null:JSON.stringify(body),{status,headers});
 }
 async function bounded(response,limit=BYTE_CAP){
@@ -158,8 +159,8 @@ function countryBias(location){
   return ({india:'in','united states':'us',usa:'us','united kingdom':'gb',uk:'gb',canada:'ca',australia:'au','united arab emirates':'ae',uae:'ae',singapore:'sg'})[country]||'';
 }
 async function googleEvidence(env,engine,prompt,context,isAllowed){
-  if(!env.SEARCHAPI_KEY)return status('unavailable','The no-billing Google evidence provider is not connected on staging.');
-  if(!isAllowed)return status('unavailable','The staging allowance for Google evidence has been used. The crawl and backlink checks can still run.');
+  if(!env.SEARCHAPI_KEY)return status('unavailable','The Google evidence provider is not connected.');
+  if(!isAllowed)return status('unavailable','The free allowance for Google evidence has been used. The crawl and backlink checks can still run.');
   const u=new URL(SEARCHAPI_ENDPOINT);
   u.searchParams.set('engine',engine);
   u.searchParams.set('q',prompt);
@@ -171,7 +172,7 @@ async function googleEvidence(env,engine,prompt,context,isAllowed){
     if(!r.ok){
       await r.body?.cancel();
       const reason=r.status===429?'The free Google evidence provider is rate-limited or out of credits.':
-        r.status===401||r.status===403?'The staging Google evidence credential is not authorized for this lookup.':
+        r.status===401||r.status===403?'The Google evidence credential is not authorized for this lookup.':
         'The Google evidence provider returned HTTP '+r.status+'.';
       return status('unavailable',reason,{prompt});
     }
@@ -190,7 +191,7 @@ async function backlinks(env,root){
     const rows=raw.backlinks?.backlinks??raw.backlinks?.rows;
     const data={summary:{referring_domains:referring,total_links:total},backlinks:{backlinks:(Array.isArray(rows)?rows:[]).slice(0,10).map(row=>({source_domain:text(row.source_domain??row.domain??row.source,120),link_count:Number.isSafeInteger(row.link_count)?row.link_count:'Not reported'})).filter(row=>row.source_domain)}};
     return status('measured',total===0?'Crawly found no links in its index for this domain. Other indexes may differ.':'Crawly open-index snapshot. Not a complete census or a Google penalty verdict.',{provider:'Crawly',endpoint:'https://www.getcrawly.com/api',data});
-  }catch{return status('unavailable','Backlink index response could not be read within the staging limits.');}
+  }catch{return status('unavailable','Backlink index response could not be read within the audit limits.');}
 }
 function auditLead(value){
   if(!value||typeof value!=='object')throw new Error('Refresh the audit form and fill in all contact fields.');
@@ -243,16 +244,18 @@ export class AuditBudget{
   }
 }
 export default {async fetch(request,env){const here=new URL(request.url),origin=request.headers.get('Origin');
-  if(here.pathname==='/health'&&request.method==='GET')return cors(200,{ready:Boolean(env.CRAWLY_API_KEY&&env.AUDIT_RATE&&env.AUDIT_BUDGET&&env.AUDIT_LEADS),leadCaptureReady:Boolean(env.AUDIT_LEADS),reportMode:'free-summary-v1',googleEvidenceReady:Boolean(env.SEARCHAPI_KEY)},origin);
-  if(here.pathname!=='/audit'||origin!==ORIGIN)return cors(404,{error:'Not found.'},origin);
+  const live=LIVE_ORIGINS.has(origin);
+  const leadDb=live?env.AUDIT_LEADS_PROD:env.AUDIT_LEADS;
+  if(here.pathname==='/health'&&request.method==='GET')return cors(200,{ready:Boolean(env.CRAWLY_API_KEY&&env.AUDIT_RATE&&env.AUDIT_BUDGET&&leadDb),leadCaptureReady:Boolean(leadDb),environment:live?'production':'staging',reportMode:'free-summary-v1',googleEvidenceReady:Boolean(env.SEARCHAPI_KEY)},origin);
+  if(here.pathname!=='/audit'||(origin!==STAGING_ORIGIN&&!(live&&leadDb)))return cors(404,{error:'Not found.'},origin);
   if(request.method==='OPTIONS')return cors(204,null,origin);
-  if(request.method!=='POST'||!(request.headers.get('Content-Type')||'').startsWith('application/json'))return cors(405,{error:'Use the staging audit form.'},origin);
-  if(!env.CRAWLY_API_KEY||!env.AUDIT_RATE||!env.AUDIT_BUDGET||!env.AUDIT_LEADS)return cors(503,{error:'The full staging audit is not connected yet.'},origin);
+  if(request.method!=='POST'||!(request.headers.get('Content-Type')||'').startsWith('application/json'))return cors(405,{error:'Use the website audit form.'},origin);
+  if(!env.CRAWLY_API_KEY||!env.AUDIT_RATE||!env.AUDIT_BUDGET||!leadDb)return cors(503,{error:'The audit service is not available right now.'},origin);
   try{const input=JSON.parse(await bounded(request,9000)),root=urlOf(input.url);const lead=auditLead(input.lead);const location=text(input.location,100),business=text(input.business,120)||siteHost(root),offer=text(input.offer,110);
     if(!(await env.AUDIT_RATE.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'})).success)return cors(429,{error:'Audit rate limit reached. Try again in one minute.'},origin);
     const budget=env.AUDIT_BUDGET.get(env.AUDIT_BUDGET.idFromName('staging-global'));
-    if(!(await budget.fetch('https://budget.invalid/')).ok)return cors(429,{error:'The no-billing staging quota has been used for today.'},origin);
-    try{await saveAuditLead(env.AUDIT_LEADS,root,lead);}catch{return cors(503,{error:'We could not save your audit request. Please try again shortly.'},origin);}
+    if(!(await budget.fetch('https://budget.invalid/')).ok)return cors(429,{error:'Free audit capacity has been reached for today. Please try again tomorrow.'},origin);
+    try{await saveAuditLead(leadDb,root,lead);}catch{return cors(503,{error:'We could not save your audit request. Please try again shortly.'},origin);}
     const query=offer?'Which businesses offer '+offer+(location?' in '+location:'')+'?':'What does '+siteHost(root)+' offer?';
     const mapsQuery=business+' '+location;
     const context={root,business,location};
