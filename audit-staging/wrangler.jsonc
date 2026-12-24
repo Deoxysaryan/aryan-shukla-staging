@@ -44,5 +44,10 @@
       "database_name": "swa-audit-leads",
       "database_id": "fabfd41f-c41b-452a-b996-442698f90649"
     }
-  ]
+  ],
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  }
 }
