@@ -295,10 +295,11 @@ async fetch(request,env,ctx){const here=new URL(request.url),origin=request.head
   if(here.pathname==='/notification-health'&&request.method==='GET'&&live){
     if(!env.AUDIT_MAIL_KEY||!leadDb||!env.AUDIT_RATE)return cors(503,{mode:'no-send',ready:false},origin);
     if(!(await env.AUDIT_RATE.limit({key:'mail-health:'+(request.headers.get('CF-Connecting-IP')||'unknown')})).success)return cors(429,{mode:'no-send',ready:false},origin);
-    let outboxReady=false,relayReady=false;
+    let outboxReady=false,relayStatus=0;
     try{await leadDb.prepare('SELECT id,lead_id,payload,next_attempt_at,lease_until,attempts,sent_at FROM audit_mail_outbox LIMIT 0').all();outboxReady=true;}catch{}
-    try{relayReady=(await auditMailRelay(env,'HEAD'))===204;}catch{}
-    return cors(outboxReady&&relayReady?200:503,{mode:'no-send',ready:outboxReady&&relayReady,outboxReady,relayReady},origin);
+    try{relayStatus=await auditMailRelay(env,'HEAD');}catch{}
+    const relayReady=relayStatus===204;
+    return cors(outboxReady&&relayReady?200:503,{mode:'no-send',ready:outboxReady&&relayReady,outboxReady,relayReady,relayStatus},origin);
   }
   if(here.pathname!=='/audit'||(origin!==STAGING_ORIGIN&&!(live&&leadDb)))return cors(404,{error:'Not found.'},origin);
   if(request.method==='OPTIONS')return cors(204,null,origin);
