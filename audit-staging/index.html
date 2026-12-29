@@ -281,7 +281,7 @@ body{background:white;color:black;font-size:11px}
 .locked-content .primary{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--orange);border-radius:6px;text-decoration:none;font-weight:800;line-height:1.25}
 .audit-locked :focus-visible{outline-color:#ffe3cc}
 @media(max-width:700px){.free-dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"findings" "locked" "checks";grid-template-rows:auto;gap:18px}.free-primary{padding-bottom:0}.audit-locked{padding:15px;margin-top:0}.locked-layout{margin:11px 0 13px;padding:7px 10px}.locked-placeholder{min-height:66px}.free-findings h4,.locked-content h4{font-size:19px}}
-</style>
+@media print{@page{size:A4;margin:16mm}body{background:white!important;color:#171717!important}body>*:not(main):not(header),main>*:not(#report),#report button,.locked-layout,.locked-placeholder{display:none!important}#report,.free-dashboard,.free-secondary,.free-primary,.audit-locked{display:block!important;color:#171717!important;background:white!important}.report-head:before{content:"Scale with Aryan / Visibility audit";font-weight:800;color:#9d410d}article,.free-checks li,.audit-locked{break-inside:avoid}.proof-list{overflow-wrap:anywhere}.free-secondary{margin-top:15px}}</style>
 </head>
 <body>
 <header class="top">
@@ -588,14 +588,17 @@ function draw(r, { sample = false } = {}) {
   identity.append(node("p",sample?"Sample report · Simulated findings":"Your free audit","eyebrow"),title,hint(sample?"Example data only. No audit was run.":"Checked "+new Date(r.observedAt).toLocaleDateString()));
   top.append(identity);
   const dashboard=node("div",undefined,"free-dashboard");
-  const finding=section("What to fix first","brief-heading");
+  const finding=section("Verified findings","brief-heading");
   finding.classList.add("free-primary");
   const highlight=node("div",undefined,"free-findings");
-  const rows=[...(r.findings||[])].sort((a,b)=>a.order-b.order).slice(0,2);
+  const rows=r.findings||[], total=r.totalFindings, lockedCount=Number.isInteger(total)?total-rows.length:0;
+  if(Number.isInteger(total)) identity.append(hint(rows.length+" of "+total+" verified findings shown"));
+  if(!r.coverage.checked)identity.append(node("strong","Partial audit: 0 pages crawled"),hint(r.notes?.[0]||"No page HTML verified."));
+  const printButton=button("Save report as PDF",()=>window.print());top.append(printButton);
   for(const [i,f] of rows.entries()){
     const tile=node("article",undefined,"finding-feature");
-    tile.append(node("p",i?"Also worth fixing":"Fix first","eyebrow"),node("h4",f.title),node("p",f.fix));
-    if(f.proof?.length)tile.append(detail("See evidence",[renderProof(f.proof.slice(0,2))]));
+    tile.append(node("p",f.area||"Finding","eyebrow"),node("h4",f.title),node("p",f.fix));
+    if(f.proof?.length)tile.append(renderProof(f.proof.slice(0,2)));
     highlight.append(tile);
   }
   if(!rows.length){
@@ -641,10 +644,11 @@ function draw(r, { sample = false } = {}) {
   }
   unlock.append(parts,contact);
   locked.append(lockedHeader,shell,unlock);
-  dashboard.append(finding,locked,diagnostics);
+  dashboard.append(finding,diagnostics);
+  if(lockedCount||sample){unlock.firstElementChild.textContent=lockedCount+" more verified findings";parts.remove();dashboard.append(locked);}
   out.replaceChildren(top,dashboard);
   out.hidden=false;by("coverage-preview").hidden=true;
-  if(!sample){focusElement(title);feedback("Your free audit is ready.");}
+  if(!sample){focusElement(title);feedback(r.coverage.checked?"Your free audit is ready.":"Partial audit ready. Website pages could not be checked.");}
 }
 function feedback(message="", mode="") {
   const p=by("status");

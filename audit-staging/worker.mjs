@@ -273,6 +273,27 @@ export function visibilityPreview(root,seo,geo,back,maps){
     geo:cite(geo),backlinks:{state:back.state,reason:back.reason,data:{summary:back.data?.summary}},maps:cite(maps)
   };
 }
+export function stagedPreview(root,seo,geo,back,maps){
+  const r=visibilityPreview(root,seo,geo,back,maps);
+  const items=makeFindings(seo.pages).filter(f=>f.proof.length).map(f=>({...f,area:'SEO'}));
+  if(geo.state==='measured'&&geo.answer&&geo.sources?.length){
+    const own=geo.sources.find(s=>siteHost(new URL(s.url))===siteHost(root));
+    const source=own||geo.sources[0];
+    items.push({order:4,area:'GEO',title:own?'Your site appeared among the cited sources':'The sampled answer cited other websites',fix:'Compare the answer with your offer before changing a page.',proof:[{url:source.url,value:'Query: '+geo.prompt+' | Answer excerpt: '+geo.answer.slice(0,340)+' | Cited destination: '+source.title}]});
+  }
+  if(back.state==='measured'&&Number.isInteger(back.data?.summary?.referring_domains)){
+    const rows=back.data.backlinks?.backlinks||[];
+    items.push({order:5,area:'Backlinks',title:back.data.summary.referring_domains+' referring domains in the Crawly index',fix:'Review referring sites for relevance. This count alone is not a quality score.',proof:[{url:back.endpoint,value:'Crawly snapshot for '+root.hostname+(rows.length?'. Example referring domains: '+rows.slice(0,3).map(x=>x.source_domain).join(', '):'. No individual referring domains supplied.')}]});
+  }
+  if(maps.state==='measured'&&maps.sources?.length)items.push({order:5,area:'Maps',title:'A listing matched the business and city',fix:'Check that the listing has the correct location and website.',proof:maps.sources.map(s=>({url:s.url,value:s.title+' · '+s.description}))});
+  const sorted=items.sort((a,b)=>a.order-b.order),areas=new Set();
+  const first=sorted.filter(x=>!areas.has(x.area)&&areas.add(x.area));
+  const limit=sorted.length?Math.max(1,Math.round(sorted.length/3)):0;
+  r.findings=[...first,...sorted.filter(x=>!first.includes(x))].slice(0,limit);
+  r.totalFindings=sorted.length;
+  for(const key of ['geo','backlinks','maps'])r[key]={state:r[key].state,...(r[key].state==='measured'?{}:{reason:r[key].reason})};
+  return r;
+}
 export class AuditBudget{
   constructor(state){this.state=state;}
   async fetch(request){
@@ -334,6 +355,6 @@ async fetch(request,env,ctx){const here=new URL(request.url),origin=request.head
       backlinks(env,root),
       location?googleEvidence(env,'google_maps',mapsQuery,context,evidenceAllowed):Promise.resolve(status('not measured','Enter the listing name and city for a Google Maps lookup.'))
     ]);
-    return cors(200,visibilityPreview(root,seo,geo,back,maps),origin);
+    return cors(200,(live?visibilityPreview:stagedPreview)(root,seo,geo,back,maps),origin);
   }catch(e){return cors(400,{error:text(e.message,170)||'Invalid audit request.'},origin);}
 }};
