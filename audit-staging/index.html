@@ -525,7 +525,7 @@ function channelState(r,key) {
   const s=r[key]?.state;
   if(key==="maps"&&(s==="no match"||/^Google Maps returned no listings|^No identified listing matched/.test(r.maps?.reason||"")))return ["No listing matched","warn"];
   if(key==="geo"&&(s==="no citations"||/^Google AI Mode did not return an answer/.test(r.geo?.reason||"")))return ["No cited answer","warn"];
-  if((key==="geo"||key==="maps")&&s==="measured"&&!r[key].sources?.length)return ["Unavailable","warn"];
+  if(!Number.isInteger(r.totalFindings)&&(key==="geo"||key==="maps")&&s==="measured"&&!r[key].sources?.length)return ["Unavailable","warn"];
   return s==="measured"?["Measured","good"]:s==="not measured"?["Not measured",""]:["Unavailable","warn"];
 }
 
@@ -731,6 +731,7 @@ by("form").addEventListener("submit",async e=>{
     const j=await r.json();
     if(!r.ok)throw new Error(j.error||"The audit did not complete. Please try again.");
     by("search-fields").open=false;
+    if(!Number.isInteger(j.totalFindings))throw new Error("The staging report generator is updating. No verified preview is available yet.");
     draw(j);
   }catch(e){
     const message=e.name==="TimeoutError"?"The audit timed out. Try a more specific URL.":e instanceof TypeError||e instanceof SyntaxError?"Could not reach the audit service. Try again shortly.":e.message;
