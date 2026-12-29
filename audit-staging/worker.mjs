@@ -358,3 +358,5 @@ async fetch(request,env,ctx){const here=new URL(request.url),origin=request.head
     return cors(200,(live?visibilityPreview:stagedPreview)(root,seo,geo,back,maps),origin);
   }catch(e){return cors(400,{error:text(e.message,170)||'Invalid audit request.'},origin);}
 }};
+
+export {crawl,urlOf,cors,bounded};
